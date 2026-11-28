@@ -1,5 +1,5 @@
 {
-  "version": "2.9",
+  "version": "2.10",
   "generated": "build_registry.py",
   "arbitrations_applied": 6,
   "exigences": [
@@ -550,6 +550,19 @@
       "spec_source": "SPC-FWK-P9-Briques_Coeur_01"
     },
     {
+      "id": "EXG-MET-P12-com_1",
+      "code_exigence": "EXG-P8-02",
+      "domaine": "QU",
+      "domaine_nom": "Qualité & Conformité",
+      "core": true,
+      "phase": "P8",
+      "titre": "Qualification Non-Conformité",
+      "critere": "Association actif -> standard RGPD",
+      "test": "Pytest / SPARQL",
+      "recette": "auto",
+      "spec_source": "SPC-MET-P12-Compliance_RGPD_01"
+    },
+    {
       "id": "EXG-MET-P2-CAR_1",
       "code_exigence": "EXG-SE-01",
       "domaine": "SE",
@@ -633,19 +646,6 @@
       "critere": "Génération du rapport de risque et arbitrage de pré-installation.",
       "test": "Validation Markdown / Test API",
       "recette": "auto"
-    },
-    {
-      "id": "EXG-MET-P8-com_1",
-      "code_exigence": "EXG-P8-02",
-      "domaine": "QU",
-      "domaine_nom": "Qualité & Conformité",
-      "core": true,
-      "phase": "P8",
-      "titre": "Qualification Non-Conformité",
-      "critere": "Association actif -> standard RGPD",
-      "test": "Pytest / SPARQL",
-      "recette": "auto",
-      "spec_source": "SPC-MET-P12-Compliance_RGPD_01"
     },
     {
       "id": "EXG-MET-P8-DEM_1",
