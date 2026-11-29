@@ -18,7 +18,7 @@ exigences:
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
-    phase: P1
+    phase: P5
     titre: Seuil de Confiance NLP
     critere: Rejet systématique de tout triplet dont le score de confiance NLP est $< 0.85$.
     test: Pytest (test_phase5_ner.py)
@@ -28,7 +28,7 @@ exigences:
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
-    phase: P1
+    phase: P5
     titre: NLP Air-Gapped
     critere: Le modèle NER doit s'exécuter localement sans aucun appel API externe.
     test: Check Réseau / Local Cache

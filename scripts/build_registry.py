@@ -23,6 +23,7 @@ registre courant (EXG nouvelles / disparues / champ modifie).
 """
 
 import argparse
+import re
 import difflib
 import json
 import sys
@@ -76,6 +77,13 @@ def collect_exigences(specs_dir: Path) -> list:
                 entry["phase"] = fm["phase_code"]
             entry["spec_source"] = fm.get("reference") or f"{spec_path.parent.name}/{spec_path.name}"
             entry["_spec"] = f"{spec_path.parent.name}/{spec_path.name}"
+            # garde-fou : la phase encodee dans l ID fait foi
+            m_ph = re.match(r"EXG-(?:MET|TEC|FWK)-P(\d+)-", uid)
+            if m_ph and entry.get("phase"):
+                id_phase = "P" + str(int(m_ph.group(1)))
+                if str(entry["phase"]).strip() != id_phase:
+                    print(f"  ⚠️ PHASE DIVERGENTE : {uid} dit {id_phase} mais declare "
+                          f"{entry['phase']} ({spec_path.name}) — l ID fait foi, corriger la spec.")
             key = uid.upper()
             if key in seen:
                 prev = seen[key]

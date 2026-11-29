@@ -16,6 +16,7 @@ exigences:
   - id: EXG-TEC-P5-CON_1
     domaine: MET
     core: true
+    phase: P5
     titre: IA
     critere: Interception & Calcul Similitude
     test: L'Agent MITM doit vectoriser les entités via all-MiniLM-L6-v2 et calculer la similarité cosinus.
@@ -23,6 +24,7 @@ exigences:
   - id: EXG-TEC-P5-CON_2
     domaine: IN
     core: true
+    phase: P5
     titre: Réconciliation Seuil 0.85
     critere: Toute entité ayant un score $\ge 0.85$ doit être consolidée via skos:exactMatch au lieu d'être dupliquée.
     test: Pytest (test_phase5_mitm)
@@ -30,6 +32,7 @@ exigences:
   - id: EXG-TEC-P5-CON_3
     domaine: TB
     core: true
+    phase: P5
     titre: Alignement Taxonomique SKOS
     critere: Les catégories de menaces et taxonomies d'actifs doivent intégrer skos:Concept et skos:ConceptScheme.
     test: Validation SHACL
@@ -37,6 +40,7 @@ exigences:
   - id: EXG-TEC-P5-CON_4
     domaine: SE
     core: true
+    phase: P5
     titre: Ségrégation TLP en Ingestion Interceptée
     critere: L'Agent MITM ne doit jamais inscrire un triplet contenant des données TLP:RED dans la ABox CTI (TLP:CLEAR).
     test: Audit Graphe / Pytest
@@ -44,6 +48,7 @@ exigences:
   - id: EXG-TEC-P5-CON_5
     domaine: HW
     core: true
+    phase: P5
     titre: Temps de Réponse Offline
     critere: Le calcul de similitude pour une entité doit s'exécuter en $< 100$ ms en local (Air-Gapped).
     test: Benchmark / Pytest

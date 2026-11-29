@@ -18,7 +18,7 @@ exigences:
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
-    phase: P8
+    phase: P12
     titre: Qualification Non-Conformité
     critere: Association actif -> standard RGPD
     test: Pytest / SPARQL

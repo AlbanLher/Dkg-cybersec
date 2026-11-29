@@ -18,7 +18,7 @@ exigences:
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
-    phase: P1
+    phase: P2
     titre: Marquage TLP Obligatoire
     critere: Tag TLP présent sur tout document ou graphe Turtle d'infrastructure.
     test: Linter / Pytest

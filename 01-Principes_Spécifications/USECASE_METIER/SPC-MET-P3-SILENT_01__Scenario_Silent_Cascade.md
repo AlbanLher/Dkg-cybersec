@@ -20,7 +20,7 @@ exigences:
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
-    phase: P1
+    phase: P3
     titre: Détection de Cascade
     critere: Le DKG doit corréler en  rapidement l'existence d'un chemin reliant un hôte DMZ KEV à une BDD critique.
     test: Requête SPARQL / Pytest
@@ -30,7 +30,7 @@ exigences:
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
-    phase: P1
+    phase: P3
     titre: Étanchéité TLP
     critere: L'analyse CTI ne doit jamais révéler publiquement la topologie de l'actif critique (TLP:RED).
     test: Audit Graphe / Pytest

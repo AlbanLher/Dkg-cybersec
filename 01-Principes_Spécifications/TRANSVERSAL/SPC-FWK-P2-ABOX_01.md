@@ -18,7 +18,7 @@ exigences:
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
-    phase: P1
+    phase: P2
     titre: Intégrité & Datatypes CWA
     critere: Interdiction de pointer vers une instance orpheline ; contrôle strict des typages xsd et plages.
     test: pySHACL CWA
@@ -28,7 +28,7 @@ exigences:
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
-    phase: P1
+    phase: P2
     titre: Sanity Check Zero Violation
     critere: 0 violation sh:Violation détectée lors du contrôle automatisé pySHACL.
     test: Pytest / SHACL
@@ -38,7 +38,7 @@ exigences:
     domaine: TB
     domaine_nom: TBox & Ontologies Master
     core: true
-    phase: P1
+    phase: P2
     titre: Matérialisation des Inverses
     critere: Conformité et existence des paires de relations inverses d'instances.
     test: SPARQL / Reasoner

@@ -18,7 +18,7 @@ exigences:
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
-    phase: P1
+    phase: P8
     titre: Traitement Incrémentiel
     critere: Interdiction stricte des recalculs globaux (zéro ré-indexation ou re-vectorisation complète de la base lors de modifications mineures).
     test: Audit de pipeline / Test unitaire de delta
@@ -28,7 +28,7 @@ exigences:
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
-    phase: P1
+    phase: P8
     titre: Arbitrage d'Échelle et FinOps
     critere: Tout déploiement d'un composant lourd (Triple Store persistant, base vectorielle serveur) requiert un arbitrage documenté prouvant le rapport valeur/empreinte.
     test: Revue d'architecture & Dossier d'arbitrage (.md)

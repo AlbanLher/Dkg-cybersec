@@ -18,7 +18,7 @@ exigences:
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
-    phase: P1
+    phase: P5
     titre: Inférence Hôte Pivot
     critere: "Assertion Pytest vérifiée : dkg-data:Host-Proxy-DMZ a dkg:HighRiskAsset."
     test: test_phase5_inference.py
@@ -28,7 +28,7 @@ exigences:
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
-    phase: P1
+    phase: P5
     titre: Inférence Cascade
     critere: "Assertion Pytest vérifiée : présence du triplet dkg-data:Host-Proxy-DMZ dkg:exposesToCascade dkg-data:Host-DB-Internal."
     test: test_phase5_inference.py

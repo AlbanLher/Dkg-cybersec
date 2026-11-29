@@ -20,7 +20,7 @@ exigences:
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
-    phase: P1
+    phase: P5
     titre: Ingestion Flux CTI Multi-Sources
     critere: Le système doit ingérer et qualifier automatiquement les bulletins CTI non structurés en faits RDF structurés.
     test: Pytest / Audit Ingestion

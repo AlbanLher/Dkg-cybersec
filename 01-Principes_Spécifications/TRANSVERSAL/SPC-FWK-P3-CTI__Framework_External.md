@@ -20,7 +20,7 @@ exigences:
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
-    phase: P1
+    phase: P3
     titre: Typage CTI Externe
     critere: Toute vulnérabilité CTI doit posséder un score CVSS (xsd:float) et un drapeau CISA KEV (xsd:boolean).
     test: Pytest / pySHACL
@@ -30,7 +30,7 @@ exigences:
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
-    phase: P1
+    phase: P3
     titre: Ségrégation TLP
     critere: Les données CTI publiques sont restreintes au graphe TLP:CLEAR.
     test: Pytest (test_02)

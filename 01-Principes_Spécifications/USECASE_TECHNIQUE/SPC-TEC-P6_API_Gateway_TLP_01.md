@@ -18,7 +18,7 @@ exigences:
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
-    phase: P1
+    phase: P6
     titre: Immutabilité Payloads
     critere: Modification interdite sur l'objet instancié (frozen=True).
     test: PyTest (test_pydantic_immutability)
@@ -28,7 +28,7 @@ exigences:
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
-    phase: P1
+    phase: P6
     titre: Standard Horodatage UTC
     critere: Utilisation de timezone.utc compatible Python 3.14+.
     test: PyTest / Audit Log

@@ -18,7 +18,7 @@ exigences:
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
-    phase: P1
+    phase: P2
     titre: Namespace Instance Dedicated
     critere: Utilisation exclusive de http://dkg.cybersec.org/data/.
     test: Parsing RDF / Code
@@ -28,7 +28,7 @@ exigences:
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
-    phase: P1
+    phase: P2
     titre: Instanciation Graphe Complète
     critere: Population de la chaîne complète Asset -> CVE -> CWE -> CAPEC.
     test: Requête SPARQL
@@ -38,7 +38,7 @@ exigences:
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
-    phase: P1
+    phase: P2
     titre: Typage & Plages CVSS
     critere: Strict respect du format CVSS decimal [0.0, 10.0] sous CWA.
     test: pySHACL CWA

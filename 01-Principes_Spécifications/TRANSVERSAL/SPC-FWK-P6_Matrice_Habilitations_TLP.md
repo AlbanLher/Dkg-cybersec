@@ -19,7 +19,7 @@ exigences:
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
-    phase: P1
+    phase: P6
     titre: Étanchéité TLP:CLEAR
     critere: 0 résultat RED renvoyé sur une requête CLEAR.
     test: PyTest (test_tlp_isolation_clear)
@@ -29,7 +29,7 @@ exigences:
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
-    phase: P1
+    phase: P6
     titre: Accès Intégral TLP:RED
     critere: Accès complet aux instances RED et inférées.
     test: PyTest (test_tlp_access_red)
