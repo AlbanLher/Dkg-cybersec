@@ -303,3 +303,41 @@ def test_exg_soc_2_pipeline_ner_local():
     for lib in ("requests", "urllib", "httpx", "socket"):
         assert lib not in src, (
             f"Le pipeline NER doit rester 100% local : {lib} present dans le module.")
+
+
+# ---------------------------------------------------------------------------
+# EXG-FWK-P10-FOND_1 — Record EOL SMBv1 structuré (fonds de recette)
+# Le record est au format canonique dkg-eol:EndOfLife complet, TLP:CLEAR,
+# fait public, date sourcee tracee en sourceNote (convention EOL_3),
+# sans chemin special : le fonds reste homogene.
+# ---------------------------------------------------------------------------
+from pathlib import Path
+
+from rdflib import Graph, Namespace, RDF
+
+
+@pytest.mark.non_regression
+def test_exg_fond1_record_smbv1_structure_complete():
+    """Recette : EXG-FWK-P10-FOND_1 — record EOL SMBv1 au format canonique
+    complet dans le fonds de recette (TLP:CLEAR, fait public, aucune donnee du poste)."""
+    fonds = (Path(__file__).resolve().parents[2]
+             / "02-Donnees/Input_Phases/Phase8_Compliance/eol_fonds_recette.ttl")
+    assert fonds.exists(), "Fonds EOL de recette introuvable"
+    g = Graph()
+    g.parse(fonds, format="turtle")
+    DKG = Namespace("http://dkg.cybersec.org/tbox#")
+    EOL = Namespace("http://dkg.cybersec.org/eol#")
+    smb = EOL["eol-smbv1"]
+    # 1. type EndOfLife + les 8 predicats canoniques tous presents
+    assert (smb, RDF.type, EOL.EndOfLife) in g, "eol-smbv1 non type EndOfLife"
+    for pred in ("productName", "componentVersion", "supportStatus", "eolDate",
+                 "successorVersion", "sourceNote", "hasTLPMarking", "providedBy"):
+        assert list(g.objects(smb, DKG[pred])), f"dkg:{pred} manquant sur eol-smbv1"
+    # 2. TLP:CLEAR et source tracee (convention EXG-FWK-P9-EOL_3)
+    assert any(str(o) == "TLP:CLEAR" for o in g.objects(smb, DKG.hasTLPMarking))
+    assert any("fait public" in str(o) for o in g.objects(smb, DKG.sourceNote))
+    # 3. date sourcee au format xsd:date
+    d = str(list(g.objects(smb, DKG.eolDate))[0])
+    assert len(d) == 10 and d[4] == d[7] == "-", f"eolDate non typee : {d}"
+    # 4. pas de chemin special : 6 records EndOfLife homogenes dans le fonds
+    assert len(list(g.subjects(RDF.type, EOL.EndOfLife))) == 6

@@ -77,7 +77,7 @@ def test_eol1_ingestion_offline_ecrit_le_volume(eol_env):
     r = _ingest(eol_env)
     vol = settings.ABOX_EXTERNE_EOL_PATH
     assert vol.exists(), "le volume EOL doit etre ecrit dans l ABox Externe"
-    assert r["eol_records_added"] == 5, "5 records attendus du fonds de recette"
+    assert r["eol_records_added"] == 6, "6 records attendus du fonds de recette"
     assert r["volume_triples"] >= 40
     assert settings.EOL_SOURCE_ID in r["sources_loaded"]
     assert r["remote_probe"]["status"] in ("stand-by", "offline", "live")
@@ -96,7 +96,7 @@ def test_eol2_namespace_et_marquage_tlp_par_sparql(eol_env):
       OPTIONAL { ?e dkg:hasTLPMarking ?tlp }
     }"""
     rows = list(g.query(q))
-    assert len(rows) == 5
+    assert len(rows) == 6
     for row in rows:
         assert str(row.e).startswith(DKG_EOL_URI), \
             "instance hors du namespace dkg-eol (jamais dkg-data)"
@@ -119,7 +119,7 @@ def test_eol3_dates_sourcenote_et_successeur(eol_env):
       OPTIONAL { ?e dkg:successorVersion ?sv }
     }"""
     rows = list(g.query(q))
-    assert len(rows) == 5
+    assert len(rows) == 6
     for row in rows:
         assert isinstance(row.d, Literal) and \
             str(row.d.datatype) == "http://www.w3.org/2001/XMLSchema#date"
@@ -131,7 +131,7 @@ def test_frg1_cumul_idempotent_double_ingestion(eol_env):
     """Recette : EXG-FWK-P9-FRG_1 — Pipeline Frugal : cumul idempotent."""
     r1 = _ingest(eol_env)
     r2 = _ingest(eol_env)
-    assert r1["eol_records_added"] == 5
+    assert r1["eol_records_added"] == 6
     assert r2["eol_records_added"] == 0, "re-ingestion = 0 ajout (delta mort)"
     assert r2["volume_triples"] == r1["volume_triples"], \
         "RDF set : jamais de doublon, le volume ne grossit pas"
@@ -191,7 +191,7 @@ def test_v5_route_post_eol_ingest(eol_env):
     resp = client.post("/api/phase8/eol/ingest")
     assert resp.status_code == 200
     body = resp.json()
-    assert body["eol_records_added"] == 5
+    assert body["eol_records_added"] == 6
     assert settings.ABOX_EXTERNE_EOL_PATH.exists()
 
 # --- Robustesse : intrants absents, jamais de crash ---------------------------

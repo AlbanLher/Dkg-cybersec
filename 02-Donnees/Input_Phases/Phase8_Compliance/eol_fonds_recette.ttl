@@ -50,3 +50,13 @@ dkg-eol:eol-oracle-jdk-8-public a dkg-eol:EndOfLife ;
     dkg:sourceNote "Fin des mises à jour publiques — Oracle Java SE support roadmap (fait public)" ;
     dkg:hasTLPMarking "TLP:CLEAR" ;
     dkg:providedBy dkg-eol:eol_source .
+
+# Record SMBv1 — EXG-FWK-P10-FOND_1 : protocole hérité, fait public de cycle de vie
+dkg-eol:eol-smbv1 a dkg-eol:EndOfLife ;
+    dkg:productName "SMBv1" ; dkg:componentVersion "1.0 (protocole)" ;
+    dkg:supportStatus "end-of-life" ;
+    dkg:eolDate "2013-01-01"^^xsd:date ;
+    dkg:successorVersion "SMB 2.0 et ultérieur (SMB2/SMB3)" ;
+    dkg:sourceNote "SMBv1 déprécié depuis Windows 8.1 / Server 2012 R2, désactivé par défaut depuis Windows 10 / Server 2016 — bulletin Microsoft Stop using SMB1 (fait public)" ;
+    dkg:hasTLPMarking "TLP:CLEAR" ;
+    dkg:providedBy dkg-eol:eol_source .
