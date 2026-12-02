@@ -1,19 +1,18 @@
+Ce répertoire centralise les spécifications système, le registre des exigences et les scripts de gouvernance du projet **DKG-CyberSec**. 
+L'approche adoptée est **Spec-Driven**, étendue au **cycle en V**, permettant de lier de manière bi-directionnelle les besoins fonctionnels, l'architecture, le design technique et la validation automatisée par les tests.
 
-Ce répertoire centralise les spécifications système, le registre des exigences et les scripts de gouvernance du projet **DKG-CyberSec**. L'approche adoptée est **Spec-Driven**, étendue au **cycle en V**, permettant de lier de manière bi-directionnelle les besoins fonctionnels, l'architecture, le design technique et la validation automatisée par les tests.
+> [!IMPORTANT]
+> **Vue d'ensemble vs pilotage opérationnel.** Cette page explique le cycle, les artefacts et qui remplit quoi. Le pilotage quotidien (dashboard, couverture, arbitrages, orphelins) vit dans **`01.1 - Atelier_Gestion_Exigences_Tests.md`** ; ses règles (§7) s'imposent à l'ensemble du corpus, README compris. Ne pas dupliquer : chaque vérité vit à un seul endroit (Règle 1).
 
 ## 0. Structure et Arborescence des Dossiers
 
 Conformément à la gouvernance du projet, les spécifications sont réparties dans trois sous-répertoires stricts :
 
 - **`./TRANSVERSAL/`** : Destiné à recevoir les spécifications du framework applicables indépendamment du cas d'usage (socles, TBox, SHACL, règlements).
-    
 - **`./USECASE_METIER/`** : Destiné à recueillir la description fonctionnelle du cas d'usage (ex: Cybersécurité, SOC, CTI).
-    
 - **`./USECASE_TECHNIQUE/`** : Destiné à recevoir les aspects techniques du design, les APIs et les choix d'implémentation des agents.
-    
 
 > [!NOTE]
-> 
 > Chaque spécification doit obligatoirement respecter le template défini dans `/00-Projet/Templates/` et comporter `type: spec` dans son frontmatter YAML.
 
 ## 1. Cartographie des Domaines Officiels
@@ -33,93 +32,170 @@ Chaque exigence est rattachée à un **Domaine** normé permettant de ségréger
 |**`TEC`**|Technique & Core Framework|Socle applicatif, gestion des types de données, immutabilité et bas niveau.|Schemas Pydantic V2, horodatage UTC, immutabilité payloads.|
 |**`MET`**|Méthodologie & Agents|Standards d'ingénierie et comportement des agents assistants.|Protocoles d'assistance au développement.|
 
-## 2. Structure Normalisée d'une Exigence (YAML Frontmatter)
+## 2. Le Pipeline des Artefacts : qui déclare, qui indexe, qui prouve
 
-Dans chaque note de spécification, les exigences sont déclarées sous forme de bloc YAML structuré selon les clés obligatoires suivantes :
+Le principe en une phrase : **la spec est la déclaration humaine, le registre en est l'index machine généré, les tests en sont la preuve, l'Atelier en est la lecture.**
+
+```mermaid
+flowchart LR
+    subgraph Declaration["Déclaration humaine"]
+        SPC["SPC-*.md + notes type: spec\n(frontmatter YAML, bloc exigences:)\ndont 01.2 Architecture"]
+        ARB["arbitrages.json\ndécisions datées et motivées"]
+    end
+    subgraph Generation["Génération (geste explicite)"]
+        B["scripts/build_registry.py\ngarde-fous : YAML, phases,\ndoublons, portage"]
+        REG["registry_exigences.json vN\n(fait foi, jamais édité à la main)"]
+    end
+    subgraph Preuve["Preuve"]
+        T["03-Application/Test/test_*.py\ndocstring canonique\n« Recette : EXG-... »"]
+        PY["pytest\nplancher NonReg observé"]
+    end
+    subgraph Lecture["Lecture pure (poste de pilotage)"]
+        A["01.1 Atelier\n§2 couverture · §4 arbitrages\n§5 orphelins · dashboard"]
+    end
+    SPC --> B
+    ARB --> B
+    B --> REG
+    REG --> A
+    T --> A
+    PY -->|"statut NonReg\n(message de commit)"| A
+    T -->|"prouve"| SPC
+```
+
+**Les étages de la descente du V.** Le régime EXG couvre l'ensemble de la descente, chaque étage déclarant ses contraintes dans le même langage :
+
+- **Architecture** (`01.2 - Architecture.md`, `type: spec`, phase `P0`) : les invariants structurels (séparation brique/application, front adaptateur pur, SSOT, local-first...) se déclarent comme EXG et se recettent — `auto` quand un grep exécutable les prouve (cf. `inc_1` et son test d'architecture), `inspection` pour les invariants non automatisables. Les exigences déjà déclarées dans une spec plus spécifique sont en **`renvois`**, jamais dupliquées.
+- **Spécification** (`SPC-*.md`) : les exigences fonctionnelles et techniques par phase.
+- **Conception** (canvas de design) : mappés aux EXG par le §6 de l'Atelier.
+- **Code et tests** : la preuve, docstring canonique + pytest.
+
+Trois invariants gouvernent ce flux :
+
+1. **Une seule sémantique d'ancrage** : l'UID registre vit dans le **docstring de la fonction de test** (`"""Recette : EXG-... — ..."""`). Le nom du test (`test_exg_gou_5_...`) est un aide-mémoire non normatif — jamais porteur du sens officiel, symétrie exacte avec le slug des specs (Règle 8 de l'Atelier §7).
+2. **Le registre fait foi et il est généré** : jamais d'édition manuelle du JSON. Toute divergence specs ↔ registre s'écrit dans `arbitrages.json` (abrogation, requalification, conservation/portage), visible en table au §4 de l'Atelier. Le builder signale (et n'excuse) : YAML invalide, phase déclarée ≠ phase de l'ID (l'ID fait foi), EXG en spec non portée, doublons.
+3. **Verdir avant de figer** : `--dry-run` pour relire, `--output` pour poser, pytest vert avant commit, plancher NonReg **observé** dans le message de commit (Règle 2 de l'Atelier §7). Un registre posé avant les correctifs de spec fige l'état intermédiaire : l'ordre des gestes compte.
+
+## 3. Données, Paramètres et Métadonnées : qui remplit quoi
+
+| Artefact | Données portées | Rempli par | Vérifié par |
+|---|---|---|---|
+| **Spec `SPC-*.md`** | En-tête : `type, reference, revision, titre, phase_code, statut, portee, public_vise`. Bloc `exigences:` : `id, code_exigence, domaine, core, phase, titre, critere, test, recette` (+ `domaine_nom`, `mise_a_niveau`, `renvois` le cas échéant) | Vous, à la rédaction et au cadrage | Builder : YAML valide, phase = phase de l'ID, unicité |
+| **`arbitrages.json`** | `uid, decision` (abrogee / conservee) **ou** `champ + valeur_spec + valeur_registre, date, motif` | Vous, lorsqu'un échange tranché diverge des specs (requalification, abrogation, portage) | Vue §4 Atelier : une ligne sans motif est une alerte |
+| **`registry_exigences.json`** | Aggloméré de toutes les EXG, versionné (`version`), champs de la spec + `spec_source` | `build_registry.py` — **jamais à la main** | Garde-fous du builder + diff relu avant commit |
+| **`test_*.py`** | Docstring `Recette : EXG-...` en tête de chaque fonction ; marqueur `@pytest.mark.non_regression` | Le geste DEV, au moment d'écrire le test | Scan §5 Atelier (orphelins) ; pytest (la preuve elle-même) |
+| **`01.1 Atelier`** | Aucune donnée propre : lecture pure du registre + scan des tests | Personne (vues dataviewjs) | Votre œil de superviseur — la page ne produit rien |
+
+## 4. Structure Normalisée d'une Exigence (YAML Frontmatter)
+
+Dans chaque note de spécification, les exigences sont déclarées sous forme de bloc YAML structuré selon les clés suivantes :
+
 ```yaml
 exigences:
-  - id: "EXG-FWK-P1-GOU_1"
-    domaine: "OR"
-    core: true
+  - id: "EXG-FWK-P1-GOU_1"      # UID immuable — la phase encodée fait foi
+    code_exigence: "EXG-OR-01"  # code historique de périmètre (optionnel)
+    domaine: "OR"                # un des 10 domaines officiels (§1)
+    core: true                   # true = soumis au plancher NonReg
+    phase: "P1"                  # doit correspondre à la phase de l'ID
     titre: "Intitulé court de l'exigence"
     critere: "Description formelle et vérifiable du comportement attendu."
     test: "PyTest associé"
+    recette: "auto"              # auto | inspection | prevue | visuelle
 ```
 
-- **`id`** : Identifiant unique respectant la syntaxe normalisée (ex: supportant les tirets et underscores via `EXG-[\w-]+`).
-    
+- **`id`** : Identifiant unique (`EXG-[\w-]+`). **La phase encodée dans l'ID fait foi** ; le builder refuse le silence sur une divergence.
 - **`core`** : Booléen (`true` pour le périmètre Core soumis à la non-régression, `false` pour du spécifique/transitoire).
-    
+- **`recette`** : contrat de validation de l'exigence — `auto` (un pytest **doit** exister), `inspection` (relecture/grep, aucun pytest attendu), `prevue` (recette future, rouge assumé en phase en cours), `visuelle` (rendu à valider à l'œil). Une `auto` sans test = anomalie ; une `inspection` sans test = licite.
 
-## 3. Le Cycle en V et le Rebouclage des Tests
-
-Le flux de traçabilité garantit que chaque exigence rédigée possède un équivalent dans les scripts de test Python (`03-Application/Test/`) :
-
-Extrait de code
+## 5. Le Cycle en V et le Rebouclage des Tests
 
 ```mermaid
 sequenceDiagram
     autonumber
     participant Spec as Spécifications (01-Principes...)
-    participant Obsidian as Tableaux DataviewJS
+    participant B as build_registry.py
+    participant Reg as Registre JSON (fait foi)
+    participant Obsidian as Atelier 01.1 (dataviewjs)
     participant Code as Application & Tests (03-Application)
     participant CI as Pipeline CI/CD
 
-    Note over Spec, Obsidian: Phase de Conception & Pilotage
-    Spec->>Obsidian: Déclaration des exigences (YAML Frontmatter)
-    Obsidian->>Obsidian: Audit automatique de la couverture (IDs avec underscores)
-    
-    Note over Code, CI: Phase de Validation & Exécution
-    Code->>CI: Push sur le dépôt (Exécution PyTest)
-    CI->>Code: Vérification de la présence des marqueurs EXG dans les tests
-    CI-->>Obsidian: Remontée des statuts de non-régression (✅ / ❌)
+    Note over Spec, Obsidian: Conception & Pilotage
+    Spec->>B: frontmatter exigences:
+    Spec->>B: arbitrages.json (décisions)
+    B->>Reg: génération versionnée (dry-run relu, puis --output)
+    Reg->>Obsidian: index machine
+    Code->>Obsidian: docstrings canoniques (scan §2/§5)
+
+    Note over Code, CI: Validation & Exécution
+    Code->>CI: Push (pytest -m non_regression, --strict-markers)
+    CI-->>Code: plancher observé (message de commit)
+    CI-->>Obsidian: statuts de non-régression (✅ / ❌)
 ```
 
-## 4. Tutoriels et Guides Opérationnels pour les Contribuants
+L'objectif de la couverture : **toute exigence `auto` est couverte par un test portant son UID en docstring** ; toute divergence ou exception est une décision écrite (`arbitrages.json`), jamais un silence.
+
+## 6. Tutoriels et Guides Opérationnels pour les Contribuants
 
 ### Tuto 1 : Créer ou mettre à jour une Spécification
 
 1. Créez ou modifiez un fichier markdown dans le sous-dossier adéquat (`TRANSVERSAL`, `USECASE_METIER` ou `USECASE_TECHNIQUE`).
-    
-2. Assurez-vous d'inclure dans le tableau Markdown de la page les colonnes standardisées (ID, Domaine, Core/Non-Core, Intitulé, Critère, Test).
-    
-3. Utilisez le script **Templater** de votre coffre Obsidian pour générer ou mettre à jour automatiquement l'en-tête YAML `exigences:` à partir de votre tableau.
-    
+2. Déclarez les exigences dans le **frontmatter YAML** (bloc `exigences:`, §4 ci-dessus) — c'est lui que lit le builder, le tableau Markdown de la page n'est qu'une lecture humaine.
+3. Valeurs YAML : **quotez** toute valeur contenant un deux-points, **jamais de tabulation** (espaces uniquement) — le builder signale et saute toute spec au YAML invalide.
 
-### Tuto 2 : Rattacher un Test Python à une Exigence
+### Tuto 2 : Rattacher un Test Python à une Exigence (doctrine canonique)
 
-Pour qu'un script de test (`.py`) soit correctement intercepté par les tableaux de pilotage Obsidian (sans remonter en tant qu'orphelin) :
-
-- Inscrivez l'identifiant exact de l'exigence (ex: `EXG-FWK-P1-GOU_1`) dans la **docstring** de la fonction de test concernée :
-    
-```python
-def test_ma_fonction():
-    """Exigence: EXG-FWK-P1-GOU_1 - Description du test associé."""
-    # Logique de test...
-       assert True
-```
-    
-
-### Tuto 3: Non regression
-
-Le marqueur manuel (règle officielle) 
+L'ancrage canonique est le **docstring** de la fonction, UID registre en tête :
 
 ```python
 @pytest.mark.non_regression
 def test_ma_fonction():
-    """Exigence: EXG-FWK-P1-GOU_1 - Description du test associé."""
+    """Recette : EXG-FWK-P1-GOU_1 — description courte du comportement prouvé."""
     # Logique de test...
-       assert True
+    assert True
 ```
 
+Le nom du test peut rappeler l'UID (`test_exg_gou_5_...`) mais il **ne fonde rien** : sans le docstring, la fonction remonte en orphelin au §5 de l'Atelier.
 
+### Tuto 3 : Non-régression
 
-les 3 règles d'application (docstring `Exigence:` obligatoire sur tout test marqué, marquage d'un test non recetté interdit, retrait du marqueur = décision en revue), et la CI inchangée (`pytest -m non_regression` + `--strict-markers` + déclaration dans `pytest.ini`).
+Le marqueur (règle officielle) :
 
-### Tuto 4 : Vérifier la couverture locale des tests
+```python
+@pytest.mark.non_regression
+def test_ma_fonction():
+    """Recette : EXG-FWK-P1-GOU_1 — ..."""
+    assert True
+```
 
-Ouvrez le fichier de pilotage **`01-1_Atelier_Gestion_Exigences_Tests.md`** dans Obsidian :
+Les 3 règles d'application : docstring `Recette:` obligatoire sur tout test marqué, marquage d'un test non recetté interdit, retrait du marqueur = décision en revue. La CI est inchangée (`pytest -m non_regression` + `--strict-markers` + déclaration dans `pytest.ini`). Le plancher NonReg est **observé** et déclaré dans le message de commit, jamais codé en dur dans une vue.
 
-- Le tableau de **Couverture des exigences** met en correspondance directe chaque exigence avec son fichier de test et son statut de non-régression (`NonReg`).
-    
-- La section **Tests Orphelins** vous signale immédiatement toute fonction de test qui ne référence pas explicitement un identifiant valide du coffre.
+### Tuto 4 : Monter une version du registre (le geste complet)
+
+```bash
+python3 scripts/build_registry.py --version X.Y \
+    --compare "01-Principes_Spécifications/registry_exigences.json"   # dry-run + rapport
+python -m pytest -q 2>&1 | tail -1                                    # verdir d'abord
+python3 scripts/build_registry.py --version X.Y \
+    --output "01-Principes_Spécifications/registry_exigences.json"    # poser
+git add "01-Principes_Spécifications/" scripts/ && git commit -m "... vX.Y — plancher N observé"
+```
+
+Le rapport du dry-run liste : EXG nouvelles, disparues (à arbitrer `conservee`/`abrogee`), champs modifiés, garde-fous (YAML, phases). **On ne pose jamais sans avoir relu ce rapport.**
+
+### Tuto 5 : Niveaux de test — unitaire, intégration, visuel
+
+Le niveau d'un test est étiqueté par un **marqueur pytest**, jamais par une seconde numérotation :
+
+- **`@pytest.mark.non_regression`** (existant) : le test entre au plancher NonReg.
+- **`@pytest.mark.integration`** : le test **traverse plusieurs briques** (API → moteur → fonds → workset) en conditions réelles du workset de recette. Posé au niveau module (`pytestmark = pytest.mark.integration`) sur les suites concernées (`test_dkg_pipeline.py`, `test_routes_phase8.py`, `test_hitm_gateway.py`, `test_eol_engine.py`).
+- Un test unitaire isole sa brique (tmp_path, mocks) ; un test d'intégration prouve l'assemblage ; une recette `visuelle` se valide à l'œil (étage le plus à droite du V).
+
+La CI reste inchangée (`pytest -m non_regression --strict-markers`) : le marqueur `integration` déclare le niveau pour la lecture, il ne crée pas une seconde suite.
+
+### Tuto 6 : Vérifier la couverture locale des tests
+
+Ouvrez **`01.1 - Atelier_Gestion_Exigences_Tests.md`** dans Obsidian :
+
+- **Dashboard + §2** : couverture par exigence (registre × tests), ventilation backend/front.
+- **§4 Vérification de couverture & arbitrages** : la table des décisions actives (`arbitrages.json`) — une décision non écrite ici n'existe pas.
+- **§5 Tests Orphelins** : toute fonction de test sans UID registre valide en docstring.
+- **§7 Règles de Sobriété Documentaire** : le contrat qui s'impose à tout le corpus.

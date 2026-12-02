@@ -19,18 +19,21 @@ exigences:
     titre: Record EOL SMBv1 Structuré (Fonds)
     critere: Le fonds EOL de recette (TLP:CLEAR, faits publics uniquement) porte un record protocole SMBv1 au format canonique dkg-eol:EndOfLife complet (productName, componentVersion, supportStatus, eolDate, successorVersion, sourceNote, hasTLPMarking, providedBy). La date est sourcée et sa source est tracée dans sourceNote (convention EXG-FWK-P9-EOL_3).
     test: Pytest EOL (rejeu moteur eol_engine depuis le fonds) + inspection du fonds.
+	recette: prevue
   - id: EXG-FWK-P10-ABL_1
     domaine: TEC
     core: false
     titre: Imbrication Composants/Actifs (ABox locale)
     critere: L'agent local ABox relie chaque composant logiciel servi/détecté à son actif hôte (relation dédiée de la TBox, pas de greffe manuelle ad hoc), pour qu'un record EOL protocole ou logiciel se rattache au périmètre d'exposition de l'actif.
     test: Pytest agent_local_host_abox + validation SHACL de l'ABox résidentielle.
+	recette: prevue
   - id: EXG-FWK-P10-EOL_4
     domaine: UI
     core: false
     titre: Adaptateur Front EOL Pur
     critere: Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique C2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant.
     test: Recette front + NonReg (le front ne casse jamais le plancher).
+	recette: prevue
 ---
 
 # 📜 Vague P10-EOL : Fond Structuré, Imbrication, Adaptateur Front

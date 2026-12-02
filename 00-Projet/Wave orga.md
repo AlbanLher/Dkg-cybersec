@@ -1,0 +1,15 @@
+Bonne question de reprisage. La logique « blocs techniques backend d'abord, intégration ensuite » n'est pas une habitude, elle porte **cinq enjeux structurels** du projet :
+
+**1. La preuve réside dans le backend (doctrine NonReg).** Ta règle du jeu : un commit par geste, et le message porte la preuve (le compte pytest). Le backend est recetable mécaniquement — 130 passed aujourd'hui, plancher inviolable. Le front n'a pas d'équivalent : intégrer l'EOL côté UI maintenant, c'est déplacer la preuve vers du manuel (« ça s'affiche », invérifiable en CI) et affaiblir le protocole de recette pour un gain cosmétique.
+
+**2. Le front doit être un adaptateur pur, donc il a besoin d'un contrat fini.** Toute l'architecture (inc_1, DEM_7) repose sur : core = métier, routes = adaptateur fin, UI = présentation sans logique. Pour que le geste front reste **fin**, les champs qu'il affiche doivent être figés : identité du dict moteur, forme des findings enrichis (`eol_date`, `eol_version_installed`, `eol_successor_version`, `eol_source_note`) — ils le sont **depuis ce soir seulement**. Avant V4/V6 ils bougeaient à chaque geste : un front construit dessus aurait cassé trois fois.
+
+**3. Le terrain n'est pas stabilisé — brancher le front maintenant, c'est le souder à du provisoire.** En suspens : réorientation des 8 générateurs vers le Master, abrogation physique de `Snapshots_Phases`, renommages Lot D, déploiement du registre v2.3, dette P10 (imbrication composants/actifs qui peut **changer le contenu des findings** en multi-actifs). Un front intégré avant ces arbitrages encaisserait chaque refonte. Une fois les contrats stables, il s'accroche **une fois, proprement**.
+
+**4. L'ordre suit la spec, pas l'envie.** P9 « Briques Cœur » porte des EXG de **moteur** (EOL_1/2/3 : ingestion, namespace, enrichissement des findings), pas d'affichage. La spec P9 est maintenant couverte à 100 % côté exigences techniques ; l'UI est une exigence de présentation qui **hérite** d'un socle recetté, elle n'a jamais été dans le périmètre du sprint.
+
+**5. Gestion de l'attention et du risque par geste.** Les gestes sont bornés (5S) précisément pour qu'une régression soit toujours attribuable au dernier geste. Un geste front+backend simultané double les axes de casse (données ET rendu) sans preuve supplémentaire — le refus de cet entrelacement est la même doctrine que A5 : « ordre d'impl, pas d'entrelacement ».
+
+**Conclusion : la logique tient intégralement.** La bonne séquence reste : **V7 commit de clôture C2** (la brique backend est complète et prouvée à 130) → session dédiée générateurs/abrogation (étape 3, terrain) → **P10 : le front** (rendu des champs EOL du bilan + case à cocher, sur des contrats figés, en un ou deux gestes fins et sourcés).
+
+On clôture donc par V7 ? Le geste est simple : vérification `git log` propre, déploiement du registre v2.3 sur le poste (`01-Principes_Spécifications/registry_exigences.json`), mise à jour du statut release α de la brique C2 au dashboard, commit de clôture. Si tu veux, envoie-moi le dashboard (ou dis-moi où son statut de brique est consigné) et je prépare le geste complet.
