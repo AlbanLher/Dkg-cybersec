@@ -1,3 +1,5 @@
+> [!IMPORTANT]
+> **Abrogé au profit de `README_METHODE.md` (racine).** Ne plus éditer cette copie : la vérité canonique de la méthodologie vit désormais à la racine. (Acté 2026-12-03, cf. CARTE_DOCUMENTS.md §3 ligne 10.)
 Ce répertoire centralise les spécifications système, le registre des exigences et les scripts de gouvernance du projet **DKG-CyberSec**. 
 L'approche adoptée est **Spec-Driven**, étendue au **cycle en V**, permettant de lier de manière bi-directionnelle les besoins fonctionnels, l'architecture, le design technique et la validation automatisée par les tests.
 
