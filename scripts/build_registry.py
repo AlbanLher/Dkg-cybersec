@@ -35,10 +35,18 @@ except ImportError:
     sys.exit("ERREUR : module pyyaml requis (conda install pyyaml).")
 
 EXG_KEYS = ("id", "uid")
-DEFAULT_SPEC_GLOB = "SPC-*.md"
+# Toute note d un dossier de specs dont le frontmatter declare type: spec est
+# collectee (SPC-*.md ET les notes structurantes, ex : 01.2 Architecture).
+# Les notes sans type: spec ne sont JAMAIS collectees (01.1, README, ...).
+def is_spec(path: Path, fm) -> bool:
+    return (fm.get("type") == "spec") or path.name.startswith("SPC-")
 
 
 def parse_spec(path: Path) -> dict:
+    text = path.read_text(encoding="utf-8")
+    parts = text.split("---")
+    if len(parts) >= 3 and "\t" in parts[1]:
+        sys.exit(f"FRONTMATTER INVALIDE (tabulation detectee) : {path.name}. Remplacer les tabulations d'indentation par des espaces (incident P10, 2026-12-03).")
     """Extrait le frontmatter YAML d une spec SPC-*.md."""
     text = path.read_text(encoding="utf-8")
     if not text.startswith("---"):
@@ -57,10 +65,14 @@ def parse_spec(path: Path) -> dict:
 def collect_exigences(specs_dir: Path) -> list:
     """Recolte toutes les exigences declares en spec, avec leur spec source."""
     items, seen, invalides = [], {}, []
-    for spec_path in sorted(specs_dir.rglob(DEFAULT_SPEC_GLOB)):
+    for spec_path in sorted(specs_dir.rglob("*.md")):
+        if not spec_path.read_text(encoding="utf-8").startswith("---"):
+            continue                     # pas de frontmatter : pas une spec
         fm = parse_spec(spec_path)
         if fm is None:
             invalides.append(spec_path.name)
+            continue
+        if not is_spec(spec_path, fm):
             continue
         for ex in fm.get("exigences") or []:
             uid = None

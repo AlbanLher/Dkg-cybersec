@@ -6,6 +6,9 @@ Tests unitaires et d'intégration globale pour la Phase 8 et le socle DKG-CyberS
 import os
 from pathlib import Path
 import pytest
+
+# Niveau integration : ce test traverse plusieurs briques (README Tuto 5)
+pytestmark = pytest.mark.integration
 from rdflib import Graph
 
 from core import config

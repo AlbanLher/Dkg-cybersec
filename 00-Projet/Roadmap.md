@@ -31,7 +31,7 @@ L'une des finalités majeures du projet est de pousser l'architecture W3C standa
 
 ---
 
-## 3 - Table des vagues
+## Table des vagues
 
 [V1..3 - Phase 1-7 : Socle PoC & Métier] ➔ [V4 : SOC_1 — Finalisation & Briques] ➔ [V5 : SOC_2 — RGPD & SKOS] ➔ [V6 : SOC_3 — Logs] ➔ [V7 : GraphRAG & Arbitrage Stockage] ➔ [V8 : SOC Distribué & SOAR]
 

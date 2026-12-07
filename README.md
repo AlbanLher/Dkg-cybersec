@@ -5,13 +5,15 @@ Le cas d'usage étalon didactique utilisé pour les démonstrateurs est un Secur
 
 ---
 
-## Le Constat : Le Défi Humain & Informatique du "Sens Partagé"
-Les ambiguïtés lexicales, le jargon cloisonné et la perte de contexte coûtent une énergie considérable et dégradent la qualité opérationnelle des équipes de sécurité.  
-Les technologies d'IA basées sur les Graphes de Connaissances Dynamiques (DKG) apportent une solution pour partager le sens tout en respectant les niveaux de confidentialité. Cependant, pour éviter les fausses équivalences et les hallucinations, ces technologies doivent impérativement reposer sur une **Source Unique de Vérité (SSOT)** et être gouvernées par des standards formels (Closed World Assumption).
+## Le Défi de la gestion de connaissance à relever
+Les ambiguïtés lexicales, le jargon cloisonné et la perte de contexte coûtent une énergie considérable et dégradent la qualité opérationnelle de toute organisation.   
+Les technologies d'IA basées sur les Graphes de Connaissances Dynamiques (DKG) permettent de partager le sens tout en respectant les niveaux de confidentialité et en restant explicables. 
+Mais pour que les graphes restent maintenables et cohérent, ils doivent être gouvernées par des standards formels .
 
 ## La Vision & Les Piliers Techniques
 
-> Triptyque fondateur *(acté 2026-10-19)* : **Connaissances · Confidentialité · Frugalité**. Intuition à démontrer (registre d'honnêteté méthodique, jamais un acquis) : l'IA frugale, locale, n'est pas incompatible avec la gestion de volumes. Le LLM propose sans jamais écrire ; le graphe garantit ce qui est écrit ; l'humain arbitre.
+> Trois notions clé  : **Connaissances · Confidentialité · Frugalité** qu'une application doit gérer. 
+> Intuition que ce projet cherche à démontrer  : l'IA frugale, locale, n'est pas incompatible avec la gestion de volumes. Le LLM propose sans jamais écrire ; le graphe garantit ce qui est écrit ; l'humain arbitre.
 1. **Adhérence W3C Stricte (100% OWL2 / SKOS / SHACL) :** Traçabilité formelle, réversibilité et validation logique formelle.
 2. **Sécurité & Isolation Native (TLP Matrix) :** Ségrégation absolue des flux (CLEAR, AMBER, RED) garantie par architecture et filtrage par passerelle.
 3. **Green-by-Design & Local-First :** Calibré pour tourner en local et en mode Air-Gapped (poste standard de 16 Go de RAM, sans GPU dédié), minimisant l'empreinte carbone.
@@ -23,23 +25,15 @@ Les technologies d'IA basées sur les Graphes de Connaissances Dynamiques (DKG) 
 ![Vision DKG — Dynamic Knowledge Graph powered by Agentic AI : LLM local propose, standards W3C garantissent, l'humain arbitre, triptyque Connaissances · Confidentialité · Frugalité sous marquage TLP](DKG_OA_vision_master_C.png)
 
 ---
-## 🚦 État d'Avancement Macro (Roadmap par Vagues)
+## État d'Avancement [Extrait de la Roadmap](Roadmap.md)
 
-| Vague | Titre & Horizon | Sens & Principes Pédagogiques | Statut |
-| :---: | :--- | :--- | :---: |
-| **V1** | Socle Structurel & Cartographie Interne | (P1) Standards W3C (OWL2, SKOS, SHACL)<br>(P2) Confidentialité native (TLP:AMBER / TLP:RED).<br>Cas d'usage : PC individuel. | 🟢 PASSED |
-| **V2** | Ingestion CTI, NER & Alignement Primitif | Superposition de graphes<br>Rapprochement sémantique et NER local.<br>Cas d'usage : CTI externe (NVD, CISA KEV) & texte brut. | 🟢 PASSED |
-| **V3** | Industrialisation, Micro-Agents & Gateway | Structure IA Agentique et API Gateway sécurisée (Cross-TLP).<br>Cas d'usage : Micro-entreprise, passerelle SPARQL immutable. | 🟢 PASSED |
-| **V4** | SOC_1 : Finalisation & Briques de Gouvernance | **Intégration du protocole MCP**, architecture multi-agents. Découpage Agile (acté 2026-11-17) : briques cœur développées seules (P9 : passerelle HITM, intégration EOL, llm_bridge), puis brique d'exposition (P10 : modélisation TBox des règles de filtrage & posture de durcissement, métrique d'exploitabilité, requêtes d'atteignabilité), puis mise en œuvre SOC_1 (P11 : Gardien ABox, rapport évolutionné vulnérabilité×exploitabilité, abaque 4 couches) clôturée par l'**arbitrage GO/NO-GO Neo4j**. État (2026-11-25) : étape de reprise close (CI vert, plancher NonReg 130 passed) ; P9 ACTIVE avec Brique 2 (Intégration EOL) ✔ PASSED ; P10 ACTIVE — vague EOL ouverte (spec SPC-FWK-P10-EOL_01, registre v2.5, commit a8b877d) : record SMBv1 dans le fonds, imbrication composants/actifs, adaptateur front. | 🟡 ACTIVE |
-| **V5** | SOC_2 : Conformité RGPD & Taxonomies SKOS | Réutilise les briques de V4 sans nouvelle brique majeure attendue. Internationalisation (FR/EN), poly-hiérarchies, conformité RGPD/NIS2. | ⚪ Planifié |
-| **V6** | SOC_3 : Logs & Surveillance | Montée en charge progressive, génération de deltas et abaques de performance, par la méthode abaque produite en V4. | ⚪ Planifié |
-| **V7** | GraphRAG Hybride & Multi-Engine Neo4j | Assistant NL-to-SPARQL avancé et pont vers base de graphe propriétaire (n10s), **conditionnés par l'arbitrage chiffré de V4** (on ne s'engage qu'avec les chiffres), avec documentation formelle de la perte sémantique. | ⚪ Planifié |
-| **V8** | SOC Distribué, Émulation Edge & SOAR | Calcul distribué (Map-Reduce SPARQL), génération de playbooks de remédiation et mesure de la sobriété. | ⚪ Planifié |
+![[Roadmap#Table des vagues]]
 
-👉 **[Pour plus de détails sur la roadmap, consulter la Roadmap complète](Roadmap.md)**
+👉 **[Extrait de la Roadmap](Roadmap.md)**
 
 | ![CI-Tests](https://github.com/AlbanLher/Dkg-cybersec/actions/workflows/ci.yml/badge.svg) | Pour exécuter les tests localement : `cd 03-Application && pytest` |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+
 
 ---
 
@@ -50,6 +44,66 @@ Ce projet est aussi l'occasion d'innover dans la méthodologie. L'approche "Spec
 - Les outils : **Obsidian**
 
 ### 2.1. Méthode Spec Driven
+
+```mermaid
+	graph LR
+		R[Roadmap]
+		subgraph va[Vagues]
+			subgraph VP[Phases]
+				direction LR
+			    subgraph P1[Etape Specification]
+				    direction LR
+				    subgraph Sp["Specification.md"]
+					    direction LR
+					    Ex["Exigences(Id)"]
+					end
+					C[Cadrage] --> Sp
+					Sp --> Reg["Registre.json"]
+			    end
+	     		subgraph P2[Etape Developement]
+		     		direction LR
+			    	A["Architecture.md"]
+			    	subgraph SD[Sripts&Données]
+				    	Scr[".py, .js .html"]
+				    	Don[".json, .ttl"]
+			    	end
+				    A --> SD
+			    end
+			    subgraph P3[Etape Verification]
+				    direction LR
+				    subgraph T["Pytest ./Test/test#.md"]
+				       Tes["Test
+				       @ marqueur
+				       ``` Ref Exigence(Id) docstring "]
+				       Reg2["Registre.json"]
+				    end
+					subgraph Gi["GitHub"]
+						direction LR
+						G["ci.yml"]
+					end
+				end
+
+				P1 --> P2 --> P3
+			end
+			
+		end
+
+		P3 -->|REX| R
+		R --> va
+```
+```mermaid
+	graph LR
+		subgraph M[Methodo & Automatismes]
+			br["build_registery.py"]
+			dsh["Couverture d'Exigence.md"]
+			vac["verifieavantcommit.sh
+			hook Git"]
+			br -->dsh
+		end
+```
+
+
+
 ```mermaid
 	graph LR
 		R[Roadmap]
@@ -132,7 +186,7 @@ Obsidian s’avère être un outil particulièrement bien adapté. Il est recomm
 
 ### 3.2 - L'Articulation des Technologies : Qui fait quoi ? (Anti-Overlap)
 
-Une idée reçue voudrait que la puissance des grands LLM permette de s'affranchir de la modélisation formelle ou du typage applicatif. **Notre approche prouve exactement l'inverse** : plus le LLM est puissant, plus ses garde-fous doivent être explicites pour garantir un résultat déterministe et souverain.
+Une idée reçue voudrait que la puissance des grands LLM permette de s'affranchir de la modélisation formelle ou du typage applicatif. **Notre approche prouve exactement l'inverse** : plus le LLM est puissant, plus ses garde-fous doivent être explicites pour garantir un résultat déterministe, explicable et souverain.
 
 Chaque brique de l'architecture possède un rôle étanche et complémentaire :
 
@@ -154,6 +208,25 @@ Chaque brique de l'architecture possède un rôle étanche et complémentaire :
 │  • Garde-fou formel, Raisonnement déterministe, Closed World (CWA)      │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
+
+
+
+```mermaid
+	graph TD
+		Modele["LLM / SLM LOCAL
+		Exploration textuelle, NER, formulation d'hypothèses, SPARQL RAG "]
+		SSOT["PYDANTIC V2 & config.py (SSOT)
+		Typage applicatif strict, Immutabilité, Adresses de fichiers (Path)"]
+		Modele -->|Interface via MCP  Pydantic V2| SSOT
+		W3C["STANDARDS W3C (OWL2, SKOS, SHACL)  
+		Garde-fou formel, Raisonnement déterministe, Closed World (CWA)"]
+		SSOT -->|Injection & Validation| W3C
+		
+		
+```
+
+
+
 
 1. **`config.py` & Pydantic V2 (SSOT Code) :** Valide les chemins de fichiers, les variables d'environnement et les seuils avant d'interroger la mémoire RDF. Interdit toute chaîne de caractères en dur.
     
