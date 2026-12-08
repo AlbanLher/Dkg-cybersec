@@ -1,13 +1,14 @@
 ---
 type: spec
 reference: SPC-FWK-P3-CTI_01
-revision: 2
+revision: 3
 titre: Framework CTI Externe & Alignment Sémantique
 titre_court: cti_framework_01
 description: Définit l'ingestion de données externes, l'alignement sémantique ainsi que l'agent de consolidation TBox/RBox.
 phase_code: P3
 phase_nom: Ingestion CTI Structurée
 statut: 🟢 PASSED
+mise_a_niveau: "2026-12-08 — CTI_2 abrogée (arbitrages.json) : consolidation portée par EXG-TEC-P5-CON_3, altLabel acronymes côté ABox (NER Phase 4)."
 portee: TRANSVERSAL
 public_vise:
   - Analystes CTI / SOC

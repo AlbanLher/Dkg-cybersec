@@ -1,13 +1,14 @@
 ---
 type: spec
 reference: SPC-FWK-P6-HABILITATION_01
-revision: 2
+revision: 3
 titre: Matrice d'Habilitations & Isolation TLP
 titre_court: habilitation_tlp_01
 description: Définit la politique transversale d'isolation sémantique et de ségrégation d'accès au Knowledge Graph selon le protocole TLP.
 phase_code: P6
 phase_nom: API Gateway & Ségrégation TLP
 statut: 🟢 PASSED
+mise_a_niveau:"2026-11-26 — HAB_3 abrogée: audit log jamais implémenté (motif dans arbitrages.json)."
 portee: TRANSVERSAL
 public_vise:
   - Architectes Ontologues
@@ -77,6 +78,8 @@ graph TD
 - **Moteur d'isolation** : `03-Application/Phase6/api_gateway.py` (Classe `SecurityEngine`).
     
 - **Journal d'audit** : Horodatage UTC strict enregistré dans `PATH_P6_GATEWAY_LOG`.
+- 
+>⚰️ HAB_3 abrogée 2026-11-26 : le journal d'audit décrit ci-dessous n'a jamais été implémenté (motif dans arbitrages.json). Conservé comme contexte historique.
     
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
@@ -85,7 +88,7 @@ graph TD
 | --------------- | ---------------- | ----------- | ------------- | -------------------------- | --------------------------------------------------- | ----------------------------------- |
 | **EXG-SE-01**   | EXG-FWK-P6-HAB_1 | `SE`        | Core          | Étanchéité TLP:CLEAR       | 0 résultat RED renvoyé sur une requête CLEAR.       | PyTest (`test_tlp_isolation_clear`) |
 | **EXG-SE-02**   | EXG-FWK-P6-HAB_2 | `SE`        | Core          | Accès Intégral TLP:RED     | Accès complet aux instances RED et inférées.        | PyTest (`test_tlp_access_red`)      |
-| **EXG-SE-03**   | EXG-FWK-P6-HAB_3 | `SE`        | Core          | ⚰️ Abrogée 2026-11-26          | Audit log jamais implémenté, aucune trace dans api/ (motif dans arbitrages.json). |  |
+| **EXG-SE-03**   | ~~EXG-FWK-P6-HAB_3~~ | `SE`        | Core          | ⚰️ Abrogée 2026-11-26          | Audit log jamais implémenté, aucune trace dans api/ (motif dans arbitrages.json). |  |
 
 
 
