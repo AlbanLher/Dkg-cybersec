@@ -37,6 +37,8 @@ generated: true
 | `EXG-FWK-P3-CTI_3` | test_phase3_cti_validation.py::test_cross_tlp_chain_link |
 | `EXG-FWK-P5-RUL_3` | test_phase5_inference.py::test_exg_se_01_tlp_segregation |
 | `EXG-FWK-P5-RUL_4` | test_phase5_inference.py::test_exg_hw_01_performance |
+| `EXG-FWK-P6-HAB_1` | test_phase6_gateway.py::test_tlp_isolation_clear |
+| `EXG-FWK-P6-HAB_2` | test_phase6_gateway.py::test_tlp_access_red |
 | `EXG-FWK-P8-AGE_1` | test_dkg_pipeline.py::test_frugal_engine_execution, test_dkg_pipeline.py::test_tbox_guardian_pipeline, test_phase8_demonstrateur.py::test_bilan_computed_from_abox_exg_fwk_p8_age_1, test_phase8_demonstrateur.py::test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1, test_phase8_demonstrateur.py::test_get_external_sources_catalog_exg_fwk_p8_age_1 |
 | `EXG-FWK-P8-SOC_2` | test_dkg_pipeline.py::test_soc_audit_pipeline |
 | `EXG-FWK-P9-EOL_1` | test_eol_engine.py::test_eol1_ingestion_offline_ecrit_le_volume |
@@ -76,10 +78,8 @@ generated: true
 | `EXG-TEC-P8-SOC_2` | test_dette_gouvernance.py::test_exg_soc_2_pipeline_ner_local |
 | `EXG-TEC-P8-SOC_3` | test_mcp_server.py::test_mcp_call_simulation_tool, test_mcp_server.py::test_mcp_resources_listing, test_mcp_server.py::test_mcp_tools_listing, test_mcp_server.py::test_mcp_unknown_tool_raises_error |
 
-## Ancres vers des EXG ABSENTES du registre (fantômes) (3)
+## Ancres vers des EXG ABSENTES du registre (fantômes) (1)
 
-- test_phase6_gateway.py::test_tlp_access_red -> EXG-FWK-P6-HAB_2 (absente du registre)
-- test_phase6_gateway.py::test_tlp_isolation_clear -> EXG-FWK-P6-HAB_1 (absente du registre)
 - test_phase8_demonstrateur.py::test_frugality_abaque_green_dev_exg_fwk_p8_age_2 -> EXG-FWK-P8-AGE_2 (absente du registre)
 
 ## Ancres non conformes §1.9 (IDs incomplets ou codes nus) (0)

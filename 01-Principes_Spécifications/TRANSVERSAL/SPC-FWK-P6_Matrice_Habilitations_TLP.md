@@ -34,6 +34,7 @@ exigences:
     critere: Accès complet aux instances RED et inférées.
     test: PyTest (test_tlp_access_red)
     recette: auto
+---
 
 # 📜 Matrice d'Habilitations & Isolation TLP
 

@@ -1,5 +1,5 @@
 {
-  "version": "v2.13",
+  "version": "v2.14",
   "generated": "build_registry.py",
   "arbitrations_applied": 6,
   "exigences": [
@@ -395,6 +395,32 @@
       "test": "Benchmark / Pytest",
       "recette": "auto",
       "spec_source": "SPC-FWK-P5-RULES_01"
+    },
+    {
+      "id": "EXG-FWK-P6-HAB_1",
+      "code_exigence": "EXG-SE-01",
+      "domaine": "SE",
+      "domaine_nom": "Sécurité & Isolation",
+      "core": true,
+      "phase": "P6",
+      "titre": "Étanchéité TLP:CLEAR",
+      "critere": "0 résultat RED renvoyé sur une requête CLEAR.",
+      "test": "PyTest (test_tlp_isolation_clear)",
+      "recette": "auto",
+      "spec_source": "SPC-FWK-P6-HABILITATION_01"
+    },
+    {
+      "id": "EXG-FWK-P6-HAB_2",
+      "code_exigence": "EXG-SE-02",
+      "domaine": "SE",
+      "domaine_nom": "Sécurité & Isolation",
+      "core": true,
+      "phase": "P6",
+      "titre": "Accès Intégral TLP:RED",
+      "critere": "Accès complet aux instances RED et inférées.",
+      "test": "PyTest (test_tlp_access_red)",
+      "recette": "auto",
+      "spec_source": "SPC-FWK-P6-HABILITATION_01"
     },
     {
       "id": "EXG-FWK-P8-AGE_1",
