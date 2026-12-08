@@ -24,6 +24,16 @@ exigences:
     critere: Conservation du registre d'origine et extraction d'un sous-ensemble minimal sans surcharge mémoire.
     test: Pytest / SPARQL / SHACL
     recette: auto
+  - id: EXG-FWK-P8-AGE_2
+    code_exigence: EXG-P8-02
+    domaine: TEC
+    domaine_nom: Sobriété & Local-First
+    core: true
+    phase: P8
+    titre: Sobriété et Local-First
+    critere: Exécution fluide en moins de 1 s sur poste hôte standard 16 Go RAM Air-Gapped.
+    test: Benchmark / Pytest
+    recette: auto
 ---
 # 📜 Agent Gardien des Références Externes (External Reference Steward)
 
