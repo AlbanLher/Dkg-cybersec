@@ -28,7 +28,7 @@ def test_family_inventory_loading():
 @pytest.mark.non_regression
 def test_external_cti_feed():
     """
-    Exigence: EXG-TEC-P07-mi_2
+    Exigence: EXG-TEC-P07-MI_2
     Vérifie l'isolation TLP et l'ingestion des flux CTI externes pour le foyer.
     """
     # Logique de test...

@@ -4,7 +4,7 @@ TEST — agent_local_host_abox (scan réel → ABox TLP:RED, .private/) —
 recette/EXG :
   EXG-TEC-P2-ABO_1 (namespace instance dédié data# + format canonique des IDs),
   EXG-FWK-P2-ABO_3 (matérialisation des relations inverses — dette D3),
-  EXG-TEC-P07-mi_1 (immuabilité Pydantic frozen + parsers défensifs — dette D8),
+  EXG-TEC-P07-MI_1 (immuabilité Pydantic frozen + parsers défensifs — dette D8),
   EXG-FWK-P1-GOU_11 (marquage TLP présent sur le graphe généré).
 Sandbox : les chemins SSOT portés par le module sont détournés vers tmp —
 zéro écriture dans le vrai .private/, zéro réseau.
@@ -100,20 +100,20 @@ def test_exg_abo3_paires_inverses_completes(sandbox):
 
 # -------------------------------------------mi_1 : immuabilité & défense (D8)
 def test_exg_mi1_modeles_frozen(sandbox):
-    """EXG-TEC-P07-mi_1 : les modèles Pydantic V2 sont immuables (frozen)."""
+    """EXG-TEC-P07-MI_1 : les modèles Pydantic V2 sont immuables (frozen)."""
     m = ScannedAssetModel(asset_id="x", name="n")
     with pytest.raises(ValidationError):
         m.asset_id = "y"                       # frozen=True : mutation interdite
 
 
 def test_exg_mi1_extra_ignore(sandbox):
-    """mi_1 : clés JSON inconnues ignorées (anti-crash sur scan hétérogène)."""
+    """EXG-TEC-P07-MI_1 : clés JSON inconnues ignorées (anti-crash sur scan hétérogène)."""
     m = ScannedAssetModel(asset_id="x", name="n", champ_inconnu="valeur")
     assert m.asset_id == "x"
 
 
 def test_exg_mi1_scan_malforme_pas_de_crash(sandbox):
-    """mi_1 : scan JSON corrompu → issue ERROR explicite, jamais d'exception
+    """EXG-TEC-P07-MI_1 : scan JSON corrompu → issue ERROR explicite, jamais d'exception
     non gérée (l'IHM reçoit un dict, pas une trace)."""
     sandbox["scan"].write_text("{ json cassé volontairement", encoding="utf-8")
     r = HostScanAboxAgent().run()
@@ -121,7 +121,7 @@ def test_exg_mi1_scan_malforme_pas_de_crash(sandbox):
 
 
 def test_exg_mi1_scan_absent_pas_de_crash(sandbox):
-    """mi_1 : scan absent → ERROR explicite (pas de crash, pas d'écriture)."""
+    """EXG-TEC-P07-MI_1 : scan absent → ERROR explicite (pas de crash, pas d'écriture)."""
     sandbox["scan"].unlink()
     r = HostScanAboxAgent().run()
     assert r["status"] == "ERROR"
@@ -129,7 +129,7 @@ def test_exg_mi1_scan_absent_pas_de_crash(sandbox):
 
 
 def test_exg_mi1_scan_bourre_extra_champs(sandbox):
-    """mi_1 : scan réel avec champs supplémentaires (fatigue d'outils) →
+    """EXG-TEC-P07-MI_1 : scan réel avec champs supplémentaires (fatigue d'outils) →
     validation OK sur les seuls champs du contrat, extra ignoré."""
     scan = {"household_assets": [dict(SCAN["household_assets"][0],
                                        scanner="local_host_scanner v3")],

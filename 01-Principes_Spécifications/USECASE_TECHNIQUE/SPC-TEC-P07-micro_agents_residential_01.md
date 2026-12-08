@@ -13,7 +13,7 @@ public_vise:
   - Architectes Ontologues
   - Développeurs DevSecOps
 exigences:
-  - id: EXG-TEC-P07-mi_1
+  - id: EXG-TEC-P07-MI_1
     code_exigence: EXG-P7-04
     domaine: TEC
     domaine_nom: Technique & Core Framework
@@ -23,7 +23,7 @@ exigences:
     critere: "Classes Pydantic V2 frozen=True et gestion anti-crash des clés JSON[cite: 6]."
     test: PyTest unitaire
     recette: auto
-  - id: EXG-TEC-P07-mi_2
+  - id: EXG-TEC-P07-MI_2
     code_exigence: EXG-P7-05
     domaine: TEC
     domaine_nom: Technique & Core Framework
@@ -33,7 +33,7 @@ exigences:
     critere: "Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6]."
     test: Audit de code & Logs
     recette: inspection
-  - id: EXG-TEC-P07-mi_3
+  - id: EXG-TEC-P07-MI_3
     code_exigence: EXG-P7-06
     domaine: TEC
     domaine_nom: Technique & Core Framework
@@ -104,9 +104,9 @@ Stocké dans `02-Donnees/Input_Phases/` pour piloter les connecteurs réseau de 
 
 | **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence**      | **Description & Critères d'Acceptation**                                        | **Mode de Test / Asset** |
 | --------------- | ---------------- | ----------- | ------------- | ------------------------------- | ------------------------------------------------------------------------------- | ------------------------ |
-| **EXG-P7-04**   | EXG-TEC-P07-mi_1 | `TEC`       | Core          | Immuabilité & Parsers Défensifs | Classes Pydantic V2 `frozen=True` et gestion anti-crash des clés JSON[cite: 6]. | PyTest unitaire          |
-| **EXG-P7-05**   | EXG-TEC-P07-mi_2 | `TEC`       | Core          | Isolation TLP & Config Externe  | Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6].   | Audit de code & Logs     |
-| **EXG-P7-06**   | EXG-TEC-P07-mi_3 | `TEC`       | Core          | Contrat d'API Agnostique        | Exposition des services par routes JSON pour découplage d'IHM.                  | Tests de contrat API     |
+| **EXG-P7-04**   | EXG-TEC-P07-MI_1 | `TEC`       | Core          | Immuabilité & Parsers Défensifs | Classes Pydantic V2 `frozen=True` et gestion anti-crash des clés JSON[cite: 6]. | PyTest unitaire          |
+| **EXG-P7-05**   | EXG-TEC-P07-MI_2 | `TEC`       | Core          | Isolation TLP & Config Externe  | Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6].   | Audit de code & Logs     |
+| **EXG-P7-06**   | EXG-TEC-P07-MI_3 | `TEC`       | Core          | Contrat d'API Agnostique        | Exposition des services par routes JSON pour découplage d'IHM.                  | Tests de contrat API     |
 
 
 

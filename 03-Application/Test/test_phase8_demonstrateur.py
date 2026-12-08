@@ -13,7 +13,7 @@ Décisions actées v2 :
   - Idempotence, rejet, reset et audit trail testés avec la VRAIE passerelle
     sur des fichiers temporaires (jamais le workspace réel ni les seeds).
 Tracabilite : EXG-MET-P8-DEM_1, EXG-MET-P8-DEM_2, EXG-MET-P8-DEM_3, 
-              EXG-MET-P8-DEM_4b, EXG-MET-P8-RES_1, EXG-FWK-P8-AGE_1, 
+              EXG-MET-P8-DEM_4B, EXG-MET-P8-RES_1, EXG-FWK-P8-AGE_1, 
               EXG-FWK-P8-AGE_2, EXG-FWK-P1-GOU_22
 """
 
@@ -303,11 +303,11 @@ def test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1(workset):
 
 
 # ------------------------------------------------------------------------------
-# EXG-MET-P8-DEM_4b — Vue superposition verticale par alerte (TLP:RED/CTI vert)
+# EXG-MET-P8-DEM_4B — Vue superposition verticale par alerte (TLP:RED/CTI vert)
 # ------------------------------------------------------------------------------
 @pytest.mark.non_regression
 def test_superposition_graph_vertical_tlp_colors_exg_met_p8_dem_4b():
-    """Exigence: EXG-MET-P8-DEM_4b
+    """Exigence: EXG-MET-P8-DEM_4B
     GET /superposition/graph : flowchart TD VERTICAL, nœuds internes
     TLP:RED (classe intern) et externes TLP:CLEAR (classe extern) ; lecture
     pure (aucune écriture)."""

@@ -51,7 +51,7 @@ def _scan(dossier, interdits, exempts=None):
 
 # ---------------------------------------------------------inc_1 : core isolé
 def test_exg_inc1_core_ne_depend_pas_de_lapplicatif():
-    """Recette : EXG-MET-P8-inc_1 — loi de séparation brique/application.
+    """Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application.
     core/ = brique : jamais fastapi, api/, phases/ (mcp_server exempté P11)."""
     violations = list(_scan(CORE_DIR, INTERDITS, EXEMPTS_CORE))
     assert not violations, ("Loi de séparation brique/application violée "
@@ -59,7 +59,7 @@ def test_exg_inc1_core_ne_depend_pas_de_lapplicatif():
 
 
 def test_exg_inc1_api_ne_depend_pas_des_phases_ni_tests():
-    """Recette : EXG-MET-P8-inc_1 — loi de séparation brique/application.
+    """Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application.
     api/ est un adaptateur HTTP fin : jamais phases/, jamais Test/."""
     violations = list(_scan(API_DIR, {"phases": INTERDITS["phases"],
                                       "Test": INTERDITS["Test"]}))
@@ -68,7 +68,7 @@ def test_exg_inc1_api_ne_depend_pas_des_phases_ni_tests():
 
 
 def test_exg_inc1_phases_ne_dependent_pas_de_api_ni_tests():
-    """Recette : EXG-MET-P8-inc_1 — loi de séparation brique/application.
+    """Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application.
     phases/ = pipelines : jamais api/, jamais Test/."""
     violations = list(_scan(PHASES_DIR, {"api": INTERDITS["api"],
                                         "Test": INTERDITS["Test"]}))
@@ -77,7 +77,7 @@ def test_exg_inc1_phases_ne_dependent_pas_de_api_ni_tests():
 
 
 def test_exg_inc1_exempts_declares_et_minimaux():
-    """Recette : EXG-MET-P8-inc_1 — loi de séparation brique/application.
+    """Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application.
     L'exemption mcp_server est un arbitrage P11 EXPLICITE : le test
     échoue si elle disparaît du code (on ne garde pas un joker fantôme)."""
     src = (CORE_DIR / "mcp_server.py").read_text(encoding="utf-8") \

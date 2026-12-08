@@ -36,7 +36,7 @@ L'architecture post-P8 introduit le modèle **Seed / Workset / Buffer**, qui rem
   la copie de travail dans laquelle tout le raisonnement et **toutes les
   écritures approuvées** (deltas TBox fusionnés via HITL) s'effectuent :
   - **TLP:AMBER** — TBox & RBox de référence du workset     (`DKG_TBox_Master.ttl`, règles de raisonnement) ;
-  - **TLP:RED** — instances ABox du terrain (foyer résidentiel, scan     local hôte), données `.private/` hors Git (EXG-MET-P8-DEM_4c) ;
+  - **TLP:RED** — instances ABox du terrain (foyer résidentiel, scan     local hôte), données `.private/` hors Git (EXG-MET-P8-DEM_4C) ;
   - **TLP:CLEAR** — CTI externe filtré, conservée dans le fichier tampon dédié `selected_cti_clear_buffer.ttl` (chargement différé : rien n'est     chargé au départ, le volet se remplit à la volée selon les coches).
 
 - **`Raw Data Interne`** : fichiers bruts, logs et rapports internes nécessitant une vectorisation ou un découpage par tranches pour alimenter le graphe (ex. bulletin brut replié dans le dashboard, DEM_4d).

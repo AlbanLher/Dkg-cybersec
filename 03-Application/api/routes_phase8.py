@@ -12,7 +12,7 @@ Tout est délégué aux modules core/ (découpage v2) :
   core/hitm_gateway.py   — Gatekeeper HITL  — inchangé
 Lectures : TBox/RBox = WORKING SET ; ABox = SEEDS ou scan .private/ ;
 CTI = buffer workset (cumul frugal, seul /reset purge — RES_1).
-Traçabilité : EXG-MET-P8-DEM_1, EXG-MET-P8-DEM_2, EXG-MET-P8-DEM_3, EXG-MET-P8-DEM_4b,
+Traçabilité : EXG-MET-P8-DEM_1, EXG-MET-P8-DEM_2, EXG-MET-P8-DEM_3, EXG-MET-P8-DEM_4B,
               EXG-MET-P8-RES_1, EXG-FWK-P8-AGE_1, EXG-FWK-P8-AGE_2, EXG-FWK-P1-GOU_22, 
               EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_13, + EXG-MET-P8-DEM_7
 """
@@ -169,14 +169,14 @@ async def scan_local_host():
 
 @router.get("/tbox/graph")
 async def get_tbox_graph():
-    """EXG-MET-P8-DEM_4b : vue Mermaid de la TBox de référence. Local-only (GOU_13).
+    """EXG-MET-P8-DEM_4B : vue Mermaid de la TBox de référence. Local-only (GOU_13).
     JAMAIS de 500 : erreur visible dans le graphe (durcissement 17.6)."""
     ensure_workset_initialized()
     return tbox_graph_mermaid()
 
 @router.get("/abox/graph")
 async def get_abox_graph(mode: str = "foyer"):
-    """EXG-MET-P8-DEM_4b : vue Mermaid de l'ABox du terrain (inventaire pur —
+    """EXG-MET-P8-DEM_4B : vue Mermaid de l'ABox du terrain (inventaire pur —
     EXG-CONF_1 : la confrontation est un raisonnement d'audit, pas un état)."""
     return abox_graph_mermaid(mode)
 
@@ -191,11 +191,11 @@ async def get_frugality(mode: str = "foyer"):
     return _generate_frugality_metrics(abox, cti)
 
 # ------------------------------------------------------------------------------
-# SUPERPOSITION (EXG-MET-P8-DEM_4b)
+# SUPERPOSITION (EXG-MET-P8-DEM_4B)
 # ------------------------------------------------------------------------------
 @router.get("/superposition/graph")
 async def get_superposition_graph(mode: str = "foyer", equipment: str = ""):
-    """EXG-MET-P8-DEM_4b : superposition TBox/ABox/CTI pour UNE alerte du
+    """EXG-MET-P8-DEM_4B : superposition TBox/ABox/CTI pour UNE alerte du
     bilan (lecture pure — aucune écriture, DEM_3). Reflète le VOLUME LOCAL
     accumulé : décocher une source ne supprime pas les données chargées."""
     ensure_workset_initialized()                                        # RES_1

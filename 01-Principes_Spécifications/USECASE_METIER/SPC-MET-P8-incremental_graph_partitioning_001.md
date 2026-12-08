@@ -13,7 +13,7 @@ public_vise:
   - Architectes Ontologues
   - Développeurs DevSecOps
 exigences:
-  - id: EXG-MET-P8-inc_1
+  - id: EXG-MET-P8-INC_1
     code_exigence: EXG-P8-03
     domaine: TEC
     domaine_nom: Technique & Core Framework

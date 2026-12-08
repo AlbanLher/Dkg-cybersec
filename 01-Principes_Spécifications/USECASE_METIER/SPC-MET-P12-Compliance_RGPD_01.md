@@ -13,7 +13,7 @@ public_vise:
   - Analystes CTI / SOC
   - Architectes Ontologues
 exigences:
-  - id: EXG-MET-P12-com_1
+  - id: EXG-MET-P12-COM_1
     code_exigence: EXG-P8-02
     domaine: QU
     domaine_nom: Qualité & Conformité

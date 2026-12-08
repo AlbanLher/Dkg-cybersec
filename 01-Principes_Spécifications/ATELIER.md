@@ -390,6 +390,11 @@ Dans le cycle en V, chaque exigence descend (spécification → conception → c
 > **Objet :** la dette de traçabilité vue du code — fonctions de test sans UID registre dans leur docstring.
 > **Impact superviseur :** un orphelin = une exigence implicite non gouvernée : la relier au registre (l'ancrage canonique est le docstring de la fonction ; le nom du test est un aide-mémoire non normatif) ou l'abroger. Un lot d'orphelins qui grossit à chaque brique signale que le geste DEV écrit ses tests hors gouvernance.
 
+
+![[vue_ancrages_tests]]
+
+
+
 ```dataviewjs
 (async () => {
     const REG_PATH = "01-Principes_Spécifications/registry_exigences.json";

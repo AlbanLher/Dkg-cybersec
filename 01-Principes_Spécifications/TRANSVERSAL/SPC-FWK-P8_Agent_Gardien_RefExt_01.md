@@ -14,7 +14,7 @@ public_vise:
   - Développeurs DevSecOps
   - Analystes CTI / SOC
 exigences:
-  - id: EXG-FWK-P8-age_1
+  - id: EXG-FWK-P8-AGE_1
     code_exigence: EXG-P8-01
     domaine: SE
     domaine_nom: Sécurité & Isolation

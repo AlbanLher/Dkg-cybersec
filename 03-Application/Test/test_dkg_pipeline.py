@@ -21,7 +21,7 @@ from core.agent_tbox_guardian import TBoxGuardianAgent
 @pytest.mark.non_regression
 def test_frugal_engine_execution():
     """
-    Exigence: EXG-FWK-P8-age_1
+    Exigence: EXG-FWK-P8-AGE_1
     Vérifie que le moteur de filtrage frugal produit correctement un delta valide.
     """
     result = run_frugal_filtering()
@@ -39,7 +39,7 @@ def test_frugal_engine_execution():
 @pytest.mark.non_regression
 def test_soc_audit_pipeline():
     """
-    Exigence: EXG-FWK-P8-soc_2
+    Exigence: EXG-FWK-P8-SOC_2
     Vérifie le bon fonctionnement de l'orchestrateur d'audit SOC.
     """
     report = run_soc_audit_pipeline()
@@ -68,7 +68,7 @@ def test_mitm_engine_indexing():
 @pytest.mark.non_regression
 def test_dkg_simulator_benchmark():
     """
-    Exigence: EXG-TEC-P8-sim_1
+    Exigence: EXG-TEC-P8-SIM_1
     Vérifie la génération de charge synthétique et les métriques d'empreinte.
     """
     simulator = DKGSimulator()
@@ -82,7 +82,7 @@ def test_dkg_simulator_benchmark():
 @pytest.mark.non_regression
 def test_tbox_guardian_pipeline(monkeypatch):
     """
-    Exigence: EXG-FWK-P8-age_1
+    Exigence: EXG-FWK-P8-AGE_1
     Vérifie l'agent gardien TBox avec simulation de validation HitM automatique.
     """
     monkeypatch.setenv("HITM_AUTO_APPROVE", "1")

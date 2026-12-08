@@ -1,0 +1,997 @@
+.
+├── 00-Projet
+│   ├── AssistanceLLM
+│   │   ├── Prompts
+│   │   │   ├── PROMPT_CADRAGE-SPEC.md
+│   │   │   ├── PROMPT_STEP_DEV_DATA.md
+│   │   │   ├── PROMPT_STEP_RETRO_5S.md
+│   │   │   ├── README_Prompt.md
+│   │   │   └── SYSTEM_MASTER_PROMPT.md
+│   │   ├── README.md
+│   │   └── Spec Template pour LLM.md
+│   ├── Cartographie_SPEC_Framework.md
+│   ├── GOUVERNANCE_RACI.md
+│   ├── Index_fichiers.md
+│   ├── memo_uc_ph8.md
+│   ├── ph8_content.md
+│   ├── Phase6
+│   ├── Phase7
+│   ├── Phase8
+│   ├── phases
+│   │   ├── Phase1
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase2
+│   │   │   ├── Memo_Use-Case_Phase2.md
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase3
+│   │   │   ├── Articulation_des_T-R-A_Box.md
+│   │   │   ├── Memo_UseCase_Phase3.md
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase4
+│   │   │   ├── Memo_Use-Case_Phase4_bis.md
+│   │   │   ├── Memo_UseCase_Phase4.md
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase5
+│   │   │   ├── Mémo_UseCase_Phase 5_RaisonnementSémantique-Inférence_CTI-SOC.md
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase6
+│   │   │   ├── Memo_Use_Case_Phase6.md
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase7
+│   │   │   ├── Frontend_p7_Agents.png
+│   │   │   ├── Memo_UseCase_Phase7.md
+│   │   │   └── Phase_Content.md
+│   │   ├── Phase8
+│   │   │   ├── DKG-CyberSec Phase 8 Tutorial.pdf
+│   │   │   ├── FinDePhase8_SOC_1.png
+│   │   │   ├── FinDePhase8_SOC_2.png
+│   │   │   ├── Memo_UseCase_Phase8.md
+│   │   │   └── Phase8_content.md
+│   │   └── Phase9
+│   │       └── Cadrage_P9_Backlog.md
+│   ├── README_00-.md
+│   ├── REX
+│   │   ├── REX-01_rigueur_attendue_RDF-OWL.md
+│   │   ├── REX-02_oubli_SHACL_du_Socle.md
+│   │   └── REX-03_derive_vocabulaire_tbox.md
+│   ├── Roadmap.md
+│   ├── STORYBOARD_video.md
+│   ├── Templates
+│   │   ├── Context_Bundle_Template.md
+│   │   ├── Phase_Content _Template.md
+│   │   ├── SPEC_readme.md
+│   │   ├── SPEC_Template\177.md
+│   │   ├── SPEC_Template_.md
+│   │   ├── SPEC_Updater_yml 1.md
+│   │   └── SPEC_Updater_yml.md
+│   └── Wave orga.md
+├── 01-Principes_Spécifications
+│   ├── 01.1 - Atelier_Gestion_Exigences_Tests.md
+│   ├── 01.2 - Architecture.md
+│   ├── 01.3 - Scenario_Fil_Directeur.md
+│   ├── Amélioration Gestion Semantique.md
+│   ├── arbitrages.json
+│   ├── Architecture  v_post_phase8_12-10-2026.md
+│   ├── Choix_Architecture
+│   │   ├── Adoption_MCP.md.md
+│   │   └── Adoption_pydantic.md
+│   ├── Design_C1_hitm_gateway.md
+│   ├── Design_C2_integration_EOL.md
+│   ├── filtrage et de la haute densité sémantique.md
+│   ├── README_Gestion des Spécifications et Traçabilité_Spec-Driven-VModel.md
+│   ├── registry_exigences.json
+│   ├── Superposition_Graph_DKG.pdf
+│   ├── TRANSVERSAL
+│   │   ├── SPC-FWK-P10-EOL_01__Fond_Structure_EOL_Imbrication_Adaptateur_Front.md
+│   │   ├── SPC-FWK-P1-GOUVERNANCE_01.md
+│   │   ├── SPC-FWK-P1-T-RBOX_SHACL_01.md
+│   │   ├── SPC-FWK-P2-ABOX_01.md
+│   │   ├── SPC-FWK-P3-CTI__Framework_External.md
+│   │   ├── SPC-FWK-P5-RULES_01__Reasoning_Rules_RBox_Inference.md
+│   │   ├── SPC-FWK-P6_Matrice_Habilitations_TLP.md
+│   │   ├── SPC-FWK-P8_Agent_Gardien_RefExt_01.md
+│   │   ├── SPC-FWK-P8-soc_orchestration_governance_001.md
+│   │   └── SPC-FWK-P9-Briques_Coeur_01.md
+│   ├── USECASE_METIER
+│   │   ├── SPC-MET-P12-Compliance_RGPD_01.md
+│   │   ├── SPC-MET-P2-CARTO_01__Cartographie_Infrastructures.md
+│   │   ├── SPC-MET-P3-SILENT_01__Scenario_Silent_Cascade.md
+│   │   ├── SPC-MET-P5-CTI_01__Ingestion_Traitement_Intelligence_sur_les_Menaces(CTI).md
+│   │   ├── SPC-MET-P7-UC_INDIVIDUEL_01.md
+│   │   ├── SPC-MET-P8-demonstrateur_phase8_01.md
+│   │   └── SPC-MET-P8-incremental_graph_partitioning_001.md
+│   └── USECASE_TECHNIQUE
+│       ├── SPC-TEC-P07-micro_agents_residential_01.md
+│       ├── SPC-TEC-P2-ABOX_01__Instanciation_ABox_Cyber.md
+│       ├── SPC-TEC-P5-CONSO_01__AgentMITM_Consolidation_SKOS-RéconciliationSémantique.md
+│       ├── SPC-TEC-P5-DATA_01_Raisonnement_Propagation_Silent_Cascade.md
+│       ├── SPC-TEC-P5-NER_01__Ingestion_CTI_NER_Normalisation.md
+│       ├── SPC-TEC-P6_API_Gateway_TLP_01.md
+│       ├── SPC-TEC-P8-Green_Development_Framework_01.md
+│       ├── SPC-TEC-P8-simulator_and_abaques_01.md
+│       └── SPC-TEC-P8-soc_orchestrator_agent_01.md
+├── 02-Donnees
+│   ├── Input_Phases
+│   │   ├── Phase2_ABox
+│   │   │   └── inventory.json
+│   │   ├── Phase3_CTI
+│   │   │   ├── CERT-FR_2024_APT29.txt
+│   │   │   └── external_nvd_capec_feed.json
+│   │   ├── Phase4_CTI
+│   │   │   └── bulletin_apt29.txt
+│   │   ├── Phase6_API_Gateway
+│   │   │   └── sample_query_payloads.json
+│   │   ├── Phase7_Residential_Box
+│   │   │   ├── external_sources_catalog.json
+│   │   │   ├── external_sources_config.json
+│   │   │   └── input_residential_family_env.json
+│   │   └── Phase8_Compliance
+│   │       ├── eol_fonds_recette.ttl
+│   │       ├── external_sources_compliance_registry.json
+│   │       ├── external_sources_compliance_registry_v1.json
+│   │       └── seed
+│   │           ├── TLP_AMBER_Socle_TBox
+│   │           │   ├── DKG_Rules_DemoRef.ttl
+│   │           │   ├── DKG_SHACL_DemoRef.ttl
+│   │           │   └── DKG_TBox_DemoRef.ttl
+│   │           ├── TLP_CLEAR_CTI_External
+│   │           │   └── DKG_ABox_CTI_External.ttl
+│   │           └── TLP_RED_Instances_ABox
+│   │               ├── DKG_ABox_Master.ttl
+│   │               └── DKG_ABox_Residential.ttl
+│   ├── Master_Transversal
+│   │   ├── TLP_AMBER_Socle_TBox
+│   │   │   ├── DKG_MITM_Test_Alignment.md
+│   │   │   ├── DKG_MITM_Test_Alignment.ttl
+│   │   │   ├── DKG_SHACL_Master.ttl
+│   │   │   ├── DKG_SKOS_Master.md
+│   │   │   ├── DKG_SKOS_Master.ttl
+│   │   │   ├── DKG_TBox_Master.json
+│   │   │   ├── DKG_TBox_Master.md
+│   │   │   ├── DKG_TBox_Master.ttl
+│   │   │   └── synthetic_qualification.ttl
+│   │   ├── TLP_CLEAR_CTI_External
+│   │   │   ├── abox_compliance_standards_clear.ttl
+│   │   │   ├── DKG_ABox_CTI_External.md
+│   │   │   ├── DKG_ABox_CTI_External.ttl
+│   │   │   ├── DKG_ABox_CTI_U_External.md
+│   │   │   ├── DKG_ABox_CTI_U_External.ttl
+│   │   │   └── DKG_EOL_Source.ttl
+│   │   ├── TLP_GREEN_API_Gateway
+│   │   │   ├── api_gateway_audit.log
+│   │   │   └── execution_results.json
+│   │   ├── TLP_RED_Infered_Graph
+│   │   │   ├── DKG_ABox_Infered.md
+│   │   │   └── DKG_ABox_Infered.ttl
+│   │   └── TLP_RED_Instances_ABox
+│   │       ├── DKG_ABox_Master.md
+│   │       ├── DKG_ABox_Master.ttl
+│   │       ├── DKG_ABox_Residential.md
+│   │       └── DKG_ABox_Residential.ttl
+│   ├── README_02-.md
+│   ├── Snapshots_Phases
+│   │   ├── Phase3_CTI
+│   │   ├── Phase4_CTI
+│   │   ├── Phase5_Reasoning_MITM
+│   │   ├── Phase6_API_Gateway
+│   │   │   └── sim_workload_100.ttl
+│   │   ├── Phase7_Residential_Box
+│   │   └── Phase8_Compliance
+│   └── Workset_P8
+│       ├── frugal_delta_buffer.ttl
+│       ├── resource_profile_report.json
+│       ├── soc_audit_compliance_report.json
+│       ├── TLP_AMBER_Socle_TBox
+│       │   ├── DKG_Rules_Working.ttl
+│       │   ├── DKG_TBox_Working.ttl
+│       │   └── hitl_validation_audit.log
+│       ├── TLP_CLEAR_CTI_External
+│       │   └── selected_cti_clear_buffer.ttl
+│       └── TLP_RED_Instances_ABox
+├── 03-Application
+│   ├── api
+│   │   ├── __init__.py
+│   │   ├── __pycache__
+│   │   │   ├── __init__.cpython-314.pyc
+│   │   │   └── routes_phase8.cpython-314.pyc
+│   │   └── routes_phase8.py
+│   ├── conftest.py
+│   ├── core
+│   │   ├── agent_local_host_abox.py
+│   │   ├── agent_tbox_guardian.py
+│   │   ├── audit_engine.py
+│   │   ├── config.py
+│   │   ├── confrontation.py
+│   │   ├── cti_intake.py
+│   │   ├── eol_engine.py
+│   │   ├── frugal_engine.py
+│   │   ├── frugality_metrics.py
+│   │   ├── hitm_gateway.py
+│   │   ├── __init__.py
+│   │   ├── local_host_scanner.py
+│   │   ├── local_volumes.py
+│   │   ├── mcp_server.py
+│   │   ├── mermaid_views.py
+│   │   ├── mitm_engine.py
+│   │   ├── __pycache__
+│   │   │   ├── agent_local_host_abox.cpython-314.pyc
+│   │   │   ├── agent_tbox_guardian.cpython-314.pyc
+│   │   │   ├── audit_engine.cpython-314.pyc
+│   │   │   ├── config.cpython-314.pyc
+│   │   │   ├── confrontation.cpython-314.pyc
+│   │   │   ├── cti_intake.cpython-314.pyc
+│   │   │   ├── eol_engine.cpython-314.pyc
+│   │   │   ├── frugal_engine.cpython-314.pyc
+│   │   │   ├── frugality_metrics.cpython-314.pyc
+│   │   │   ├── hitm_gateway.cpython-314.pyc
+│   │   │   ├── __init__.cpython-314.pyc
+│   │   │   ├── local_host_scanner.cpython-314.pyc
+│   │   │   ├── local_volumes.cpython-314.pyc
+│   │   │   ├── mcp_server.cpython-314.pyc
+│   │   │   ├── mermaid_views.cpython-314.pyc
+│   │   │   ├── mitm_engine.cpython-314.pyc
+│   │   │   ├── scan_engine.cpython-314.pyc
+│   │   │   ├── scan_terrain.cpython-314.pyc
+│   │   │   ├── simulator.cpython-314.pyc
+│   │   │   ├── soc_engine.cpython-314.pyc
+│   │   │   └── tbox_guardian.cpython-314.pyc
+│   │   ├── scan_engine.py
+│   │   ├── simulator.py
+│   │   └── soc_engine.py
+│   ├── main.py
+│   ├── models
+│   │   ├── cache
+│   │   │   ├── embeddings
+│   │   │   │   ├── 1_Pooling
+│   │   │   │   │   └── config.json
+│   │   │   │   ├── 2_Normalize
+│   │   │   │   │   └── config.json
+│   │   │   │   ├── config.json
+│   │   │   │   ├── config_sentence_transformers.json
+│   │   │   │   ├── model.safetensors
+│   │   │   │   ├── modules.json
+│   │   │   │   ├── README.md
+│   │   │   │   ├── sentence_bert_config.json
+│   │   │   │   ├── tokenizer_config.json
+│   │   │   │   └── tokenizer.json
+│   │   │   └── ner
+│   │   │       ├── gliner_config.json
+│   │   │       ├── pytorch_model.bin
+│   │   │       ├── tokenizer_config.json
+│   │   │       └── tokenizer.json
+│   │   └── fetch_models.py
+│   ├── phases
+│   │   ├── Phase1
+│   │   │   ├── __pycache__
+│   │   │   │   ├── generate_phase1_socle.cpython-314.pyc
+│   │   │   │   └── schemas.cpython-314.pyc
+│   │   │   └── schemas.py
+│   │   ├── Phase2
+│   │   │   ├── export_phase2_abox_md.py
+│   │   │   ├── generate_phase2_abox.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── export_phase2_abox_md.cpython-314.pyc
+│   │   │   │   ├── generate_phase2_abox.cpython-314.pyc
+│   │   │   │   └── schemas.cpython-314.pyc
+│   │   │   └── schemas.py
+│   │   ├── Phase3
+│   │   │   ├── export_phase3_cti_md.py
+│   │   │   ├── generate_phase3_cti_abox.py
+│   │   │   ├── __pycache__
+│   │   │   │   └── test_shacl_conformance.cpython-314-pytest-9.1.1.pyc
+│   │   │   ├── schemas.py
+│   │   │   └── test_shacl_conformance.py
+│   │   ├── Phase4
+│   │   │   ├── export_phase4_ner_md.py
+│   │   │   ├── ner_cti_extractor.py
+│   │   │   ├── __pycache__
+│   │   │   │   └── ner_cti_extractor.cpython-314.pyc
+│   │   │   └── schemas.py
+│   │   ├── Phase5
+│   │   │   ├── mitm_agent.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── mitm_agent.cpython-314.pyc
+│   │   │   │   ├── reasoning_engine.cpython-314.pyc
+│   │   │   │   ├── schemas.cpython-314.pyc
+│   │   │   │   └── skos_consolidator.cpython-314.pyc
+│   │   │   ├── reasoning_engine.py
+│   │   │   ├── schemas.py
+│   │   │   └── skos_consolidator.py
+│   │   ├── Phase6
+│   │   │   ├── api_gateway.py
+│   │   │   ├── generate_phase6_gateway.py
+│   │   │   ├── __init__.py
+│   │   │   ├── p6_schemas.py
+│   │   │   └── __pycache__
+│   │   │       ├── api_gateway.cpython-314.pyc
+│   │   │       ├── __init__.cpython-314.pyc
+│   │   │       └── p6_schemas.cpython-314.pyc
+│   │   ├── Phase7
+│   │   │   ├── correlation_agent.py
+│   │   │   ├── external_cti_agent.py
+│   │   │   ├── home_soc_orchestrator.py
+│   │   │   ├── local_host_scanner.py
+│   │   │   ├── local_inventory_agent.py
+│   │   │   ├── __pycache__
+│   │   │   │   ├── correlation_agent.cpython-314.pyc
+│   │   │   │   ├── external_cti_agent.cpython-314.pyc
+│   │   │   │   └── residential_models.cpython-314.pyc
+│   │   │   ├── residential_agent.py
+│   │   │   └── residential_models.py
+│   │   └── Phase8
+│   │       ├── __init__.py
+│   │       └── soc_orchestrator.py
+│   ├── pipeline_Phase5.py
+│   ├── __pycache__
+│   │   ├── conftest.cpython-314-pytest-9.1.1.pyc
+│   │   └── main.cpython-314.pyc
+│   ├── README_03-.md
+│   ├── run_pipeline.py
+│   ├── static
+│   │   ├── app.js
+│   │   ├── index.html
+│   │   ├── mermaid.min.js
+│   │   └── style.css
+│   └── Test
+│       ├── lint_ttl.py
+│       ├── __pycache__
+│       │   ├── test_agent_local_host_abox.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_architecture_separation.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_dette_gouvernance.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_dkg_pipeline.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_eol_engine.cpython-314.pyc
+│       │   ├── test_eol_engine.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_hitm_gateway.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_local_volumes.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_mcp_server.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase1_quality.cpython-314.pyc
+│       │   ├── test_phase1_quality.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase2_abox.cpython-314.pyc
+│       │   ├── test_phase2_abox.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase3_cti_validation.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase4_ner_validation.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase5_inference.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase5_mitm.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase6_gateway.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase7_residential.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase8_confrontation.cpython-314-pytest-9.1.1.pyc
+│       │   ├── test_phase8_demonstrateur.cpython-314-pytest-9.1.1.pyc
+│       │   └── test_routes_phase8.cpython-314-pytest-9.1.1.pyc
+│       ├── test_agent_local_host_abox.py
+│       ├── test_architecture_separation.py
+│       ├── test_dette_gouvernance.py
+│       ├── test_dkg_pipeline.py
+│       ├── test_eol_engine.py
+│       ├── test_hitm_gateway.py
+│       ├── test_local_volumes.py
+│       ├── test_mcp_server.py
+│       ├── test_phase1_quality.py
+│       ├── test_phase2_abox.py
+│       ├── test_phase3_cti_validation.py
+│       ├── test_phase4_ner_validation.py
+│       ├── test_phase5_inference.py
+│       ├── test_phase5_mitm.py
+│       ├── test_phase6_gateway.py
+│       ├── test_phase7_residential.py
+│       ├── test_phase8_confrontation.py
+│       ├── test_phase8_demonstrateur.py
+│       └── test_routes_phase8.py
+├── 04-Video
+│   ├── assets
+│   │   ├── DKG_OA_vision_master.png
+│   │   ├── p03_archi_full.png
+│   │   ├── p03_archi_L1.png
+│   │   ├── p03_archi_L2.png
+│   │   ├── p03_archi_L3.png
+│   │   ├── p03_archi_L4.png
+│   │   ├── p03_archi_L5.png
+│   │   ├── p43e_gardien.png
+│   │   ├── p43f_regle_or.png
+│   │   ├── p43g_eol.png
+│   │   └── p43i_genre.png
+│   ├── assets_imported
+│   │   ├── DKG_demo_tbox_scenario.gif
+│   │   ├── DKG_MI_vision_master_A.jpg
+│   │   ├── DKG_OA_vision_master_A.png
+│   │   ├── DKG_OA_vision_master_B.png
+│   │   ├── DKG_OA_vision_master_C.png
+│   │   └── DKG_OA_vision_master.png
+│   ├── assets_produced
+│   │   ├── DKG_demo_tbox_scenario.gif
+│   │   ├── DKG_OA_vision_master_en.png
+│   │   ├── DKG_OA_vision_master.png
+│   │   ├── p00_adapter.png
+│   │   ├── p00_agents_abox.png
+│   │   ├── p00_agents_ia.png
+│   │   ├── p00_agents_tbox.png
+│   │   ├── p00_annonce.png
+│   │   ├── p00_autre_outils.png
+│   │   ├── p00_capitaliser.png
+│   │   ├── p00_conformite.png
+│   │   ├── p00_dkg_ajout.png
+│   │   ├── p00_dkg_analyse.png
+│   │   ├── p00_dkg_boxes.png
+│   │   ├── p00_dkg_clear.png
+│   │   ├── p00_dkg_enjeu.png
+│   │   ├── p00_dkg_l1.png
+│   │   ├── p00_dkg_l2.png
+│   │   ├── p00_dkg_l3.png
+│   │   ├── p00_dkg_l4.png
+│   │   ├── p00_dkg_l5.png
+│   │   ├── p00_dkg_manquants.png
+│   │   ├── p00_dkg_master.png
+│   │   ├── p00_dkg_message.png
+│   │   ├── p00_dkg_ns.png
+│   │   ├── p00_dkg_ok.png
+│   │   ├── p00_dkg_red.png
+│   │   ├── p00_dkg_split.png
+│   │   ├── p00_dkg_tbox.png
+│   │   ├── p00_former.png
+│   │   ├── p00_green_dev.png
+│   │   ├── p00_impasse.png
+│   │   ├── p00_integration.png
+│   │   ├── p00_integrer.png
+│   │   ├── p00_intro.png
+│   │   ├── p00_llm_ner.png
+│   │   ├── p00_llm_pattern.png
+│   │   ├── p00_llm_rapprochement.png
+│   │   ├── p00_piliers.png
+│   │   ├── p00_principes.png
+│   │   ├── p00_qualite.png
+│   │   ├── p00_savoirfaire.png
+│   │   ├── p00_semantique.png
+│   │   ├── p00_standards.png
+│   │   ├── p00_storyboard_v1.png
+│   │   ├── p00_storyboard_v1.png.stub.json
+│   │   ├── p00_superposition.png
+│   │   ├── p00_these.png
+│   │   ├── p00_tlp.png
+│   │   ├── p00_turtle.png
+│   │   ├── p00_vision.png
+│   │   ├── p03_archi_full.png
+│   │   ├── p03_archi_L1.png
+│   │   ├── p03_archi_L2.png
+│   │   ├── p03_archi_L3.png
+│   │   ├── p03_archi_L4.png
+│   │   ├── p03_archi_L5.png
+│   │   ├── p04_exactmatch.png
+│   │   ├── p04_red_chain.png
+│   │   ├── p04_superpo_foyer.png
+│   │   ├── p04_superpo_hote.png
+│   │   ├── p05_limites_sim.png
+│   │   ├── p05_opportunites.png
+│   │   ├── p05_scope.png
+│   │   ├── p05_soc_cas.png
+│   │   ├── p05_speakdata.png
+│   │   ├── p05_specdriven.png
+│   │   ├── p05_temoin.png
+│   │   ├── p05_vagues.png
+│   │   ├── p10_airgap.png
+│   │   ├── p10_install.png
+│   │   ├── p10_lancement.png
+│   │   ├── p12_dashboard.png
+│   │   ├── p20_dataview.png
+│   │   ├── p20_revision.png
+│   │   ├── p20_spec.png
+│   │   ├── p20_tsv.png
+│   │   ├── p32_message.png
+│   │   ├── p40_silence.png
+│   │   ├── p41_ratios.png
+│   │   ├── p41_vlive_ratios.png
+│   │   ├── p42_finding.png
+│   │   ├── p42_hitl_card.png
+│   │   ├── p43e_gardien.png
+│   │   ├── p43f_regle_or.png
+│   │   ├── p43g_eol.png
+│   │   ├── p43i_genre.png
+│   │   ├── p43_rejet.png
+│   │   ├── p43_superpo_partielle.png
+│   │   ├── p44_fusion.png
+│   │   ├── p44_superpo_formelle.png
+│   │   ├── p45_finetune.png
+│   │   ├── p45_llm_ner.png
+│   │   ├── p45_tbox_graph.png
+│   │   ├── p46_mirai_link.png
+│   │   ├── p47_scan_approve.png
+│   │   ├── p47_scan.png
+│   │   ├── p48_audit_log.png
+│   │   ├── p49_frugality.png
+│   │   ├── p4h_hote_bilan.png
+│   │   ├── p4h_hote.png
+│   │   ├── p50_domaines.png
+│   │   ├── p55_abaque.png
+│   │   ├── p55_limites.png
+│   │   ├── p55_opportunites.png
+│   │   ├── p55_simu.png
+│   │   ├── p55_speakdata.png
+│   │   ├── p60_limites.png
+│   │   ├── p70_final.png
+│   │   ├── p71_carton.png
+│   │   ├── p_loc_corner_M0.png
+│   │   ├── p_loc_corner_M1.png
+│   │   ├── p_loc_corner_M2.png
+│   │   ├── p_loc_corner_M3.png
+│   │   ├── p_loc_corner_M4.png
+│   │   ├── p_loc_corner_MP.png
+│   │   ├── p_loc_corner_V1.png
+│   │   ├── p_loc_corner_V2.png
+│   │   ├── p_loc_corner_V3a.png
+│   │   ├── p_loc_corner_V3b.png
+│   │   ├── p_loc_corner_V4.png
+│   │   ├── p_loc_M0.png
+│   │   ├── p_loc_M1.png
+│   │   ├── p_loc_M2.png
+│   │   ├── p_loc_M3.png
+│   │   ├── p_loc_M4.png
+│   │   ├── p_loc_MP.png
+│   │   ├── p_loc_V1.png
+│   │   ├── p_loc_V2.png
+│   │   ├── p_loc_V3a.png
+│   │   ├── p_loc_V3b.png
+│   │   └── p_loc_V4.png
+│   ├── build_gif_demo_tbox.py
+│   ├── build_gif_demo_tbox_simple.py
+│   ├── build_video_v7.divergent.sh
+│   ├── build_video_v7.sh
+│   ├── cahier_des_charges_image_vision.md
+│   ├── capture_assets_v5.sh
+│   ├── captures_tbox
+│   │   ├── Capture d’écran du 2026-10-22 19-34-29.png
+│   │   ├── Capture d’écran du 2026-10-22 19-34-38.png
+│   │   ├── Capture d’écran du 2026-10-22 19-34-48.png
+│   │   ├── Capture d’écran du 2026-10-22 19-34-57.png
+│   │   ├── Capture d’écran du 2026-10-22 19-35-05.png
+│   │   ├── Capture d’écran du 2026-10-22 19-35-15.png
+│   │   ├── Capture d’écran du 2026-10-22 19-35-37.png
+│   │   └── Capture d’écran du 2026-10-22 19-43-43.png
+│   ├── clips
+│   │   ├── 001.mp4
+│   │   ├── 002.mp4
+│   │   ├── 003.mp4
+│   │   ├── 004.mp4
+│   │   ├── 005.mp4
+│   │   ├── 006.mp4
+│   │   ├── 007.mp4
+│   │   ├── 008.mp4
+│   │   ├── 009.mp4
+│   │   ├── 010.mp4
+│   │   ├── 011.mp4
+│   │   ├── 012.mp4
+│   │   ├── 013.mp4
+│   │   ├── 014.mp4
+│   │   ├── 015.mp4
+│   │   ├── 016.mp4
+│   │   ├── 017.mp4
+│   │   ├── 018.mp4
+│   │   ├── 019.mp4
+│   │   ├── 020.mp4
+│   │   ├── 021.mp4
+│   │   ├── 022.mp4
+│   │   ├── 023.mp4
+│   │   ├── 024.mp4
+│   │   ├── 025.mp4
+│   │   ├── 026.mp4
+│   │   ├── 027.mp4
+│   │   ├── 028.mp4
+│   │   ├── 029.mp4
+│   │   ├── 030.mp4
+│   │   ├── 031.mp4
+│   │   ├── 032.mp4
+│   │   ├── 033.mp4
+│   │   ├── V1
+│   │   │   ├── 001.mp4
+│   │   │   ├── 002.mp4
+│   │   │   ├── 003.mp4
+│   │   │   ├── 004.mp4
+│   │   │   ├── 005.mp4
+│   │   │   ├── 006.mp4
+│   │   │   ├── 007.mp4
+│   │   │   ├── 008.mp4
+│   │   │   ├── 009.mp4
+│   │   │   ├── 010.mp4
+│   │   │   ├── 011.mp4
+│   │   │   ├── 012.mp4
+│   │   │   ├── 013.mp4
+│   │   │   ├── 014.mp4
+│   │   │   ├── 015.mp4
+│   │   │   ├── 016.mp4
+│   │   │   ├── 017.mp4
+│   │   │   ├── 018.mp4
+│   │   │   ├── 019.mp4
+│   │   │   ├── 020.mp4
+│   │   │   ├── 021.mp4
+│   │   │   ├── 022.mp4
+│   │   │   ├── 023.mp4
+│   │   │   ├── 024.mp4
+│   │   │   ├── 025.mp4
+│   │   │   ├── 026.mp4
+│   │   │   ├── 027.mp4
+│   │   │   └── 028.mp4
+│   │   ├── V2
+│   │   │   ├── 001.mp4
+│   │   │   ├── 002.mp4
+│   │   │   ├── 003.mp4
+│   │   │   ├── 004.mp4
+│   │   │   ├── 005.mp4
+│   │   │   ├── 006.mp4
+│   │   │   ├── 007.mp4
+│   │   │   ├── 008.mp4
+│   │   │   ├── 009.mp4
+│   │   │   ├── 010.mp4
+│   │   │   ├── 011.mp4
+│   │   │   ├── 012.mp4
+│   │   │   ├── 013.mp4
+│   │   │   └── 014.mp4
+│   │   ├── V3a
+│   │   │   ├── 001.mp4
+│   │   │   ├── 002.mp4
+│   │   │   ├── 003.mp4
+│   │   │   ├── 004.mp4
+│   │   │   ├── 005.mp4
+│   │   │   ├── 006.mp4
+│   │   │   ├── 007.mp4
+│   │   │   ├── 008.mp4
+│   │   │   ├── 009.mp4
+│   │   │   ├── 010.mp4
+│   │   │   ├── 011.mp4
+│   │   │   ├── 012.mp4
+│   │   │   ├── 013.mp4
+│   │   │   ├── 014.mp4
+│   │   │   ├── 015.mp4
+│   │   │   ├── 016.mp4
+│   │   │   ├── 017.mp4
+│   │   │   ├── 018.mp4
+│   │   │   └── 019.mp4
+│   │   ├── V3b
+│   │   │   ├── 001.mp4
+│   │   │   ├── 002.mp4
+│   │   │   ├── 003.mp4
+│   │   │   ├── 004.mp4
+│   │   │   ├── 005.mp4
+│   │   │   ├── 006.mp4
+│   │   │   ├── 007.mp4
+│   │   │   ├── 008.mp4
+│   │   │   ├── 009.mp4
+│   │   │   ├── 010.mp4
+│   │   │   ├── 011.mp4
+│   │   │   ├── 012.mp4
+│   │   │   ├── 013.mp4
+│   │   │   └── 014.mp4
+│   │   └── V4
+│   │       ├── 001.mp4
+│   │       ├── 002.mp4
+│   │       ├── 003.mp4
+│   │       ├── 004.mp4
+│   │       ├── 005.mp4
+│   │       └── 006.mp4
+│   ├── make_slides_v3.py
+│   ├── make_slides_v4.py
+│   ├── make_slides_v5_OBSOLETE.py
+│   ├── make_slides_v5.py
+│   ├── make_slides_v6.py
+│   ├── matrice_messages.md
+│   ├── migrate_plans_v4_to_v5.py
+│   ├── out
+│   │   ├── video_p8_M0_part.mp4
+│   │   ├── video_p8_V1.mp4
+│   │   ├── video_p8_V2.mp4
+│   │   ├── video_p8_V3a.mp4
+│   │   ├── video_p8_V3b.mp4
+│   │   ├── video_p8_V4.mp4
+│   │   ├── video_p8_v6.mp4
+│   │   ├── video_p8_v7.mp4
+│   │   └── video_p8_v7_part.mp4
+│   ├── pil_stub
+│   │   └── PIL
+│   │       └── __init__.py
+│   ├── pil_stub_single.py
+│   ├── plans_v4.tsv
+│   ├── plans_v5.tsv
+│   ├── plans_v5.tsv.bak
+│   ├── plans_v6.tsv
+│   ├── README_methodologie_video.md
+│   ├── README_VIEDO.md
+│   ├── render_archi_v2.py
+│   ├── render_dkg_vision_v1.py
+│   ├── render_eol_v1.py
+│   ├── render_graphs_v5b.py
+│   ├── render_llm_ner_v1.py
+│   ├── render_locator_v1.py
+│   ├── render_master_vision_v1.py
+│   ├── render_master_vision_v2.py
+│   ├── render_master_vision_v3.py
+│   ├── render_master_vision_v4.py
+│   ├── render_master_vision_v5.py
+│   ├── render_screens_v3.py
+│   ├── render_storyboard_v1.py
+│   ├── render_vision_v1.py
+│   ├── rewrite_v1.py
+│   ├── sim_storyboard_v1.py
+│   ├── smoke_test_master_v2.py
+│   ├── smoke_test_master_v3.py
+│   ├── smoke_test_master_v4.py
+│   ├── smoke_test_master_v5.py
+│   ├── smoke_test_slides_v6.py
+│   ├── smoke_test_storyboard_v1.py
+│   ├── upgrade_build_v7_3.py
+│   ├── voixoff_M0_vision.md
+│   └── zones_locateur.json
+├── 05-Bin
+├── 06-Archives
+│   ├── 2026-11-23_terrain_propre
+│   │   ├── 05-Bin
+│   │   │   ├── Bilan_Checklist.md
+│   │   │   ├── Cadrage_Checklist.md
+│   │   │   ├── PROJECT_CONTEXT_PROMPT.md
+│   │   │   ├── SPEC-00_Exigences_Projet.md
+│   │   │   ├── SPEC-00_Exigences_Projet_v2.md
+│   │   │   ├── SPEC-01_Socle_Structurel_Framework_TBox_RBox_SHACL.md
+│   │   │   ├── SPEC-01_Socle_Structurel_Framework_TBox_RBox_SHACL_v2.md
+│   │   │   ├── SPEC-02_Norme_Ingestion_ABox.md
+│   │   │   └── SPEC_Template.md
+│   │   ├── audit_tracabilite.py
+│   │   ├── config.py
+│   │   ├── core
+│   │   ├── errants_detectes.txt
+│   │   ├── inventaire_core_avant.txt
+│   │   ├── nonreg_apres_patch_mcp.txt
+│   │   ├── nonreg_avant.txt
+│   │   ├── Sans titre 1.md
+│   │   ├── Sans titre 2.md
+│   │   ├── Sans titre 3.md
+│   │   ├── Sans titre 4.md
+│   │   ├── Sans titre 5\177.md
+│   │   └── Sans titre.md
+│   ├── Kits_Amorçage_Historique
+│   │   └── Kits_Amorçage
+│   │       ├── CONTEXT_BUNDLE_PHASE_2_INIT_PHASE_3.md
+│   │       ├── CONTEXT_BUNDLE_PHASE_3_INIT_PHASE_4.md
+│   │       ├── CONTEXT_BUNDLE_PHASE_4_INIT_PHASE_5.md
+│   │       ├── CONTEXT_BUNDLE_PHASE_5_INIT_PHASE_6.md
+│   │       ├── CONTEXT_BUNDLE_PHASE_6_INIT_PHASE_7.md
+│   │       └── CONTEXT_BUNDLE_PHASE_7_INIT_PHASE_8.md
+│   ├── Phase1_Generateur_Historique
+│   │   ├── generate_phase1_socle.py
+│   │   └── README.md
+│   ├── Phase5_Fusion_Historique
+│   │   ├── generate_phase5_inference.py
+│   │   └── README.md
+│   ├── __pycache__
+│   │   └── test_phase1_quality_2.cpython-314-pytest-9.1.1.pyc
+│   ├── README_OLD.md
+│   ├── Snapshots_Phases_Historique
+│   │   ├── Phase1_Socle
+│   │   │   ├── DKG_SHACL_Master.ttl
+│   │   │   ├── DKG_TBox_Master.json
+│   │   │   ├── DKG_TBox_Master.md
+│   │   │   └── DKG_TBox_Master.ttl
+│   │   ├── Phase2_ABox
+│   │   │   ├── DKG_ABox_Master.md
+│   │   │   └── DKG_ABox_Master.ttl
+│   │   ├── Phase3_CTI
+│   │   │   ├── DKG_ABox_CTI_External.md
+│   │   │   └── DKG_ABox_CTI_External.ttl
+│   │   ├── Phase4_CTI
+│   │   │   ├── DKG_ABox_CTI_U_External.md
+│   │   │   └── DKG_ABox_CTI_U_External.ttl
+│   │   ├── Phase5_Inference
+│   │   ├── Phase5_Reasoning_MITM
+│   │   │   ├── DKG_ABox_Infered.md
+│   │   │   ├── DKG_ABox_Infered.ttl
+│   │   │   ├── DKG_MITM_Test_Alignment.md
+│   │   │   ├── DKG_MITM_Test_Alignment.ttl
+│   │   │   ├── DKG_TBox_Master.md
+│   │   │   └── DKG_TBox_Master.ttl
+│   │   ├── Phase6_API_Gateway
+│   │   │   ├── api_gateway_audit.log
+│   │   │   ├── DOC_Phase6_Gateway.md
+│   │   │   ├── sim_workload_1000.ttl
+│   │   │   └── sim_workload_100.ttl
+│   │   ├── Phase7_Residential_Box
+│   │   ├── Phase8_Compliance
+│   │   │   └── selected_cti_clear_buffer.ttl
+│   │   └── README.md
+│   ├── SPEC-00_Exigences_Projet.md
+│   ├── Specifications_Abrogees
+│   ├── Specifications_Framework
+│   │   ├── SPEC-01_Socle_Structurel_Framework_TBox_RBox_SHACL.md
+│   │   ├── SPEC-01_Socle_Structurel_Framework_TBox_RBox_SHACL_v2.md
+│   │   ├── SPEC-02_ABox_Validation_Constraints.md
+│   │   ├── SPEC-02_ABox_Validation_Constraints_v2.md
+│   │   ├── SPEC-03_CTI_Framework_External.md
+│   │   ├── SPEC-03_CTI_Framework_External_v2.md
+│   │   ├── SPEC-04_IngestionCTI-Non Structurée_ExtractionNER_NormalisationRDF.md
+│   │   ├── SPEC-04_Norme_Gouvernance_Validation.md
+│   │   └── SPEC-05-Advanced-CTI-RBox-Inference.md
+│   ├── Specifications_UseCase
+│   │   ├── SPEC-UC-01_ABox_Instances.md
+│   │   ├── SPEC-UC-01_ABox_Instances_v2.md
+│   │   ├── SPEC-UC-02_Scénario_d'Attaque-Silent_Cascade.md
+│   │   └── SPEC-UC-03_Instanciation-de-Raisonnement_PropagationSilentCascade.md
+│   └── test_phase1_quality_2.py
+├── 07-Utiles
+│   ├── cahier_des_charges_image_vision.md
+│   ├── démo-8-vision-intégrée-scénario-eol-de-bout-en-bout.md
+│   ├── message Linkedin.md
+│   ├── Methode Video.md
+│   ├── rétro-5s-phase-8-refonte-routes_phase8-py-&-arrivée-core.md
+│   ├── Scénario_pédagogique_Phase8.md
+│   └── voixoff_M0_vision.md
+├── assets
+│   ├── p03_archi_full.png
+│   ├── p03_archi_L1.png
+│   ├── p03_archi_L2.png
+│   ├── p03_archi_L3.png
+│   ├── p03_archi_L4.png
+│   └── p03_archi_L5.png
+├── assets_imported.md
+├── CHANGELOG.md
+├── DGK_OA_2.png
+├── DIFF_integration_applicative.md
+├── DKG_OA_1.png
+├── DKG_OA_1s6.png
+├── DKG_P8SC_1.png
+├── exports_tmp
+│   ├── master_temooin_avant_rejeu.ttl
+│   └── tbox_temoin_avant.ttl
+├── LICENSE
+├── 🌿 Manifesto Green-by-Design.md
+├── Passer à l'international.md
+├── PATCH_scan_reel.md
+├── PATCH_TBox_et_recette.md
+├── PC-TEC-P07_TELEMETRIE_PME_01_lll.md
+├── Prompt_5S_Spec.md
+├── pytest.ini
+├── README.md
+├── requirements.txt
+├── scripts
+│   └── build_registry.py
+├── tree_20261125A.txt
+├── tree.txt
+└── video_p8_Old
+    ├── assets
+    │   ├── p00_archi.png
+    │   ├── p00_constraints.png
+    │   ├── p00_intro.png
+    │   ├── p00_vision.png
+    │   ├── p01_principle.png
+    │   ├── p01_tree.png
+    │   ├── p02_airgap.png
+    │   ├── p02_cti_after.png
+    │   ├── p02_cti_before.png
+    │   ├── p02_dashboard.png
+    │   ├── p02_principle.png
+    │   ├── p03_bilan.png
+    │   ├── p03_bulletin.png
+    │   ├── p03_didactic.png
+    │   ├── p03_log4j.png
+    │   ├── p04_exactmatch.png
+    │   ├── p04_knowledge.png
+    │   ├── p04_principle.png
+    │   ├── p04_red_chain.png
+    │   ├── p04_superpo_foyer.png
+    │   ├── p04_superpo_hote.png
+    │   ├── p05_audit_log.png
+    │   ├── p05_buttons.png
+    │   ├── p05_hitl_card.png
+    │   ├── p05_llm.png
+    │   ├── p05_principle.png
+    │   ├── p05_tbox_after.png
+    │   ├── p06_benchmark.png
+    │   ├── p06_frugality.png
+    │   ├── p06_layers.png
+    │   ├── p06_scaling.png
+    │   ├── p06_top.png
+    │   ├── p07_final.png
+    │   ├── p07_generic.png
+    │   ├── p07_reset.png
+    │   ├── p07_soc1.png
+    │   └── p07_standards.png
+    ├── assets_v1
+    │   ├── p00_archi.png
+    │   ├── p00_constraints.png
+    │   ├── p00_intro.png
+    │   ├── p01_principle.png
+    │   ├── p02_principle.png
+    │   ├── p04_exactmatch.png
+    │   ├── p04_principle.png
+    │   ├── p04_red_chain.png
+    │   ├── p04_superpo_foyer.png
+    │   ├── p04_superpo_hote.png
+    │   ├── p05_principle.png
+    │   ├── p06_benchmark.png
+    │   ├── p06_frugality.png
+    │   ├── p06_layers.png
+    │   ├── p06_top.png
+    │   ├── p07_final.png
+    │   ├── p07_horizon1.png
+    │   └── p07_horizon2.png
+    ├── build_video.sh
+    ├── build_video_v2.sh
+    ├── capture_assets.sh
+    ├── capture_assets_v2.sh
+    ├── clips
+    │   ├── 001.mp4
+    │   ├── 002.mp4
+    │   ├── 003.mp4
+    │   ├── 004.mp4
+    │   ├── 005.mp4
+    │   ├── 006.mp4
+    │   ├── 007.mp4
+    │   ├── 008.mp4
+    │   ├── 009.mp4
+    │   ├── 010.mp4
+    │   ├── 011.mp4
+    │   ├── 012.mp4
+    │   ├── 013.mp4
+    │   ├── 014.mp4
+    │   ├── 015.mp4
+    │   ├── 016.mp4
+    │   ├── 017.mp4
+    │   ├── 018.mp4
+    │   ├── 019.mp4
+    │   ├── 020.mp4
+    │   ├── 021.mp4
+    │   ├── 022.mp4
+    │   ├── 023.mp4
+    │   ├── 024.mp4
+    │   ├── 025.mp4
+    │   ├── 026.mp4
+    │   ├── 027.mp4
+    │   ├── 028.mp4
+    │   ├── 029.mp4
+    │   ├── 030.mp4
+    │   ├── 031.mp4
+    │   ├── 032.mp4
+    │   ├── 033.mp4
+    │   └── 034.mp4
+    ├── out
+    │   └── tuto_p8.mp4
+    ├── plans.tsv
+    ├── plans_v1.tsv
+    ├── plans_v2.tsv
+    ├── README.md
+    ├── render_graphs.py
+    ├── render_graphs_v2.py
+    ├── render_graphs_v3.py
+    ├── render_graphs_v4.py
+    ├── render_graphs_v5b.py
+    ├── render_graphs_v5.py
+    ├── renderscreen
+    │   ├── assets
+    │   │   ├── p01_tree.png
+    │   │   ├── p02_airgap.png
+    │   │   ├── p02_cti_after.png
+    │   │   ├── p02_cti_before.png
+    │   │   ├── p02_dashboard.png
+    │   │   ├── p03_bilan.png
+    │   │   ├── p03_bulletin.png
+    │   │   ├── p03_didactic.png
+    │   │   ├── p03_log4j.png
+    │   │   ├── p05_audit_log.png
+    │   │   ├── p05_buttons.png
+    │   │   ├── p05_hitl_card.png
+    │   │   ├── p05_tbox_after.png
+    │   │   └── p07_reset.png
+    │   ├── assets_v1
+    │   │   ├── p01_tree.png
+    │   │   ├── p02_airgap.png
+    │   │   ├── p02_cti_after.png
+    │   │   ├── p02_cti_before.png
+    │   │   ├── p02_dashboard.png
+    │   │   ├── p03_bilan.png
+    │   │   ├── p03_bulletin.png
+    │   │   ├── p03_didactic.png
+    │   │   ├── p03_log4j.png
+    │   │   ├── p05_audit_log.png
+    │   │   ├── p05_buttons.png
+    │   │   ├── p05_hitl_card.png
+    │   │   ├── p05_tbox_after.png
+    │   │   └── p07_reset.png
+    │   └── render_screens.py
+    ├── slides_src
+    │   ├── make_slides.py
+    │   └── make_slides_v2.py
+    └── video_p8_kit.zip
+
+134 directories, 861 files

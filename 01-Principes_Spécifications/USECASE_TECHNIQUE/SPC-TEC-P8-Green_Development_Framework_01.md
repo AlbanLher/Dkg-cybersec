@@ -13,7 +13,7 @@ public_vise:
   - Développeurs DevSecOps
   - Architectes Ontologues
 exigences:
-  - id: EXG-TEC-P08-gr_2
+  - id: EXG-TEC-P08-GR_2
     code_exigence: EXG-GREEN-02
     domaine: TEC
     domaine_nom: Technique & Core Framework
@@ -23,7 +23,7 @@ exigences:
     critere: Interdiction stricte des recalculs globaux (zéro ré-indexation ou re-vectorisation complète de la base lors de modifications mineures).
     test: Audit de pipeline / Test unitaire de delta
     recette: auto
-  - id: EXG-TEC-P08-gr_3
+  - id: EXG-TEC-P08-GR_3
     code_exigence: EXG-GREEN-03
     domaine: TEC
     domaine_nom: Technique & Core Framework

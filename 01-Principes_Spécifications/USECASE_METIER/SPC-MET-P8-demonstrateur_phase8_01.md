@@ -36,35 +36,35 @@ exigences:
     critere: Toute proposition de Delta TBox (obsolescence/CVE) reste en attente de la validation explicite [Approuver & Fusionner].
     test: Pytest / SPARQL Assert
     recette: auto
-  - id: EXG-MET-P8-DEM_4a
+  - id: EXG-MET-P8-DEM_4A
     domaine: MET
     core: true
     titre: Message didactique unique
     critere: Un message didactique en tête de page explicite chaque étape (« ce qui s'est passé / à retenir »), mis à jour à chaque action (connexion, toggle, coche, analyse, approbation).
     test: Pytest UI
     recette: auto
-  - id: EXG-MET-P8-DEM_4b
+  - id: EXG-MET-P8-DEM_4B
     domaine: MET
     core: true
     titre: Vue graphique dynamique Mermaid
     critere: La TBox propose une vue graphique (classes) ET la vue superposition par alerte (flowchart TD vertical, nœuds internes TLP:RED / externes TLP:CLEAR, nature de liaison formelle vs implicite ⚠️).
     test: Pytest / endpoint /superposition/graph
     recette: auto
-  - id: EXG-MET-P8-DEM_4c
+  - id: EXG-MET-P8-DEM_4C
     domaine: SE
     core: true
     titre: Exclusion .private/ (TLP:RED)
     critere: Le mode « PC Hôte » écrit toute donnée de scan dans .private/ (DIR_PRIVATE_RED), exclu du versionnement Git (".private" in .gitignore) et des métriques de frugalité.
     test: Pytest / gitignore
     recette: auto
-  - id: EXG-MET-P8-DEM_4d
+  - id: EXG-MET-P8-DEM_4D
     domaine: MET
     core: true
     titre: Carte Bulletin repliée
     critere: La carte « Bulletin Brut Ingesté » est repliée par défaut, dépliable en un clic.
     test: Recette visuelle
     recette: visuelle
-  - id: EXG-MET-P8-DEM_4e
+  - id: EXG-MET-P8-DEM_4E
     domaine: MET
     core: true
     titre: Lisibilité fond sombre
@@ -227,11 +227,11 @@ Cette section regroupe l'ensemble des exigences vérifiées lors de la recette d
 | EXG-MET-P8-DEM_1  | `EXG-MET-P8-DEM_1`  |    `MET`    |     Core      | Agencement Tri-Boîtes TTL & Bilan NL           | Visualisation IHM des 3 zones TTL côte à côte (TBox, ABox, CTI) et génération du bilan de risques/obsolescence sous les boîtes.                                                                                                                                                                   | E2E Playwright / Pytest UI             |
 | EXG-MET-P8-DEM_2  | `EXG-MET-P8-DEM_2`  |    `TEC`    |     Core      | Consigne de Ciblage Réseau IHM                 | Les cases à cocher agissent comme consigne réseau. Si 0 case cochée : **0 requête HTTP émise** sur le réseau.                                                                                                                                                                                     | Pytest Mock Network Logs               |
 | EXG-MET-P8-DEM_3  | `EXG-MET-P8-DEM_3`  |    `SE`     |     Core      | Gatekeeper HITL pour Extension TBox            | Toute proposition de Delta TBox (obsolescence/CVE) reste en attente de la validation explicite `[Approuver & Fusionner]`.                                                                                                                                                                         | Pytest / SPARQL Assert                 |
-| EXG-MET-P8-DEM_4a | `EXG-MET-P8-DEM_4a` |    `MET`    |     Core      | Message didactique unique                      | Un message didactique en tête de page explicite chaque étape (« ce qui s'est passé / à retenir »), mis à jour à chaque action (connexion, toggle, coche, analyse, approbation).                                                                                                                   | Pytest UI                              |
-| EXG-MET-P8-DEM_4b | `EXG-MET-P8-DEM_4b` |    `MET`    |     Core      | Vue graphique dynamique Mermaid                | La TBox propose une vue graphique (classes) ET la vue superposition par alerte (flowchart TD vertical, nœuds internes TLP:RED / externes TLP:CLEAR, nature de liaison formelle vs implicite ⚠️).                                                                                                  | Pytest / endpoint /superposition/graph |
-| EXG-MET-P8-DEM_4c | `EXG-MET-P8-DEM_4c` |    `SE`     |     Core      | Exclusion .private/ (TLP:RED)                  | Le mode « PC Hôte » écrit toute donnée de scan dans .private/ (DIR_PRIVATE_RED), exclu du versionnement Git (".private" in .gitignore) et des métriques de frugalité.                                                                                                                             | Pytest / gitignore                     |
-| EXG-MET-P8-DEM_4d | `EXG-MET-P8-DEM_4d` |    `MET`    |     Core      | Carte Bulletin repliée                         | La carte « Bulletin Brut Ingesté » est repliée par défaut, dépliable en un clic.                                                                                                                                                                                                                  | Recette visuelle                       |
-| EXG-MET-P8-DEM_4e | `EXG-MET-P8-DEM_4e` |    `MET`    |     Core      | Lisibilité fond sombre                         | Tout texte reste lisible sur fond sombre (contraste ≥ AA).                                                                                                                                                                                                                                        | Recette visuelle                       |
+| EXG-MET-P8-DEM_4A | `EXG-MET-P8-DEM_4A` |    `MET`    |     Core      | Message didactique unique                      | Un message didactique en tête de page explicite chaque étape (« ce qui s'est passé / à retenir »), mis à jour à chaque action (connexion, toggle, coche, analyse, approbation).                                                                                                                   | Pytest UI                              |
+| EXG-MET-P8-DEM_4B | `EXG-MET-P8-DEM_4B` |    `MET`    |     Core      | Vue graphique dynamique Mermaid                | La TBox propose une vue graphique (classes) ET la vue superposition par alerte (flowchart TD vertical, nœuds internes TLP:RED / externes TLP:CLEAR, nature de liaison formelle vs implicite ⚠️).                                                                                                  | Pytest / endpoint /superposition/graph |
+| EXG-MET-P8-DEM_4C | `EXG-MET-P8-DEM_4C` |    `SE`     |     Core      | Exclusion .private/ (TLP:RED)                  | Le mode « PC Hôte » écrit toute donnée de scan dans .private/ (DIR_PRIVATE_RED), exclu du versionnement Git (".private" in .gitignore) et des métriques de frugalité.                                                                                                                             | Pytest / gitignore                     |
+| EXG-MET-P8-DEM_4D | `EXG-MET-P8-DEM_4D` |    `MET`    |     Core      | Carte Bulletin repliée                         | La carte « Bulletin Brut Ingesté » est repliée par défaut, dépliable en un clic.                                                                                                                                                                                                                  | Recette visuelle                       |
+| EXG-MET-P8-DEM_4E | `EXG-MET-P8-DEM_4E` |    `MET`    |     Core      | Lisibilité fond sombre                         | Tout texte reste lisible sur fond sombre (contraste ≥ AA).                                                                                                                                                                                                                                        | Recette visuelle                       |
 | EXG-MET-P8-RES_1  | `EXG-MET-P8-RES_1`  |    `OR`     |     Core      | Seed/Reset : les seeds ne sont jamais modifiés | Toute écriture de démonstration vit dans un workset séparé ; POST /reset restaure le workset depuis les seeds et purge le buffer CTI ; les fichiers seed restent byte-identiques avant/après (recette vérifiée par test).                                                                         | Pytest / fixtures workset tmp          |
 | EXG-MET-P8-DEM_5  | `EXG-MET-P8-DEM_5`  |    `OR`     |     Core      | Audit trail HITL journalisé                    | Chaque décision HITL (APPROVE / REJECT / NOOP) est journalisée avec horodatage dans hitl_validation_audit.log (workset) ; le journal atteste l'absence d'écriture automatique (DEM_3).                                                                                                            | Pytest / lecture du log                |
 | EXG-MET-P8-DEM_6  | `EXG-MET-P8-DEM_6`  |    `SE`     |     Core      | Passerelle HITL unique (CLI + API)             | La décision de fusion vit dans UN SEUL endroit : core/hitm_gateway.py (approve_and_merge) ; les routes /tbox/merge et /tbox/reject sont des adaptateurs purs ; statut REJECTED uniforme 422 (delta vide OU non parsable) — le refus n'est jamais décidé côté route.                               | Pytest / mock de la passerelle         |
@@ -288,7 +288,7 @@ UID	ID	DOMAIN	TYPE	RULE_SUMMARY	TEST_ASSERTION
 EXG-MET-P8-DEM_1	EXG-MET-P8-DEM_1	MET	CORE	Layout Tri-Boîtes TTL (TBox, ABox, CTI) + Bilan NL	UI_Render_3_TTL_Zones == True
 EXG-MET-P8-DEM_2	EXG-MET-P8-DEM_2	TEC	CORE	Toggle IHM = Consigne Réseau. Si 0 coche -> 0 HTTP req	HTTP_Requests_Count == 0 if selected_sources == []
 EXG-MET-P8-DEM_3	EXG-MET-P8-DEM_3	SE	CORE	Gatekeeper HITL obligatoire pour merge Delta TBox	TBox_Master_Modified == True ONLY IF user_click == 'APPROVE'
-EXG-FWK-P8-AGE_1	EXG-FWK-P8-age_1	SE	CORE	Raisonnement Local-First sur base TTL TLP:CLEAR	Load_SubGraph(ABox INTERSECT CTI_Local)
+EXG-FWK-P8-AGE_1	EXG-FWK-P8-AGE_1	SE	CORE	Raisonnement Local-First sur base TTL TLP:CLEAR	Load_SubGraph(ABox INTERSECT CTI_Local)
 EXG-FWK-P1-GOU_22	EXG-FWK-P1-GOU_22	QU	CORE	Typage ABox First & respect strict vocabulaire dkg:	pySHACL_Violations_Count == 0
 
 AGE_2 : `Bilan_Computation_Time < 1s` ;

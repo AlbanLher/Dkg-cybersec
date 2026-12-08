@@ -1,7 +1,7 @@
 """
 03-Application/core/mcp_server.py
 GATEWAY|EXPOSITION — serveur MCP & API FastAPI central — recette/EXG :
-  EXG-TEC-P8-soc_1 (API asynchrone timeout 30s), EXG-TEC-P8-soc_3 (MCP-ready),
+  EXG-TEC-P8-SOC_1 (API asynchrone timeout 30s), EXG-TEC-P8-SOC_3 (MCP-ready),
   EXG-FWK-P9-GTW_1 (P9 rév. 3 : exposition MCP du sas hitm_gateway).
 Expose l'ensemble des capacités (Simulateur, Filtre Frugal, Agent MITM,
 Orchestrateur SOC, Agent TBox, Passerelle HITL) sous un format standardisé

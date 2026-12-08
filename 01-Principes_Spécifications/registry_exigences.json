@@ -1,5 +1,5 @@
 {
-  "version": "v2.12",
+  "version": "v2.13",
   "generated": "build_registry.py",
   "arbitrations_applied": 6,
   "exigences": [
@@ -397,7 +397,7 @@
       "spec_source": "SPC-FWK-P5-RULES_01"
     },
     {
-      "id": "EXG-FWK-P8-age_1",
+      "id": "EXG-FWK-P8-AGE_1",
       "code_exigence": "EXG-P8-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
@@ -410,7 +410,7 @@
       "spec_source": "SPC-FWK-P8-agent_gardien_references_externes_01"
     },
     {
-      "id": "EXG-FWK-P8-soc_2",
+      "id": "EXG-FWK-P8-SOC_2",
       "code_exigence": "EXG-P8-02",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
@@ -553,7 +553,7 @@
       "spec_source": "SPC-FWK-P9-Briques_Coeur_01"
     },
     {
-      "id": "EXG-MET-P12-com_1",
+      "id": "EXG-MET-P12-COM_1",
       "code_exigence": "EXG-P8-02",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
@@ -684,7 +684,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-MET-P8-DEM_4a",
+      "id": "EXG-MET-P8-DEM_4A",
       "domaine": "MET",
       "core": true,
       "titre": "Message didactique unique",
@@ -695,7 +695,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-MET-P8-DEM_4b",
+      "id": "EXG-MET-P8-DEM_4B",
       "domaine": "MET",
       "core": true,
       "titre": "Vue graphique dynamique Mermaid",
@@ -706,7 +706,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-MET-P8-DEM_4c",
+      "id": "EXG-MET-P8-DEM_4C",
       "domaine": "SE",
       "core": true,
       "titre": "Exclusion .private/ (TLP:RED)",
@@ -717,7 +717,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-MET-P8-DEM_4d",
+      "id": "EXG-MET-P8-DEM_4D",
       "domaine": "MET",
       "core": true,
       "titre": "Carte Bulletin repliée",
@@ -728,7 +728,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-MET-P8-DEM_4e",
+      "id": "EXG-MET-P8-DEM_4E",
       "domaine": "MET",
       "core": true,
       "titre": "Lisibilité fond sombre",
@@ -772,7 +772,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-MET-P8-inc_1",
+      "id": "EXG-MET-P8-INC_1",
       "code_exigence": "EXG-P8-03",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -796,7 +796,7 @@
       "spec_source": "SPC-MET-P8-demonstrateur_phase8_01"
     },
     {
-      "id": "EXG-TEC-P07-mi_1",
+      "id": "EXG-TEC-P07-MI_1",
       "code_exigence": "EXG-P7-04",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -809,7 +809,7 @@
       "spec_source": "SPC-TEC-P07-micro_agents_residential_01"
     },
     {
-      "id": "EXG-TEC-P07-mi_2",
+      "id": "EXG-TEC-P07-MI_2",
       "code_exigence": "EXG-P7-05",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -822,7 +822,7 @@
       "spec_source": "SPC-TEC-P07-micro_agents_residential_01"
     },
     {
-      "id": "EXG-TEC-P07-mi_3",
+      "id": "EXG-TEC-P07-MI_3",
       "code_exigence": "EXG-P7-06",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -835,7 +835,7 @@
       "spec_source": "SPC-TEC-P07-micro_agents_residential_01"
     },
     {
-      "id": "EXG-TEC-P08-gr_2",
+      "id": "EXG-TEC-P08-GR_2",
       "code_exigence": "EXG-GREEN-02",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -848,7 +848,7 @@
       "spec_source": "SPC-TEC-P08-green_development_framework_01"
     },
     {
-      "id": "EXG-TEC-P08-gr_3",
+      "id": "EXG-TEC-P08-GR_3",
       "code_exigence": "EXG-GREEN-03",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -1033,7 +1033,7 @@
       "spec_source": "SPC-TEC-P6-GATEWAY_01"
     },
     {
-      "id": "EXG-TEC-P8-sim_1",
+      "id": "EXG-TEC-P8-SIM_1",
       "code_exigence": "EXG-P8-SIM-01",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -1046,7 +1046,7 @@
       "spec_source": "SPC-TEC-P8-simulator_and_abaques_01"
     },
     {
-      "id": "EXG-TEC-P8-soc_1",
+      "id": "EXG-TEC-P8-SOC_1",
       "code_exigence": "EXG-P8-05",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -1059,7 +1059,7 @@
       "spec_source": "SPC-TEC-P8-soc_orchestrator_agent_01"
     },
     {
-      "id": "EXG-TEC-P8-soc_2",
+      "id": "EXG-TEC-P8-SOC_2",
       "code_exigence": "EXG-P8-06",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
@@ -1072,7 +1072,7 @@
       "spec_source": "SPC-TEC-P8-soc_orchestrator_agent_01"
     },
     {
-      "id": "EXG-TEC-P8-soc_3",
+      "id": "EXG-TEC-P8-SOC_3",
       "code_exigence": "EXG-P8-07",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",

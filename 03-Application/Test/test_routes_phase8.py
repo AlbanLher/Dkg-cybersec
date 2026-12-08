@@ -3,7 +3,7 @@
 TEST — routes Phase 8 (adaptateur HTTP — api/routes_phase8.py) —
 recette/EXG :
   EXG-MET-P8-DEM_1/2/3/RES_1, EXG-FWK-P9-GTW_1 (le sas servi en REST),
-  EXG-MET-P8-DEM_7 + EXG-TEC-P07-mi_3 (contrat API piloté par tests).
+  EXG-MET-P8-DEM_7 + EXG-TEC-P07-MI_3 (contrat API piloté par tests).
 Verrouille la voie POST /api/phase8/scan — régression découverte au 5S
 (500 silencieux après disparition des modules — aucun test ne la couvrait).
 Sandbox : TOUS les chemins SSOT détournés vers tmp ; le scan réel est

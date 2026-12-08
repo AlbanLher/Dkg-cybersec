@@ -166,7 +166,7 @@ import json
 import re as _re
 
 REPO_ROOT = APP_DIR.parent
-ATELIER_011_PATH = REPO_ROOT / "01-Principes_Spécifications" / "01.1 - Atelier_Gestion_Exigences_Tests.md"
+ATELIER_011_PATH = REPO_ROOT / "01-Principes_Spécifications" / "ATELIER.md"
 REGISTRY_PATH = REPO_ROOT / "01-Principes_Spécifications" / "registry_exigences.json"
 
 
@@ -208,7 +208,7 @@ def test_exg_gou_8_domaines_registre_conformes():
         "(arbitrer : ajouter le code a la table 01.1 §1 ou corriger le registre)")
 
 # ---------------------------------------------------------------------------
-# EXG-TEC-P8-soc_1 — API asynchrone : recette du contrat observable (borne 30 s)
+# EXG-TEC-P8-SOC_1 — API asynchrone : recette du contrat observable (borne 30 s)
 # Arbitrage 2026-11-27 : la clause timeout 30s n a pas de garde codee, elle est
 # recettee comme borne observable : architecture async de bout en bout et
 # reponse API reelle mesuree sous les 30 secondes.
@@ -233,7 +233,7 @@ def _phase8_routes():
 
 @pytest.mark.non_regression
 def test_exg_soc_1_api_asynchrone_contrat():
-    """EXG-TEC-P8-soc_1 (1/2) : toutes les routes exposees par routes_phase8
+    """EXG-TEC-P8-SOC_1 (1/2) : toutes les routes exposees par routes_phase8
     sont des coroutines — l API est asynchrone de bout en bout."""
     routes = _phase8_routes()
     assert len(routes) >= 10, (
@@ -243,12 +243,12 @@ def test_exg_soc_1_api_asynchrone_contrat():
             if "routes_phase8" in r.endpoint.__module__
             and not inspect.iscoroutinefunction(r.endpoint)]
     assert not syncs, (
-        f"EXG-TEC-P8-soc_1 : routes non asynchrones, contrat rompu : {syncs}")
+        f"EXG-TEC-P8-SOC_1 : routes non asynchrones, contrat rompu : {syncs}")
 
 
 @pytest.mark.non_regression
 def test_exg_soc_1_reponse_bornee_30s():
-    """EXG-TEC-P8-soc_1 (2/2) : recette de la borne — une route GET phase8
+    """EXG-TEC-P8-SOC_1 (2/2) : recette de la borne — une route GET phase8
     reelle repond en moins de 30 secondes (contrat observe, pas revendique)."""
     from api.routes_phase8 import router
     routes = _phase8_routes()
@@ -265,12 +265,12 @@ def test_exg_soc_1_reponse_bornee_30s():
     assert resp.status_code < 500, (
         f"La route {route.path} repond en erreur : {resp.status_code} — recette de borne impossible.")
     assert elapsed < 30.0, (
-        f"EXG-TEC-P8-soc_1 : reponse de {route.path} en {elapsed:.1f} s (> 30 s), "
+        f"EXG-TEC-P8-SOC_1 : reponse de {route.path} en {elapsed:.1f} s (> 30 s), "
         "la borne du contrat est rompue.")
 
 
 # ---------------------------------------------------------------------------
-# EXG-TEC-P8-soc_2 — Pipeline NER local (phases/Phase4/ner_cti_extractor.py)
+# EXG-TEC-P8-SOC_2 — Pipeline NER local (phases/Phase4/ner_cti_extractor.py)
 # Recette sur l API reelle : CTIUnstructuredExtractor(threshold),
 # extract_from_text(texte, source) — extraction deterministe par regex,
 # ancrage TBox, seuil de confiance, 100% local (aucune lib reseau).
@@ -282,7 +282,7 @@ from core.config import DKG_TBOX, DKG_CTI
 
 @pytest.mark.non_regression
 def test_exg_soc_2_pipeline_ner_local():
-    """EXG-TEC-P8-soc_2 : le pipeline NER local extrait les entites CTI d un
+    """EXG-TEC-P8-SOC_2 : le pipeline NER local extrait les entites CTI d un
     texte brut sans aucun appel reseau, avec seuil de confiance et ancrage TBox."""
     from phases.Phase4.ner_cti_extractor import CTIUnstructuredExtractor
 

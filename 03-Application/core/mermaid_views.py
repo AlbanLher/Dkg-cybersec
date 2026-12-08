@@ -1,10 +1,10 @@
 # 03-Application/core/mermaid_views.py
 """
-Générateurs des vues Mermaid (EXG-MET-P8-DEM_4b) : classDiagram TBox
+Générateurs des vues Mermaid (EXG-MET-P8-DEM_4B) : classDiagram TBox
 (promotion des classes du delta HITL), classDiagram ABox, superposition
 verticale TLP:RED/TLP:CLEAR par alerte. Présentation PURE — aucun état,
 aucune écriture (DEM_3). Extrait de api/routes_phase8.py (v2, inchangé).
-Traçability: EXG-MET-P8-DEM_4b, EXG-MET-P8-DEM_4a (vue graphique)
+Traçability: EXG-MET-P8-DEM_4B, EXG-MET-P8-DEM_4A (vue graphique)
 """
 import re
 
@@ -91,7 +91,7 @@ def abox_graph_mermaid(mode: str) -> dict:
 
 
 def _generate_superposition_mermaid(abox: str, cti: str, equipment: str) -> str:
-    """EXG-MET-P8-DEM_4b : chaîne de raisonnement VERTICALE de l'alerte :
+    """EXG-MET-P8-DEM_4B : chaîne de raisonnement VERTICALE de l'alerte :
     Asset (TLP:RED) -> composant -> vulnérabilité -> faiblesse, reliée au
     fonds CTI externe (TLP:CLEAR) via skos:exactMatch. Tout est SPARQL sur
     graphe (EXG-FWK-P8-AGE_1) ; un lien CTI non déclaré en TBox porte ⚠️

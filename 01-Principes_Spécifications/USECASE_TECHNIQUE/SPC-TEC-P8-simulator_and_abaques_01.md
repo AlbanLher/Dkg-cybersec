@@ -14,7 +14,7 @@ public_vise:
   - Développeurs DevSecOps
   - Analystes CTI / SOC, Lead Tech
 exigences:
-  - id: EXG-TEC-P8-sim_1
+  - id: EXG-TEC-P8-SIM_1
     code_exigence: EXG-P8-SIM-01
     domaine: TEC
     domaine_nom: Technique & Core Framework

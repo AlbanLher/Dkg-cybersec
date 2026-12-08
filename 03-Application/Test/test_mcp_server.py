@@ -15,7 +15,7 @@ from mcp_server import DKGMCPRegistry
 @pytest.mark.non_regression
 def test_mcp_resources_listing():
     """
-    Exigence: EXG-TEC-P8-soc_3
+    Exigence: EXG-TEC-P8-SOC_3
     Vérifie que le registre expose bien les ressources de données (TLP:RED et CLEAR).
     """
     resources = DKGMCPRegistry.list_resources()
@@ -30,7 +30,7 @@ def test_mcp_resources_listing():
 @pytest.mark.non_regression
 def test_mcp_tools_listing():
     """
-    Exigence: EXG-TEC-P8-soc_3
+    Exigence: EXG-TEC-P8-SOC_3
     Vérifie que les outils indispensables de la Phase 8 et du simulateur sont enregistrés.
     """
     tools = DKGMCPRegistry.list_tools()
@@ -46,7 +46,7 @@ def test_mcp_tools_listing():
 @pytest.mark.non_regression
 def test_mcp_call_simulation_tool():
     """
-    Exigence: EXG-TEC-P8-soc_3
+    Exigence: EXG-TEC-P8-SOC_3
     Teste l'appel direct de l'outil de simulation via le registre MCP avec un faible volume.
     """
     arguments = {"scale_factor": 100}
@@ -60,7 +60,7 @@ def test_mcp_call_simulation_tool():
 @pytest.mark.non_regression
 def test_mcp_unknown_tool_raises_error():
     """
-    Exigence: EXG-TEC-P8-soc_3
+    Exigence: EXG-TEC-P8-SOC_3
     Vérifie qu'un appel à un outil non enregistré lève bien une exception explicite.
     """
     with pytest.raises(ValueError, match="Outil MCP non reconnu"):
