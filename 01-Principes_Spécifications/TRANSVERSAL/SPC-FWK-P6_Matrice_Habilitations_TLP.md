@@ -8,7 +8,6 @@ description: Définit la politique transversale d'isolation sémantique et de s�
 phase_code: P6
 phase_nom: API Gateway & Ségrégation TLP
 statut: 🟢 PASSED
-mise_a_niveau:"2026-11-26 — HAB_3 abrogée: audit log jamais implémenté (motif dans arbitrages.json)."
 portee: TRANSVERSAL
 public_vise:
   - Architectes Ontologues

@@ -8,7 +8,6 @@ description: Définit l'ingestion de données externes, l'alignement sémantique
 phase_code: P3
 phase_nom: Ingestion CTI Structurée
 statut: 🟢 PASSED
-mise_a_niveau: "2026-12-08 — CTI_2 abrogée (arbitrages.json) : consolidation portée par EXG-TEC-P5-CON_3, altLabel acronymes côté ABox (NER Phase 4)."
 portee: TRANSVERSAL
 public_vise:
   - Analystes CTI / SOC
@@ -125,7 +124,7 @@ dkg:ThreatActor a owl:Class ;
 | **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                                                                                          | **Mode de Test / Asset**    |
 | --------------- | ---------------- | ----------- | ------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
 | **EXG-CT-01**   | EXG-FWK-P3-CTI_1 | `CT` | Core | Typage CTI Externe | Toute vulnérabilité CTI doit posséder un score CVSS (`xsd:float`) et un drapeau CISA KEV (`xsd:boolean`). | Pytest / pySHACL |
-| **EXG-ONT-01**  | ~~EXG-FWK-P3-CTI_2~~ | `TB` | Core | ⚰️ Abrogée 2026-12-08 | Promesse Vague 2 obsolète : consolidation portée par EXG-TEC-P5-CON_3 (registre SKOS, TBox hors de portée), altLabel acronymes réalisé côté ABox (NER Phase 4) ; motif complet dans arbitrages.json. | — |
+| **EXG-ONT-01**  | ~~EXG-FWK-P3-CTI_2~~ | `TB` | Core | ⚰️ Abrogée 2026-12-08 | Promesse de Vague 2 obsolète — motif complet dans arbitrages.json. | — |
 | **EXG-SE-01**   | EXG-FWK-P3-CTI_3 | `SE` | Core | Ségrégation TLP | Les données CTI publiques sont restreintes au graphe TLP:CLEAR. | Pytest (`test_02`) |
 
 
