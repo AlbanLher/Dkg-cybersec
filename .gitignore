@@ -82,3 +82,8 @@ DKG_ABox_Residential_Local.ttl
 *selected_cti_clear_buffer.ttl
 !02-Donnees/Master_Transversal/TLP_GREEN_API_Gateway/api_gateway_audit.log
 !02-Donnees/Master_Transversal/TLP_GREEN_API_Gateway/api_gateway_audit.log
+exports_tmp/
+tree*.txt
+*.mp4
+*.zip
+.agents/
