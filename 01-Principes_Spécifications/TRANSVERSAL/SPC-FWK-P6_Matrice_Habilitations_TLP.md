@@ -85,7 +85,7 @@ graph TD
 | --------------- | ---------------- | ----------- | ------------- | -------------------------- | --------------------------------------------------- | ----------------------------------- |
 | **EXG-SE-01**   | EXG-FWK-P6-HAB_1 | `SE`        | Core          | Étanchéité TLP:CLEAR       | 0 résultat RED renvoyé sur une requête CLEAR.       | PyTest (`test_tlp_isolation_clear`) |
 | **EXG-SE-02**   | EXG-FWK-P6-HAB_2 | `SE`        | Core          | Accès Intégral TLP:RED     | Accès complet aux instances RED et inférées.        | PyTest (`test_tlp_access_red`)      |
-| **EXG-SE-03**   | EXG-FWK-P6-HAB_3 | `SE`        | Core          | Audit Traçabilité          | Traçabilité de chaque appel dans le fichier de log. | Audit Log (`api_gateway_audit.log`) |
+| **EXG-SE-03**   | EXG-FWK-P6-HAB_3 | `SE`        | Core          | ⚰️ Abrogée 2026-11-26          | Audit log jamais implémenté, aucune trace dans api/ (motif dans arbitrages.json). |  |
 
 
 

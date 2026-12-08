@@ -38,5 +38,11 @@
     "decision": "conservee",
     "date": "2026-11-28",
     "motif": "EXG du demonstrateur portee par la spec SPC-MET-P8-demonstrateur_phase8_01 ; tests verts existants (test_phase8_demonstrateur.py) ; trou de portage au registre repare par la generation."
-  }
+  },
+  {
+  "uid": "EXG-FWK-P3-CTI_2",
+  "decision": "abrogee",
+  "date": "2026-12-08",
+  "motif": "Promesse de Vague 2 obsolète : la consolidation des alignements est portée par EXG-TEC-P5-CON_3 (registre DKG_SKOS_Master, TBox explicitement hors de portée) ; la couverture altLabel des acronymes est partiellement réalisée côté ABox par le NER Phase 4 (altLabel acteurs, consommé par export_phase4) ; le critère '100% des acronymes' n'a jamais été receté. Si un besoin d'altLabels de TBox émerge, il sera une EXG nouvelle."
+}
 ]

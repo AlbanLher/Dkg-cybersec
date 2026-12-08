@@ -1,7 +1,7 @@
 {
   "version": "v2.14",
   "generated": "build_registry.py",
-  "arbitrations_applied": 6,
+  "arbitrations_applied": 7,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",

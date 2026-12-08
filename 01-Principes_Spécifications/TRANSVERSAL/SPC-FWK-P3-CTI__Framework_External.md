@@ -90,7 +90,7 @@ dkg:hasVulnerability a owl:ObjectProperty ;
 ```
 
 
-### 3.2 Alignement Ontologique & Couche Lexicale SKOS [`EXG-ONT-01`]
+### 3.2 Alignement Ontologique & Couche Lexicale SKOS [`EXG-ONT-01`] - Abrogée
 
 L'agent de consolidation fusionne les concepts externes et injecte la couche d'acronymes métiers pour garantir la traçabilité lexicale (`skos:altLabel`).
 
@@ -123,9 +123,9 @@ dkg:ThreatActor a owl:Class ;
 
 | **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                                                                                          | **Mode de Test / Asset**    |
 | --------------- | ---------------- | ----------- | ------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| **EXG-CT-01**   | EXG-FWK-P3-CTI_1 | `CT`        | Core          | Typage CTI Externe         | Toute vulnérabilité CTI doit posséder un score CVSS (`xsd:float`) et un drapeau CISA KEV (`xsd:boolean`).                         | Pytest / pySHACL            |
-| **EXG-ONT-01**  | EXG-FWK-P3-CTI_2 | `TB`        | Core          | Alignment TBox & SKOS      | L'agent de fin de Vague 2 doit consolider les équivalences classes/propriétés et valider 100% des acronymes sous `skos:altLabel`. | SPARQL / Pytest (`test_00`) |
-| **EXG-SE-01**   | EXG-FWK-P3-CTI_3 | `SE`        | Core          | Ségrégation TLP            | Les données CTI publiques sont restreintes au graphe `TLP:CLEAR`.                                                                 | Pytest (`test_02`)          |
+| **EXG-CT-01**   | EXG-FWK-P3-CTI_1 | `CT` | Core | Typage CTI Externe | Toute vulnérabilité CTI doit posséder un score CVSS (`xsd:float`) et un drapeau CISA KEV (`xsd:boolean`). | Pytest / pySHACL |
+| **EXG-ONT-01**  | ~~EXG-FWK-P3-CTI_2~~ | `TB` | Core | ⚰️ Abrogée 2026-12-08 | Promesse Vague 2 obsolète : consolidation portée par EXG-TEC-P5-CON_3 (registre SKOS, TBox hors de portée), altLabel acronymes réalisé côté ABox (NER Phase 4) ; motif complet dans arbitrages.json. | — |
+| **EXG-SE-01**   | EXG-FWK-P3-CTI_3 | `SE` | Core | Ségrégation TLP | Les données CTI publiques sont restreintes au graphe TLP:CLEAR. | Pytest (`test_02`) |
 
 
 
