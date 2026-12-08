@@ -129,7 +129,9 @@ GOU_22 : delta non parsable → REJECT, zéro écriture."""
 
 
 def test_exg_gtw_06_merge_empty_reject(sandbox):
-    """Delta vide → issue explicite REJECTED (pas d'erreur silencieuse)."""
+    """
+    Recette : EXG-FWK-P1-GOU_22
+Delta vide → issue explicite REJECTED (pas d'erreur silencieuse)."""
     r = approve_and_merge("   ")
     assert r["status"] == "REJECTED", r
     assert "REJECT(empty)" in _log(sandbox)

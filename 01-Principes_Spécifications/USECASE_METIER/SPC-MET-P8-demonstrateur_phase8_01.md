@@ -99,6 +99,26 @@ exigences:
     critere: "routes_phase8.py ne porte aucune logique métier : l'audit vit dans core/audit_engine.py, la confrontation dans core/confrontation.py, les vues Mermaid dans core/mermaid_views.py, les métriques de frugalité dans core/frugality_metrics.py — chaque module porte l'UID de son exigence en tête."
     test: Audit code / revue NonReg
     recette: inspection
+  - id: EXG-MET-P8-CON_1
+    code_exigence: EXG-P8-13
+    domaine: MET
+    domaine_nom: Démonstrateur & Confrontation
+    core: true
+    phase: P8
+    titre: Confrontation Locale Exacte
+    critere: Les findings ne proviennent QUE de la confrontation scan×CTI (l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté.
+    test: Pytest (test_phase8_confrontation.py)
+    recette: auto
+  - id: EXG-MET-P8-CON_2
+    code_exigence: EXG-P8-14
+    domaine: MET
+    domaine_nom: Démonstrateur & Confrontation
+    core: true
+    phase: P8
+    titre: Réversibilité & Idempotence de la Confrontation
+    critere: purge_findings restaure l'inventaire pur (findings et fonds retirés) ; rejouer CONFRONTATION_1 ne duplique aucun finding.
+    test: Pytest (test_phase8_confrontation.py)
+    recette: auto
 mise_a_niveau: "2026-11-23 — S1 : suppression des 6 re-déclarations malformées (titres cassés) ; les déclarations mères vivent dans leurs spec d'origine"
 renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-FWK-P8-AGE_1

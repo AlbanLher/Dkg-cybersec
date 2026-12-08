@@ -138,7 +138,9 @@ AGE_2 : abaque frugalité servie (lecture pure)."""
 
 
 def test_exg_sources_catalogue_ssqot(client, sandbox):
-    """Catalogue : registre compliance d'abord, 404 explicite sinon."""
+    """
+    Recette : EXG-FWK-P8-AGE_1
+Catalogue : registre compliance d'abord, 404 explicite sinon."""
     r = client.get("/api/phase8/sources")
     assert r.status_code == 404        # aucun catalogue dans le sandbox
     minimal = json.dumps({"cti_sources": [

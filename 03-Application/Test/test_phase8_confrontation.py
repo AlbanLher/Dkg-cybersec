@@ -68,17 +68,21 @@ def funds(tmp_path: Path) -> Path:
     return p
 
 
-# --- R1 : inventaire pur — 0 vulnérabilité avant CTI ---------------------------
+# --- CON_1 : inventaire pur — 0 vulnérabilité avant CTI ---------------------------
 @pytest.mark.non_regression
 def test_r1_inventory_pure_zero_vulnerability(inventory):
-    """R1 : l'inventaire (scan/seed P9) ne contient AUCUNE Vulnerability."""
+    """
+    Recette : EXG-MET-P8-CON_1
+CON_1 : l'inventaire (scan/seed P9) ne contient AUCUNE Vulnerability."""
     assert confrontation.count_local_vulnerabilities(inventory) == 0
 
 
-# --- R2 : CTI coché -> exactement les findings attendus, skos:exactMatch ------
+# --- CON_1 : CTI coché -> exactement les findings attendus, skos:exactMatch ------
 @pytest.mark.non_regression
 def test_r2_confrontation_produces_findings(inventory, funds):
-    """R2 : CONFRONTATION_1 produit le finding local (version match exact),
+    """
+    Recette : EXG-MET-P8-CON_1
+CON_1 : CONFRONTATION_1 produit le finding local (version match exact),
     relié au fonds par skos:exactMatch ; l'ABox locale est TLP:RED."""
     res = confrontation.run_confrontation(inventory, funds_path=funds)
     assert res["findings_produced"] == 1
@@ -90,10 +94,12 @@ def test_r2_confrontation_produces_findings(inventory, funds):
     assert "skos:exactMatch" in inventory.serialize(format="turtle")
 
 
-# --- R3 : décochage -> purge complète (retour inventaire pur) ------------------
+# --- CON_2 : décochage -> purge complète (retour inventaire pur) ------------------
 @pytest.mark.non_regression
 def test_r3_purge_restores_pure_inventory(inventory, funds):
-    """R3 : purge_findings retire findings + fonds ; le graphe local
+    """
+    Recette : EXG-MET-P8-CON_2
+CON_2 : purge_findings retire findings + fonds ; le graphe local
     n'est jamais pollué durablement."""
     confrontation.run_confrontation(inventory, funds_path=funds)
     assert confrontation.count_local_vulnerabilities(inventory) == 1
@@ -102,10 +108,12 @@ def test_r3_purge_restores_pure_inventory(inventory, funds):
     assert confrontation.count_local_vulnerabilities(inventory) == 0
 
 
-# --- R4 : version non affectée -> 0 finding (la négation démontre aussi) ------
+# --- CON_1 : version non affectée -> 0 finding (la négation démontre aussi) ------
 @pytest.mark.non_regression
 def test_r4_unaffected_version_zero_finding(inventory, funds):
-    """R4 : httpd 2.4.68 réel non affecté -> 0 finding sur ce composant."""
+    """
+    Recette : EXG-MET-P8-CON_1
+CON_1 : httpd 2.4.68 réel non affecté -> 0 finding sur ce composant."""
     inventory.parse(data="""
     @prefix dkg: <http://dkg.cybersec.org/tbox#> .
     @prefix dkg-data: <http://dkg.cybersec.org/data#> .
@@ -121,10 +129,12 @@ def test_r4_unaffected_version_zero_finding(inventory, funds):
     assert all(f["component"] != "Apache HTTP Server" for f in res["findings"])
 
 
-# --- R5 : idempotence — re-exécution sans doublon ------------------------------
+# --- CON_2 : idempotence — re-exécution sans doublon ------------------------------
 @pytest.mark.non_regression
 def test_r5_idempotent_no_duplicate(inventory, funds):
-    """R5 : rejouer CONFRONTATION_1 ne duplique pas le finding (FILTER NOT
+    """
+    Recette : EXG-MET-P8-CON_2
+CON_2 : rejouer CONFRONTATION_1 ne duplique pas le finding (FILTER NOT
     EXISTS + RDF set-semantics) ; le compte reste 1."""
     confrontation.run_confrontation(inventory, funds_path=funds)
     res2 = confrontation.run_confrontation(inventory, funds_path=funds)
@@ -135,7 +145,9 @@ def test_r5_idempotent_no_duplicate(inventory, funds):
 # --- RES_1 : les fichiers seed ne sont jamais modifiés -------------------------
 @pytest.mark.non_regression
 def test_res1_seeds_never_modified(inventory, funds):
-    """RES_1 : la confrontation travaille en mémoire — le fichier fonds est
+    """
+    Recette : EXG-MET-P8-RES_1
+RES_1 : la confrontation travaille en mémoire — le fichier fonds est
     byte-identique avant/après."""
     before = funds.read_bytes()
     confrontation.run_confrontation(inventory, funds_path=funds)

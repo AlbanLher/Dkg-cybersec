@@ -19,7 +19,7 @@ generated: true
 | `EXG-FWK-P1-GOU_11` | test_agent_local_host_abox.py::test_exg_gou11_marquage_tlp_present |
 | `EXG-FWK-P1-GOU_18` | test_phase1_quality.py::test_exg_tb_05_skos_completeness |
 | `EXG-FWK-P1-GOU_2` | test_phase1_quality.py::test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout |
-| `EXG-FWK-P1-GOU_22` | test_phase8_demonstrateur.py::test_abox_tbox_vocabulary_coherence_exg_fwk_p1_gou_22, test_phase8_demonstrateur.py::test_superposition_flags_undeclared_cti_vocab_exg_fwk_p1_gou_22, test_phase9_hitm_gateway.py::test_exg_gtw_05_merge_unparsable_reject |
+| `EXG-FWK-P1-GOU_22` | test_phase8_demonstrateur.py::test_abox_tbox_vocabulary_coherence_exg_fwk_p1_gou_22, test_phase8_demonstrateur.py::test_superposition_flags_undeclared_cti_vocab_exg_fwk_p1_gou_22, test_phase9_hitm_gateway.py::test_exg_gtw_05_merge_unparsable_reject, test_phase9_hitm_gateway.py::test_exg_gtw_06_merge_empty_reject |
 | `EXG-FWK-P1-GOU_3` | test_phase1_quality.py::test_markdown_documentation_structure |
 | `EXG-FWK-P1-GOU_5` | test_dette_gouvernance.py::test_exg_gou_5_ssot_config_contrat, test_dette_gouvernance.py::test_exg_gou_5_ssot_env_override |
 | `EXG-FWK-P1-GOU_8` | test_dette_gouvernance.py::test_exg_gou_8_domaines_registre_conformes, test_dette_gouvernance.py::test_exg_gou_8_taxonomie_domaines_unique |
@@ -39,7 +39,7 @@ generated: true
 | `EXG-FWK-P5-RUL_4` | test_phase5_inference.py::test_exg_hw_01_performance |
 | `EXG-FWK-P6-HAB_1` | test_phase6_gateway.py::test_tlp_isolation_clear |
 | `EXG-FWK-P6-HAB_2` | test_phase6_gateway.py::test_tlp_access_red |
-| `EXG-FWK-P8-AGE_1` | test_dkg_pipeline.py::test_frugal_engine_execution, test_dkg_pipeline.py::test_tbox_guardian_pipeline, test_phase8_demonstrateur.py::test_bilan_computed_from_abox_exg_fwk_p8_age_1, test_phase8_demonstrateur.py::test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1, test_phase8_demonstrateur.py::test_get_external_sources_catalog_exg_fwk_p8_age_1, test_phase8_local_volumes.py::test_exg_age1_placeholder_pas_un_volume_actif, test_phase8_local_volumes.py::test_exg_age1_volume_actif_detecte, test_routes_phase8.py::test_exg_age1_rbox_locale_zero_reseau |
+| `EXG-FWK-P8-AGE_1` | test_dkg_pipeline.py::test_frugal_engine_execution, test_dkg_pipeline.py::test_tbox_guardian_pipeline, test_phase8_demonstrateur.py::test_bilan_computed_from_abox_exg_fwk_p8_age_1, test_phase8_demonstrateur.py::test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1, test_phase8_demonstrateur.py::test_get_external_sources_catalog_exg_fwk_p8_age_1, test_phase8_local_volumes.py::test_exg_age1_placeholder_pas_un_volume_actif, test_phase8_local_volumes.py::test_exg_age1_volume_actif_detecte, test_routes_phase8.py::test_exg_age1_rbox_locale_zero_reseau, test_routes_phase8.py::test_exg_sources_catalogue_ssqot |
 | `EXG-FWK-P8-AGE_2` | test_phase8_demonstrateur.py::test_frugality_abaque_green_dev_exg_fwk_p8_age_2, test_routes_phase8.py::test_exg_age2_frugalite |
 | `EXG-FWK-P8-SOC_2` | test_dkg_pipeline.py::test_soc_audit_pipeline |
 | `EXG-FWK-P9-EOL_1` | test_phase9_eol_engine.py::test_eol1_ingestion_offline_ecrit_le_volume, test_phase9_eol_engine.py::test_fonds_corrompu_marqueur_visible_pas_de_crash, test_phase9_eol_engine.py::test_intrant_absent_pas_de_crash, test_phase9_eol_engine.py::test_v5_route_post_eol_ingest |
@@ -53,6 +53,8 @@ generated: true
 | `EXG-MET-P7-01` | test_phase7_residential.py::test_local_inventory_loading |
 | `EXG-MET-P7-02` | test_phase7_residential.py::test_family_inventory_loading |
 | `EXG-MET-P7-03` | test_phase7_residential.py::test_advisor_agent_risk_evaluation |
+| `EXG-MET-P8-CON_1` | test_phase8_confrontation.py::test_r1_inventory_pure_zero_vulnerability, test_phase8_confrontation.py::test_r2_confrontation_produces_findings, test_phase8_confrontation.py::test_r4_unaffected_version_zero_finding |
+| `EXG-MET-P8-CON_2` | test_phase8_confrontation.py::test_r3_purge_restores_pure_inventory, test_phase8_confrontation.py::test_r5_idempotent_no_duplicate |
 | `EXG-MET-P8-DEM_1` | test_phase8_demonstrateur.py::test_audit_tri_boxes_render_exg_met_p8_dem_1, test_phase8_demonstrateur.py::test_rbox_served_on_trigger_exg_met_p8_dem_1, test_phase8_demonstrateur.py::test_tbox_loaded_on_start_exg_met_p8_dem_1, test_routes_phase8.py::test_exg_dem1_tbox_lue_depuis_workset |
 | `EXG-MET-P8-DEM_2` | test_phase8_confrontation.py::test_r6_source_filter_selects_findings, test_phase8_demonstrateur.py::test_audit_air_gapped_zero_network_exg_met_p8_dem_2, test_phase8_demonstrateur.py::test_audit_with_network_toggle_exg_met_p8_dem_2, test_routes_phase8.py::test_exg_dem2_audit_foyer_bilan_nl, test_routes_phase8.py::test_exg_dem2_audit_scan_terrain_reel |
 | `EXG-MET-P8-DEM_3` | test_phase8_demonstrateur.py::test_tbox_merge_hitl_gatekeeper_exg_met_p8_dem_3, test_phase8_demonstrateur.py::test_tbox_merge_idempotent_noop_exg_met_p8_dem_3, test_phase8_demonstrateur.py::test_tbox_merge_never_automatic_exg_met_p8_dem_3, test_phase8_demonstrateur.py::test_tbox_reject_journalized_exg_met_p8_dem_3, test_phase9_hitm_gateway.py::test_exg_gtw_04_merge_idempotent_noop, test_phase9_hitm_gateway.py::test_exg_gtw_07_reject_operator_traced, test_routes_phase8.py::test_exg_dem3_rejet_explicite_trace |
@@ -60,7 +62,7 @@ generated: true
 | `EXG-MET-P8-DEM_5` | test_phase9_hitm_gateway.py::test_exg_gtw_07_reject_operator_traced |
 | `EXG-MET-P8-DEM_7` | test_routes_phase8.py::test_exg_dem7_scan_echec_500_explicite, test_routes_phase8.py::test_exg_dem7_scan_reel_ok_hitl_m1 |
 | `EXG-MET-P8-INC_1` | test_architecture_separation.py::test_exg_inc1_api_ne_depend_pas_des_phases_ni_tests, test_architecture_separation.py::test_exg_inc1_core_ne_depend_pas_de_lapplicatif, test_architecture_separation.py::test_exg_inc1_exempts_declares_et_minimaux, test_architecture_separation.py::test_exg_inc1_phases_ne_dependent_pas_de_api_ni_tests |
-| `EXG-MET-P8-RES_1` | test_phase8_demonstrateur.py::test_ensure_workset_initialized_on_first_access_exg_met_p8_res_1, test_phase8_demonstrateur.py::test_reset_restores_workset_seeds_intact_exg_met_p8_res_1, test_phase8_local_volumes.py::test_exg_res1_scan_reel_lecture_pure, test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti, test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur, test_phase9_eol_engine.py::test_res1_fonds_et_seeds_intacts, test_phase9_hitm_gateway.py::test_exg_gtw_10_reset_seed_intact, test_phase9_hitm_gateway.py::test_exg_gtw_11_ensure_init_auto_reset, test_routes_phase8.py::test_exg_res1_reset_via_api |
+| `EXG-MET-P8-RES_1` | test_phase8_confrontation.py::test_res1_seeds_never_modified, test_phase8_demonstrateur.py::test_ensure_workset_initialized_on_first_access_exg_met_p8_res_1, test_phase8_demonstrateur.py::test_reset_restores_workset_seeds_intact_exg_met_p8_res_1, test_phase8_local_volumes.py::test_exg_res1_scan_absent_message_explicite, test_phase8_local_volumes.py::test_exg_res1_scan_reel_lecture_pure, test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti, test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur, test_phase9_eol_engine.py::test_res1_fonds_et_seeds_intacts, test_phase9_hitm_gateway.py::test_exg_gtw_10_reset_seed_intact, test_phase9_hitm_gateway.py::test_exg_gtw_11_ensure_init_auto_reset, test_routes_phase8.py::test_exg_res1_reset_via_api |
 | `EXG-TEC-P07-MI_1` | test_agent_local_host_abox.py::test_exg_mi1_extra_ignore, test_agent_local_host_abox.py::test_exg_mi1_modeles_frozen, test_agent_local_host_abox.py::test_exg_mi1_scan_absent_pas_de_crash, test_agent_local_host_abox.py::test_exg_mi1_scan_bourre_extra_champs, test_agent_local_host_abox.py::test_exg_mi1_scan_malforme_pas_de_crash |
 | `EXG-TEC-P07-MI_2` | test_phase7_residential.py::test_external_cti_feed |
 | `EXG-TEC-P2-ABO_1` | test_agent_local_host_abox.py::test_exg_abo1_namespace_data_dedie, test_phase2_abox.py::test_exg_uc_abox_01_namespace_integrity |
@@ -90,14 +92,6 @@ generated: true
 
 - (aucun) ✅
 
-## Tests sans AUCUNE référence d'exigence (nus) (9)
+## Tests sans AUCUNE référence d'exigence (nus) (0)
 
-- test_phase8_confrontation.py::test_r1_inventory_pure_zero_vulnerability | R1 : l'inventaire (scan/seed P9) ne contient AUCUNE Vulnerab
-- test_phase8_confrontation.py::test_r2_confrontation_produces_findings | R2 : CONFRONTATION_1 produit le finding local (version match
-- test_phase8_confrontation.py::test_r3_purge_restores_pure_inventory | R3 : purge_findings retire findings + fonds ; le graphe loca
-- test_phase8_confrontation.py::test_r4_unaffected_version_zero_finding | R4 : httpd 2.4.68 réel non affecté -> 0 finding sur ce compo
-- test_phase8_confrontation.py::test_r5_idempotent_no_duplicate | R5 : rejouer CONFRONTATION_1 ne duplique pas le finding (FIL
-- test_phase8_confrontation.py::test_res1_seeds_never_modified | RES_1 : la confrontation travaille en mémoire — le fichier f
-- test_phase8_local_volumes.py::test_exg_res1_scan_absent_message_explicite | mode=scan sans scan enregistré : marqueur visible, pas de cr
-- test_phase9_hitm_gateway.py::test_exg_gtw_06_merge_empty_reject | Delta vide → issue explicite REJECTED (pas d'erreur silencie
-- test_routes_phase8.py::test_exg_sources_catalogue_ssqot | Catalogue : registre compliance d'abord, 404 explicite sinon
+- (aucun) ✅

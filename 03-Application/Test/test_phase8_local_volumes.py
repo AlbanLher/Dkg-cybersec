@@ -85,7 +85,9 @@ D7 : mode=scan → le fichier .private/ est restitué tel quel, jamais
 
 
 def test_exg_res1_scan_absent_message_explicite(sandbox):
-    """mode=scan sans scan enregistré : marqueur visible, pas de crash ni
+    """
+    Recette : EXG-MET-P8-RES_1
+mode=scan sans scan enregistré : marqueur visible, pas de crash ni
     d'écriture compensatoire."""
     ttl = lv._load_abox_by_mode("scan")
     assert "Aucun scan du poste enregistré" in ttl
