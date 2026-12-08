@@ -13,7 +13,6 @@ TESTS_DIR = ROOT / "03-Application" / "Test"
 OUT = ROOT / "01-Principes_Spécifications" / "vue_ancrages_tests.md"
 REG = ROOT / "01-Principes_Spécifications" / "registry_exigences.json"
 
-# ID_RE = re.compile(r"EXG-(FWK|MET|TEC)-P[0-9]+-[A-Za-z0-9_]+")
 ID_RE = re.compile(r"EXG-(FWK|MET|TEC)-P[0-9]+-[A-Z0-9][A-Z0-9_-]*")
 EXG_VAGUE = re.compile(r"EXG-[A-Za-z0-9_]+")
 BARE_CODE_RE = re.compile(r"^[a-z][A-Za-z0-9_]*_[0-9]+ *: ")  # "mi_1 : ..." = ancre abrégée suspecte
