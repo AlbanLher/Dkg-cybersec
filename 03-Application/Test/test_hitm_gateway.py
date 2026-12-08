@@ -76,7 +76,9 @@ def _sha(path):
 
 # -------------------------------------------------------------GTW_2 : SHACL M1
 def test_exg_gtw_01_merge_shacl_accept(sandbox):
-    """GTW_2/M1 : delta conforme (rdflib + SHACL) → SUCCESS + workset enrichi."""
+    """
+    Recette : EXG-FWK-P9-GTW_2
+GTW_2/M1 : delta conforme (rdflib + SHACL) → SUCCESS + workset enrichi."""
     r = approve_and_merge(DELTA_OK)
     assert r["status"] == "SUCCESS", r
     assert "SHACL" in r["message"]
@@ -84,7 +86,9 @@ def test_exg_gtw_01_merge_shacl_accept(sandbox):
 
 
 def test_exg_gtw_02_merge_shacl_reject(sandbox):
-    """GTW_2/M1 : delta cassant une shape → REJECTED, workset INTACT."""
+    """
+    Recette : EXG-FWK-P9-GTW_2
+GTW_2/M1 : delta cassant une shape → REJECTED, workset INTACT."""
     r = approve_and_merge(DELTA_SHACL_KO)
     assert r["status"] == "REJECTED", r
     assert "SHACL" in r["message"]
@@ -93,7 +97,9 @@ def test_exg_gtw_02_merge_shacl_reject(sandbox):
 
 
 def test_exg_gtw_03_validate_delta_shacl_pure(sandbox):
-    """Le contrôle SHACL est une fonction pure : jamais d'écriture."""
+    """
+    Recette : EXG-FWK-P9-GTW_2
+Le contrôle SHACL est une fonction pure : jamais d'écriture."""
     before = sandbox["WORKSET_TBOX_PATH"].read_text(encoding="utf-8")
     ok, detail = validate_delta_shacl(DELTA_SHACL_KO)
     assert not ok and "violation" in detail
@@ -113,7 +119,9 @@ def test_exg_gtw_04_merge_idempotent_noop(sandbox):
 
 
 def test_exg_gtw_05_merge_unparsable_reject(sandbox):
-    """GOU_22 : delta non parsable → REJECT, zéro écriture."""
+    """
+    Recette : EXG-FWK-P1-GOU_22
+GOU_22 : delta non parsable → REJECT, zéro écriture."""
     r = approve_and_merge("{ pas du turtle du tout")
     assert r["status"] == "REJECTED", r
     assert "parse" in r["message"]
@@ -129,14 +137,18 @@ def test_exg_gtw_06_merge_empty_reject(sandbox):
 
 # ------------------------------------------------------------DEM_3/DEM_5 : issue
 def test_exg_gtw_07_reject_operator_traced(sandbox):
-    """DEM_3 : le rejet est explicite et journalisé (DEM_5)."""
+    """
+    Recette : EXG-MET-P8-DEM_3, EXG-MET-P8-DEM_5
+DEM_3 : le rejet est explicite et journalisé (DEM_5)."""
     r = reject(DELTA_OK)
     assert r["status"] == "REJECTED"
     assert "HITL_REJECT" in _log(sandbox) and "REJECT(by-operator)" in _log(sandbox)
 
 
 def test_exg_gtw_08_record_write_m2(sandbox):
-    """GTW_2 : preuve M2 au journal unique — format régime + SHA + UTC."""
+    """
+    Recette : EXG-FWK-P9-GTW_2
+GTW_2 : preuve M2 au journal unique — format régime + SHA + UTC."""
     record_write("M2", "CTI_INGEST", detail="3 CVE ajoutées",
                  target="WORKSET_CTI_BUFFER")
     ligne = [l for l in _log(sandbox).splitlines() if "CTI_INGEST" in l][0]
@@ -145,7 +157,9 @@ def test_exg_gtw_08_record_write_m2(sandbox):
 
 
 def test_exg_gtw_09_record_write_m1_scan(sandbox):
-    """GTW_2 : la même preuve pour le régime M1 (scan du poste)."""
+    """
+    Recette : EXG-FWK-P9-GTW_2
+GTW_2 : la même preuve pour le régime M1 (scan du poste)."""
     record_write("M1", "SCAN_APPROVE",
                  detail="scan local non intrusif (TLP:RED)",
                  target=".private/")
@@ -155,7 +169,9 @@ def test_exg_gtw_09_record_write_m1_scan(sandbox):
 
 # ----------------------------------------------------------------RES_1 : seeds
 def test_exg_gtw_10_reset_seed_intact(sandbox):
-    """RES_1 : le reset restaure le working set et ne JAMAIS toucher les seeds."""
+    """
+    Recette : EXG-MET-P8-RES_1
+RES_1 : le reset restaure le working set et ne JAMAIS toucher les seeds."""
     sha_seed_avant = _sha(sandbox["SEED_TBOX_DEMO_PATH"])
     with open(sandbox["WORKSET_TBOX_PATH"], "a", encoding="utf-8") as f:
         f.write("\ndkg:pollution a owl:Class .\n")
@@ -168,7 +184,9 @@ def test_exg_gtw_10_reset_seed_intact(sandbox):
 
 
 def test_exg_gtw_11_ensure_init_auto_reset(sandbox):
-    """Premier accès : working set absent => restauration automatique des seeds."""
+    """
+    Recette : EXG-MET-P8-RES_1
+Premier accès : working set absent => restauration automatique des seeds."""
     sandbox["WORKSET_TBOX_PATH"].unlink()
     ensure_workset_initialized()
     assert sandbox["WORKSET_TBOX_PATH"].read_text(encoding="utf-8") == SEED_TBOX
@@ -176,7 +194,9 @@ def test_exg_gtw_11_ensure_init_auto_reset(sandbox):
 
 # -------------------------------------------------GTW_1 : exposition MCP du sas
 def test_exg_gtw_12_mcp_tools_sas(sandbox):
-    """GTW_1 : les 4 outils hitm_* du registre délèguent au sas (core.*)."""
+    """
+    Recette : EXG-FWK-P9-GTW_1
+GTW_1 : les 4 outils hitm_* du registre délèguent au sas (core.*)."""
     from core.mcp_server import DKGMCPRegistry
     r = DKGMCPRegistry.call_tool("hitm_merge_delta", {"delta_ttl": DELTA_OK})
     assert r["status"] == "SUCCESS", r
@@ -190,7 +210,9 @@ def test_exg_gtw_12_mcp_tools_sas(sandbox):
 
 
 def test_exg_gtw_13_mcp_tools_registered(sandbox):
-    """GTW_1 : les outils du sas sont déclarés dans le registre (contrat)."""
+    """
+    Recette : EXG-FWK-P9-GTW_1
+GTW_1 : les outils du sas sont déclarés dans le registre (contrat)."""
     from core.mcp_server import DKGMCPRegistry
     names = {t["name"] for t in DKGMCPRegistry.list_tools()}
     assert {"hitm_merge_delta", "hitm_reject_delta",

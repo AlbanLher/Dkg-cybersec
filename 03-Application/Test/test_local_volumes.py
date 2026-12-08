@@ -49,7 +49,9 @@ def sandbox(monkeypatch, tmp_path):
 
 # -------------------------------------------GOU_12/RES_1 : isolation lecture
 def test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti(sandbox):
-    """D7 : lecture mode=foyer avec CTI ACTIF (confrontation en mémoire) —
+    """
+    Recette : EXG-MET-P8-RES_1
+D7 : lecture mode=foyer avec CTI ACTIF (confrontation en mémoire) —
     le seed ABox reste à l'octet près identique."""
     buf = sandbox["WORKSET_CTI_BUFFER_PATH"]
     buf.write_text(CTI_ACTIF, encoding="utf-8")
@@ -60,7 +62,9 @@ def test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti(sandbox):
 
 
 def test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur(sandbox):
-    """D7 : lecture sans volume CTI actif (inventaire pur) → seed intact."""
+    """
+    Recette : EXG-MET-P8-RES_1
+D7 : lecture sans volume CTI actif (inventaire pur) → seed intact."""
     avant = _sha(sandbox["SEED_ABOX_FOYER_PATH"])
     ttl = lv._load_abox_by_mode("foyer")
     assert _sha(sandbox["SEED_ABOX_FOYER_PATH"]) == avant
@@ -68,7 +72,9 @@ def test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur(sandbox):
 
 
 def test_exg_res1_scan_reel_lecture_pure(sandbox):
-    """D7 : mode=scan → le fichier .private/ est restitué tel quel, jamais
+    """
+    Recette : EXG-MET-P8-RES_1
+D7 : mode=scan → le fichier .private/ est restitué tel quel, jamais
     réécrit (fait d'observation durable)."""
     path = sandbox["SECURE_ABOX_HOST_SCAN_PATH"]
     path.write_text("# ABox scan réel (TLP:RED) — contenu de test\n", encoding="utf-8")
@@ -88,7 +94,9 @@ def test_exg_res1_scan_absent_message_explicite(sandbox):
 
 # -------------------------------------------------AGE_1 : CTI local actif
 def test_exg_age1_placeholder_pas_un_volume_actif(sandbox):
-    """AGE_1 : le placeholder '# CTI buffer vide' (état initial/reset) n'est
+    """
+    Recette : EXG-FWK-P8-AGE_1
+AGE_1 : le placeholder '# CTI buffer vide' (état initial/reset) n'est
     pas compté comme volume local actif → None."""
     buf = sandbox["WORKSET_CTI_BUFFER_PATH"]
     buf.write_text("# CTI buffer vide — sélectionnez des sources TLP:CLEAR.\n",
@@ -97,7 +105,9 @@ def test_exg_age1_placeholder_pas_un_volume_actif(sandbox):
 
 
 def test_exg_age1_volume_actif_detecte(sandbox):
-    """AGE_1 : des données réellement chargées → volume actif détecté."""
+    """
+    Recette : EXG-FWK-P8-AGE_1
+AGE_1 : des données réellement chargées → volume actif détecté."""
     sandbox["WORKSET_CTI_BUFFER_PATH"].write_text(CTI_ACTIF, encoding="utf-8")
     actif = lv._local_cti_active()
     assert actif is not None and "Vuln-Test" in actif

@@ -76,7 +76,9 @@ def _log(sandbox):
 
 # ----------------------------------------------------------lectures pures
 def test_exg_dem1_tbox_lue_depuis_workset(client, sandbox):
-    """DEM_1 : ouverture → TBox workset servie, reset auto au premier accès."""
+    """
+    Recette : EXG-MET-P8-DEM_1
+DEM_1 : ouverture → TBox workset servie, reset auto au premier accès."""
     r = client.get("/api/phase8/tbox")
     assert r.status_code == 200
     body = r.json()
@@ -85,13 +87,17 @@ def test_exg_dem1_tbox_lue_depuis_workset(client, sandbox):
 
 
 def test_exg_age1_rbox_locale_zero_reseau(client, sandbox):
-    """AGE_1 : RBox locale servie — la route ne fait aucune requête réseau."""
+    """
+    Recette : EXG-FWK-P8-AGE_1
+AGE_1 : RBox locale servie — la route ne fait aucune requête réseau."""
     r = client.get("/api/phase8/rbox")
     assert r.status_code == 200 and "rbox_ttl" in r.json()
 
 
 def test_exg_dem2_audit_foyer_bilan_nl(client, sandbox):
-    """DEM_2 : audit sans source réseau → bilan NL (liste) servie."""
+    """
+    Recette : EXG-MET-P8-DEM_2
+DEM_2 : audit sans source réseau → bilan NL (liste) servie."""
     sandbox["SEED_ABOX_FOYER_PATH"].write_text(SEED_TBOX, encoding="utf-8")
     r = client.post("/api/phase8/audit", json={"mode": "foyer",
                                                "enabled_network_sources": []})
@@ -102,7 +108,9 @@ def test_exg_dem2_audit_foyer_bilan_nl(client, sandbox):
 
 
 def test_exg_dem2_audit_scan_terrain_reel(client, sandbox):
-    """DEM_2 (v-real) : audit mode=scan lit l'ABox .private/ du sandbox."""
+    """
+    Recette : EXG-MET-P8-DEM_2
+DEM_2 (v-real) : audit mode=scan lit l'ABox .private/ du sandbox."""
     sandbox["SECURE_ABOX_HOST_SCAN_PATH"].write_text(SEED_TBOX, encoding="utf-8")
     r = client.post("/api/phase8/audit", json={"mode": "scan"})
     assert r.status_code == 200
@@ -110,7 +118,9 @@ def test_exg_dem2_audit_scan_terrain_reel(client, sandbox):
 
 
 def test_exg_dem4b_graphes_mermaid(client, sandbox):
-    """DEM_4b : vues Mermaid TBox + superposition — jamais de 500."""
+    """
+    Recette : EXG-MET-P8-DEM_4B
+DEM_4B : vues Mermaid TBox + superposition — jamais de 500."""
     r1 = client.get("/api/phase8/tbox/graph")
     assert r1.status_code == 200 and "mermaid" in r1.json()
     r2 = client.get("/api/phase8/superposition/graph",
@@ -119,7 +129,9 @@ def test_exg_dem4b_graphes_mermaid(client, sandbox):
 
 
 def test_exg_age2_frugalite(client, sandbox):
-    """AGE_2 : abaque frugalité servie (lecture pure)."""
+    """
+    Recette : EXG-FWK-P8-AGE_2
+AGE_2 : abaque frugalité servie (lecture pure)."""
     sandbox["SEED_ABOX_FOYER_PATH"].write_text(SEED_TBOX, encoding="utf-8")
     r = client.get("/api/phase8/frugality", params={"mode": "foyer"})
     assert r.status_code == 200
@@ -140,7 +152,9 @@ def test_exg_sources_catalogue_ssqot(client, sandbox):
 
 # --------------------------------------------------écritures : le sas servi
 def test_exg_gtw1_merge_via_api(client, sandbox):
-    """GTW_1 : POST /tbox/merge délègue au sas — SUCCESS + trace journal."""
+    """
+    Recette : EXG-FWK-P9-GTW_1
+GTW_1 : POST /tbox/merge délègue au sas — SUCCESS + trace journal."""
     r = client.post("/api/phase8/tbox/merge", json={"delta_ttl": DELTA_OK})
     assert r.status_code == 200 and r.json()["status"] == "SUCCESS"
     assert "dkg:propRoutes" in sandbox["WORKSET_TBOX_PATH"].read_text(
@@ -149,14 +163,18 @@ def test_exg_gtw1_merge_via_api(client, sandbox):
 
 
 def test_exg_gtw1_merge_invalide_422(client, sandbox):
-    """Contrat : delta non parsable → 422 (REJECTED traduit en HTTP)."""
+    """
+    Recette : EXG-FWK-P9-GTW_1
+Contrat : delta non parsable → 422 (REJECTED traduit en HTTP)."""
     r = client.post("/api/phase8/tbox/merge",
                     json={"delta_ttl": "{ pas du turtle"})
     assert r.status_code == 422 and "fusion refusée" in r.json()["detail"]
 
 
 def test_exg_dem3_rejet_explicite_trace(client, sandbox):
-    """DEM_3 : POST /tbox/reject → issue traçable, workset intact.
+    """
+    Recette : EXG-MET-P8-DEM_3
+DEM_3 : POST /tbox/reject → issue traçable, workset intact.
     (Le rejet ne crée RIEN : le workset doit être initialisé par une
     lecture au préalable — comportement attendu, pas un oubli.)"""
     client.get("/api/phase8/tbox")            # premier accès → workset posé
@@ -169,7 +187,9 @@ def test_exg_dem3_rejet_explicite_trace(client, sandbox):
 
 
 def test_exg_res1_reset_via_api(client, sandbox):
-    """RES_1 : POST /reset → workset restauré, seeds intacts, buffer purgé."""
+    """
+    Recette : EXG-MET-P8-RES_1
+RES_1 : POST /reset → workset restauré, seeds intacts, buffer purgé."""
     with open(sandbox["WORKSET_TBOX_PATH"], "a", encoding="utf-8") as f:
         f.write("\ndkg:pollution a owl:Class .\n")
     r = client.post("/api/phase8/reset")
@@ -191,7 +211,9 @@ class _FakeAgent:
 
 
 def test_exg_dem7_scan_reel_ok_hitl_m1(client, sandbox, monkeypatch):
-    """DEM_7 : POST /scan → 200, consentement HITL journalisé (régime M1).
+    """
+    Recette : EXG-MET-P8-DEM_7
+DEM_7 : POST /scan → 200, consentement HITL journalisé (régime M1).
     Verrouille la régression du 5S (500 silencieux, aucun test)."""
     monkeypatch.setattr(scanner_mod, "LocalHostScanner", _FakeScanner,
                         raising=False)
@@ -205,7 +227,9 @@ def test_exg_dem7_scan_reel_ok_hitl_m1(client, sandbox, monkeypatch):
 
 
 def test_exg_dem7_scan_echec_500_explicite(client, sandbox, monkeypatch):
-    """DEM_7 : échec du scan → 500 avec message borné (pas de trace brute)."""
+    """
+    Recette : EXG-MET-P8-DEM_7
+DEM_7 : échec du scan → 500 avec message borné (pas de trace brute)."""
     monkeypatch.setattr(scanner_mod, "LocalHostScanner", _FakeScanner,
                         raising=False)
     monkeypatch.setattr(abox_mod, "HostScanAboxAgent", _FakeAgent,
@@ -222,7 +246,9 @@ def test_exg_dem7_scan_echec_500_explicite(client, sandbox, monkeypatch):
 
 # ------------------------------------------------------------CTI (M2 via sas)
 def test_exg_gtw2_cti_ingest_m2_journalise(client, sandbox):
-    """GTW_2 : sélection CTI → ingestion buffer + trace M2 au journal du sas
+    """
+    Recette : EXG-FWK-P9-GTW_2
+GTW_2 : sélection CTI → ingestion buffer + trace M2 au journal du sas
     (le chemin record_write de cti_intake, cette fois par la vraie route)."""
     r = client.post("/api/phase8/cti/select",
                     json={"source_ids": ["source_inconnue_sandbox"]})

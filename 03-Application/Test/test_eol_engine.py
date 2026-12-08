@@ -159,6 +159,9 @@ def test_res1_fonds_et_seeds_intacts(eol_env):
 
 # --- Greffon V4 : enrichissement du finding (EOL_3) ---------------------------
 def test_greffon_v4_finding_enrichi_eol(eol_env):
+    """
+    Recette : EXG-FWK-P9-EOL_3
+    """
     _ingest(eol_env)
     vol_ttl = settings.ABOX_EXTERNE_EOL_PATH.read_text(encoding="utf-8")
     bilan, _ = _generate_risk_analysis(ABOX_TTL, "", eol=vol_ttl)
@@ -173,6 +176,9 @@ def test_greffon_v4_finding_enrichi_eol(eol_env):
 
 # --- Greffon V4 : non-régression, findings sans EOL inchangés ----------------
 def test_greffon_v4_findings_non_eol_inchanges(eol_env):
+    """
+    Recette : EXG-FWK-P9-EOL_3
+    """
     _ingest(eol_env)
     vol_ttl = settings.ABOX_EXTERNE_EOL_PATH.read_text(encoding="utf-8")
     base, delta_base = _generate_risk_analysis(ABOX_TTL, "", eol="# volume vide simulé")
@@ -185,6 +191,9 @@ def test_greffon_v4_findings_non_eol_inchanges(eol_env):
 
 # --- V5 : la route expose le moteur (adaptateur fin) --------------------------
 def test_v5_route_post_eol_ingest(eol_env):
+    """
+    Recette : EXG-FWK-P9-EOL_1
+    """
     from fastapi.testclient import TestClient
     import main
     client = TestClient(main.app)
@@ -196,6 +205,9 @@ def test_v5_route_post_eol_ingest(eol_env):
 
 # --- Robustesse : intrants absents, jamais de crash ---------------------------
 def test_intrant_absent_pas_de_crash(eol_env, monkeypatch):
+    """
+    Recette : EXG-FWK-P9-EOL_1
+    """
     monkeypatch.setattr(settings, "EOL_FONDS_RECETTE_PATH",
                         eol_env / "inexistant.ttl")
     r = _ingest(eol_env)
@@ -204,6 +216,9 @@ def test_intrant_absent_pas_de_crash(eol_env, monkeypatch):
 
 # --- Robustesse : fonds corrompu, marqueur visible, pas de crash -------------
 def test_fonds_corrompu_marqueur_visible_pas_de_crash(eol_env):
+    """
+    Recette : EXG-FWK-P9-EOL_1
+    """
     settings.EOL_FONDS_RECETTE_PATH.write_text(
         "Ceci n est pas du Turtle du tout {{{{", encoding="utf-8")
     r = _ingest(eol_env)
