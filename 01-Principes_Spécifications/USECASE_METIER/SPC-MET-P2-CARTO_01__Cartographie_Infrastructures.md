@@ -14,7 +14,6 @@ public_vise:
   - Architectes Ontologues
 exigences:
   - id: EXG-MET-P2-CAR_1
-    code_exigence: EXG-SE-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -62,15 +61,16 @@ graph LR
 
 ### 3.2 Traçabilité & Marquage Sécurité
 
-- **Marquage TLP Obligatoire [`EXG-SE-01`]** : L'ensemble de la cartographie d'infrastructure est classifié sous marquage de sécurité `TLP:RED` ou `TLP:AMBER`. Aucune donnée de topologie interne ne doit être diffusée sans tag TLP explicite.
+- **Marquage TLP Obligatoire [`EXG-MET-P2-CAR_1`]** : L'ensemble de la cartographie d'infrastructure est classifié sous marquage de sécurité `TLP:RED` ou `TLP:AMBER`. Aucune donnée de topologie interne ne doit être diffusée sans tag TLP explicite.
     
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                             | **Mode de Test / Asset** |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------- | -------------------------------------------------------------------- | ------------------------ |
-| **EXG-SE-01**   | EXG-MET-P2-CAR_1 | `SE`        | Core          | Marquage TLP Obligatoire   | Tag TLP présent sur tout document ou graphe Turtle d'infrastructure. | Linter / Pytest          |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-MET-P2-CAR_1` | SE | ✅ | Marquage TLP Obligatoire | Tag TLP présent sur tout document ou graphe Turtle d'infrastructure. | Linter / Pytest | auto |
+<!-- /GENERATED:TABLE_EXG -->
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 
 - **Scripts de Génération / Exécution** : `03-Application/generate_phase2_abox.py`

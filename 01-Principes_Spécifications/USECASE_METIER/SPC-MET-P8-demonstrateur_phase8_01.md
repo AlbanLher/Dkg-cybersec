@@ -100,7 +100,6 @@ exigences:
     test: Audit code / revue NonReg
     recette: inspection
   - id: EXG-MET-P8-CON_1
-    code_exigence: EXG-P8-13
     domaine: MET
     domaine_nom: Démonstrateur & Confrontation
     core: true
@@ -110,7 +109,6 @@ exigences:
     test: Pytest (test_phase8_confrontation.py)
     recette: auto
   - id: EXG-MET-P8-CON_2
-    code_exigence: EXG-P8-14
     domaine: MET
     domaine_nom: Démonstrateur & Confrontation
     core: true
@@ -127,7 +125,6 @@ renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-FWK-P1-GOU_13
   - EXG-FWK-P1-GOU_22
   - EXG-FWK-P1-GOU_5
-
 ---
 # 📜 Spécification d'IHM et Démonstrateur Phase 8
 ## 📖 1. Résumé Exécutif & Glossaire
@@ -242,23 +239,24 @@ L'onglet **« Audit & Raisonnement »** s'articule en 3 colonnes principales et 
 Cette section regroupe l'ensemble des exigences vérifiées lors de la recette du démonstrateur : les **exigences héritées** des briques transversales et les **exigences propres** à l'IHM/intégration.
 ### 4.1 Exigences Propres au Démonstrateur (Nouvelles Exigences Métier & IHM)
 	
-| **UID**           | **ID**              | **Domaine** | Core/Non-Core | **Intitulé**                                   | **Description & Critère d'Acceptation**                                                                                                                                                                                                                                                           | **Mode de Test**                       |
-| ----------------- | ------------------- | :---------: | :-----------: | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| EXG-MET-P8-DEM_1  | `EXG-MET-P8-DEM_1`  |    `MET`    |     Core      | Agencement Tri-Boîtes TTL & Bilan NL           | Visualisation IHM des 3 zones TTL côte à côte (TBox, ABox, CTI) et génération du bilan de risques/obsolescence sous les boîtes.                                                                                                                                                                   | E2E Playwright / Pytest UI             |
-| EXG-MET-P8-DEM_2  | `EXG-MET-P8-DEM_2`  |    `TEC`    |     Core      | Consigne de Ciblage Réseau IHM                 | Les cases à cocher agissent comme consigne réseau. Si 0 case cochée : **0 requête HTTP émise** sur le réseau.                                                                                                                                                                                     | Pytest Mock Network Logs               |
-| EXG-MET-P8-DEM_3  | `EXG-MET-P8-DEM_3`  |    `SE`     |     Core      | Gatekeeper HITL pour Extension TBox            | Toute proposition de Delta TBox (obsolescence/CVE) reste en attente de la validation explicite `[Approuver & Fusionner]`.                                                                                                                                                                         | Pytest / SPARQL Assert                 |
-| EXG-MET-P8-DEM_4A | `EXG-MET-P8-DEM_4A` |    `MET`    |     Core      | Message didactique unique                      | Un message didactique en tête de page explicite chaque étape (« ce qui s'est passé / à retenir »), mis à jour à chaque action (connexion, toggle, coche, analyse, approbation).                                                                                                                   | Pytest UI                              |
-| EXG-MET-P8-DEM_4B | `EXG-MET-P8-DEM_4B` |    `MET`    |     Core      | Vue graphique dynamique Mermaid                | La TBox propose une vue graphique (classes) ET la vue superposition par alerte (flowchart TD vertical, nœuds internes TLP:RED / externes TLP:CLEAR, nature de liaison formelle vs implicite ⚠️).                                                                                                  | Pytest / endpoint /superposition/graph |
-| EXG-MET-P8-DEM_4C | `EXG-MET-P8-DEM_4C` |    `SE`     |     Core      | Exclusion .private/ (TLP:RED)                  | Le mode « PC Hôte » écrit toute donnée de scan dans .private/ (DIR_PRIVATE_RED), exclu du versionnement Git (".private" in .gitignore) et des métriques de frugalité.                                                                                                                             | Pytest / gitignore                     |
-| EXG-MET-P8-DEM_4D | `EXG-MET-P8-DEM_4D` |    `MET`    |     Core      | Carte Bulletin repliée                         | La carte « Bulletin Brut Ingesté » est repliée par défaut, dépliable en un clic.                                                                                                                                                                                                                  | Recette visuelle                       |
-| EXG-MET-P8-DEM_4E | `EXG-MET-P8-DEM_4E` |    `MET`    |     Core      | Lisibilité fond sombre                         | Tout texte reste lisible sur fond sombre (contraste ≥ AA).                                                                                                                                                                                                                                        | Recette visuelle                       |
-| EXG-MET-P8-RES_1  | `EXG-MET-P8-RES_1`  |    `OR`     |     Core      | Seed/Reset : les seeds ne sont jamais modifiés | Toute écriture de démonstration vit dans un workset séparé ; POST /reset restaure le workset depuis les seeds et purge le buffer CTI ; les fichiers seed restent byte-identiques avant/après (recette vérifiée par test).                                                                         | Pytest / fixtures workset tmp          |
-| EXG-MET-P8-DEM_5  | `EXG-MET-P8-DEM_5`  |    `OR`     |     Core      | Audit trail HITL journalisé                    | Chaque décision HITL (APPROVE / REJECT / NOOP) est journalisée avec horodatage dans hitl_validation_audit.log (workset) ; le journal atteste l'absence d'écriture automatique (DEM_3).                                                                                                            | Pytest / lecture du log                |
-| EXG-MET-P8-DEM_6  | `EXG-MET-P8-DEM_6`  |    `SE`     |     Core      | Passerelle HITL unique (CLI + API)             | La décision de fusion vit dans UN SEUL endroit : core/hitm_gateway.py (approve_and_merge) ; les routes /tbox/merge et /tbox/reject sont des adaptateurs purs ; statut REJECTED uniforme 422 (delta vide OU non parsable) — le refus n'est jamais décidé côté route.                               | Pytest / mock de la passerelle         |
-| EXG-MET-P8-DEM_7  | `EXG-MET-P8-DEM_7`  |    `TEC`    |     Core      | Découpage v2 : adaptateurs purs                | routes_phase8.py ne porte aucune logique métier : l'audit vit dans core/audit_engine.py, la confrontation dans core/confrontation.py, les vues Mermaid dans core/mermaid_views.py, les métriques de frugalité dans core/frugality_metrics.py — chaque module porte l'UID de son exigence en tête. | Audit code / revue NonReg              |
-| EXG-MET-P8-CON_1  | `EXG-MET-P8-CON_1`  |    `MET`    |     Core      | Confrontation Locale Exacte                    | Les findings ne proviennent QUE de la confrontation scan×CTI (l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté. | Pytest (`test_phase8_confrontation.py`) |
-| EXG-MET-P8-CON_2  | `EXG-MET-P8-CON_2`  |    `MET`    |     Core      | Réversibilité & Idempotence de la Confrontation| `purge_findings` restaure l'inventaire pur (findings et fonds retirés) ; rejouer CONFRONTATION_1 ne duplique aucun finding. | Pytest (`test_phase8_confrontation.py`) |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-MET-P8-DEM_1` | MET | ✅ | Agencement Tri-Boîtes TTL & Bilan NL | Visualisation IHM des 3 zones TTL côte à côte (TBox, ABox, CTI) et génération du bilan de risques/obsolescence sous les boîtes. | E2E Playwright / Pytest UI | auto |
+| `EXG-MET-P8-DEM_2` | TEC | ✅ | Consigne de Ciblage Réseau IHM | Les cases à cocher agissent comme consigne réseau. Si 0 case cochée : 0 requête HTTP émise sur le réseau. | Pytest Mock Network Logs | auto |
+| `EXG-MET-P8-DEM_3` | SE | ✅ | Gatekeeper HITL pour Extension TBox | Toute proposition de Delta TBox (obsolescence/CVE) reste en attente de la validation explicite [Approuver & Fusionner]. | Pytest / SPARQL Assert | auto |
+| `EXG-MET-P8-DEM_4A` | MET | ✅ | Message didactique unique | Un message didactique en tête de page explicite chaque étape (« ce qui s'est passé / à retenir »), mis à jour à chaque action (connexion, toggle, coche, analyse, approbation). | Pytest UI | auto |
+| `EXG-MET-P8-DEM_4B` | MET | ✅ | Vue graphique dynamique Mermaid | La TBox propose une vue graphique (classes) ET la vue superposition par alerte (flowchart TD vertical, nœuds internes TLP:RED / externes TLP:CLEAR, nature de liaison formelle vs implicite ⚠️). | Pytest / endpoint /superposition/graph | auto |
+| `EXG-MET-P8-DEM_4C` | SE | ✅ | Exclusion .private/ (TLP:RED) | Le mode « PC Hôte » écrit toute donnée de scan dans .private/ (DIR_PRIVATE_RED), exclu du versionnement Git (".private" in .gitignore) et des métriques de frugalité. | Pytest / gitignore | auto |
+| `EXG-MET-P8-DEM_4D` | MET | ✅ | Carte Bulletin repliée | La carte « Bulletin Brut Ingesté » est repliée par défaut, dépliable en un clic. | Recette visuelle | visuelle |
+| `EXG-MET-P8-DEM_4E` | MET | ✅ | Lisibilité fond sombre | Tout texte reste lisible sur fond sombre (contraste ≥ AA). | Recette visuelle | visuelle |
+| `EXG-MET-P8-RES_1` | OR | ✅ | Seed/Reset : les seeds ne sont jamais modifiés | Toute écriture de démonstration vit dans un workset séparé ; POST /reset restaure le workset depuis les seeds et purge le buffer CTI ; les fichiers seed restent byte-identiques avant/après (recette vérifiée par test). | Pytest / fixtures workset tmp | auto |
+| `EXG-MET-P8-DEM_5` | OR | ✅ | Audit trail HITL journalisé | Chaque décision HITL (APPROVE / REJECT / NOOP) est journalisée avec horodatage dans hitl_validation_audit.log (workset) ; le journal atteste l'absence d'écriture automatique (DEM_3). | Pytest / lecture du log | auto |
+| `EXG-MET-P8-DEM_6` | SE | ✅ | Passerelle HITL unique (CLI + API) | La décision de fusion vit dans UN SEUL endroit : core/hitm_gateway.py (approve_and_merge) ; les routes /tbox/merge et /tbox/reject sont des adaptateurs purs ; statut REJECTED uniforme 422 (delta vide OU non parsable) — le refus n'est jamais décidé côté route. | Pytest / mock de la passerelle | auto |
+| `EXG-MET-P8-DEM_7` | TEC | ✅ | Découpage v2 : adaptateurs purs | routes_phase8.py ne porte aucune logique métier : l'audit vit dans core/audit_engine.py, la confrontation dans core/confrontation.py, les vues Mermaid dans core/mermaid_views.py, les métriques de frugalité dans core/frugality_metrics.py — chaque module porte l'UID de son exigence en tête. | Audit code / revue NonReg | inspection |
+| `EXG-MET-P8-CON_1` | MET | ✅ | Confrontation Locale Exacte | Les findings ne proviennent QUE de la confrontation scan×CTI (l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté. | Pytest (test_phase8_confrontation.py) | auto |
+| `EXG-MET-P8-CON_2` | MET | ✅ | Réversibilité & Idempotence de la Confrontation | purge_findings restaure l'inventaire pur (findings et fonds retirés) ; rejouer CONFRONTATION_1 ne duplique aucun finding. | Pytest (test_phase8_confrontation.py) | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 ### 4.2 Exigences Héritées à Vérifier lors des Tests d'Intégration (Briques Parentes)
 
@@ -303,33 +301,14 @@ Ces exigences proviennent des spécifications transversales (`SPC-FWK-*`, `SPC-T
 > **Instructions pour l'Humain / Développeur :**  
 > Copier-coller l'intégralité du bloc ci-dessous dans l'amorce (System Prompt ou 1er message) d'une nouvelle session LLM pour itérer sur le code, les tests Pytest ou les refactorisations sans perte de contexte.
 
-### 7.1 Matrice d'Invariants & Rules (TSV)
-```tsv
-UID	ID	DOMAIN	TYPE	RULE_SUMMARY	TEST_ASSERTION
-EXG-MET-P8-DEM_1	EXG-MET-P8-DEM_1	MET	CORE	Layout Tri-Boîtes TTL (TBox, ABox, CTI) + Bilan NL	UI_Render_3_TTL_Zones == True
-EXG-MET-P8-DEM_2	EXG-MET-P8-DEM_2	TEC	CORE	Toggle IHM = Consigne Réseau. Si 0 coche -> 0 HTTP req	HTTP_Requests_Count == 0 if selected_sources == []
-EXG-MET-P8-DEM_3	EXG-MET-P8-DEM_3	SE	CORE	Gatekeeper HITL obligatoire pour merge Delta TBox	TBox_Master_Modified == True ONLY IF user_click == 'APPROVE'
-EXG-FWK-P8-AGE_1	EXG-FWK-P8-AGE_1	SE	CORE	Raisonnement Local-First sur base TTL TLP:CLEAR	Load_SubGraph(ABox INTERSECT CTI_Local)
-EXG-FWK-P1-GOU_22	EXG-FWK-P1-GOU_22	QU	CORE	Typage ABox First & respect strict vocabulaire dkg:	pySHACL_Violations_Count == 0
+### 7.1 Ancre LLM — source générée
 
-AGE_2 : `Bilan_Computation_Time < 1s` ;
-GOU_11 : `CTI_Ingested_TLP == "CLEAR" ONLY`
-GOU_13 : `Offline_Mode == True`
-GOU_5 : `paths from config.py SSOT`).
-```
+Les invariants et dépendances ne sont plus maintenus ici (doctrine 15 : une source,
+tout le reste généré). L'ancre LLM est fournie par les artefacts générés :
+`registry_exigences.json` (déclarations), `registry_tests.json` (preuves et ancres).
+Le prompt d'amorce (7.3) reste le gabarit humain.
 
-### 7.2 Index des Dépendances & Specs Liées (Pointers TSV)
-
-Extrait de code
-
-```tsv
-SPEC_REF	RELATION	TARGET_PATH	KEY_EXG_TO_FETCH
-SPC-FWK-P8-agent_gardien_references_externes_01	PARENTE	01-Specs/SPC-FWK-P8_Agent_Gardien_RefExt_01.md	EXG-FWK-P8-AGE_1, EXG-FWK-P8-AGE_2
-SPC-FWK-P1-GOUV_01	SOCLE	01-Specs/SPC-FWK-P1-GOUV_01.md	EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_11, EXG-FWK-P1-GOU_22
-SPC-TEC-P08-green_development_framework_01	METHODE	01-Specs/SPC-TEC-P08-green_dev_01.md	EXG-TEC-P08-GR_2
-```
-
-### 7.3 System Prompt d'Amorce pour le LLM (Template à copier)
+### 7.2 System Prompt d'Amorce pour le LLM (Template à copier)
 
 Plaintext
 

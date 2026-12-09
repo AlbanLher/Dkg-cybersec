@@ -53,7 +53,7 @@ def markers_of(node):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--version", required=True)
+    ap.add_argument("--version", default="auto")
     ap.add_argument("--output",
                     default=str(ROOT / "01-Principes_Spécifications" / "registry_tests.json"))
     args = ap.parse_args()

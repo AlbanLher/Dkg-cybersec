@@ -16,7 +16,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-MET-P3-SIL_1
-    code_exigence: EXG-IN-01
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
@@ -26,7 +25,6 @@ exigences:
     test: Requête SPARQL / Pytest
     recette: auto
   - id: EXG-MET-P3-SIL_2
-    code_exigence: EXG-SE-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -72,7 +70,7 @@ graph TD
 
 Le scénario _Silent Cascade_ modélise une compromission initiale d'un équipement en bordure (Proxy Web) portant une vulnérabilité reconnue comme activement exploitée (CISA KEV). L'attaquant bifurque ensuite en silence vers une base de données interne classée `CRITICAL`.
 
-### 3.2 Requête Détection Métier SPARQL [`EXG-IN-01`]
+### 3.2 Requête Détection Métier SPARQL [`EXG-MET-P3-SIL_1`]
 
 Les analystes SOC exécutent la requête suivante pour identifier les chemins de vulnérabilité potentiels avant exploitation :
 
@@ -92,17 +90,18 @@ SELECT ?exposedHost ?vulnerability ?criticalTarget WHERE {
     ?criticalTarget dkg:criticalityLevel "CRITICAL" .
 }
 ```
-### 3.3 Étanchéité & Sécurité TLP [`EXG-SE-01`]
+### 3.3 Étanchéité & Sécurité TLP [`EXG-MET-P3-SIL_2`]
 
 L'exécution des requêtes de corrélation CTI / Topologie ne doit en aucun cas exporter ou faire fuiter la structure ou le nommage des actifs internes `TLP:RED` vers des environnements ou logs non sécurisés.
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                                                                | **Mode de Test / Asset** |
-| --------------- | ---------------- | :---------: | :-----------: | -------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------ |
-| **EXG-IN-01**   | EXG-MET-P3-SIL_1 |    `IN`     |     Core      | Détection de Cascade       | Le DKG doit corréler en  rapidement l'existence d'un chemin reliant un hôte DMZ KEV à une BDD critique. | Requête SPARQL / Pytest  |
-| **EXG-SE-01**   | EXG-MET-P3-SIL_2 |    `SE`     |     Core      | Étanchéité TLP             | L'analyse CTI ne doit jamais révéler publiquement la topologie de l'actif critique (`TLP:RED`).         | Audit Graphe / Pytest    |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-MET-P3-SIL_1` | IN | ✅ | Détection de Cascade | Le DKG doit corréler en  rapidement l'existence d'un chemin reliant un hôte DMZ KEV à une BDD critique. | Requête SPARQL / Pytest | auto |
+| `EXG-MET-P3-SIL_2` | SE | ✅ | Étanchéité TLP | L'analyse CTI ne doit jamais révéler publiquement la topologie de l'actif critique (TLP:RED). | Audit Graphe / Pytest | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

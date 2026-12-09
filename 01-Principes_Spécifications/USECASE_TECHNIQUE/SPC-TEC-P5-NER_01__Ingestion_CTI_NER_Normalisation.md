@@ -14,7 +14,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-TEC-P5-NER_1
-    code_exigence: EXG-CT-01
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: Pytest / AST
     recette: auto
   - id: EXG-TEC-P5-NER_2
-    code_exigence: EXG-CT-02
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -34,7 +32,6 @@ exigences:
     test: Pytest (test_phase5_ner.py)
     recette: auto
   - id: EXG-TEC-P5-NER_3
-    code_exigence: EXG-QU-01
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
@@ -44,7 +41,6 @@ exigences:
     test: pySHACL
     recette: auto
   - id: EXG-TEC-P5-NER_4
-    code_exigence: EXG-SE-03
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -78,14 +74,14 @@ Spécifier l'architecture du pipeline NER (*Named Entity Recognition*) pour l'ex
 graph TD
     Raw_Text[Texte brut CTI] --> GLiNER[Modèle Local GLiNER / NER]
     GLiNER --> Score_Filter{Score >= 0.85?}
-    Score_Filter -->|Non| Drop[Triplet Rejeté EXG-CT-02]
+    Score_Filter -->|Non| Drop[Triplet Rejeté EXG-TEC-P5-NER_2]
     Score_Filter -->|Oui| SKOS_Disamb[Alignement SKOS altLabel]
     SKOS_Disamb --> ABox_CTI[DKG_ABox_CTI_External.ttl TLP:CLEAR]
 ```
 
 ## 📐 3. Spécifications Formelles & Triplets RDF Extraits
 
-### 3.1 Pipeline NER & Normalisation SKOS [`EXG-CT-01`]
+### 3.1 Pipeline NER & Normalisation SKOS [`EXG-TEC-P5-NER_1`]
 
 Le modèle NLP extrait les mentions textuelles et consulte le socle SKOS pour résoudre les acronymes et noms alternatifs vers l'URI canonique.
 
@@ -108,19 +104,20 @@ dkg-cti:Pattern-Spearphishing a dkg:ThreatPattern ;
     dkg:nerConfidenceScore "0.89"^^xsd:float .
 ```
 
-### 3.2 Seuil de Confiance & Contraintes Localisation [`EXG-CT-02`, `EXG-SE-03`]
+### 3.2 Seuil de Confiance & Contraintes Localisation [`EXG-TEC-P5-NER_2`, `EXG-TEC-P5-NER_4`]
 
 Tout triplet issu du NER ne peut être injecté que si `dkg:nerConfidenceScore` $\ge 0.85$. L'exécution s'effectue strictement hors-ligne via des modèles locaux pré-téléchargés.
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                                                         | **Mode de Test / Asset**      |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------- |
-| **EXG-CT-01**   | EXG-TEC-P5-NER_1 | `CT`        | Core          | Extraction & Normalisation | Résolution à 100% des entités extraites vers la TBox Master à l'aide des labels `skos:altLabel`. | Pytest / AST                  |
-| **EXG-CT-02**   | EXG-TEC-P5-NER_2 | `CT`        | Core          | Seuil de Confiance NLP     | Rejet systématique de tout triplet dont le score de confiance NLP est $< 0.85$.                  | Pytest (`test_phase5_ner.py`) |
-| **EXG-QU-01**   | EXG-TEC-P5-NER_3 | `QU`        | Core          | Validation SHACL NER       | 0 violation SHACL lors de l'injection des entités issues du NER dans l'ABox CTI.                 | pySHACL                       |
-| **EXG-SE-03**   | EXG-TEC-P5-NER_4 | `SE`        | Core          | NLP Air-Gapped             | Le modèle NER doit s'exécuter localement sans aucun appel API externe.                           | Check Réseau / Local Cache    |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P5-NER_1` | CT | ✅ | Extraction & Normalisation | Résolution à 100% des entités extraites vers la TBox Master à l'aide des labels skos:altLabel. | Pytest / AST | auto |
+| `EXG-TEC-P5-NER_2` | CT | ✅ | Seuil de Confiance NLP | Rejet systématique de tout triplet dont le score de confiance NLP est $< 0.85$. | Pytest (test_phase5_ner.py) | auto |
+| `EXG-TEC-P5-NER_3` | QU | ✅ | Validation SHACL NER | 0 violation SHACL lors de l'injection des entités issues du NER dans l'ABox CTI. | pySHACL | auto |
+| `EXG-TEC-P5-NER_4` | SE | ✅ | NLP Air-Gapped | Le modèle NER doit s'exécuter localement sans aucun appel API externe. | Check Réseau / Local Cache | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

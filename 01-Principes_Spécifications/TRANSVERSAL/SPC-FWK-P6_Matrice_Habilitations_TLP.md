@@ -15,7 +15,6 @@ public_vise:
   - Analystes CTI / SOC
 exigences:
   - id: EXG-FWK-P6-HAB_1
-    code_exigence: EXG-SE-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -25,7 +24,6 @@ exigences:
     test: PyTest (test_tlp_isolation_clear)
     recette: auto
   - id: EXG-FWK-P6-HAB_2
-    code_exigence: EXG-SE-02
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -64,7 +62,7 @@ graph TD
 
 ## 📐 3. Spécifications Formelles & Règles Métier
 
-### 3.1 Axiomes & Matrice d'Accès aux Calques RDF [`EXG-SE-01`, `EXG-SE-02`]
+### 3.1 Axiomes & Matrice d'Accès aux Calques RDF [`EXG-FWK-P6-HAB_1`, `EXG-FWK-P6-HAB_2`]
 
 |**Jeton TLP Client**|**Calques RDF Autorisés**|**Fichiers SSOT Inclus**|
 |---|---|---|
@@ -83,12 +81,12 @@ graph TD
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**            | **Mode de Test / Asset**            |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------- | --------------------------------------------------- | ----------------------------------- |
-| **EXG-SE-01**   | EXG-FWK-P6-HAB_1 | `SE`        | Core          | Étanchéité TLP:CLEAR       | 0 résultat RED renvoyé sur une requête CLEAR.       | PyTest (`test_tlp_isolation_clear`) |
-| **EXG-SE-02**   | EXG-FWK-P6-HAB_2 | `SE`        | Core          | Accès Intégral TLP:RED     | Accès complet aux instances RED et inférées.        | PyTest (`test_tlp_access_red`)      |
-| **EXG-SE-03**   | ~~EXG-FWK-P6-HAB_3~~ | `SE`        | Core          | ⚰️ Abrogée 2026-11-26          | Audit log jamais implémenté, aucune trace dans api/ (motif dans arbitrages.json). |  |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P6-HAB_1` | SE | ✅ | Étanchéité TLP:CLEAR | 0 résultat RED renvoyé sur une requête CLEAR. | PyTest (test_tlp_isolation_clear) | auto |
+| `EXG-FWK-P6-HAB_2` | SE | ✅ | Accès Intégral TLP:RED | Accès complet aux instances RED et inférées. | PyTest (test_tlp_access_red) | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

@@ -14,7 +14,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-TEC-P6-GAT_1
-    code_exigence: EXG-TE-01
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: PyTest (test_pydantic_immutability)
     recette: auto
   - id: EXG-TEC-P6-GAT_2
-    code_exigence: EXG-TE-02
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -77,7 +75,7 @@ sequenceDiagram
 
 ## 📐 3. Spécifications Formelles & Contrats Pydantic
 
-### 3.1 Contrats de Données Pydantic V2 (Immutabilité) [`EXG-TE-01`]
+### 3.1 Contrats de Données Pydantic V2 (Immutabilité) [`EXG-TEC-P6-GAT_1`]
 
 Python
 
@@ -107,7 +105,7 @@ class SPARQLQueryResponse(BaseModel):
     error_message: Optional[str] = None
 ```
 
-### 3.2 Directives d'Implémentation & Horodatage [`EXG-TE-02`]
+### 3.2 Directives d'Implémentation & Horodatage [`EXG-TEC-P6-GAT_2`]
 
 - **Point d'entrée de traitement** : `03-Application/Phase6/api_gateway.py`
     
@@ -118,11 +116,12 @@ class SPARQLQueryResponse(BaseModel):
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                      | **Mode de Test / Asset**              |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------- | ------------------------------------------------------------- | ------------------------------------- |
-| **EXG-TE-01**   | EXG-TEC-P6-GAT_1 | `TEC`       | Core          | Immutabilité Payloads      | Modification interdite sur l'objet instancié (`frozen=True`). | PyTest (`test_pydantic_immutability`) |
-| **EXG-TE-02**   | EXG-TEC-P6-GAT_2 | `TEC`       | Core          | Standard Horodatage UTC    | Utilisation de `timezone.utc` compatible Python 3.14+.        | PyTest / Audit Log                    |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P6-GAT_1` | TEC | ✅ | Immutabilité Payloads | Modification interdite sur l'objet instancié (frozen=True). | PyTest (test_pydantic_immutability) | auto |
+| `EXG-TEC-P6-GAT_2` | TEC | ✅ | Standard Horodatage UTC | Utilisation de timezone.utc compatible Python 3.14+. | PyTest / Audit Log | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 

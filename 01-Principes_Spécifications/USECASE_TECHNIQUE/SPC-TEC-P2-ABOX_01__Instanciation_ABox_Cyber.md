@@ -14,7 +14,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-TEC-P2-ABO_1
-    code_exigence: EXG-CT-01
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: Parsing RDF / Code
     recette: auto
   - id: EXG-TEC-P2-ABO_2
-    code_exigence: EXG-CT-02
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -34,7 +32,6 @@ exigences:
     test: Linter / Regex
     recette: auto
   - id: EXG-TEC-P2-ABO_3
-    code_exigence: EXG-CT-03
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -44,7 +41,6 @@ exigences:
     test: Requête SPARQL
     recette: auto
   - id: EXG-TEC-P2-ABO_4
-    code_exigence: EXG-QU-02
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
@@ -54,7 +50,6 @@ exigences:
     test: pySHACL CWA
     recette: auto
   - id: EXG-TEC-P2-ABO_5
-    code_exigence: EXG-QU-03
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
@@ -100,14 +95,14 @@ graph TD
 
 ### 3.1 Espaces de Noms & Nommage des Instances
 
-- **Namespace Référentiel Données [`EXG-CT-01`]** : L'espace de noms d'instanciation du UseCase Cyber est strictly fixe à `http://dkg.cybersec.org/data/` (Préfixe : `dkg-data:`).
+- **Namespace Référentiel Données [`EXG-TEC-P2-ABO_1`]** : L'espace de noms d'instanciation du UseCase Cyber est strictly fixe à `http://dkg.cybersec.org/data/` (Préfixe : `dkg-data:`).
     
-- **URIs Déterministes & Normalisées [`EXG-CT-02`]** : Les URIs d'instances doivent employer des identifiants stables et prévisibles (ex: `dkg-data:Asset-Srv-Prod-01`, `dkg-data:CVE-2021-41773`, `dkg-data:CWE-22`, `dkg-data:CAPEC-126`).
+- **URIs Déterministes & Normalisées [`EXG-TEC-P2-ABO_2`]** : Les URIs d'instances doivent employer des identifiants stables et prévisibles (ex: `dkg-data:Asset-Srv-Prod-01`, `dkg-data:CVE-2021-41773`, `dkg-data:CWE-22`, `dkg-data:CAPEC-126`).
     
 
 ### 3.2 Structure du Jeu de Données de Synthèse Cyber
 
-- **Complétude du Graphe Cyber [`EXG-CT-03`]** : Le jeu d'instances de synthèse doit obligatoirement inclure et relier la chaîne complète des entités métiers Cybersécurité :
+- **Complétude du Graphe Cyber [`EXG-TEC-P2-ABO_3`]** : Le jeu d'instances de synthèse doit obligatoirement inclure et relier la chaîne complète des entités métiers Cybersécurité :
     
     - **Actifs du SI** (`dkg:Asset`)
         
@@ -148,21 +143,22 @@ dkg-data:CWE-22 a dkg:Weakness ;
 
 ### 3.3 Contrôles Qualité et Intégrité Données
 
-- **Validation SHACL & Plages CVSS [`EXG-QU-02`]** : Toutes les instances du UseCase doivent satisfaire aux contraintes typiques de datatypes (`xsd:decimal` entre `0.0` et `10.0` pour les CVSS) et de cardinalités minimums sous CWA.
+- **Validation SHACL & Plages CVSS [`EXG-TEC-P2-ABO_4`]** : Toutes les instances du UseCase doivent satisfaire aux contraintes typiques de datatypes (`xsd:decimal` entre `0.0` et `10.0` pour les CVSS) et de cardinalités minimums sous CWA.
     
-- **Intégrité de Recette [`EXG-QU-03`]** : Le fichier généré doit valider le Sanity Check sans aucune erreur `sh:Violation`.
+- **Intégrité de Recette [`EXG-TEC-P2-ABO_5`]** : Le fichier généré doit valider le Sanity Check sans aucune erreur `sh:Violation`.
     
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence**      | **Description & Critères d'Acceptation**                       | **Mode de Test / Asset** |
-| --------------- | ---------------- | ----------- | ------------- | ------------------------------- | -------------------------------------------------------------- | ------------------------ |
-| **EXG-CT-01**   | EXG-TEC-P2-ABO_1 | `CT`        | Core          | Namespace Instance Dedicated    | Utilisation exclusive de `http://dkg.cybersec.org/data/`.      | Parsing RDF / Code       |
-| **EXG-CT-02**   | EXG-TEC-P2-ABO_2 | `CT`        | Core          | Identifiants URIs Déterministes | Format de nommage normé pour Actifs, CVE, CWE, CAPEC.          | Linter / Regex           |
-| **EXG-CT-03**   | EXG-TEC-P2-ABO_3 | `CT`        | Core          | Instanciation Graphe Complète   | Population de la chaîne complète Asset -> CVE -> CWE -> CAPEC. | Requête SPARQL           |
-| **EXG-QU-02**   | EXG-TEC-P2-ABO_4 | `QU`        | Core          | Typage & Plages CVSS            | Strict respect du format CVSS decimal [0.0, 10.0] sous CWA.    | pySHACL CWA              |
-| **EXG-QU-03**   | EXG-TEC-P2-ABO_5 | `QU`        | Core          | Sanity Check ABox Zero Error    | 0 erreur de validation sous CWA lors du contrôle Pytest.       | Pytest / SHACL           |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P2-ABO_1` | CT | ✅ | Namespace Instance Dedicated | Utilisation exclusive de http://dkg.cybersec.org/data/. | Parsing RDF / Code | auto |
+| `EXG-TEC-P2-ABO_2` | CT | ✅ | Identifiants URIs Déterministes | Format de nommage normé pour Actifs, CVE, CWE, CAPEC. | Linter / Regex | auto |
+| `EXG-TEC-P2-ABO_3` | CT | ✅ | Instanciation Graphe Complète | Population de la chaîne complète Asset -> CVE -> CWE -> CAPEC. | Requête SPARQL | auto |
+| `EXG-TEC-P2-ABO_4` | QU | ✅ | Typage & Plages CVSS | Strict respect du format CVSS decimal [0.0, 10.0] sous CWA. | pySHACL CWA | auto |
+| `EXG-TEC-P2-ABO_5` | QU | ✅ | Sanity Check ABox Zero Error | 0 erreur de validation sous CWA lors du contrôle Pytest. | Pytest / SHACL | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 

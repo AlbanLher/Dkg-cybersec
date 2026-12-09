@@ -15,7 +15,6 @@ public_vise:
   - Analystes CTI / SOC
 exigences:
   - id: EXG-FWK-P8-AGE_1
-    code_exigence: EXG-P8-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -25,7 +24,6 @@ exigences:
     test: Pytest / SPARQL / SHACL
     recette: auto
   - id: EXG-FWK-P8-AGE_2
-    code_exigence: EXG-P8-02
     domaine: TEC
     domaine_nom: Sobriété & Local-First
     core: true
@@ -103,11 +101,12 @@ graph TD
 
 ## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant**    | **UID**            | **Domaine** | **Core/Non-Core** | **Intitulé de l'Exigence**            | **Description & Critères d'Acceptation**                                                                                                                                                                                                                                            | **Mode de Test / Asset**              |
-| ------------------ | ------------------ | ----------- | ----------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `EXG-FWK-P8-AGE_1` | `EXG-FWK-P8-AGE_1` | `SE`        | Core              | Traçabilité & Filtrage Frugal Externe | **1.** Conservation du catalogue source (`external_sources.json`).<br>**2.** Si 0 source sélectionnée : **0 requête réseau émise**.<br>**3.** Exploitation du fonds `.ttl` local existant et extraction RAM du sous-graphe minimal ($\text{ABox} \cap \text{CTI}_{\text{locale}}$). | Pytest / SPARQL / Assert Network Logs |
-| `EXG-FWK-P8-AGE_2` | `EXG-FWK-P8-AGE_2` | `TEC`       | Core              | Sobriété et Local-First               | Exécution fluide en moins de 1s sur poste hôte standard 16 Go RAM Air-Gapped.                                                                                                                                                                                                       | Benchmark / Pytest                    |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P8-AGE_1` | SE | ✅ | Traçabilité & Filtrage Frugal Externe | Conservation du registre d'origine et extraction d'un sous-ensemble minimal sans surcharge mémoire. | Pytest / SPARQL / SHACL | auto |
+| `EXG-FWK-P8-AGE_2` | TEC | ✅ | Sobriété et Local-First | Exécution fluide en moins de 1 s sur poste hôte standard 16 Go RAM Air-Gapped. | Benchmark / Pytest | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 

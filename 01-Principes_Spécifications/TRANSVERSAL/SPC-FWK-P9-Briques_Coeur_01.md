@@ -15,7 +15,6 @@ mise_a_niveau:
   - "2026-11-23 — rév. 3 : cadrage complet. Étape 0 exécutée (purge S5, questions ouvertes closes). 10 EXG-P9 nouvelles tracées, budget GOU_4 respecté, aucune intégration applicative (loi de séparation brique/application, Roadmap § 4.bis)."
 exigences:
   - id: EXG-FWK-P9-GTW_1
-    code_exigence: EXG-P9-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -26,7 +25,6 @@ exigences:
     recette: auto
   
   - id: EXG-FWK-P9-GTW_2
-    code_exigence: EXG-P9-02
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -37,7 +35,6 @@ exigences:
     recette: auto
 
   - id: EXG-FWK-P9-EOL_1
-    code_exigence: EXG-P9-03
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -49,7 +46,6 @@ exigences:
 
 
   - id: EXG-FWK-P9-EOL_2
-    code_exigence: EXG-P9-04
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -59,7 +55,6 @@ exigences:
     test: "Sélection SPARQL du namespace dkg-eol (jamais regex .ttl)"
     recette: auto
   - id: EXG-FWK-P9-EOL_3
-    code_exigence: EXG-P9-05
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -69,7 +64,6 @@ exigences:
     test: "Requête SPARQL : composant EOL → finding enrichi, triple source présent"
     recette: auto
   - id: EXG-FWK-P9-LLM_1
-    code_exigence: EXG-P9-06
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -79,7 +73,6 @@ exigences:
     test: "Recette : toute sortie LLM est une proposition, aucune route d'écriture directe n'existe dans llm_bridge (grep d'imports = preuve de vie)"
     recette: auto
   - id: EXG-FWK-P9-LLM_2
-    code_exigence: EXG-P9-07
     domaine: HW
     domaine_nom: Hardware & Infrastructures
     core: true
@@ -89,7 +82,6 @@ exigences:
     test: "Sans runtime : démarrage en mode dégradé sans erreur ; test SIDEBAR présence runtime simulé"
     recette: auto
   - id: EXG-FWK-P9-LLM_3
-    code_exigence: EXG-P9-08
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -99,7 +91,6 @@ exigences:
     test: "Recommandation identique bit-à-bit sur deux exécutions en mode dégradé"
     recette: auto
   - id: EXG-FWK-P9-FRG_1
-    code_exigence: EXG-P9-09
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
@@ -109,7 +100,6 @@ exigences:
     test: "Recette : ingestion d'un delta avec checkpoint interrompu puis repris (aucune perte, mémoire mesurée sous seuil)"
     recette: auto
   - id: EXG-FWK-P9-RAP_1
-    code_exigence: EXG-P9-10
     domaine: MET
     domaine_nom: Métier (usage SOC)
     core: true
@@ -284,3 +274,19 @@ renvoi depuis la spec P11 à sa rédaction.
    (EOL ingéré, déclaration M1 acceptée, recommandation dégradée produite) ;
 5. Registre : 77 EXG canoniques + 10 nouvelles = **87**, zéro doublon (grep du
    registre = preuve).
+
+## 📊 Matric
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P9-GTW_1` | SE | ✅ | Passerelle HITL Unifiée (option A2) | Le contrôle HITL des routes migré dans le module core/hitm_gateway.py, exposé à la fois en API REST et en outils MCP ; le Golden Path P8 rejoué à l'identique (NonReg 61). | Rejeu du Golden Path P8 via exposition API puis MCP (curl documenté) | auto |
+| `EXG-FWK-P9-GTW_2` | SE | ✅ | Régimes d'Écriture par la Passerelle | Toute écriture passe par la passerelle avec son régime explicite — M1 écriture directe opérateur validée SHACL (déclarations parc : règles de filtrage, postures), M2 sources externes, HITL boucle pour liens implicites ; aucune autre voie d'écriture. | Recette des 3 régimes via curl + contrôle d'erreur sur écriture hors régime | auto |
+| `EXG-FWK-P9-EOL_1` | CT | ✅ | Intégration EOL (moteur) | Un moteur core (suffixe _engine) ingère la source EOL selon la mécanique des sources CTI : templates de stand-by réactivés, ingestion par delta, tests NonReg dédiés, source tracée. | Ingestion d'un delta EOL de recette + NonReg EOL | auto |
+| `EXG-FWK-P9-EOL_2` | CT | ✅ | Namespace Dédié dkg-eol | Les instances issues de la source EOL vivent dans un namespace dédié dkg-eol (arbitrage 23/11), marquage TLP:CLEAR, hébergées dans l'ABox Externe — séparation des sources par origine. | Sélection SPARQL du namespace dkg-eol (jamais regex .ttl) | auto |
+| `EXG-FWK-P9-EOL_3` | CT | ✅ | Date EOL Sourcée Propagée | La date d'obsolescence porte sa source et son commentaire (convention dkg:sourceNote) ; la vulnérabilité d'un finding s'étoffe CVE + KEV + EOL dès ingestion. | Requête SPARQL : composant EOL → finding enrichi, triple source présent | auto |
+| `EXG-FWK-P9-LLM_1` | SE | ✅ | Propositionneur Moulé Lecture Seule | llm_bridge est un propositionneur moulé sur l'ontologie (candidats TTL/SPARQL pré-contraints) ; il ne produit jamais une écriture directe — toute proposition transite par la passerelle et son régime. | Recette : toute sortie LLM est une proposition, aucune route d'écriture directe n'existe dans llm_bridge (grep d'imports = preuve de vie) | auto |
+| `EXG-FWK-P9-LLM_2` | HW | ✅ | Autodétection Runtime Local | Détection automatique d'un runtime local (ollama / llama.cpp) au démarrage ; sans runtime, bascule silencieuse en mode dégradé — jamais d'appel API externe (air-gapped strict). | Sans runtime : démarrage en mode dégradé sans erreur ; test SIDEBAR présence runtime simulé | auto |
+| `EXG-FWK-P9-LLM_3` | SE | ✅ | Mode Dégradé Templates Figés | Le mode dégradé produit des recommandations determinedistes depuis des templates figés (resserrer le filtrage / durcir l'OS) — reproductible, zéro coût d'inférence. | Recommandation identique bit-à-bit sur deux exécutions en mode dégradé | auto |
+| `EXG-FWK-P9-FRG_1` | IN | ✅ | Pipeline Frugal (non fonctionnelle transversale) | L'ingestion et les traitements s'exécutent en tâches séquentielles bornées : RAM bornée par tâche, taille de lot fixée, reprise sur checkpoint — capture sélective, jamais de requête ciblée source (01.2 § 1.bis.2). | Recette : ingestion d'un delta avec checkpoint interrompu puis repris (aucune perte, mémoire mesurée sous seuil) | auto |
+| `EXG-FWK-P9-RAP_1` | MET | ✅ | Rapport Évolutionné Vulnérabilité × Exploitabilité | Le rapport affiche deux colonnes par finding (vulnérabilité, exploitabilité par contexte) avec hiérarchisation différenciée C1 > C2 > C3 — exigence déclarée ici (canonique, candidat acté 18/11), réalisée en P11 avec la métrique P10 ; P11 y renvoie. | Rappel : la recette complète (table C1/C2/C3, priorités P1-P4) se recette en P11 avec le fil directeur 01.3 § 7 | inspection |
+<!-- /GENERATED:TABLE_EXG -->e des Exigences & Critères d'Acceptation (EXG-) — vue générée

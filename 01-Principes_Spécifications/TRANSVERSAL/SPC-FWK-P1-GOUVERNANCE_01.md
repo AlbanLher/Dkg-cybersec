@@ -272,32 +272,25 @@ Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (
 
 ## 📊 5. Matrice Synthétique des Exigences (Index de Traçabilité)
 
-| Identifiant       | UID               | Domaine | Core/Non-Core | Intitulé de l'Exigence               | Description & Critères d'Acceptation                                                    | Mode de Validation                         |
-| ----------------- | ----------------- | ------- | ------------- | ------------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------ |
-| EXG-FWK-P1-GOU_1  | EXG-FWK-P1-GOU_1  | `OR`    | Core          | Spec-Driven Development              | Mise à jour SPEC obligatoire avant toute modification de code.                          | Revue Git / Audit                          |
-| EXG-FWK-P1-GOU_2  | EXG-FWK-P1-GOU_2  | `OR`    | Non-Core      | Parité Master / Snapshot             | Empreinte binaire identique entre Master et Snapshot.                                   | Control Hash / CI                          |
-| EXG-FWK-P1-GOU_3  | EXG-FWK-P1-GOU_3  | `OR`    | Core          | Standard Traçabilité Phase           | Découpage strict des livrables selon les 4 briques projet.                              | Inspection Dossiers                        |
-| EXG-FWK-P1-GOU_4  | EXG-FWK-P1-GOU_4  | `OR`    | Core          | Gatekeeper Inter-Phase               | Validation préalable du formulaire de cadrage inter-phase.                              | Validation Cadrage                         |
-| EXG-FWK-P1-GOU_5  | EXG-FWK-P1-GOU_5  | `OR`    | Core          | Architecture SSOT (`config.py`)      | Centralisation stricte des répertoires et URIs dans `config.py`.                        | Test Python / AST                          |
-| EXG-FWK-P1-GOU_6  | EXG-FWK-P1-GOU_6  | `OR`    | Core          | Double Export Anti-Collision         | Synchronisation Snapshot -> Master sans erreur `SameFileError`.                         | Execution Script                           |
-| EXG-FWK-P1-GOU_7  | EXG-FWK-P1-GOU_7  | `OR`    | Core          | Validation aux Frontières (Pydantic) | Validation stricte des données entrantes/configs via Pydantic V2 avant conversion RDF.  | Pytest / Pydantic `ValidationError`        |
-| EXG-FWK-P1-GOU_8  | EXG-FWK-P1-GOU_8  | `OR`    | Core          | Unicité et Conformité des Domaines   | Tout code de domaine utilisé doit obligatoirement figurer dans la taxonomie officielle. | Pytest / Pydantic Enum Check / Linter Spec |
-| EXG-FWK-P1-GOU_9  | EXG-FWK-P1-GOU_9  | `OR`    | Core          | Formatage des IDs                    | Format strict `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` rattaché à un domaine officiel.           | Linter Regex / CI AST Check                |
-| EXG-FWK-P1-GOU_10 | EXG-FWK-P1-GOU_10 | `HW`    | Non-Core      | Inférence Local Économe              | Exécution PC 16 Go RAM sans GPU dédié, Air-Gapped strict.                               | Benchmark Resource                         |
-| EXG-FWK-P1-GOU_11 | EXG-FWK-P1-GOU_11 | `SE`    | Core          | Marquage TLP Obligatoire             | Tag TLP présent sur tout document ou graphe Turtle.                                     | Linter / Pytest                            |
-| EXG-FWK-P1-GOU_12 | EXG-FWK-P1-GOU_12 | `SE`    | Core          | Isolation des Snapshots              | Immuabilité des snapshots de jalons validés.                                            | Droits Fichiers                            |
-| EXG-FWK-P1-GOU_13 | EXG-FWK-P1-GOU_13 | `SE`    | Core          | Air-Gapped & Modèles Locaux          | Exécution MLOps/NLP 100% locale sans accès Internet runtime.                            | Check Réseau / Cache                       |
-| EXG-FWK-P1-GOU_14 | EXG-FWK-P1-GOU_14 | `TB`    | Core          | Espace de Noms & Séparateur URI      | Namespace TBox unique avec séparateur `#`.                                              | Parsing RDF                                |
-| EXG-FWK-P1-GOU_15 | EXG-FWK-P1-GOU_15 | `TB`    | Core          | Typage OWL Strict                    | Typage formel obligatoire (`owl:Class`, `owl:ObjectProperty`).                          | Parsing OWL / SPARQL                       |
-| EXG-FWK-P1-GOU_16 | EXG-FWK-P1-GOU_16 | `TB`    | Core          | Déclaration Domaine & Portée         | `rdfs:domain` et `rdfs:range` obligatoires sur toute propriété.                         | Requête SPARQL TBox                        |
-| EXG-FWK-P1-GOU_17 | EXG-FWK-P1-GOU_17 | `TB`    | Core          | Sémantique RBox & Inverses           | Rôles inverses obligatoires via `owl:inverseOf`.                                        | Check Inverses SPARQL                      |
-| EXG-FWK-P1-GOU_18 | EXG-FWK-P1-GOU_18 | `TB`    | Core          | Couche Lexicale SKOS                 | Labels multilingues (FR/EN) et définitions SKOS.                                        | Validation SKOS                            |
-| EXG-FWK-P1-GOU_19 | EXG-FWK-P1-GOU_19 | `QU`    | Core          | Couverture SHACL                     | Validation SHACL couvrante sur l'ensemble du schéma.                                    | Execution pySHACL                          |
-| EXG-FWK-P1-GOU_20 | EXG-FWK-P1-GOU_20 | `QU`    | Core          | Contrôle Conformité Données          | Datatypes, plages et formats validés sous CWA.                                          | pySHACL CWA                                |
-| EXG-FWK-P1-GOU_21 | EXG-FWK-P1-GOU_21 | `QU`    | Core          | Sanity Check Automatisé              | 0 violation `sh:Violation` au contrôle pySHACL.                                         | Pytest / SHACL[cite: 1]                    |
-| EXG-FWK-P1-GOU_22 | EXG-FWK-P1-GOU_22 | `QU`    | Core          | Vocabulaire TBox First               | 0 prédicat hors-TBox Master utilisé dans le projet.[cite: 1]                            | Pytest (`test_00`)[cite: 1]                |
-| EXG-FWK-P1-GOU_23 | EXG-FWK-P1-GOU_23 | `SH`    | Core          | Shapes Structurales Abstraites       | Méta-shapes de validation intégrées au schéma.[cite: 1]                                 | Execution SHACL[cite: 1]                   |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P1-GOU_1` | OR | ✅ | Spec-Driven Development | Mise à jour SPEC obligatoire avant toute modification de code. | Revue Git / Audit | inspection |
+| `EXG-FWK-P1-GOU_2` | OR |  | Parité Master / Snapshot | Empreinte binaire identique entre Master et Snapshot. | Control Hash / CI | auto |
+| `EXG-FWK-P1-GOU_3` | OR | ✅ | Standard Traçabilité Phase | Découpage strict des livrables selon les 4 briques projet. | Inspection Dossiers | inspection |
+| `EXG-FWK-P1-GOU_4` | OR | ✅ | Gatekeeper Inter-Phase | Validation préalable du formulaire de cadrage inter-phase. | Validation Cadrage | inspection |
+| `EXG-FWK-P1-GOU_5` | OR | ✅ | Architecture SSOT (config.py) | Centralisation stricte des répertoires et URIs dans config.py. | Test Python / AST | auto |
+| `EXG-FWK-P1-GOU_6` | OR | ✅ | Double Export Anti-Collision | Synchronisation Snapshot -> Master sans erreur SameFileError. | Execution Script | auto |
+| `EXG-FWK-P1-GOU_7` | OR | ✅ | Validation aux Frontières (Pydantic) | Validation stricte des données entrantes/configs via Pydantic V2 avant conversion RDF. | Pytest / Pydantic ValidationError | auto |
+| `EXG-FWK-P1-GOU_8` | OR | ✅ | Unicité et Conformité des Domaines | Tout code de domaine utilisé doit obligatoirement figurer dans la taxonomie officielle. | Pytest / Pydantic Enum Check / Linter Spec | auto |
+| `EXG-FWK-P1-GOU_9` | OR | ✅ | Formatage des IDs | Format strict ^EXG-([A-Z]{2,4})-[0-9]{2,3}$ rattaché à un domaine officiel. | Linter Regex / CI AST Check | auto |
+| `EXG-FWK-P1-GOU_11` | SE | ✅ | Marquage TLP Obligatoire | Tag TLP présent sur tout document ou graphe Turtle. | Linter / Pytest | auto |
+| `EXG-FWK-P1-GOU_12` | SE | ✅ | Isolation des Snapshots | Immuabilité des snapshots de jalons validés. | Droits Fichiers | inspection |
+| `EXG-FWK-P1-GOU_13` | SE | ✅ | Air-Gapped & Modèles Locaux | Exécution MLOps/NLP 100% locale sans accès Internet runtime. | Check Réseau / Cache | inspection |
+| `EXG-FWK-P1-GOU_18` | TB | ✅ | Couche Lexicale SKOS | Labels multilingues (FR/EN) et définitions SKOS. | Validation SKOS | auto |
+| `EXG-FWK-P1-GOU_20` | QU | ✅ | Contrôle Conformité Données | Datatypes, plages et formats validés sous CWA. | pySHACL CWA | auto |
+| `EXG-FWK-P1-GOU_22` | QU | ✅ | Vocabulaire TBox First | 0 prédicat hors-TBox Master utilisé dans le projet.[cite: 1] | Pytest (test_00)[cite: 1] | auto |
+<!-- /GENERATED:TABLE_EXG -->
 ## 🛡️ 6. Outillage, CI/CD & Traçabilité Pytest
 
 L'ensemble des exigences est vérifié automatiquement à chaque commit via la suite de tests unitaires et d'intégration[cite: 1] :

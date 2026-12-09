@@ -15,7 +15,6 @@ public_vise:
   - Architectes Ontologues
 exigences:
   - id: EXG-FWK-P1-T-R_1
-    code_exigence: EXG-TB-01
     domaine: TB
     domaine_nom: TBox & Ontologies Master
     core: true
@@ -25,7 +24,6 @@ exigences:
     test: Parsing RDF
     recette: auto
   - id: EXG-FWK-P1-T-R_2
-    code_exigence: EXG-TB-02
     domaine: TB
     domaine_nom: TBox & Ontologies Master
     core: true
@@ -35,7 +33,6 @@ exigences:
     test: Parsing OWL / SPARQL
     recette: auto
   - id: EXG-FWK-P1-T-R_3
-    code_exigence: EXG-TB-03
     domaine: TB
     domaine_nom: TBox & Ontologies Master
     core: true
@@ -45,7 +42,6 @@ exigences:
     test: Requête SPARQL TBox
     recette: auto
   - id: EXG-FWK-P1-T-R_4
-    code_exigence: EXG-TB-04
     domaine: TB
     domaine_nom: TBox & Ontologies Master
     core: true
@@ -55,7 +51,6 @@ exigences:
     test: Check Inverses SPARQL
     recette: auto
   - id: EXG-FWK-P1-T-R_6
-    code_exigence: EXG-QU-01
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
@@ -65,7 +60,6 @@ exigences:
     test: Execution pySHACL
     recette: auto
   - id: EXG-FWK-P1-T-R_7
-    code_exigence: EXG-SH-01
     domaine: SH
     domaine_nom: SHACL Shapes
     core: true
@@ -101,30 +95,30 @@ Elle est **strictement agnostique du domaine d'application** et fixe les règles
 
 ```mermaid
 graph TD
-    A[TBox: owl:Class] -->|Couplage EXG-QU-01| B[SHACL: sh:NodeShape]
+    A[TBox: owl:Class] -->|Couplage EXG-FWK-P1-T-R_6| B[SHACL: sh:NodeShape]
     A -->|Lexique EXG-TB-05| C[SKOS: prefLabel / definition]
-    D[RBox: owl:ObjectProperty] -->|Axiomes EXG-TB-04| E[owl:inverseOf]
-    D -->|Portée EXG-TB-03| F[rdfs:domain / rdfs:range]
+    D[RBox: owl:ObjectProperty] -->|Axiomes EXG-FWK-P1-T-R_4| E[owl:inverseOf]
+    D -->|Portée EXG-FWK-P1-T-R_3| F[rdfs:domain / rdfs:range]
 ```
 ## 📐 3. Spécifications Formelles & Méta-Règles
 
 ### 3.1 Espaces de Noms & Séparateurs Abstraits
 
-- **Espace de Noms & Séparateur `#` [`EXG-TB-01`]** : Tout concept du Framework TBox/RBox doit résider sous l'espace de noms racine du framework et utiliser le séparateur `#` afin de garantir un chargement performant en mémoire du schéma d'ontologie.
+- **Espace de Noms & Séparateur `#` [`EXG-FWK-P1-T-R_1`]** : Tout concept du Framework TBox/RBox doit résider sous l'espace de noms racine du framework et utiliser le séparateur `#` afin de garantir un chargement performant en mémoire du schéma d'ontologie.
     
 
 ### 3.2 Directives d'Architecture TBox (Classes & Typage)
 
-- **Typage OWL Strict [`EXG-TB-02`, `EXG-FWK-P1-T-R_2`]** : Tout concept du schéma doit être explicitement typé `owl:Class`, `owl:ObjectProperty` ou `owl:DatatypeProperty`.
+- **Typage OWL Strict [`EXG-FWK-P1-T-R_2`, `EXG-FWK-P1-T-R_2`]** : Tout concept du schéma doit être explicitement typé `owl:Class`, `owl:ObjectProperty` ou `owl:DatatypeProperty`.
     
 - **Héritage N-Tiers** : Les sous-classes doivent utiliser `rdfs:subClassOf` de manière stricte sans boucle cyclique.
     
 
 ### 3.3 Directives d'Architecture RBox (Relations & Inverses)
 
-- **Déclaration Domaine & Portée [`EXG-TB-03`]** : Toute relation entre entités doit être déclarée comme `owl:ObjectProperty` avec attribution stricte de son domaine (`rdfs:domain`) et de sa portée (`rdfs:range`).
+- **Déclaration Domaine & Portée [`EXG-FWK-P1-T-R_3`]** : Toute relation entre entités doit être déclarée comme `owl:ObjectProperty` avec attribution stricte de son domaine (`rdfs:domain`) et de sa portée (`rdfs:range`).
     
-- **Sémantique RBox & Inverses [`EXG-TB-04`]** : Pour chaque relation binaire $R$, il doit exister une relation inverse $R^{-1}$ explicitée par l'attribut `owl:inverseOf`.
+- **Sémantique RBox & Inverses [`EXG-FWK-P1-T-R_4`]** : Pour chaque relation binaire $R$, il doit exister une relation inverse $R^{-1}$ explicitée par l'attribut `owl:inverseOf`.
     
 
 ### 3.4 Directives Lexicales SKOS (Couche Multilingue)
@@ -138,9 +132,9 @@ graph TD
 
 ### 3.5 Directives SHACL (Validation & Couplage Systématique)
 
-- **Couplage TBox ↔ SHACL [`EXG-QU-01`]** : Toute classe déclarée dans la TBox (`owl:Class`) doit obligatoirement posséder une forme SHACL (`sh:NodeShape`) correspondante liée via `sh:targetClass`.
+- **Couplage TBox ↔ SHACL [`EXG-FWK-P1-T-R_6`]** : Toute classe déclarée dans la TBox (`owl:Class`) doit obligatoirement posséder une forme SHACL (`sh:NodeShape`) correspondante liée via `sh:targetClass`.
     
-- **Shapes Structurales Abstraites [`EXG-SH-01`]** : Le socle doit inclure la déclaration de `sh:NodeShape` et `sh:PropertyShape` conformes aux spécifications W3C pour valider sous _Closed World Assumption_ (CWA) :
+- **Shapes Structurales Abstraites [`EXG-FWK-P1-T-R_7`]** : Le socle doit inclure la déclaration de `sh:NodeShape` et `sh:PropertyShape` conformes aux spécifications W3C pour valider sous _Closed World Assumption_ (CWA) :
     
     - La cardinalité des propriétés (`sh:minCount`, `sh:maxCount`).
         
@@ -149,16 +143,16 @@ graph TD
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence**      | **Description & Critères d'Acceptation**                                              | **Mode de Test / Asset** |
-| --------------- | ---------------- | ----------- | ------------- | ------------------------------- | ------------------------------------------------------------------------------------- | ------------------------ |
-| **EXG-TB-01**   | EXG-FWK-P1-T-R_1 | `TB`        | Core          | Espace de Noms & Séparateur `#` | Obligation d'utiliser le séparateur `#` pour la TBox/RBox.                            | Parsing RDF              |
-| **EXG-TB-02**   | EXG-FWK-P1-T-R_2 | `TB`        | Core          | Typage OWL Strict               | 100% des classes et propriétés doivent avoir un typage OWL formel.                    | Parsing OWL / SPARQL     |
-| **EXG-TB-03**   | EXG-FWK-P1-T-R_3 | `TB`        | Core          | Déclaration Domaine & Portée    | Interdiction de déclarer une `owl:ObjectProperty` sans `rdfs:domain` ni `rdfs:range`. | Requête SPARQL TBox      |
-| **EXG-TB-04**   | EXG-FWK-P1-T-R_4 | `TB`        | Core          | Sémantique RBox & Inverses      | Toute propriété d'objet possède une propriété inverse liée par `owl:inverseOf`.       | Check Inverses SPARQL    |
-| **EXG-TB-05**   | EXG-FWK-P1-T-R_5 | `TB`        | Core          | Couche Lexicale SKOS            | Prescriptions `skos:prefLabel` (FR/EN) et `skos:definition` obligatoires.             | Validation SKOS          |
-| **EXG-QU-01**   | EXG-FWK-P1-T-R_6 | `QU`        | Core          | Couplage TBox ↔ SHACL           | 100% des classes `owl:Class` possèdent au moins une `sh:NodeShape` dédiée.            | Execution pySHACL        |
-| **EXG-SH-01**   | EXG-FWK-P1-T-R_7 | `SH`        | Core          | Shapes Structurales Abstraites  | Présence de contraintes SHACL conformes aux spécifications W3C.                       | Execution SHACL          |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P1-T-R_1` | TB | ✅ | Espace de Noms & Séparateur # | Obligation d'utiliser le séparateur # pour la TBox/RBox. | Parsing RDF | auto |
+| `EXG-FWK-P1-T-R_2` | TB | ✅ | Typage OWL Strict | 100% des classes et propriétés doivent avoir un typage OWL formel. | Parsing OWL / SPARQL | auto |
+| `EXG-FWK-P1-T-R_3` | TB | ✅ | Déclaration Domaine & Portée | Interdiction de déclarer une owl:ObjectProperty sans rdfs:domain ni rdfs:range. | Requête SPARQL TBox | auto |
+| `EXG-FWK-P1-T-R_4` | TB | ✅ | Sémantique RBox & Inverses | Toute propriété d'objet possède une propriété inverse liée par owl:inverseOf. | Check Inverses SPARQL | auto |
+| `EXG-FWK-P1-T-R_6` | QU | ✅ | Couplage TBox ↔ SHACL | 100% des classes owl:Class possèdent au moins une sh:NodeShape dédiée. | Execution pySHACL | auto |
+| `EXG-FWK-P1-T-R_7` | SH | ✅ | Shapes Structurales Abstraites | Présence de contraintes SHACL conformes aux spécifications W3C. | Execution SHACL | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

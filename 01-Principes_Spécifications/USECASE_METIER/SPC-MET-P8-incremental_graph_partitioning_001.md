@@ -14,7 +14,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-MET-P8-INC_1
-    code_exigence: EXG-P8-03
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: Profiling RAM PyTest
     recette: auto
   - id: EXG-MET-P8-INC_2
-    code_exigence: EXG-P8-04
     domaine: QU
     domaine_nom: Qualité & Conformité
     core: true
@@ -68,11 +66,12 @@ Plafond strict défini dans config.py : MAX_TRIPLES_IN_MEMORY = 50000.
 
 ## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)
 
-| Identifiant        | UID                | Domaine | Core/Non-Core | Intitulé de l'Exigence    | Description & Critères d'Acceptation                 | Mode de Test / Asset      |
-| ------------------ | ------------------ | ------- | ------------- | ------------------------- | ---------------------------------------------------- | ------------------------- |
-| `EXG-MET-P8-INC_1` | `EXG-MET-P8-INC_1` | `TEC`   | Core          | Interdiction Monolithique | Respect du plafond RAM et chargement par partitions. | Profiling RAM PyTest      |
-| `EXG-MET-P8-INC_2` | `EXG-MET-P8-INC_2` | `QU`    | Core          | Validation Incrémentale   | Fusion par deltas validés par contraintes SHACL.     | SPARQL / SHACL validation |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-MET-P8-INC_1` | TEC | ✅ | Interdiction Monolithique | Respect du plafond RAM et chargement par partitions. | Profiling RAM PyTest | auto |
+| `EXG-MET-P8-INC_2` | QU | ✅ | Validation Incrémentale | Fusion par deltas validés par contraintes SHACL. | SPARQL / SHACL validation | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 # 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 

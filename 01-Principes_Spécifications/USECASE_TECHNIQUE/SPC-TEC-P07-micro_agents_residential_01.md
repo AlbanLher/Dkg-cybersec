@@ -14,7 +14,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-TEC-P07-MI_1
-    code_exigence: EXG-P7-04
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: PyTest unitaire
     recette: auto
   - id: EXG-TEC-P07-MI_2
-    code_exigence: EXG-P7-05
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -34,7 +32,6 @@ exigences:
     test: Audit de code & Logs
     recette: inspection
   - id: EXG-TEC-P07-MI_3
-    code_exigence: EXG-P7-06
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -46,7 +43,8 @@ exigences:
 ---
 
 # 📜 Architecture des Micro-Agents, API Agnostique & Sécurisation des Données 
-## 📖 1. Résumé Exécutif & Glossaire ### 1.1 Objectif Formaliser l'implémentation logicielle des micro-agents de la Phase 7 en garantissant : 
+## 📖 1. Résumé Exécutif & Glossaire 
+### 1.1 Objectif Formaliser l'implémentation logicielle des micro-agents de la Phase 7 en garantissant : 
 1. **L'indépendance technologique (Découplage IHM / Backend)** : Le moteur fonctionne de manière autonome via une API REST ou des modules Python purs, acceptant n'importe quel front-end (Streamlit, React, JS natif). 
 2. **La robustesse de la lecture des propriétés** : Sécurisation totale face aux erreurs de parsing (clés absentes, types incorrects, dictionnaires mal formés). 
 
@@ -102,12 +100,13 @@ Stocké dans `02-Donnees/Input_Phases/` pour piloter les connecteurs réseau de 
 
 ## 📊 4. Matrice d'Exigences Techniques (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence**      | **Description & Critères d'Acceptation**                                        | **Mode de Test / Asset** |
-| --------------- | ---------------- | ----------- | ------------- | ------------------------------- | ------------------------------------------------------------------------------- | ------------------------ |
-| **EXG-P7-04**   | EXG-TEC-P07-MI_1 | `TEC`       | Core          | Immuabilité & Parsers Défensifs | Classes Pydantic V2 `frozen=True` et gestion anti-crash des clés JSON[cite: 6]. | PyTest unitaire          |
-| **EXG-P7-05**   | EXG-TEC-P07-MI_2 | `TEC`       | Core          | Isolation TLP & Config Externe  | Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6].   | Audit de code & Logs     |
-| **EXG-P7-06**   | EXG-TEC-P07-MI_3 | `TEC`       | Core          | Contrat d'API Agnostique        | Exposition des services par routes JSON pour découplage d'IHM.                  | Tests de contrat API     |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P07-MI_1` | TEC | ✅ | Immuabilité & Parsers Défensifs | Classes Pydantic V2 frozen=True et gestion anti-crash des clés JSON[cite: 6]. | PyTest unitaire | auto |
+| `EXG-TEC-P07-MI_2` | TEC | ✅ | Isolation TLP & Config Externe | Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6]. | Audit de code & Logs | inspection |
+| `EXG-TEC-P07-MI_3` | TEC | ✅ | Contrat d'API Agnostique | Exposition des services par routes JSON pour découplage d'IHM. | Tests de contrat API | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage & Traçabilité Pytest

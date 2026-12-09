@@ -1,6 +1,6 @@
 {
-  "version": "v1.2",
-  "registre_exigences_ref": "v2.19",
+  "version": "auto",
+  "registre_exigences_ref": "v2.21",
   "stats": {
     "tests": 141,
     "ancres": 144,

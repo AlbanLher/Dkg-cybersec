@@ -14,7 +14,6 @@ public_vise:
   - Analystes CTI / SOC, Lead Tech
 exigences:
   - id: EXG-FWK-P8-SOC_2
-    code_exigence: EXG-P8-02
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -62,11 +61,11 @@ graph TD
 
 ## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)
 
-| Identifiant | UID              | Domaine | Core/Non-Core | Intitulé de l'Exigence         | Description & Critères d'Acceptation                                 | Mode de Test / Asset       |
-| ----------- | ---------------- | ------- | ------------- | ------------------------------ | -------------------------------------------------------------------- | -------------------------- |
-| EXG-P8-01   | EXG-FWK-P8-SOC_1 | `OR`    | Core          | Validation Humaine Obligatoire | Approbation explicite obligatoire avant écriture TBox/ABox critique. | PyTest / Mock HitM Gateway |
-| EXG-P8-02   | EXG-FWK-P8-SOC_2 | `SE`    | Core          | Étanchéité TLP Stricte         | Interdiction de fuite TLP:CLEAR vers TLP:RED.                        | SHACL / Tests d'isolation  |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P8-SOC_2` | SE | ✅ | Étanchéité TLP Stricte | Interdiction de fuite TLP:CLEAR vers TLP:RED. | SHACL / Tests d'isolation | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 

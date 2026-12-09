@@ -16,7 +16,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-FWK-P3-CTI_1
-    code_exigence: EXG-CT-01
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -26,7 +25,6 @@ exigences:
     test: Pytest / pySHACL
     recette: auto
   - id: EXG-FWK-P3-CTI_3
-    code_exigence: EXG-SE-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -112,7 +110,7 @@ dkg:ThreatActor a owl:Class ;
     skos:definition "Entité ou groupe réalisant des actions malveillantes."@fr .
 ```
 
-### 3.3 Typage Strict & Ségrégation TLP [`EXG-CT-01`, `EXG-SE-01`]
+### 3.3 Typage Strict & Ségrégation TLP [`EXG-FWK-P3-CTI_1`, `EXG-FWK-P3-CTI_3`]
 
 - Toute instance de vulnérabilité ingérée depuis une source CTI externe doit impérativement porter un score CVSS (`xsd:float`) et l'indicateur CISA KEV (`xsd:boolean`).
     
@@ -121,12 +119,12 @@ dkg:ThreatActor a owl:Class ;
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                                                                                          | **Mode de Test / Asset**    |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| **EXG-CT-01**   | EXG-FWK-P3-CTI_1 | `CT` | Core | Typage CTI Externe | Toute vulnérabilité CTI doit posséder un score CVSS (`xsd:float`) et un drapeau CISA KEV (`xsd:boolean`). | Pytest / pySHACL |
-| **EXG-ONT-01**  | ~~EXG-FWK-P3-CTI_2~~ | `TB` | Core | ⚰️ Abrogée 2026-12-08 | Promesse de Vague 2 obsolète — motif complet dans arbitrages.json. | — |
-| **EXG-SE-01**   | EXG-FWK-P3-CTI_3 | `SE` | Core | Ségrégation TLP | Les données CTI publiques sont restreintes au graphe TLP:CLEAR. | Pytest (`test_02`) |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P3-CTI_1` | CT | ✅ | Typage CTI Externe | Toute vulnérabilité CTI doit posséder un score CVSS (xsd:float) et un drapeau CISA KEV (xsd:boolean). | Pytest / pySHACL | auto |
+| `EXG-FWK-P3-CTI_3` | SE | ✅ | Ségrégation TLP | Les données CTI publiques sont restreintes au graphe TLP:CLEAR. | Pytest (test_02) | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

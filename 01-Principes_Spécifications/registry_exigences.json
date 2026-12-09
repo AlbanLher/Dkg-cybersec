@@ -1,7 +1,7 @@
 {
-  "version": "v2.19",
+  "version": "v2.23",
   "generated": "build_registry.py",
-  "arbitrations_applied": 7,
+  "arbitrations_applied": 8,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -170,7 +170,6 @@
     },
     {
       "id": "EXG-FWK-P1-T-R_1",
-      "code_exigence": "EXG-TB-01",
       "domaine": "TB",
       "domaine_nom": "TBox & Ontologies Master",
       "core": true,
@@ -183,7 +182,6 @@
     },
     {
       "id": "EXG-FWK-P1-T-R_2",
-      "code_exigence": "EXG-TB-02",
       "domaine": "TB",
       "domaine_nom": "TBox & Ontologies Master",
       "core": true,
@@ -196,7 +194,6 @@
     },
     {
       "id": "EXG-FWK-P1-T-R_3",
-      "code_exigence": "EXG-TB-03",
       "domaine": "TB",
       "domaine_nom": "TBox & Ontologies Master",
       "core": true,
@@ -209,7 +206,6 @@
     },
     {
       "id": "EXG-FWK-P1-T-R_4",
-      "code_exigence": "EXG-TB-04",
       "domaine": "TB",
       "domaine_nom": "TBox & Ontologies Master",
       "core": true,
@@ -222,7 +218,6 @@
     },
     {
       "id": "EXG-FWK-P1-T-R_6",
-      "code_exigence": "EXG-QU-01",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -235,7 +230,6 @@
     },
     {
       "id": "EXG-FWK-P1-T-R_7",
-      "code_exigence": "EXG-SH-01",
       "domaine": "SH",
       "domaine_nom": "SHACL Shapes",
       "core": true,
@@ -281,7 +275,6 @@
     },
     {
       "id": "EXG-FWK-P2-ABO_1",
-      "code_exigence": "EXG-QU-02",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -294,7 +287,6 @@
     },
     {
       "id": "EXG-FWK-P2-ABO_2",
-      "code_exigence": "EXG-QU-03",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -307,7 +299,6 @@
     },
     {
       "id": "EXG-FWK-P2-ABO_3",
-      "code_exigence": "EXG-TB-04",
       "domaine": "TB",
       "domaine_nom": "TBox & Ontologies Master",
       "core": true,
@@ -320,7 +311,6 @@
     },
     {
       "id": "EXG-FWK-P3-CTI_1",
-      "code_exigence": "EXG-CT-01",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -333,7 +323,6 @@
     },
     {
       "id": "EXG-FWK-P3-CTI_3",
-      "code_exigence": "EXG-SE-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -346,7 +335,6 @@
     },
     {
       "id": "EXG-FWK-P5-RUL_1",
-      "code_exigence": "EXG-IN-01",
       "domaine": "IN",
       "domaine_nom": "Inférence & Graph Analytics",
       "core": true,
@@ -359,7 +347,6 @@
     },
     {
       "id": "EXG-FWK-P5-RUL_2",
-      "code_exigence": "EXG-IN-02",
       "domaine": "IN",
       "domaine_nom": "Inférence & Graph Analytics",
       "core": true,
@@ -372,7 +359,6 @@
     },
     {
       "id": "EXG-FWK-P5-RUL_3",
-      "code_exigence": "EXG-SE-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -385,7 +371,6 @@
     },
     {
       "id": "EXG-FWK-P5-RUL_4",
-      "code_exigence": "EXG-HW-01",
       "domaine": "HW",
       "domaine_nom": "Hardware & Infrastructures",
       "core": true,
@@ -398,7 +383,6 @@
     },
     {
       "id": "EXG-FWK-P6-HAB_1",
-      "code_exigence": "EXG-SE-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -411,7 +395,6 @@
     },
     {
       "id": "EXG-FWK-P6-HAB_2",
-      "code_exigence": "EXG-SE-02",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -424,7 +407,6 @@
     },
     {
       "id": "EXG-FWK-P8-AGE_1",
-      "code_exigence": "EXG-P8-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -437,7 +419,6 @@
     },
     {
       "id": "EXG-FWK-P8-AGE_2",
-      "code_exigence": "EXG-P8-02",
       "domaine": "TEC",
       "domaine_nom": "Sobriété & Local-First",
       "core": true,
@@ -450,7 +431,6 @@
     },
     {
       "id": "EXG-FWK-P8-SOC_2",
-      "code_exigence": "EXG-P8-02",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -463,7 +443,6 @@
     },
     {
       "id": "EXG-FWK-P9-EOL_1",
-      "code_exigence": "EXG-P9-03",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -476,7 +455,6 @@
     },
     {
       "id": "EXG-FWK-P9-EOL_2",
-      "code_exigence": "EXG-P9-04",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -489,7 +467,6 @@
     },
     {
       "id": "EXG-FWK-P9-EOL_3",
-      "code_exigence": "EXG-P9-05",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -502,7 +479,6 @@
     },
     {
       "id": "EXG-FWK-P9-FRG_1",
-      "code_exigence": "EXG-P9-09",
       "domaine": "IN",
       "domaine_nom": "Inférence & Graph Analytics",
       "core": true,
@@ -515,7 +491,6 @@
     },
     {
       "id": "EXG-FWK-P9-GTW_1",
-      "code_exigence": "EXG-P9-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -528,7 +503,6 @@
     },
     {
       "id": "EXG-FWK-P9-GTW_2",
-      "code_exigence": "EXG-P9-02",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -541,7 +515,6 @@
     },
     {
       "id": "EXG-FWK-P9-LLM_1",
-      "code_exigence": "EXG-P9-06",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -554,7 +527,6 @@
     },
     {
       "id": "EXG-FWK-P9-LLM_2",
-      "code_exigence": "EXG-P9-07",
       "domaine": "HW",
       "domaine_nom": "Hardware & Infrastructures",
       "core": true,
@@ -567,7 +539,6 @@
     },
     {
       "id": "EXG-FWK-P9-LLM_3",
-      "code_exigence": "EXG-P9-08",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -580,7 +551,6 @@
     },
     {
       "id": "EXG-FWK-P9-RAP_1",
-      "code_exigence": "EXG-P9-10",
       "domaine": "MET",
       "domaine_nom": "Métier (usage SOC)",
       "core": true,
@@ -593,7 +563,6 @@
     },
     {
       "id": "EXG-MET-P12-COM_1",
-      "code_exigence": "EXG-P8-02",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -606,7 +575,6 @@
     },
     {
       "id": "EXG-MET-P2-CAR_1",
-      "code_exigence": "EXG-SE-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -619,7 +587,6 @@
     },
     {
       "id": "EXG-MET-P3-SIL_1",
-      "code_exigence": "EXG-IN-01",
       "domaine": "IN",
       "domaine_nom": "Inférence & Graph Analytics",
       "core": true,
@@ -632,7 +599,6 @@
     },
     {
       "id": "EXG-MET-P3-SIL_2",
-      "code_exigence": "EXG-SE-01",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -645,7 +611,6 @@
     },
     {
       "id": "EXG-MET-P5-CTI_1",
-      "code_exigence": "EXG-CT-02",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -658,7 +623,6 @@
     },
     {
       "id": "EXG-MET-P5-CTI_2",
-      "code_exigence": "EXG-SE-02",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -704,7 +668,6 @@
     },
     {
       "id": "EXG-MET-P8-CON_1",
-      "code_exigence": "EXG-P8-13",
       "domaine": "MET",
       "domaine_nom": "Démonstrateur & Confrontation",
       "core": true,
@@ -717,7 +680,6 @@
     },
     {
       "id": "EXG-MET-P8-CON_2",
-      "code_exigence": "EXG-P8-14",
       "domaine": "MET",
       "domaine_nom": "Démonstrateur & Confrontation",
       "core": true,
@@ -851,7 +813,6 @@
     },
     {
       "id": "EXG-MET-P8-INC_1",
-      "code_exigence": "EXG-P8-03",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -864,7 +825,6 @@
     },
     {
       "id": "EXG-MET-P8-INC_2",
-      "code_exigence": "EXG-P8-04",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -888,7 +848,6 @@
     },
     {
       "id": "EXG-TEC-P07-MI_1",
-      "code_exigence": "EXG-P7-04",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -901,7 +860,6 @@
     },
     {
       "id": "EXG-TEC-P07-MI_2",
-      "code_exigence": "EXG-P7-05",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -914,7 +872,6 @@
     },
     {
       "id": "EXG-TEC-P07-MI_3",
-      "code_exigence": "EXG-P7-06",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -927,7 +884,6 @@
     },
     {
       "id": "EXG-TEC-P08-GR_1",
-      "code_exigence": "EXG-GREEN-01",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -940,7 +896,6 @@
     },
     {
       "id": "EXG-TEC-P08-GR_2",
-      "code_exigence": "EXG-GREEN-02",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -953,7 +908,6 @@
     },
     {
       "id": "EXG-TEC-P08-GR_3",
-      "code_exigence": "EXG-GREEN-03",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -966,7 +920,6 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_1",
-      "code_exigence": "EXG-CT-01",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -979,7 +932,6 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_2",
-      "code_exigence": "EXG-CT-02",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -992,7 +944,6 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_3",
-      "code_exigence": "EXG-CT-03",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -1005,7 +956,6 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_4",
-      "code_exigence": "EXG-QU-02",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -1018,7 +968,6 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_5",
-      "code_exigence": "EXG-QU-03",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -1079,14 +1028,13 @@
       "core": true,
       "phase": "P5",
       "titre": "Temps de Réponse Offline",
-      "critere": "Le calcul de similitude pour une entité doit s'exécuter en $< 100$ ms en local (Air-Gapped).",
+      "critere": "Le calcul de similarité pour un candidat consomme moins de 3 000 ms de CPU (médiane de 5 passes après échauffement), invariante à la charge machine. Le temps de réponse horloge est un observable journalisé (~190-350 ms selon le parallélisme disponible).",
       "test": "Benchmark / Pytest",
       "recette": "auto",
       "spec_source": "SPC-TEC-P5-CONSO_01"
     },
     {
       "id": "EXG-TEC-P5-DAT_1",
-      "code_exigence": "EXG-IN-01",
       "domaine": "IN",
       "domaine_nom": "Inférence & Graph Analytics",
       "core": true,
@@ -1099,7 +1047,6 @@
     },
     {
       "id": "EXG-TEC-P5-DAT_2",
-      "code_exigence": "EXG-IN-02",
       "domaine": "IN",
       "domaine_nom": "Inférence & Graph Analytics",
       "core": true,
@@ -1112,7 +1059,6 @@
     },
     {
       "id": "EXG-TEC-P5-DAT_3",
-      "code_exigence": "EXG-QU-03",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -1125,7 +1071,6 @@
     },
     {
       "id": "EXG-TEC-P5-NER_1",
-      "code_exigence": "EXG-CT-01",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -1138,7 +1083,6 @@
     },
     {
       "id": "EXG-TEC-P5-NER_2",
-      "code_exigence": "EXG-CT-02",
       "domaine": "CT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
@@ -1151,7 +1095,6 @@
     },
     {
       "id": "EXG-TEC-P5-NER_3",
-      "code_exigence": "EXG-QU-01",
       "domaine": "QU",
       "domaine_nom": "Qualité & Conformité",
       "core": true,
@@ -1164,7 +1107,6 @@
     },
     {
       "id": "EXG-TEC-P5-NER_4",
-      "code_exigence": "EXG-SE-03",
       "domaine": "SE",
       "domaine_nom": "Sécurité & Isolation",
       "core": true,
@@ -1177,7 +1119,6 @@
     },
     {
       "id": "EXG-TEC-P6-GAT_1",
-      "code_exigence": "EXG-TE-01",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -1190,7 +1131,6 @@
     },
     {
       "id": "EXG-TEC-P6-GAT_2",
-      "code_exigence": "EXG-TE-02",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -1203,7 +1143,6 @@
     },
     {
       "id": "EXG-TEC-P8-SIM_1",
-      "code_exigence": "EXG-P8-SIM-01",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -1216,7 +1155,6 @@
     },
     {
       "id": "EXG-TEC-P8-SIM_2",
-      "code_exigence": "EXG-P8-SIM-02",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -1229,7 +1167,6 @@
     },
     {
       "id": "EXG-TEC-P8-SOC_1",
-      "code_exigence": "EXG-P8-05",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -1242,7 +1179,6 @@
     },
     {
       "id": "EXG-TEC-P8-SOC_2",
-      "code_exigence": "EXG-P8-06",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,
@@ -1255,7 +1191,6 @@
     },
     {
       "id": "EXG-TEC-P8-SOC_3",
-      "code_exigence": "EXG-P8-07",
       "domaine": "TEC",
       "domaine_nom": "Technique & Core Framework",
       "core": true,

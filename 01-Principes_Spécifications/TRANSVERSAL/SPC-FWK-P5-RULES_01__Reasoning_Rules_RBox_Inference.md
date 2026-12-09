@@ -16,7 +16,6 @@ public_vise:
   - Lead Tech
 exigences:
   - id: EXG-FWK-P5-RUL_1
-    code_exigence: EXG-IN-01
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
@@ -26,7 +25,6 @@ exigences:
     test: Pytest / SPARQL
     recette: auto
   - id: EXG-FWK-P5-RUL_2
-    code_exigence: EXG-IN-02
     domaine: IN
     domaine_nom: Inférence & Graph Analytics
     core: true
@@ -36,7 +34,6 @@ exigences:
     test: Pytest (test_phase5)
     recette: auto
   - id: EXG-FWK-P5-RUL_3
-    code_exigence: EXG-SE-01
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -46,7 +43,6 @@ exigences:
     test: Audit Graphe / Pytest
     recette: auto
   - id: EXG-FWK-P5-RUL_4
-    code_exigence: EXG-HW-01
     domaine: HW
     domaine_nom: Hardware & Infrastructures
     core: true
@@ -58,7 +54,6 @@ exigences:
 mise_a_niveau: "2026-11-23 — S5 (cadrage P9) : exigence redéclarée ; la déclaration canonique vit dans sa spec la plus spécifique"
 renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-TEC-P5-DAT_2
-
 ---
 
 # 📜 Reasoning Rules & RBox Inference
@@ -116,7 +111,7 @@ dkg:targetsAsset a owl:ObjectProperty ;
 
 ### 3.2 Déduction de Surface d'Attaque & Propagation (`SPARQL CONSTRUCT`)
 
-#### Règle R-01 : Qualification d'un Actif à Haut Risque (CISA KEV) [`EXG-IN-01`]
+#### Règle R-01 : Qualification d'un Actif à Haut Risque (CISA KEV) [`EXG-FWK-P5-RUL_1`]
 
 Extrait de code
 
@@ -134,7 +129,7 @@ WHERE {
 }
 ```
 
-#### Règle R-02 : Inférence du Chemin Cascade (Silent Cascade) [`EXG-IN-02`]
+#### Règle R-02 : Inférence du Chemin Cascade (Silent Cascade) [`EXG-FWK-P5-RUL_2`]
 
 Extrait de code
 
@@ -151,19 +146,20 @@ WHERE {
 }
 ```
 
-### 3.3 Règles de Ségrégation TLP & Héritage [`EXG-SE-01`]
+### 3.3 Règles de Ségrégation TLP & Héritage [`EXG-FWK-P5-RUL_3`]
 
 Tout triplet déduit croisant une entité `TLP:CLEAR` (CTI) et une entité `TLP:RED` (Infrastructure Interne) hérite automatiquement de la classification `TLP:RED` et doit être écrit dans `DKG_ABox_Infered.ttl` sous contrôle strict d'accès.
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence** | **Description & Critères d'Acceptation**                                                        | **Mode de Test / Asset** |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------ |
-| **EXG-IN-01**   | EXG-FWK-P5-RUL_1 | `IN`        | Core          | Inférence HighRiskAsset    | Tout actif possédant une vulnérabilité CISA KEV doit recevoir la classe `dkg:HighRiskAsset`.    | Pytest / SPARQL          |
-| **EXG-IN-02**   | EXG-FWK-P5-RUL_2 | `IN`        | Core          | Matérialisation Cascade    | La relation `dkg:exposesToCascade` doit être créée si un hôte pivot mène à un actif `CRITICAL`. | Pytest (`test_phase5`)   |
-| **EXG-SE-01**   | EXG-FWK-P5-RUL_3 | `SE`        | Core          | Ségrégation TLP Inférencée | Les déductions croisées ne doivent jamais être écrites dans la ABox CTI (`TLP:CLEAR`).          | Audit Graphe / Pytest    |
-| **EXG-HW-01**   | EXG-FWK-P5-RUL_4 | `HW`        | Core          | Raisonnement Local Économe | L'exécution des règles d'inférence doit s'effectuer en $< 5$s sur PC 16 Go RAM.                 | Benchmark / Pytest       |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P5-RUL_1` | IN | ✅ | Inférence HighRiskAsset | Tout actif possédant une vulnérabilité CISA KEV doit recevoir la classe dkg:HighRiskAsset. | Pytest / SPARQL | auto |
+| `EXG-FWK-P5-RUL_2` | IN | ✅ | Matérialisation Cascade | La relation dkg:exposesToCascade doit être créée si un hôte pivot mène à un actif CRITICAL. | Pytest (test_phase5) | auto |
+| `EXG-FWK-P5-RUL_3` | SE | ✅ | Ségrégation TLP Inférencée | Les déductions croisées ne doivent jamais être écrites dans la ABox CTI (TLP:CLEAR). | Audit Graphe / Pytest | auto |
+| `EXG-FWK-P5-RUL_4` | HW | ✅ | Raisonnement Local Économe | L'exécution des règles d'inférence doit s'effectuer en $< 5$s sur PC 16 Go RAM. | Benchmark / Pytest | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

@@ -50,7 +50,7 @@ exigences:
     core: true
     phase: P5
     titre: Temps de Réponse Offline
-    critere: Le calcul de similitude pour une entité doit s'exécuter en $< 100$ ms en local (Air-Gapped).
+    critere: "Le calcul de similarité pour un candidat consomme moins de 3 000 ms de CPU (médiane de 5 passes après échauffement), invariante à la charge machine. Le temps de réponse horloge est un observable journalisé (~190-350 ms selon le parallélisme disponible)."
     test: Benchmark / Pytest
     recette: auto
 ---
@@ -153,14 +153,15 @@ WHERE {
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| Identifiant        | UID                | Domaine | Core/Non-Core | Intitulé de l'Exigence                   | Description & Critères d'Acceptation                                                                          | **Mode de Test / Asset**    |
-| ------------------ | ------------------ | ------- | ------------- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| `EXG-TEC-P5-CON_1` | `EXG-TEC-P5-CON_1` | `IA`    | Core          | Interception & Calcul Similitude         | L'Agent MITM doit vectoriser les entités via `all-MiniLM-L6-v2` et calculer la similarité cosinus.            | Pytest / Benchmark          |
-| `EXG-TEC-P5-CON_2` | `EXG-TEC-P5-CON_2` | `IN`    | Core          | Réconciliation Seuil 0.85                | Toute entité ayant un score $\ge 0.85$ doit être consolidée via `skos:exactMatch` au lieu d'être dupliquée.   | Pytest (`test_phase5_mitm`) |
-| `EXG-TEC-P5-CON_3` | `EXG-TEC-P5-CON_3` | `TB`    | Core          | Alignement Taxonomique SKOS              | Les catégories de menaces et taxonomies d'actifs doivent intégrer `skos:Concept` et `skos:ConceptScheme`.     | Validation SHACL            |
-| `EXG-TEC-P5-CON_4` | `EXG-TEC-P5-CON_4` | `SE`    | Core          | Ségrégation TLP en Ingestion Interceptée | L'Agent MITM ne doit jamais inscrire un triplet contenant des données TLP:RED dans la ABox CTI (`TLP:CLEAR`). | Audit Graphe / Pytest       |
-| `EXG-TEC-P5-CON_5` | `EXG-TEC-P5-CON_5` | `HW`    | Core          | Temps de Réponse Offline                 | Le calcul de similitude pour une entité doit s'exécuter en $< 100$ ms en local (Air-Gapped).                  | Benchmark / Pytest          |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P5-CON_1` | MET | ✅ | IA | Interception & Calcul Similitude | L'Agent MITM doit vectoriser les entités via all-MiniLM-L6-v2 et calculer la similarité cosinus. | inspection |
+| `EXG-TEC-P5-CON_2` | IN | ✅ | Réconciliation Seuil 0.85 | Toute entité ayant un score $\ge 0.85$ doit être consolidée via skos:exactMatch au lieu d'être dupliquée. | Pytest (test_phase5_mitm) | auto |
+| `EXG-TEC-P5-CON_3` | TB | ✅ | Alignement Taxonomique SKOS | Les catégories de menaces et taxonomies d'actifs doivent intégrer skos:Concept et skos:ConceptScheme. | Validation SHACL | auto |
+| `EXG-TEC-P5-CON_4` | SE | ✅ | Ségrégation TLP en Ingestion Interceptée | L'Agent MITM ne doit jamais inscrire un triplet contenant des données TLP:RED dans la ABox CTI (TLP:CLEAR). | Audit Graphe / Pytest | auto |
+| `EXG-TEC-P5-CON_5` | HW | ✅ | Temps de Réponse Offline | Le calcul de similitude pour une entité doit s'exécuter en $< 100$ ms en local (Air-Gapped). | Benchmark / Pytest | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest

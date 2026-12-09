@@ -22,3 +22,6 @@ python3 -m pytest -q 2>&1 | tail -1
 python3 -m pytest -q 2>&1 | grep -qE '[0-9]+ passed' || { echo "❌ pytest rouge : commit refusé."; exit 1; }
 
 echo "✅ Sources, registre et tests cohérents."
+
+echo "== 3/3 Génération des vues (doctrine 15) =="
+python3 scripts/build_all.py || { echo "❌ Génération des vues échouée : commit refusé."; exit 1; }

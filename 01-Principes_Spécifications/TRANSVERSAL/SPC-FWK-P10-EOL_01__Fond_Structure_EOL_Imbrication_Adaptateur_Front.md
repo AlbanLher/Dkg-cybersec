@@ -106,3 +106,12 @@ Le front ajoute une case à cocher « source EOL ». Cochée : les findings rend
 
 ## 🔄 6. Traçabilité Registre
 Les exigences EXG-FWK-P10-FOND_1, EXG-FWK-P10-ABL_1 et EXG-FWK-P10-EOL_4 entrent au registre v2.5 en statut « preuve = spec posée, implémentation en gestes suivants ». À la clôture de la vague, une révision v2.6 les enregistre avec preuve de commits, conformément au cycle Spec-Driven.
+
+## 📊 Matric
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-FWK-P10-FOND_1` | DAT |  | Record EOL SMBv1 Structuré (Fonds) | Le fonds EOL de recette (TLP:CLEAR, faits publics uniquement) porte un record protocole SMBv1 au format canonique dkg-eol:EndOfLife complet (productName, componentVersion, supportStatus, eolDate, successorVersion, sourceNote, hasTLPMarking, providedBy). La date est sourcée et sa source est tracée dans sourceNote (convention EXG-FWK-P9-EOL_3). | Pytest EOL (rejeu moteur eol_engine depuis le fonds) + inspection du fonds. | prevue |
+| `EXG-FWK-P10-ABL_1` | TEC |  | Imbrication Composants/Actifs (ABox locale) | L'agent local ABox relie chaque composant logiciel servi/détecté à son actif hôte (relation dédiée de la TBox, pas de greffe manuelle ad hoc), pour qu'un record EOL protocole ou logiciel se rattache au périmètre d'exposition de l'actif. | Pytest agent_local_host_abox + validation SHACL de l'ABox résidentielle. | prevue |
+| `EXG-FWK-P10-EOL_4` | UI |  | Adaptateur Front EOL Pur | Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique C2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant. | Recette front + NonReg (le front ne casse jamais le plancher). | prevue |
+<!-- /GENERATED:TABLE_EXG -->e des Exigences & Critères d'Acceptation (EXG-) — vue générée

@@ -16,7 +16,6 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-MET-P5-CTI_1
-    code_exigence: EXG-CT-02
     domaine: CT
     domaine_nom: Cyber Threat Intelligence
     core: true
@@ -26,7 +25,6 @@ exigences:
     test: Pytest / Audit Ingestion
     recette: auto
   - id: EXG-MET-P5-CTI_2
-    code_exigence: EXG-SE-02
     domaine: SE
     domaine_nom: Sécurité & Isolation
     core: true
@@ -76,7 +74,7 @@ graph TD
 4. **Publication DKG** : Injection des triplets validés dans le graphe master `TLP:CLEAR`.
     
 
-### 3.2 Contrôle de Qualité Métier [`EXG-CT-02`, `EXG-SE-02`]
+### 3.2 Contrôle de Qualité Métier [`EXG-MET-P5-CTI_1`, `EXG-MET-P5-CTI_2`]
 
 - Tout bulletin ingéré subit une validation de champ minimum (score CVSS, identifiant CVE ou identifiant ThreatActor).
     
@@ -85,11 +83,12 @@ graph TD
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant** | UID              | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence**       | **Description & Critères d'Acceptation**                                                                       | **Mode de Test / Asset**   |
-| --------------- | ---------------- | ----------- | ------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| **EXG-CT-02**   | EXG-MET-P5-CTI_1 | `CT`        | Core          | Ingestion Flux CTI Multi-Sources | Le système doit ingérer et qualifier automatiquement les bulletins CTI non structurés en faits RDF structurés. | Pytest / Audit Ingestion   |
-| **EXG-SE-02**   | EXG-MET-P5-CTI_2 | `SE`        | Core          | Marquage TLP Ingestion           | Toute donnée CTI ingérée depuis une source publique doit porter la balise `TLP:CLEAR`.                         | Pytest / Validation Graphe |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-MET-P5-CTI_1` | CT | ✅ | Ingestion Flux CTI Multi-Sources | Le système doit ingérer et qualifier automatiquement les bulletins CTI non structurés en faits RDF structurés. | Pytest / Audit Ingestion | auto |
+| `EXG-MET-P5-CTI_2` | SE | ✅ | Marquage TLP Ingestion | Toute donnée CTI ingérée depuis une source publique doit porter la balise TLP:CLEAR. | Pytest / Validation Graphe | auto |
+<!-- /GENERATED:TABLE_EXG -->
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 
 - **Scripts de Génération / Exécution** : `03-Application/Phase5/cti_ingestion_workflow.py`

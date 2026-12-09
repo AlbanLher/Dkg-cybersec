@@ -14,7 +14,6 @@ public_vise:
   - Analystes CTI / SOC, Lead Tech
 exigences:
   - id: EXG-TEC-P8-SOC_1
-    code_exigence: EXG-P8-05
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: PyTest / AsyncIO Suite
     recette: auto
   - id: EXG-TEC-P8-SOC_2
-    code_exigence: EXG-P8-06
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -34,7 +32,6 @@ exigences:
     test: PyTest (test_dette_gouvernance.py::test_exg_soc_2_pipeline_ner_local)
     recette: auto
   - id: EXG-TEC-P8-SOC_3
-    code_exigence: EXG-P8-07
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -46,7 +43,6 @@ exigences:
 mise_a_niveau: "2026-11-23 — S5 (cadrage P9) : exigence redéclarée ; la déclaration canonique vit dans sa spec la plus spécifique"
 renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-TEC-P5-NER_4
-
 ---
 
 # 📜 Composants Techniques MCP-Ready : Orchestrateur, Filtrage Frugal & Gateway HitM
@@ -71,12 +67,13 @@ Spécifier l'implémentation logicielle de la Phase 8 en adoptant une approche *
 
 ## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)
 
-| Identifiant        | UID                | Domaine | Core/Non-Core | Intitulé de l'Exigence | Description & Critères d'Acceptation          | Mode de Test / Asset      |
-| :----------------- | :----------------- | :------ | :------------ | :--------------------- | :-------------------------------------------- | :------------------------ |
-| `EXG-TEC-P8-SOC_1` | `EXG-TEC-P8-SOC_1` | `TEC`   | Core          | API Asynchrone         | Pilotage asynchrone avec timeout de 30s.      | PyTest / AsyncIO Suite    |
-| `EXG-TEC-P8-SOC_2` | `EXG-TEC-P8-SOC_2` | `TEC`   | Core          | Pipeline NER Local     | Exécution 100% Air-Gapped du modèle GLiNER.   | PyTest / Air-Gapped Check |
-| `EXG-TEC-P8-SOC_3` | `EXG-TEC-P8-SOC_3` | `TEC`   | Core          | Architecture MCP-Ready | Typage strict et découplage pour wrapper MCP. | PyTest / Interface Check  |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P8-SOC_1` | TEC | ✅ | API Asynchrone | Pilotage asynchrone avec timeout de 30s. | PyTest / AsyncIO Suite | auto |
+| `EXG-TEC-P8-SOC_2` | TEC | ✅ | Pipeline NER Local | Exécution 100% Air-Gapped du pipeline NER (aucune lib réseau importée). | PyTest (test_dette_gouvernance.py::test_exg_soc_2_pipeline_ner_local) | auto |
+| `EXG-TEC-P8-SOC_3` | TEC | ✅ | Architecture MCP-Ready | Typage strict et découplage pour wrapper MCP. | PyTest / Interface Check | auto |
+<!-- /GENERATED:TABLE_EXG -->
 
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 * **Scripts associés :** `03-Application/frugal_filter.py`, `03-Application/soc_orchestrator.py`, `03-Application/hitm_gateway.py`.

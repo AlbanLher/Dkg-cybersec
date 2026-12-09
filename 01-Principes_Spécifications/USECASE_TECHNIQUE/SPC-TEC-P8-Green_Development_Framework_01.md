@@ -14,7 +14,6 @@ public_vise:
   - Architectes Ontologues
 exigences:
   - id: EXG-TEC-P08-GR_1
-    code_exigence: EXG-GREEN-01
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -24,7 +23,6 @@ exigences:
     test: Benchmark Resource / Profiling CPU-RAM (Pytest)
     recette: auto
   - id: EXG-TEC-P08-GR_2
-    code_exigence: EXG-GREEN-02
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -34,7 +32,6 @@ exigences:
     test: Audit de pipeline / Test unitaire de delta
     recette: auto
   - id: EXG-TEC-P08-GR_3
-    code_exigence: EXG-GREEN-03
     domaine: TEC
     domaine_nom: Technique & Core Framework
     core: true
@@ -71,9 +68,9 @@ Formaliser les exigences et les pratiques d'éco-conception logicielle (_Green I
 
 ```
 graph TD
-    A[Code Source & Scripts] --> B[Pipeline Incrémental EXG-GREEN-02]
-    B --> C[Exécution Locale Frugale EXG-GREEN-01]
-    C --> D[Arbitrage d'Échelle EXG-GREEN-03]
+    A[Code Source & Scripts] --> B[Pipeline Incrémental EXG-TEC-P08-GR_2]
+    B --> C[Exécution Locale Frugale EXG-TEC-P08-GR_1]
+    C --> D[Arbitrage d'Échelle EXG-TEC-P08-GR_3]
 ```
 
 ## 📐 3. Spécifications Formelles & Règles
@@ -94,12 +91,13 @@ graph TD
 
 ## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)
 
-| **Identifiant**    | UID                | **Domaine** | Core/Non-Core | **Intitulé de l'Exigence**    | **Description & Critères d'Acceptation**                                                                                                                        | **Mode de Test / Asset**                         |
-| ------------------ | ------------------ | ----------- | ------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `EXG-TEC-P08-GR_1` | `EXG-TEC-P08-GR_1` | `TEC`       | Core          | Sobriété et Local-First       | Exécution fluide garantie sur poste hôte standard (ex: PC 16 Go RAM sans GPU dédié, Air-Gapped strict).                                                         | Benchmark Resource / Profiling CPU-RAM (Pytest)  |
-| `EXG-TEC-P08-GR_2` | `EXG-TEC-P08-GR_2` | `TEC`       | Core          | Traitement Incrémentiel       | Interdiction stricte des recalculs globaux (zéro ré-indexation ou re-vectorisation complète de la base lors de modifications mineures).                         | Audit de pipeline / Test unitaire de delta       |
-| `EXG-TEC-P08-GR_3` | `EXG-TEC-P08-GR_3` | `TEC`       | Core          | Arbitrage d'Échelle et FinOps | Tout déploiement d'un composant lourd (Triple Store persistant, base vectorielle serveur) requiert un arbitrage documenté prouvant le rapport valeur/empreinte. | Revue d'architecture & Dossier d'arbitrage (.md) |
-
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
+| EXG | Domaine | Core | Titre | Critère | Test | Recette |
+| :--- | :--: | :--: | :--- | :--- | :--- | :--: |
+| `EXG-TEC-P08-GR_1` | TEC | ✅ | Sobriété et Local-First | Exécution fluide garantie sur poste hôte standard (PC 16 Go RAM sans GPU dédié, Air-Gapped strict). | Benchmark Resource / Profiling CPU-RAM (Pytest) | auto |
+| `EXG-TEC-P08-GR_2` | TEC | ✅ | Traitement Incrémentiel | Interdiction stricte des recalculs globaux (zéro ré-indexation ou re-vectorisation complète de la base lors de modifications mineures). | Audit de pipeline / Test unitaire de delta | auto |
+| `EXG-TEC-P08-GR_3` | TEC | ✅ | Arbitrage d'Échelle et FinOps | Tout déploiement d'un composant lourd (Triple Store persistant, base vectorielle serveur) requiert un arbitrage documenté prouvant le rapport valeur/empreinte. | Revue d'architecture & Dossier d'arbitrage (.md) | inspection |
+<!-- /GENERATED:TABLE_EXG -->
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 
 - **Scripts de Génération / Exécution** : `03-Application/config.py`
