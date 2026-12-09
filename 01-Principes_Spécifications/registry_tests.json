@@ -1,6 +1,6 @@
 {
   "version": "auto",
-  "registre_exigences_ref": "v2.21",
+  "registre_exigences_ref": "v2.23",
   "stats": {
     "tests": 141,
     "ancres": 144,
@@ -1062,7 +1062,7 @@
       "recettes": [
         "EXG-TEC-P5-CON_5"
       ],
-      "docstring": "EXG-HW-01 / EXG-TEC-P5-CON_5 : Temps de Réponse Offline (< 100 ms)"
+      "docstring": "Recette : EXG-TEC-P5-CON_5 — Coût de Calcul Offline (borne CPU < 3 000 ms)"
     },
     {
       "id": "test_phase5_mitm.py::test_exg_mitm_01_vectorization_and_similarity",

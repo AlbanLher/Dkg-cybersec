@@ -50,6 +50,15 @@ exigences:
     critere: Toute propriété d'objet possède une propriété inverse liée par owl:inverseOf.
     test: Check Inverses SPARQL
     recette: auto
+  - id: EXG-FWK-P1-T-R_5
+    domaine: TB
+    domaine_nom: Terminologie & Sémantique
+    core: true
+    phase: P1
+    titre: Couche Lexicale SKOS
+    critere: "Chaque classe ou propriété abstraite déclarée comporte skos:prefLabel (@fr et @en) et skos:definition."
+    test: Validation SKOS
+    recette: auto
   - id: EXG-FWK-P1-T-R_6
     domaine: QU
     domaine_nom: Qualité & Conformité

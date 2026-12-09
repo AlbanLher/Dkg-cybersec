@@ -162,7 +162,7 @@ Cette spécification s'applique de manière **transversale à toutes les phases 
     
 2. **Accessibilité & Alignement Métier** : Le découpage documentaire permet au SOC de valider les règles métier (`SPEC-METIER`) sans barrière technique OWL/RDF (`SPEC-TECH`).
     
-3. **Souveraineté & Sobriété Hardware** : Exécution locale sur machine standard (16 Go RAM) en mode strictement hermétique (`EXG-HW-01`).
+3. **Souveraineté & Sobriété Hardware** : Exécution locale sur machine standard (16 Go RAM) en mode strictement hermétique (`EXG-FWK-P5-RUL_4`).
     
 
 ## 📐 3. Architecture Documentaire Tripartite
@@ -206,7 +206,7 @@ docs/specs/
     
 - **Double Export Safe Sync [`EXG-OR-06`]** : Chaque pipeline produit d'abord son livrable dans `Snapshots_Phases/`, puis le synchronise vers `Master_Transversal/` en vérifiant l'impossibilité de conflit (`if snapshot.resolve() != master.resolve():`).
     
-- **Inférence Économe & Air-Gapped [`EXG-HW-01`]** : L'inférence du POC (graphe, règles, NER, agent vectoriel) doit s'exécuter localement sur un PC standard (16 Go RAM, sans GPU dédié). Les accès externes au runtime sont strictly interdits.
+- **Inférence Économe & Air-Gapped [`EXG-FWK-P5-RUL_4`]** : L'inférence du POC (graphe, règles, NER, agent vectoriel) doit s'exécuter localement sur un PC standard (16 Go RAM, sans GPU dédié). Les accès externes au runtime sont strictly interdits.
     
 - **Validation aux Frontières (Boundary Validation) [`EXG-OR-07`]** : Toute donnée structurée ou semi-structurée entrant dans l'application doit être validée et typée par un modèle Pydantic V2 (`BaseModel` ou `BaseSettings`) avant d'être convertie en triplets RDF/RDFLib ou consommée par les moteurs d'inférence.
     
@@ -217,11 +217,11 @@ docs/specs/
 
 ### 4.2 Sécurité & Cloisonnement TLP
 
-- **Marquage TLP Obligatoire [`EXG-SE-01`]** : Tout artefact (document Markdown, graphe Turtle) doit arborer son tag TLP explicite (`TLP:CLEAR`, `TLP:AMBER`, `TLP:RED`).
+- **Marquage TLP Obligatoire [`EXG-MET-P3-SIL_2`]** : Tout artefact (document Markdown, graphe Turtle) doit arborer son tag TLP explicite (`TLP:CLEAR`, `TLP:AMBER`, `TLP:RED`).
     
-- **Isolation des Snapshots [`EXG-SE-02`]** : Les snapshots de jalons validés sont figés et conservés de façon immuable.
+- **Isolation des Snapshots [`EXG-MET-P5-CTI_2`]** : Les snapshots de jalons validés sont figés et conservés de façon immuable.
     
-- **Souveraineté & Modèles Locaux [`EXG-SE-03`]** : Les modèles d'embeddings et de NER s'exécutent entièrement hors-ligne via le cache local `03-Application/models/cache/`.
+- **Souveraineté & Modèles Locaux [`EXG-TEC-P5-NER_4`]** : Les modèles d'embeddings et de NER s'exécutent entièrement hors-ligne via le cache local `03-Application/models/cache/`.
     
 ### 4.3 Normes Sémantiques, TBox & Qualité 
 > ⚠️ Rév. 2 : nomenclature alignée sur le registre des exigences (frontmatter YAML). 
@@ -268,7 +268,7 @@ Tout composant, fichier de spécification, dictionnaire YAML ou code Python **do
 
 #### 4.4.2 Convention de Nommage des IDs [`EXG-OR-09`]
 
-Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (exemples : `EXG-TB-01`, `EXG-SE-03`, `EXG-OR-08`).
+Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (exemples : `EXG-FWK-P1-T-R_1`, `EXG-TEC-P5-NER_4`, `EXG-OR-08`).
 
 ## 📊 5. Matrice Synthétique des Exigences (Index de Traçabilité)
 
@@ -305,9 +305,9 @@ L'ensemble des exigences est vérifié automatiquement à chaque commit via la s
     
     - `tests/test_00_governance_and_tbox.py` (Vérifie `EXG-OR-*`, `EXG-TB-*`, `EXG-QU-04`)[cite: 1]
         
-    - `tests/test_01_shacl_and_quality.py` (Vérifie `EXG-QU-01` à `03`, `EXG-SH-01`)[cite: 1]
+    - `tests/test_01_shacl_and_quality.py` (Vérifie `EXG-TEC-P5-NER_3` à `03`, `EXG-FWK-P1-T-R_7`)[cite: 1]
         
-    - `tests/test_02_security_and_tlp.py` (Vérifie `EXG-SE-01` à `03`)[cite: 1]
+    - `tests/test_02_security_and_tlp.py` (Vérifie `EXG-MET-P3-SIL_2` à `03`)[cite: 1]
         
 
 ## 📚 7. Documents Liés & Références

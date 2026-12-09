@@ -1,5 +1,5 @@
 {
-  "version": "v2.23",
+  "version": "v2.24",
   "generated": "build_registry.py",
   "arbitrations_applied": 8,
   "exigences": [
@@ -213,6 +213,18 @@
       "titre": "Sémantique RBox & Inverses",
       "critere": "Toute propriété d'objet possède une propriété inverse liée par owl:inverseOf.",
       "test": "Check Inverses SPARQL",
+      "recette": "auto",
+      "spec_source": "SPC-FWK-P1-T-RBox_01"
+    },
+    {
+      "id": "EXG-FWK-P1-T-R_5",
+      "domaine": "TB",
+      "domaine_nom": "Terminologie & Sémantique",
+      "core": true,
+      "phase": "P1",
+      "titre": "Couche Lexicale SKOS",
+      "critere": "Chaque classe ou propriété abstraite déclarée comporte skos:prefLabel (@fr et @en) et skos:definition.",
+      "test": "Validation SKOS",
       "recette": "auto",
       "spec_source": "SPC-FWK-P1-T-RBox_01"
     },

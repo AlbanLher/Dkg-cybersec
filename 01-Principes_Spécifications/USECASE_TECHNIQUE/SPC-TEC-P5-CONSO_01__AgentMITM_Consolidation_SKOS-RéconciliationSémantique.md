@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-TEC-P5-CONSO_01
-revision: 2
+revision: 3
 titre: Agent MITM & consolidation SKOS (reconciliation semantique)
 titre_court: agent_mitm_conso_01
 description: Définit le cadre technique de l'Agent MITM et du Moteur de Consolidation SKOS pour la réconciliation sémantique déterministe.
@@ -50,7 +50,7 @@ exigences:
     core: true
     phase: P5
     titre: Temps de Réponse Offline
-    critere: "Le calcul de similarité pour un candidat consomme moins de 3 000 ms de CPU (médiane de 5 passes après échauffement), invariante à la charge machine. Le temps de réponse horloge est un observable journalisé (~190-350 ms selon le parallélisme disponible)."
+    critere: Le calcul de similarité pour un candidat consomme moins de 3 000 ms de CPU (médiane de 5 passes après échauffement), invariante à la charge machine. Le temps de réponse horloge est un observable journalisé (~190-350 ms selon le parallélisme disponible).
     test: Benchmark / Pytest
     recette: auto
 ---
@@ -160,7 +160,7 @@ WHERE {
 | `EXG-TEC-P5-CON_2` | IN | ✅ | Réconciliation Seuil 0.85 | Toute entité ayant un score $\ge 0.85$ doit être consolidée via skos:exactMatch au lieu d'être dupliquée. | Pytest (test_phase5_mitm) | auto |
 | `EXG-TEC-P5-CON_3` | TB | ✅ | Alignement Taxonomique SKOS | Les catégories de menaces et taxonomies d'actifs doivent intégrer skos:Concept et skos:ConceptScheme. | Validation SHACL | auto |
 | `EXG-TEC-P5-CON_4` | SE | ✅ | Ségrégation TLP en Ingestion Interceptée | L'Agent MITM ne doit jamais inscrire un triplet contenant des données TLP:RED dans la ABox CTI (TLP:CLEAR). | Audit Graphe / Pytest | auto |
-| `EXG-TEC-P5-CON_5` | HW | ✅ | Temps de Réponse Offline | Le calcul de similitude pour une entité doit s'exécuter en $< 100$ ms en local (Air-Gapped). | Benchmark / Pytest | auto |
+| `EXG-TEC-P5-CON_5` | HW | ✅ | Temps de Réponse Offline | Le calcul de similarité pour un candidat consomme moins de 3 000 ms de CPU (médiane de 5 passes après échauffement), invariante à la charge machine. Le temps de réponse horloge est un observable journalisé (~190-350 ms selon le parallélisme disponible). | Benchmark / Pytest | auto |
 <!-- /GENERATED:TABLE_EXG -->
 
 
