@@ -117,6 +117,104 @@ exigences:
     critere: "0 prédicat hors-TBox Master utilisé dans le projet.[cite: 1]"
     test: "Pytest (test_00)[cite: 1]"
     recette: auto
+  - id: EXG-FWK-P1-GOU_23
+    domaine: OR
+    core: true
+    titre: Un contenu = un fichier Référence
+    critere: "Toute affirmation, règle ou donnée possède exactement un fichier Référence ; les autres occurrences sont des perspectives (vues) qui pointent vers elle."
+    test: Revue documentaire / 5S
+    recette: inspection
+  - id: EXG-FWK-P1-GOU_24
+    domaine: OR
+    core: true
+    titre: Une vue est une perspective, jamais une copie
+    critere: "Toute vue déclare en tête Source, Angle et Zoom, et ne contient rien qui n'existe pas dans sa source ; un contenu manquant enrichit d'abord la source."
+    test: Revue documentaire
+    recette: inspection
+  - id: EXG-FWK-P1-GOU_25
+    domaine: OR
+    core: true
+    titre: Zéro donnée d'état recopiée
+    critere: "Aucune version, compteur ou statut n'est recopié dans un document de présentation : tout état renvoie à sa source (registres, Atelier)."
+    test: Revue documentaire
+    recette: inspection
+  - id: EXG-FWK-P1-GOU_26
+    domaine: OR
+    core: true
+    titre: Un README par répertoire
+    critere: "Chaque répertoire du coffre porte sa carte locale (rôle, inventaire, renvois) ; le local renvoie au global, jamais l'inverse."
+    test: Revue arborescence
+    recette: inspection
+  - id: EXG-FWK-P1-GOU_27
+    domaine: OR
+    core: true
+    titre: Capitalisation FWK / TEC
+    critere: "FWK ne capitalise que des principes et contrats ; TEC instancie. Une promotion TEC vers FWK passe par arbitrage explicite (critère de réutilisabilité), jamais par déplacement silencieux."
+    test: arbitrages.json (contrôle des promotions)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_28
+    domaine: OR
+    core: true
+    titre: Niveaux de test déclarés
+    critere: "Toute EXG peut porter test_niveau (unit|integration|nonreg) ; le registre des tests vérifie la cohérence marqueur/déclaration avant commit."
+    test: scripts/build_tests_registry.py
+    recette: auto
+  - id: EXG-FWK-P1-GOU_29
+    domaine: OR
+    core: true
+    titre: Noms de documents sans numéros
+    critere: "Les documents de pilotage portent des noms parlants en MAJUSCULES (casse signal), sans préfixe numérique ; l'ordre de lecture est porté par la CARTE, pas par les noms."
+    test: Revue arborescence
+    recette: inspection
+  - id: EXG-FWK-P1-GOU_30
+    domaine: OR
+    core: true
+    titre: La saga précède, les specs font foi
+    critere: "Le scénario est l'amont narratif de la Roadmap et ne déclare aucune exigence ; toute exigence vit dans les specs et le registre."
+    test: scripts/build_registry.py (aucune EXG hors specs)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_31
+    domaine: OR
+    core: true
+    titre: Centralisation des arbitrages
+    critere: "Les décisions d'arbitrage vivent uniquement dans arbitrages.json ; les specs les matérialisent par ligne datée, UID barré et renvoi, sans dupliquer le motif."
+    test: scripts/build_registry.py (application des arbitrages)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_32
+    domaine: OR
+    core: true
+    titre: Builder fail-fast
+    critere: "Frontmatter YAML invalide ou spec collectée avec zéro exigence interrompt le build ; aucune perte silencieuse n'est tolérée."
+    test: scripts/build_registry.py (code d'erreur)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_33
+    domaine: OR
+    core: true
+    titre: Nommage des fichiers de test
+    critere: "Tout fichier de test suit le schéma test_phase<N>_<suite>.py ; la phase dans le nom rend le fichier auto-localisable."
+    test: scripts/build_tests_registry.py (giron)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_34
+    domaine: OR
+    core: true
+    titre: La preuve rejoint la déclaration
+    critere: "Un test qui recette un comportement déclaré nulle part n'est pas rattachable par complaisance : le comportement est d'abord déclaré dans la spec compétente, puis le test l'ancre."
+    test: scripts/build_vue_ancrages.py (ancres fantômes à zéro)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_35
+    domaine: OR
+    core: true
+    titre: Giron unique des tests
+    critere: "Tout fichier test_*.py vit dans 03-Application/Test/ ; le registre scanne tout 03-Application et signale tout test hors giron."
+    test: scripts/build_tests_registry.py (violations giron)
+    recette: auto
+  - id: EXG-FWK-P1-GOU_36
+    domaine: OR
+    core: true
+    titre: Frontmatter = Référence unique
+    critere: "La déclaration d'une exigence vit une seule fois, dans le frontmatter de sa spec ; la table §4 est une vue générée (marqueurs GENERATED) jamais éditée ; même loi pour toute future représentation."
+    test: scripts/build_tables_specs.py (marqueurs GENERATED)
+    recette: auto
 mise_a_niveau:
   - "2026-11-23 — S2 : GOU_14-17 et GOU_23 deviennent des renvois vers T-R_1-4 / T-R_7 (déclarations canoniques T-RBOX)"
   - "2026-11-23 — S5 (cadrage P9) : GOU_10/GOU_19/GOU_21 deviennent des renvois vers RUL_4 / T-R_6 / ABO_2 (déclarations canoniques dans leurs specs les plus spécifiques)"
@@ -283,7 +381,7 @@ Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (
 | `EXG-FWK-P1-GOU_6` | OR | ✅ | Double Export Anti-Collision | Synchronisation Snapshot -> Master sans erreur SameFileError. | Execution Script | auto |
 | `EXG-FWK-P1-GOU_7` | OR | ✅ | Validation aux Frontières (Pydantic) | Validation stricte des données entrantes/configs via Pydantic V2 avant conversion RDF. | Pytest / Pydantic ValidationError | auto |
 | `EXG-FWK-P1-GOU_8` | OR | ✅ | Unicité et Conformité des Domaines | Tout code de domaine utilisé doit obligatoirement figurer dans la taxonomie officielle. | Pytest / Pydantic Enum Check / Linter Spec | auto |
-| `EXG-FWK-P1-GOU_9` | OR | ✅ | Formatage des IDs | Format strict ^EXG-([A-Z]{2,4})-[0-9]{2,3}$ rattaché à un domaine officiel. | Linter Regex / CI AST Check | auto |
+| `EXG-FWK-P1-GOU_9` | OR | ✅ | Formatage des IDs | Format strict ^EXG-(FWK|MET|TEC)-P[0-9]+-[A-Z0-9]+(?:[-_][A-Z0-9]+)*$ rattaché à un domaine officiel, unique dans le registre. | Linter Regex / CI AST Check | auto |
 | `EXG-FWK-P1-GOU_11` | SE | ✅ | Marquage TLP Obligatoire | Tag TLP présent sur tout document ou graphe Turtle. | Linter / Pytest | auto |
 | `EXG-FWK-P1-GOU_12` | SE | ✅ | Isolation des Snapshots | Immuabilité des snapshots de jalons validés. | Droits Fichiers | inspection |
 | `EXG-FWK-P1-GOU_13` | SE | ✅ | Air-Gapped & Modèles Locaux | Exécution MLOps/NLP 100% locale sans accès Internet runtime. | Check Réseau / Cache | inspection |
