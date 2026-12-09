@@ -25,6 +25,16 @@ exigences:
     critere: Le système doit ingérer et qualifier automatiquement les bulletins CTI non structurés en faits RDF structurés.
     test: Pytest / Audit Ingestion
     recette: auto
+  - id: EXG-MET-P5-CTI_2
+    code_exigence: EXG-SE-02
+    domaine: SE
+    domaine_nom: Sécurité & Isolation
+    core: true
+    phase: P5
+    titre: Marquage TLP Ingestion
+    critere: Toute donnée CTI ingérée depuis une source publique doit porter la balise TLP:CLEAR.
+    test: Pytest / Validation Graphe
+    recette: auto
 ---
 
 # 📜 Ingestion & Traitement Threat Intelligence (CTI)

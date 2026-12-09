@@ -1,5 +1,5 @@
 {
-  "version": "v2.18",
+  "version": "v2.19",
   "generated": "build_registry.py",
   "arbitrations_applied": 7,
   "exigences": [
@@ -657,6 +657,19 @@
       "spec_source": "SPC-MET-P5-CTI_01"
     },
     {
+      "id": "EXG-MET-P5-CTI_2",
+      "code_exigence": "EXG-SE-02",
+      "domaine": "SE",
+      "domaine_nom": "Sécurité & Isolation",
+      "core": true,
+      "phase": "P5",
+      "titre": "Marquage TLP Ingestion",
+      "critere": "Toute donnée CTI ingérée depuis une source publique doit porter la balise TLP:CLEAR.",
+      "test": "Pytest / Validation Graphe",
+      "recette": "auto",
+      "spec_source": "SPC-MET-P5-CTI_01"
+    },
+    {
       "id": "EXG-MET-P7-01",
       "domaine": "MET",
       "core": true,
@@ -850,6 +863,19 @@
       "spec_source": "SPC-MET-P8-incremental_graph_partitioning_01"
     },
     {
+      "id": "EXG-MET-P8-INC_2",
+      "code_exigence": "EXG-P8-04",
+      "domaine": "QU",
+      "domaine_nom": "Qualité & Conformité",
+      "core": true,
+      "phase": "P8",
+      "titre": "Validation Incrémentale",
+      "critere": "Fusion par deltas validés par contraintes SHACL.",
+      "test": "SPARQL / SHACL validation",
+      "recette": "auto",
+      "spec_source": "SPC-MET-P8-incremental_graph_partitioning_01"
+    },
+    {
       "id": "EXG-MET-P8-RES_1",
       "domaine": "OR",
       "core": true,
@@ -900,6 +926,19 @@
       "spec_source": "SPC-TEC-P07-micro_agents_residential_01"
     },
     {
+      "id": "EXG-TEC-P08-GR_1",
+      "code_exigence": "EXG-GREEN-01",
+      "domaine": "TEC",
+      "domaine_nom": "Technique & Core Framework",
+      "core": true,
+      "phase": "P8",
+      "titre": "Sobriété et Local-First",
+      "critere": "Exécution fluide garantie sur poste hôte standard (PC 16 Go RAM sans GPU dédié, Air-Gapped strict).",
+      "test": "Benchmark Resource / Profiling CPU-RAM (Pytest)",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P08-green_development_framework_01"
+    },
+    {
       "id": "EXG-TEC-P08-GR_2",
       "code_exigence": "EXG-GREEN-02",
       "domaine": "TEC",
@@ -939,6 +978,19 @@
       "spec_source": "SPC-TEC-P2-ABOX_01"
     },
     {
+      "id": "EXG-TEC-P2-ABO_2",
+      "code_exigence": "EXG-CT-02",
+      "domaine": "CT",
+      "domaine_nom": "Cyber Threat Intelligence",
+      "core": true,
+      "phase": "P2",
+      "titre": "Identifiants URIs Déterministes",
+      "critere": "Format de nommage normé pour Actifs, CVE, CWE, CAPEC.",
+      "test": "Linter / Regex",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P2-ABOX_01"
+    },
+    {
       "id": "EXG-TEC-P2-ABO_3",
       "code_exigence": "EXG-CT-03",
       "domaine": "CT",
@@ -961,6 +1013,19 @@
       "titre": "Typage & Plages CVSS",
       "critere": "Strict respect du format CVSS decimal [0.0, 10.0] sous CWA.",
       "test": "pySHACL CWA",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P2-ABOX_01"
+    },
+    {
+      "id": "EXG-TEC-P2-ABO_5",
+      "code_exigence": "EXG-QU-03",
+      "domaine": "QU",
+      "domaine_nom": "Qualité & Conformité",
+      "core": true,
+      "phase": "P2",
+      "titre": "Sanity Check ABox Zero Error",
+      "critere": "0 erreur de validation sous CWA lors du contrôle Pytest.",
+      "test": "Pytest / SHACL",
       "recette": "auto",
       "spec_source": "SPC-TEC-P2-ABOX_01"
     },
@@ -1046,6 +1111,32 @@
       "spec_source": "SPC-TEC-P5-DATA_01"
     },
     {
+      "id": "EXG-TEC-P5-DAT_3",
+      "code_exigence": "EXG-QU-03",
+      "domaine": "QU",
+      "domaine_nom": "Qualité & Conformité",
+      "core": true,
+      "phase": "P5",
+      "titre": "Validation SHACL Post-Inférence",
+      "critere": "Le graphe fusionné (Base + Inferred) doit produire zéro violation SHACL (sh:Violation).",
+      "test": "pySHACL",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P5-DATA_01"
+    },
+    {
+      "id": "EXG-TEC-P5-NER_1",
+      "code_exigence": "EXG-CT-01",
+      "domaine": "CT",
+      "domaine_nom": "Cyber Threat Intelligence",
+      "core": true,
+      "phase": "P5",
+      "titre": "Extraction & Normalisation",
+      "critere": "Résolution à 100% des entités extraites vers la TBox Master à l'aide des labels skos:altLabel.",
+      "test": "Pytest / AST",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P5-NER_01"
+    },
+    {
       "id": "EXG-TEC-P5-NER_2",
       "code_exigence": "EXG-CT-02",
       "domaine": "CT",
@@ -1055,6 +1146,19 @@
       "titre": "Seuil de Confiance NLP",
       "critere": "Rejet systématique de tout triplet dont le score de confiance NLP est $< 0.85$.",
       "test": "Pytest (test_phase5_ner.py)",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P5-NER_01"
+    },
+    {
+      "id": "EXG-TEC-P5-NER_3",
+      "code_exigence": "EXG-QU-01",
+      "domaine": "QU",
+      "domaine_nom": "Qualité & Conformité",
+      "core": true,
+      "phase": "P5",
+      "titre": "Validation SHACL NER",
+      "critere": "0 violation SHACL lors de l'injection des entités issues du NER dans l'ABox CTI.",
+      "test": "pySHACL",
       "recette": "auto",
       "spec_source": "SPC-TEC-P5-NER_01"
     },
@@ -1107,6 +1211,19 @@
       "titre": "Génération Procédurale Frugale",
       "critere": "Le simulateur produit des triplets respectant le seuil de RAM fixé (< 20 Mo de delta).",
       "test": "pytest tests/test_simulator.py",
+      "recette": "auto",
+      "spec_source": "SPC-TEC-P8-simulator_and_abaques_01"
+    },
+    {
+      "id": "EXG-TEC-P8-SIM_2",
+      "code_exigence": "EXG-P8-SIM-02",
+      "domaine": "TEC",
+      "domaine_nom": "Technique & Core Framework",
+      "core": true,
+      "phase": "P8",
+      "titre": "Traçabilité des Abaques",
+      "critere": "Consignation automatisée des temps de traitement et des volumes dans les rapports.",
+      "test": "Validation des logs d'exécution",
       "recette": "auto",
       "spec_source": "SPC-TEC-P8-simulator_and_abaques_01"
     },

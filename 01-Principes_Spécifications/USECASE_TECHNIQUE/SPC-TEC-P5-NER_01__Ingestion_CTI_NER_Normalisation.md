@@ -13,6 +13,16 @@ public_vise:
   - Architectes Ontologues
   - Développeurs DevSecOps
 exigences:
+  - id: EXG-TEC-P5-NER_1
+    code_exigence: EXG-CT-01
+    domaine: CT
+    domaine_nom: Cyber Threat Intelligence
+    core: true
+    phase: P5
+    titre: Extraction & Normalisation
+    critere: "Résolution à 100% des entités extraites vers la TBox Master à l'aide des labels skos:altLabel."
+    test: Pytest / AST
+    recette: auto
   - id: EXG-TEC-P5-NER_2
     code_exigence: EXG-CT-02
     domaine: CT
@@ -22,6 +32,16 @@ exigences:
     titre: Seuil de Confiance NLP
     critere: Rejet systématique de tout triplet dont le score de confiance NLP est $< 0.85$.
     test: Pytest (test_phase5_ner.py)
+    recette: auto
+  - id: EXG-TEC-P5-NER_3
+    code_exigence: EXG-QU-01
+    domaine: QU
+    domaine_nom: Qualité & Conformité
+    core: true
+    phase: P5
+    titre: Validation SHACL NER
+    critere: 0 violation SHACL lors de l'injection des entités issues du NER dans l'ABox CTI.
+    test: pySHACL
     recette: auto
   - id: EXG-TEC-P5-NER_4
     code_exigence: EXG-SE-03

@@ -23,6 +23,16 @@ exigences:
     critere: Utilisation exclusive de http://dkg.cybersec.org/data/.
     test: Parsing RDF / Code
     recette: auto
+  - id: EXG-TEC-P2-ABO_2
+    code_exigence: EXG-CT-02
+    domaine: CT
+    domaine_nom: Cyber Threat Intelligence
+    core: true
+    phase: P2
+    titre: Identifiants URIs Déterministes
+    critere: Format de nommage normé pour Actifs, CVE, CWE, CAPEC.
+    test: Linter / Regex
+    recette: auto
   - id: EXG-TEC-P2-ABO_3
     code_exigence: EXG-CT-03
     domaine: CT
@@ -42,6 +52,16 @@ exigences:
     titre: Typage & Plages CVSS
     critere: Strict respect du format CVSS decimal [0.0, 10.0] sous CWA.
     test: pySHACL CWA
+    recette: auto
+  - id: EXG-TEC-P2-ABO_5
+    code_exigence: EXG-QU-03
+    domaine: QU
+    domaine_nom: Qualité & Conformité
+    core: true
+    phase: P2
+    titre: Sanity Check ABox Zero Error
+    critere: 0 erreur de validation sous CWA lors du contrôle Pytest.
+    test: Pytest / SHACL
     recette: auto
 ---
 

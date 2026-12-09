@@ -13,6 +13,16 @@ public_vise:
   - Développeurs DevSecOps
   - Architectes Ontologues
 exigences:
+  - id: EXG-TEC-P08-GR_1
+    code_exigence: EXG-GREEN-01
+    domaine: TEC
+    domaine_nom: Technique & Core Framework
+    core: true
+    phase: P8
+    titre: Sobriété et Local-First
+    critere: Exécution fluide garantie sur poste hôte standard (PC 16 Go RAM sans GPU dédié, Air-Gapped strict).
+    test: Benchmark Resource / Profiling CPU-RAM (Pytest)
+    recette: auto
   - id: EXG-TEC-P08-GR_2
     code_exigence: EXG-GREEN-02
     domaine: TEC

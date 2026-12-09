@@ -24,6 +24,16 @@ exigences:
     critere: Le simulateur produit des triplets respectant le seuil de RAM fixé (< 20 Mo de delta).
     test: pytest tests/test_simulator.py
     recette: auto
+  - id: EXG-TEC-P8-SIM_2
+    code_exigence: EXG-P8-SIM-02
+    domaine: TEC
+    domaine_nom: Technique & Core Framework
+    core: true
+    phase: P8
+    titre: Traçabilité des Abaques
+    critere: Consignation automatisée des temps de traitement et des volumes dans les rapports.
+    test: Validation des logs d'exécution
+    recette: auto
 ---
 
 # 📜 Simulateur Frugal & Abaques de Performance

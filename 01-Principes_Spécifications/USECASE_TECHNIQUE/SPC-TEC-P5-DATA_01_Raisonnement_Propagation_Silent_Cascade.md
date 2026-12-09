@@ -33,6 +33,16 @@ exigences:
     critere: "Assertion Pytest vérifiée : présence du triplet dkg-data:Host-Proxy-DMZ dkg:exposesToCascade dkg-data:Host-DB-Internal."
     test: test_phase5_inference.py
     recette: inspection
+  - id: EXG-TEC-P5-DAT_3
+    code_exigence: EXG-QU-03
+    domaine: QU
+    domaine_nom: Qualité & Conformité
+    core: true
+    phase: P5
+    titre: Validation SHACL Post-Inférence
+    critere: "Le graphe fusionné (Base + Inferred) doit produire zéro violation SHACL (sh:Violation)."
+    test: pySHACL
+    recette: auto
 ---
 
 # 📜 Raisonnement & Propagation Silent Cascade

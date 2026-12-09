@@ -36,7 +36,7 @@ Formalisation des exigences fonctionnelles permettant d'associer un constat de v
 ## 3. Matrice des Exigences 
 | Identifiant        | UID                | Domaine | Core/Non-Core | Intitulé                     | Description                        | Mode de Test    |
 | :----------------- | :----------------- | :------ | :------------ | :--------------------------- | :--------------------------------- | :-------------- |
-| `EXG-MET-P8-COM_1` | `EXG-MET-P8-COM_1` | `QU`    | Core          | Qualification Non-Conformité | Association actif -> standard RGPD | Pytest / SPARQL |
+| `EXG-MET-P12-COM_1` | `EXG-MET-P12-COM_1` | `QU`    | Core          | Qualification Non-Conformité | Association actif -> standard RGPD | Pytest / SPARQL |
 # 📜 Conformité & Preuve Réglementaire RGPD (Art. 32)
 
 ## 1. Règles Métier de Qualification (OK / KO)

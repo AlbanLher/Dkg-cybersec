@@ -23,6 +23,16 @@ exigences:
     critere: Respect du plafond RAM et chargement par partitions.
     test: Profiling RAM PyTest
     recette: auto
+  - id: EXG-MET-P8-INC_2
+    code_exigence: EXG-P8-04
+    domaine: QU
+    domaine_nom: Qualité & Conformité
+    core: true
+    phase: P8
+    titre: Validation Incrémentale
+    critere: Fusion par deltas validés par contraintes SHACL.
+    test: SPARQL / SHACL validation
+    recette: auto
 ---
 
 # 📜 Méthodologie de Partitionnement et Mise à Niveau Incrémentale

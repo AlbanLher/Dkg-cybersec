@@ -1,12 +1,12 @@
 {
-  "version": "v1.1",
-  "registre_exigences_ref": "v2.18",
+  "version": "v1.2",
+  "registre_exigences_ref": "v2.19",
   "stats": {
     "tests": 141,
     "ancres": 144,
     "exg_ancrees": 67,
-    "exg_registre": 94,
-    "exg_sans_test_recette_auto": 17
+    "exg_registre": 103,
+    "exg_sans_test_recette_auto": 26
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -301,11 +301,20 @@
     "EXG-MET-P12-COM_1",
     "EXG-MET-P3-SIL_1",
     "EXG-MET-P3-SIL_2",
+    "EXG-MET-P5-CTI_2",
     "EXG-MET-P8-DEM_4A",
     "EXG-MET-P8-DEM_4C",
     "EXG-MET-P8-DEM_6",
+    "EXG-MET-P8-INC_2",
     "EXG-TEC-P07-MI_3",
-    "EXG-TEC-P08-GR_2"
+    "EXG-TEC-P08-GR_1",
+    "EXG-TEC-P08-GR_2",
+    "EXG-TEC-P2-ABO_2",
+    "EXG-TEC-P2-ABO_5",
+    "EXG-TEC-P5-DAT_3",
+    "EXG-TEC-P5-NER_1",
+    "EXG-TEC-P5-NER_3",
+    "EXG-TEC-P8-SIM_2"
   ],
   "tests": [
     {
