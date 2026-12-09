@@ -20,7 +20,7 @@ generated: true
 | **Qualité & Conformité** | 11 | 5 | 6 | PP1, PP12, PP2, PP5, PP8 |
 | **Sécurité & Isolation** | 21 | 13 | 6 | PP1, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
-| **TBox & Ontologies Master** | 7 | 7 | 0 | PP1, PP2, PP5 |
+| **TBox & Ontologies Master** | 8 | 7 | 1 | PP1, PP2, PP5 |
 | **Sobriété & Local-First** | 18 | 12 | 4 | PP10, PP6, PP7, PP8 |
 | **UI** | 1 | 0 | 0 | PP10 |
 
@@ -59,7 +59,8 @@ flowchart LR
   DSE --> XEXG_MET_P8_DEM_4C
   DSE --> XEXG_MET_P8_DEM_6
   DSH["SHACL Shapes<br/>1 EXG · 1 ancrées"]
-  DTB["TBox & Ontologies Master<br/>7 EXG · 7 ancrées"]
+  DTB["TBox & Ontologies Master<br/>8 EXG · 7 ancrées"]
+  DTB --> XEXG_FWK_P1_T_R_5
   DTEC["Sobriété & Local-First<br/>18 EXG · 12 ancrées"]
   DTEC --> XEXG_TEC_P07_MI_3
   DTEC --> XEXG_TEC_P08_GR_1

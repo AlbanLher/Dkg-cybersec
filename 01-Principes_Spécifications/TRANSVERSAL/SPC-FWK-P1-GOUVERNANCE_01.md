@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-FWK-P1-GOUV_01
-revision: 3
+revision: 4
 titre: SPC-FWK-P1-GOUVERNANCE 01
 titre_court: GOUV
 phase_code: P1
@@ -72,7 +72,7 @@ exigences:
     domaine: OR
     core: true
     titre: Formatage des IDs
-    critere: Format strict ^EXG-([A-Z]{2,4})-[0-9]{2,3}$ rattaché à un domaine officiel.
+    critere: "Format strict ^EXG-(FWK|MET|TEC)-P[0-9]+-[A-Z0-9]+(?:[-_][A-Z0-9]+)*$ rattaché à un domaine officiel, unique dans le registre."
     test: Linter Regex / CI AST Check
     recette: auto
   - id: EXG-FWK-P1-GOU_11
@@ -158,7 +158,7 @@ Cette spécification s'applique de manière **transversale à toutes les phases 
 
 ### 2.1 Principes Fondamentaux
 
-1. **Spec-Driven First** : La spécification précède systématiquement le code et l'ontologie (`EXG-OR-01`).
+1. **Spec-Driven First** : La spécification précède systématiquement le code et l'ontologie (`EXG-FWK-P1-GOU_1`).
     
 2. **Accessibilité & Alignement Métier** : Le découpage documentaire permet au SOC de valider les règles métier (`SPEC-METIER`) sans barrière technique OWL/RDF (`SPEC-TECH`).
     
@@ -194,32 +194,32 @@ docs/specs/
 
 ### 4.1 Organisation, Architecture & Sobriété Hardware
 
-- **Spec-Driven First [`EXG-OR-01`]** : Aucun code, script ou fichier ontologique ne peut être produit ou modifié sans une spécification formelle préalable (`SPEC-FWK`, `SPEC-MET` ou `SPEC-TEC`).
+- **Spec-Driven First [`EXG-FWK-P1-GOU_1`]** : Aucun code, script ou fichier ontologique ne peut être produit ou modifié sans une spécification formelle préalable (`SPEC-FWK`, `SPEC-MET` ou `SPEC-TEC`).
     
-- **Parité Binaire Master/Snapshot [`EXG-OR-02`]** : Les données maîtres dans `02-Donnees/Master_Transversal/` doivent posséder une empreinte identique aux snapshots figés dans `02-Donnees/Snapshots_Phases/`.
+- **Parité Binaire Master/Snapshot [`EXG-FWK-P1-GOU_2`]** : Les données maîtres dans `02-Donnees/Master_Transversal/` doivent posséder une empreinte identique aux snapshots figés dans `02-Donnees/Snapshots_Phases/`.
     
-- **Traçabilité par Phase [`EXG-OR-03`]** : Chaque phase dispose de son dossier dédié avec traçabilité complète à travers 4 briques (Framework, Instanciation, Data, Scripts).
+- **Traçabilité par Phase [`EXG-FWK-P1-GOU_3`]** : Chaque phase dispose de son dossier dédié avec traçabilité complète à travers 4 briques (Framework, Instanciation, Data, Scripts).
     
-- **Gatekeeper Inter-Phase [`EXG-OR-04`]** : L'ouverture d'une Phase N est conditionnée par la validation du formulaire de cadrage et le contrôle de clôture de la Phase N-1.
+- **Gatekeeper Inter-Phase [`EXG-FWK-P1-GOU_4`]** : L'ouverture d'une Phase N est conditionnée par la validation du formulaire de cadrage et le contrôle de clôture de la Phase N-1.
     
-- **Source Unique de Vérité (SSOT) [`EXG-OR-05`]** : L'intégralité des chemins, namespaces RDF et seuils applicatifs doivent être importés exclusivement depuis `03-Application/config.py`. Aucun chemin _hardcodé_ n'est toléré.
+- **Source Unique de Vérité (SSOT) [`EXG-FWK-P1-GOU_5`]** : L'intégralité des chemins, namespaces RDF et seuils applicatifs doivent être importés exclusivement depuis `03-Application/config.py`. Aucun chemin _hardcodé_ n'est toléré.
     
-- **Double Export Safe Sync [`EXG-OR-06`]** : Chaque pipeline produit d'abord son livrable dans `Snapshots_Phases/`, puis le synchronise vers `Master_Transversal/` en vérifiant l'impossibilité de conflit (`if snapshot.resolve() != master.resolve():`).
+- **Double Export Safe Sync [`EXG-FWK-P1-GOU_6`]** : Chaque pipeline produit d'abord son livrable dans `Snapshots_Phases/`, puis le synchronise vers `Master_Transversal/` en vérifiant l'impossibilité de conflit (`if snapshot.resolve() != master.resolve():`).
     
 - **Inférence Économe & Air-Gapped [`EXG-FWK-P5-RUL_4`]** : L'inférence du POC (graphe, règles, NER, agent vectoriel) doit s'exécuter localement sur un PC standard (16 Go RAM, sans GPU dédié). Les accès externes au runtime sont strictly interdits.
     
-- **Validation aux Frontières (Boundary Validation) [`EXG-OR-07`]** : Toute donnée structurée ou semi-structurée entrant dans l'application doit être validée et typée par un modèle Pydantic V2 (`BaseModel` ou `BaseSettings`) avant d'être convertie en triplets RDF/RDFLib ou consommée par les moteurs d'inférence.
+- **Validation aux Frontières (Boundary Validation) [`EXG-FWK-P1-GOU_7`]** : Toute donnée structurée ou semi-structurée entrant dans l'application doit être validée et typée par un modèle Pydantic V2 (`BaseModel` ou `BaseSettings`) avant d'être convertie en triplets RDF/RDFLib ou consommée par les moteurs d'inférence.
     
-- **Unicité et Conformité des Domaines [`EXG-OR-08`]** : Tout code de domaine utilisé dans le coffre Obsidian, le code Python ou les graphes RDF doit obligatoirement figurer dans la table de la section 4.4.
+- **Unicité et Conformité des Domaines [`EXG-FWK-P1-GOU_8`]** : Tout code de domaine utilisé dans le coffre Obsidian, le code Python ou les graphes RDF doit obligatoirement figurer dans la table de la section 4.4.
     
-- **Formatage des Identifiants d'Exigences [`EXG-OR-09`]** : Tout identifiant d'exigence doit respecter la forme `EXG-[CODE_DOMAINE]-[INDEX]` où `CODE_DOMAINE` est un domaine officiel validé.
+- **Formatage des Identifiants d'Exigences [`EXG-FWK-P1-GOU_9`]** : Tout identifiant d'exigence doit respecter la forme `EXG-[CODE_DOMAINE]-[INDEX]` où `CODE_DOMAINE` est un domaine officiel validé.
     
 
 ### 4.2 Sécurité & Cloisonnement TLP
 
-- **Marquage TLP Obligatoire [`EXG-MET-P3-SIL_2`]** : Tout artefact (document Markdown, graphe Turtle) doit arborer son tag TLP explicite (`TLP:CLEAR`, `TLP:AMBER`, `TLP:RED`).
+- **Marquage TLP Obligatoire [`EXG-FWK-P1-GOU_11`]** : Tout artefact (document Markdown, graphe Turtle) doit arborer son tag TLP explicite (`TLP:CLEAR`, `TLP:AMBER`, `TLP:RED`).
     
-- **Isolation des Snapshots [`EXG-MET-P5-CTI_2`]** : Les snapshots de jalons validés sont figés et conservés de façon immuable.
+- **Isolation des Snapshots [`EXG-FWK-P1-GOU_12`]** : Les snapshots de jalons validés sont figés et conservés de façon immuable.
     
 - **Souveraineté & Modèles Locaux [`EXG-TEC-P5-NER_4`]** : Les modèles d'embeddings et de NER s'exécutent entièrement hors-ligne via le cache local `03-Application/models/cache/`.
     
@@ -243,7 +243,7 @@ docs/specs/
 
 #### 4.4.1 Référentiel des Domaines Autorisés (SSOT)
 
-Tout composant, fichier de spécification, dictionnaire YAML ou code Python **doit obligatoirement** rattacher ses exigences à l'un des domaines officiels ci-dessous [`EXG-OR-08`]. L'ajout d'un nouveau domaine nécessite un amendement de cette spécification de Gouvernance.
+Tout composant, fichier de spécification, dictionnaire YAML ou code Python **doit obligatoirement** rattacher ses exigences à l'un des domaines officiels ci-dessous [`EXG-FWK-P1-GOU_8`]. L'ajout d'un nouveau domaine nécessite un amendement de cette spécification de Gouvernance.
 
 | **Code Domaine** | **Nom Complet**             | **Description & Périmètre**                                                      | **Exemples de Périmètre**                                        |
 | ---------------- | --------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -266,9 +266,9 @@ Tout composant, fichier de spécification, dictionnaire YAML ou code Python **do
 > - Le code temporaire **`XX`** est strictement interdit en version approuvée.
 >     
 
-#### 4.4.2 Convention de Nommage des IDs [`EXG-OR-09`]
+#### 4.4.2 Convention de Nommage des IDs [`EXG-FWK-P1-GOU_9`]
 
-Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (exemples : `EXG-FWK-P1-T-R_1`, `EXG-TEC-P5-NER_4`, `EXG-OR-08`).
+Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (exemples : `EXG-FWK-P1-T-R_1`, `EXG-TEC-P5-NER_4`, `EXG-FWK-P1-GOU_8`).
 
 ## 📊 5. Matrice Synthétique des Exigences (Index de Traçabilité)
 

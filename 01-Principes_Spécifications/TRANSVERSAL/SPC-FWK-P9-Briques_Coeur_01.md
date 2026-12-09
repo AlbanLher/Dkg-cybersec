@@ -129,12 +129,12 @@ exigences:
   (69/11/2). RGPD renuméroté SPC-MET-P12 (vague V5/SOC_2).
 - **Purge S5 exécutée (cadrage)** : règle arbitrée = *la spec la plus spécifique du
   domaine garde la déclaration, les autres deviennent des renvois* :
-  GOU_10 → renvoi vers **RUL_4** (EXG-HW-01, raisonnement local économe) ;
-  GOU_19 → renvoi vers **T-R_6** (EXG-QU-01, couplage SHACL) ;
-  GOU_21 → renvoi vers **ABO_2** (EXG-QU-03, sanity check zéro violation) ;
-  RUL_2 → renvoi vers **DAT_2** (EXG-IN-02, inférence cascade, recette pytest prouvée) ;
+  GOU_10 → renvoi vers **RUL_4** (EXG-FWK-P5-RUL_4, raisonnement local économe) ;
+  GOU_19 → renvoi vers **T-R_6** (EXG-TEC-P5-NER_3, couplage SHACL) ;
+  GOU_21 → renvoi vers **ABO_2** (EXG-TEC-P5-DAT_3, sanity check zéro violation) ;
+  RUL_2 → renvoi vers **DAT_2** (EXG-TEC-P5-DAT_2, inférence cascade, recette pytest prouvée) ;
   TEC-P8-soc_2 → renvoi vers **NER_4** (SE-03, NLP air-gapped).
-  **Faux positifs maintenus** : SIL_1 (EXG-IN-01 — corrélation < 1s, distincte de la
+  **Faux positifs maintenus** : SIL_1 (EXG-TEC-P5-DAT_1 — corrélation < 1s, distincte de la
   matérialisation), FWK-P8-soc_2 (étanchéité TLP), NER_2 (seuil de confiance 0.85).
   Total registre : **77 EXG canoniques**.
 - **Gatekeeper P8** : clôture PASSED de la phase P8 acquise ( démonstrateur &

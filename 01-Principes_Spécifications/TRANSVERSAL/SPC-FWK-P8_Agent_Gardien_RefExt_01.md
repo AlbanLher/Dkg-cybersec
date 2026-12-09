@@ -94,9 +94,9 @@ graph TD
 
 ### 3.2 Directives d'Implémentation Code & Scripts
 
-- Utilisation exclusive des objets et chemins centralisés dans `03-Application/config.py` (conformité SSOT `EXG-OR-05`).
+- Utilisation exclusive des objets et chemins centralisés dans `03-Application/config.py` (conformité SSOT `EXG-FWK-P1-GOU_5`).
     
-- Modélisation et validation des configurations par des objets Pydantic V2 avec immutabilité (`frozen=True`, `EXG-TE-01`).
+- Modélisation et validation des configurations par des objets Pydantic V2 avec immutabilité (`frozen=True`, `EXG-TEC-P6-GAT_1`).
     
 
 ## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)

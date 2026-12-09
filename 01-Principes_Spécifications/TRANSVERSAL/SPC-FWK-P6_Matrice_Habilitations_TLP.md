@@ -70,7 +70,7 @@ graph TD
 |**TLP:AMBER**|CTI + TBox / SKOS|Calque CLEAR + `TBOX_MASTER_PATH`, `RULES_MASTER_PATH`|
 |**TLP:RED**|Graphe Unifié Intégral|Calque AMBER + `ABOX_MASTER_PATH`, `ABOX_INFERED_PATH`|
 
-### 3.2 Directives d'Implémentation & Audit [`EXG-SE-03`]
+### 3.2 Directives d'Implémentation & Audit [`EXG-TEC-P5-NER_4`]
 
 - **Moteur d'isolation** : `03-Application/Phase6/api_gateway.py` (Classe `SecurityEngine`).
     

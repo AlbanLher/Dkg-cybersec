@@ -105,7 +105,7 @@ Elle est **strictement agnostique du domaine d'application** et fixe les règles
 ```mermaid
 graph TD
     A[TBox: owl:Class] -->|Couplage EXG-FWK-P1-T-R_6| B[SHACL: sh:NodeShape]
-    A -->|Lexique EXG-TB-05| C[SKOS: prefLabel / definition]
+    A -->|Lexique EXG-FWK-P1-T-R_5| C[SKOS: prefLabel / definition]
     D[RBox: owl:ObjectProperty] -->|Axiomes EXG-FWK-P1-T-R_4| E[owl:inverseOf]
     D -->|Portée EXG-FWK-P1-T-R_3| F[rdfs:domain / rdfs:range]
 ```
@@ -132,7 +132,7 @@ graph TD
 
 ### 3.4 Directives Lexicales SKOS (Couche Multilingue)
 
-- **Couche Lexicale SKOS [`EXG-TB-05`]** : Chaque classe ou propriété abstraite déclarée doit obligatoirement comporter :
+- **Couche Lexicale SKOS [`EXG-FWK-P1-T-R_5`]** : Chaque classe ou propriété abstraite déclarée doit obligatoirement comporter :
     
     - Un libellé principal `skos:prefLabel` en français (`@fr`) et anglais (`@en`).
         
@@ -159,6 +159,7 @@ graph TD
 | `EXG-FWK-P1-T-R_2` | TB | ✅ | Typage OWL Strict | 100% des classes et propriétés doivent avoir un typage OWL formel. | Parsing OWL / SPARQL | auto |
 | `EXG-FWK-P1-T-R_3` | TB | ✅ | Déclaration Domaine & Portée | Interdiction de déclarer une owl:ObjectProperty sans rdfs:domain ni rdfs:range. | Requête SPARQL TBox | auto |
 | `EXG-FWK-P1-T-R_4` | TB | ✅ | Sémantique RBox & Inverses | Toute propriété d'objet possède une propriété inverse liée par owl:inverseOf. | Check Inverses SPARQL | auto |
+| `EXG-FWK-P1-T-R_5` | TB | ✅ | Couche Lexicale SKOS | Chaque classe ou propriété abstraite déclarée comporte skos:prefLabel (@fr et @en) et skos:definition. | Validation SKOS | auto |
 | `EXG-FWK-P1-T-R_6` | QU | ✅ | Couplage TBox ↔ SHACL | 100% des classes owl:Class possèdent au moins une sh:NodeShape dédiée. | Execution pySHACL | auto |
 | `EXG-FWK-P1-T-R_7` | SH | ✅ | Shapes Structurales Abstraites | Présence de contraintes SHACL conformes aux spécifications W3C. | Execution SHACL | auto |
 <!-- /GENERATED:TABLE_EXG -->

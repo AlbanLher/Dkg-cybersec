@@ -1,5 +1,5 @@
 {
-  "version": "v2.24",
+  "version": "v2.25",
   "generated": "build_registry.py",
   "arbitrations_applied": 8,
   "exigences": [
@@ -162,7 +162,7 @@
       "domaine": "OR",
       "core": true,
       "titre": "Formatage des IDs",
-      "critere": "Format strict ^EXG-([A-Z]{2,4})-[0-9]{2,3}$ rattaché à un domaine officiel.",
+      "critere": "Format strict ^EXG-(FWK|MET|TEC)-P[0-9]+-[A-Z0-9]+(?:[-_][A-Z0-9]+)*$ rattaché à un domaine officiel, unique dans le registre.",
       "test": "Linter Regex / CI AST Check",
       "recette": "auto",
       "phase": "P1",

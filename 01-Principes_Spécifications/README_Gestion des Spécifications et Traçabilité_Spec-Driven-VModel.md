@@ -81,7 +81,7 @@ Trois invariants gouvernent ce flux :
 
 | Artefact | Données portées | Rempli par | Vérifié par |
 |---|---|---|---|
-| **Spec `SPC-*.md`** | En-tête : `type, reference, revision, titre, phase_code, statut, portee, public_vise`. Bloc `exigences:` : `id, code_exigence, domaine, core, phase, titre, critere, test, recette` (+ `domaine_nom`, `mise_a_niveau`, `renvois` le cas échéant) | Vous, à la rédaction et au cadrage | Builder : YAML valide, phase = phase de l'ID, unicité |
+| **Spec `SPC-*.md`** | En-tête : `type, reference, revision, titre, phase_code, statut, portee, public_vise`. Bloc `exigences:` : `id, domaine, core, phase, titre, critere, test, recette` (+ `domaine_nom`, `mise_a_niveau`, `renvois` le cas échéant) | Vous, à la rédaction et au cadrage | Builder : YAML valide, phase = phase de l'ID, unicité |
 | **`arbitrages.json`** | `uid, decision` (abrogee / conservee) **ou** `champ + valeur_spec + valeur_registre, date, motif` | Vous, lorsqu'un échange tranché diverge des specs (requalification, abrogation, portage) | Vue §4 Atelier : une ligne sans motif est une alerte |
 | **`registry_exigences.json`** | Aggloméré de toutes les EXG, versionné (`version`), champs de la spec + `spec_source` | `build_registry.py` — **jamais à la main** | Garde-fous du builder + diff relu avant commit |
 | **`test_*.py`** | Docstring `Recette : EXG-...` en tête de chaque fonction ; marqueur `@pytest.mark.non_regression` | Le geste DEV, au moment d'écrire le test | Scan §5 Atelier (orphelins) ; pytest (la preuve elle-même) |
@@ -94,7 +94,6 @@ Dans chaque note de spécification, les exigences sont déclarées sous forme de
 ```yaml
 exigences:
   - id: "EXG-FWK-P1-GOU_1"      # UID immuable — la phase encodée fait foi
-    code_exigence: "EXG-OR-01"  # code historique de périmètre (optionnel)
     domaine: "OR"                # un des 10 domaines officiels (§1)
     core: true                   # true = soumis au plancher NonReg
     phase: "P1"                  # doit correspondre à la phase de l'ID
