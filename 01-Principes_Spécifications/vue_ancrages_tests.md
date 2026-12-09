@@ -31,7 +31,7 @@ generated: true
 | `EXG-FWK-P1-T-R_7` | test_phase2_abox.py::test_exg_qual_02_03_shacl_validation |
 | `EXG-FWK-P10-FOND_1` | test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete |
 | `EXG-FWK-P2-ABO_1` | test_phase2_abox.py::test_exg_fwk_02_01_referential_integrity, test_phase2_abox.py::test_exg_org_02_phase2_figeage_par_tag_master_vivant |
-| `EXG-FWK-P2-ABO_2` | test_phase2_abox.py::test_exg_qual_02_03_shacl_validation |
+| `EXG-FWK-P2-ABO_2` | test_phase2_abox.py::test_exg_qual_02_03_shacl_validation, test_phase3_shacl_conformance.py::test_abox_shacl_conformance, test_phase3_shacl_conformance.py::test_artifacts_existence |
 | `EXG-FWK-P2-ABO_3` | test_agent_local_host_abox.py::test_exg_abo3_paires_inverses_completes |
 | `EXG-FWK-P3-CTI_1` | test_phase3_cti_validation.py::test_cti_entities_exist, test_phase3_cti_validation.py::test_shacl_conformance_phase3 |
 | `EXG-FWK-P3-CTI_3` | test_phase3_cti_validation.py::test_cross_tlp_chain_link |

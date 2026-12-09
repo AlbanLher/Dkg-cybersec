@@ -1,0 +1,2024 @@
+{
+  "version": "v1.1",
+  "registre_exigences_ref": "v2.18",
+  "stats": {
+    "tests": 141,
+    "ancres": 144,
+    "exg_ancrees": 67,
+    "exg_registre": 94,
+    "exg_sans_test_recette_auto": 17
+  },
+  "exg_vers_tests": {
+    "EXG-FWK-P1-GOU_11": [
+      "test_agent_local_host_abox.py::test_exg_gou11_marquage_tlp_present"
+    ],
+    "EXG-FWK-P1-GOU_18": [
+      "test_phase1_quality.py::test_exg_tb_05_skos_completeness"
+    ],
+    "EXG-FWK-P1-GOU_2": [
+      "test_phase1_quality.py::test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout"
+    ],
+    "EXG-FWK-P1-GOU_22": [
+      "test_phase8_demonstrateur.py::test_abox_tbox_vocabulary_coherence_exg_fwk_p1_gou_22",
+      "test_phase8_demonstrateur.py::test_superposition_flags_undeclared_cti_vocab_exg_fwk_p1_gou_22",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_05_merge_unparsable_reject",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_06_merge_empty_reject"
+    ],
+    "EXG-FWK-P1-GOU_3": [
+      "test_phase1_quality.py::test_markdown_documentation_structure"
+    ],
+    "EXG-FWK-P1-GOU_5": [
+      "test_dette_gouvernance.py::test_exg_gou_5_ssot_config_contrat",
+      "test_dette_gouvernance.py::test_exg_gou_5_ssot_env_override"
+    ],
+    "EXG-FWK-P1-GOU_8": [
+      "test_dette_gouvernance.py::test_exg_gou_8_domaines_registre_conformes",
+      "test_dette_gouvernance.py::test_exg_gou_8_taxonomie_domaines_unique"
+    ],
+    "EXG-FWK-P1-T-R_1": [
+      "test_phase1_quality.py::test_exg_tb_01_uri_delimiter"
+    ],
+    "EXG-FWK-P1-T-R_2": [
+      "test_phase1_quality.py::test_exg_tb_02_owl_typing"
+    ],
+    "EXG-FWK-P1-T-R_3": [
+      "test_phase1_quality.py::test_exg_tb_03_domain_and_range"
+    ],
+    "EXG-FWK-P1-T-R_4": [
+      "test_phase1_quality.py::test_exg_tb_04_rbox_inverses"
+    ],
+    "EXG-FWK-P1-T-R_6": [
+      "test_phase1_quality.py::test_exg_qu_01_shacl_coverage"
+    ],
+    "EXG-FWK-P1-T-R_7": [
+      "test_phase2_abox.py::test_exg_qual_02_03_shacl_validation"
+    ],
+    "EXG-FWK-P10-FOND_1": [
+      "test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete"
+    ],
+    "EXG-FWK-P2-ABO_1": [
+      "test_phase2_abox.py::test_exg_fwk_02_01_referential_integrity",
+      "test_phase2_abox.py::test_exg_org_02_phase2_figeage_par_tag_master_vivant"
+    ],
+    "EXG-FWK-P2-ABO_2": [
+      "test_phase2_abox.py::test_exg_qual_02_03_shacl_validation",
+      "test_phase3_shacl_conformance.py::test_abox_shacl_conformance",
+      "test_phase3_shacl_conformance.py::test_artifacts_existence"
+    ],
+    "EXG-FWK-P2-ABO_3": [
+      "test_agent_local_host_abox.py::test_exg_abo3_paires_inverses_completes"
+    ],
+    "EXG-FWK-P3-CTI_1": [
+      "test_phase3_cti_validation.py::test_cti_entities_exist",
+      "test_phase3_cti_validation.py::test_shacl_conformance_phase3"
+    ],
+    "EXG-FWK-P3-CTI_3": [
+      "test_phase3_cti_validation.py::test_cross_tlp_chain_link"
+    ],
+    "EXG-FWK-P5-RUL_3": [
+      "test_phase5_inference.py::test_exg_se_01_tlp_segregation"
+    ],
+    "EXG-FWK-P5-RUL_4": [
+      "test_phase5_inference.py::test_exg_hw_01_performance"
+    ],
+    "EXG-FWK-P6-HAB_1": [
+      "test_phase6_gateway.py::test_tlp_isolation_clear"
+    ],
+    "EXG-FWK-P6-HAB_2": [
+      "test_phase6_gateway.py::test_tlp_access_red"
+    ],
+    "EXG-FWK-P8-AGE_1": [
+      "test_dkg_pipeline.py::test_frugal_engine_execution",
+      "test_dkg_pipeline.py::test_tbox_guardian_pipeline",
+      "test_phase8_demonstrateur.py::test_bilan_computed_from_abox_exg_fwk_p8_age_1",
+      "test_phase8_demonstrateur.py::test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1",
+      "test_phase8_demonstrateur.py::test_get_external_sources_catalog_exg_fwk_p8_age_1",
+      "test_phase8_local_volumes.py::test_exg_age1_placeholder_pas_un_volume_actif",
+      "test_phase8_local_volumes.py::test_exg_age1_volume_actif_detecte",
+      "test_routes_phase8.py::test_exg_age1_rbox_locale_zero_reseau",
+      "test_routes_phase8.py::test_exg_sources_catalogue_ssqot"
+    ],
+    "EXG-FWK-P8-AGE_2": [
+      "test_phase8_demonstrateur.py::test_frugality_abaque_green_dev_exg_fwk_p8_age_2",
+      "test_routes_phase8.py::test_exg_age2_frugalite"
+    ],
+    "EXG-FWK-P8-SOC_2": [
+      "test_dkg_pipeline.py::test_soc_audit_pipeline"
+    ],
+    "EXG-FWK-P9-EOL_1": [
+      "test_phase9_eol_engine.py::test_eol1_ingestion_offline_ecrit_le_volume",
+      "test_phase9_eol_engine.py::test_fonds_corrompu_marqueur_visible_pas_de_crash",
+      "test_phase9_eol_engine.py::test_intrant_absent_pas_de_crash",
+      "test_phase9_eol_engine.py::test_v5_route_post_eol_ingest"
+    ],
+    "EXG-FWK-P9-EOL_2": [
+      "test_phase9_eol_engine.py::test_eol2_namespace_et_marquage_tlp_par_sparql"
+    ],
+    "EXG-FWK-P9-EOL_3": [
+      "test_phase9_eol_engine.py::test_eol3_dates_sourcenote_et_successeur",
+      "test_phase9_eol_engine.py::test_greffon_v4_finding_enrichi_eol",
+      "test_phase9_eol_engine.py::test_greffon_v4_findings_non_eol_inchanges"
+    ],
+    "EXG-FWK-P9-FRG_1": [
+      "test_phase9_eol_engine.py::test_frg1_cumul_idempotent_double_ingestion"
+    ],
+    "EXG-FWK-P9-GTW_1": [
+      "test_phase9_hitm_gateway.py::test_exg_gtw_12_mcp_tools_sas",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_13_mcp_tools_registered",
+      "test_routes_phase8.py::test_exg_gtw1_merge_invalide_422",
+      "test_routes_phase8.py::test_exg_gtw1_merge_via_api"
+    ],
+    "EXG-FWK-P9-GTW_2": [
+      "test_phase9_eol_engine.py::test_gtw2_sas_trace_m2_eol_ingest_unique",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_01_merge_shacl_accept",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_02_merge_shacl_reject",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_03_validate_delta_shacl_pure",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_08_record_write_m2",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_09_record_write_m1_scan",
+      "test_routes_phase8.py::test_exg_gtw2_cti_ingest_m2_journalise"
+    ],
+    "EXG-MET-P2-CAR_1": [
+      "test_phase2_abox.py::test_exg_uc_abox_tlp_marking"
+    ],
+    "EXG-MET-P5-CTI_1": [
+      "test_phase3_cti_validation.py::test_cti_multi_hop_chain"
+    ],
+    "EXG-MET-P7-01": [
+      "test_phase7_residential.py::test_local_inventory_loading"
+    ],
+    "EXG-MET-P7-02": [
+      "test_phase7_residential.py::test_family_inventory_loading"
+    ],
+    "EXG-MET-P7-03": [
+      "test_phase7_residential.py::test_advisor_agent_risk_evaluation"
+    ],
+    "EXG-MET-P8-CON_1": [
+      "test_phase8_confrontation.py::test_r1_inventory_pure_zero_vulnerability",
+      "test_phase8_confrontation.py::test_r2_confrontation_produces_findings",
+      "test_phase8_confrontation.py::test_r4_unaffected_version_zero_finding"
+    ],
+    "EXG-MET-P8-CON_2": [
+      "test_phase8_confrontation.py::test_r3_purge_restores_pure_inventory",
+      "test_phase8_confrontation.py::test_r5_idempotent_no_duplicate"
+    ],
+    "EXG-MET-P8-DEM_1": [
+      "test_phase8_demonstrateur.py::test_audit_tri_boxes_render_exg_met_p8_dem_1",
+      "test_phase8_demonstrateur.py::test_rbox_served_on_trigger_exg_met_p8_dem_1",
+      "test_phase8_demonstrateur.py::test_tbox_loaded_on_start_exg_met_p8_dem_1",
+      "test_routes_phase8.py::test_exg_dem1_tbox_lue_depuis_workset"
+    ],
+    "EXG-MET-P8-DEM_2": [
+      "test_phase8_confrontation.py::test_r6_source_filter_selects_findings",
+      "test_phase8_demonstrateur.py::test_audit_air_gapped_zero_network_exg_met_p8_dem_2",
+      "test_phase8_demonstrateur.py::test_audit_with_network_toggle_exg_met_p8_dem_2",
+      "test_routes_phase8.py::test_exg_dem2_audit_foyer_bilan_nl",
+      "test_routes_phase8.py::test_exg_dem2_audit_scan_terrain_reel"
+    ],
+    "EXG-MET-P8-DEM_3": [
+      "test_phase8_demonstrateur.py::test_tbox_merge_hitl_gatekeeper_exg_met_p8_dem_3",
+      "test_phase8_demonstrateur.py::test_tbox_merge_idempotent_noop_exg_met_p8_dem_3",
+      "test_phase8_demonstrateur.py::test_tbox_merge_never_automatic_exg_met_p8_dem_3",
+      "test_phase8_demonstrateur.py::test_tbox_reject_journalized_exg_met_p8_dem_3",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_04_merge_idempotent_noop",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_07_reject_operator_traced",
+      "test_routes_phase8.py::test_exg_dem3_rejet_explicite_trace"
+    ],
+    "EXG-MET-P8-DEM_4B": [
+      "test_phase8_demonstrateur.py::test_superposition_graph_vertical_tlp_colors_exg_met_p8_dem_4b",
+      "test_routes_phase8.py::test_exg_dem4b_graphes_mermaid"
+    ],
+    "EXG-MET-P8-DEM_5": [
+      "test_phase9_hitm_gateway.py::test_exg_gtw_07_reject_operator_traced"
+    ],
+    "EXG-MET-P8-DEM_7": [
+      "test_routes_phase8.py::test_exg_dem7_scan_echec_500_explicite",
+      "test_routes_phase8.py::test_exg_dem7_scan_reel_ok_hitl_m1"
+    ],
+    "EXG-MET-P8-INC_1": [
+      "test_architecture_separation.py::test_exg_inc1_api_ne_depend_pas_des_phases_ni_tests",
+      "test_architecture_separation.py::test_exg_inc1_core_ne_depend_pas_de_lapplicatif",
+      "test_architecture_separation.py::test_exg_inc1_exempts_declares_et_minimaux",
+      "test_architecture_separation.py::test_exg_inc1_phases_ne_dependent_pas_de_api_ni_tests"
+    ],
+    "EXG-MET-P8-RES_1": [
+      "test_phase8_confrontation.py::test_res1_seeds_never_modified",
+      "test_phase8_demonstrateur.py::test_ensure_workset_initialized_on_first_access_exg_met_p8_res_1",
+      "test_phase8_demonstrateur.py::test_reset_restores_workset_seeds_intact_exg_met_p8_res_1",
+      "test_phase8_local_volumes.py::test_exg_res1_scan_absent_message_explicite",
+      "test_phase8_local_volumes.py::test_exg_res1_scan_reel_lecture_pure",
+      "test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti",
+      "test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur",
+      "test_phase9_eol_engine.py::test_res1_fonds_et_seeds_intacts",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_10_reset_seed_intact",
+      "test_phase9_hitm_gateway.py::test_exg_gtw_11_ensure_init_auto_reset",
+      "test_routes_phase8.py::test_exg_res1_reset_via_api"
+    ],
+    "EXG-TEC-P07-MI_1": [
+      "test_agent_local_host_abox.py::test_exg_mi1_extra_ignore",
+      "test_agent_local_host_abox.py::test_exg_mi1_modeles_frozen",
+      "test_agent_local_host_abox.py::test_exg_mi1_scan_absent_pas_de_crash",
+      "test_agent_local_host_abox.py::test_exg_mi1_scan_bourre_extra_champs",
+      "test_agent_local_host_abox.py::test_exg_mi1_scan_malforme_pas_de_crash"
+    ],
+    "EXG-TEC-P07-MI_2": [
+      "test_phase7_residential.py::test_external_cti_feed"
+    ],
+    "EXG-TEC-P2-ABO_1": [
+      "test_agent_local_host_abox.py::test_exg_abo1_namespace_data_dedie",
+      "test_phase2_abox.py::test_exg_uc_abox_01_namespace_integrity"
+    ],
+    "EXG-TEC-P2-ABO_3": [
+      "test_phase2_abox.py::test_exg_uc_abox_03_cyber_chain_completeness"
+    ],
+    "EXG-TEC-P2-ABO_4": [
+      "test_dette_gouvernance.py::test_exg_abo_4_cvss_hors_plage_rejete_cwa",
+      "test_dette_gouvernance.py::test_exg_abo_4_plages_cvss_dans_graphe",
+      "test_dette_gouvernance.py::test_exg_abo_4_shape_cvss_bornee_declaree"
+    ],
+    "EXG-TEC-P5-CON_1": [
+      "test_dkg_pipeline.py::test_mitm_engine_indexing",
+      "test_phase5_mitm.py::test_exg_mitm_01_vectorization_and_similarity",
+      "test_phase5_mitm.py::test_exg_mitm_02_reconciliation_threshold"
+    ],
+    "EXG-TEC-P5-CON_2": [
+      "test_phase5_mitm.py::test_exg_mitm_02_reconciliation_threshold"
+    ],
+    "EXG-TEC-P5-CON_3": [
+      "test_phase5_mitm.py::test_exg_skos_01_taxonomic_consolidation"
+    ],
+    "EXG-TEC-P5-CON_4": [
+      "test_phase5_mitm.py::test_exg_skos_02_tlp_segregation_mitm"
+    ],
+    "EXG-TEC-P5-CON_5": [
+      "test_phase5_mitm.py::test_exg_hw_01_mitm_performance"
+    ],
+    "EXG-TEC-P5-DAT_1": [
+      "test_phase5_inference.py::test_exg_inf_01_high_risk_asset"
+    ],
+    "EXG-TEC-P5-DAT_2": [
+      "test_phase5_inference.py::test_exg_inf_02_cascade_materialization"
+    ],
+    "EXG-TEC-P5-NER_2": [
+      "test_phase4_ner_validation.py::test_ner_confidence_score_threshold",
+      "test_phase4_ner_validation.py::test_ner_entities_presence"
+    ],
+    "EXG-TEC-P5-NER_4": [
+      "test_phase4_ner_validation.py::test_ner_shacl_conformance"
+    ],
+    "EXG-TEC-P6-GAT_1": [
+      "test_phase6_gateway.py::test_pydantic_immutability"
+    ],
+    "EXG-TEC-P6-GAT_2": [
+      "test_phase9_hitm_gateway.py::test_exg_gat2_horodatage_utc_iso8601"
+    ],
+    "EXG-TEC-P8-SIM_1": [
+      "test_dkg_pipeline.py::test_dkg_simulator_benchmark"
+    ],
+    "EXG-TEC-P8-SOC_1": [
+      "test_dette_gouvernance.py::test_exg_soc_1_api_asynchrone_contrat",
+      "test_dette_gouvernance.py::test_exg_soc_1_reponse_bornee_30s"
+    ],
+    "EXG-TEC-P8-SOC_2": [
+      "test_dette_gouvernance.py::test_exg_soc_2_pipeline_ner_local"
+    ],
+    "EXG-TEC-P8-SOC_3": [
+      "test_mcp_server.py::test_mcp_call_simulation_tool",
+      "test_mcp_server.py::test_mcp_resources_listing",
+      "test_mcp_server.py::test_mcp_tools_listing",
+      "test_mcp_server.py::test_mcp_unknown_tool_raises_error"
+    ]
+  },
+  "exg_sans_test_recette_auto": [
+    "EXG-FWK-P1-GOU_20",
+    "EXG-FWK-P1-GOU_6",
+    "EXG-FWK-P1-GOU_7",
+    "EXG-FWK-P1-GOU_9",
+    "EXG-FWK-P5-RUL_1",
+    "EXG-FWK-P5-RUL_2",
+    "EXG-FWK-P9-LLM_1",
+    "EXG-FWK-P9-LLM_2",
+    "EXG-FWK-P9-LLM_3",
+    "EXG-MET-P12-COM_1",
+    "EXG-MET-P3-SIL_1",
+    "EXG-MET-P3-SIL_2",
+    "EXG-MET-P8-DEM_4A",
+    "EXG-MET-P8-DEM_4C",
+    "EXG-MET-P8-DEM_6",
+    "EXG-TEC-P07-MI_3",
+    "EXG-TEC-P08-GR_2"
+  ],
+  "tests": [
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_abo1_namespace_data_dedie",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_abo1_namespace_data_dedie",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P2-ABO_1"
+      ],
+      "docstring": "EXG-TEC-P2-ABO_1 : les INSTANCES vivent exclusivement en data#."
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_abo3_paires_inverses_completes",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_abo3_paires_inverses_completes",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P2-ABO_3"
+      ],
+      "docstring": "EXG-FWK-P2-ABO_3 : toute relation a sa déclarée inverse matérialisée"
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_gou11_marquage_tlp_present",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_gou11_marquage_tlp_present",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P1-GOU_11"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_11 : le graphe généré porte son marquage TLP (RED)."
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_mi1_extra_ignore",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_mi1_extra_ignore",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P07-MI_1"
+      ],
+      "docstring": "EXG-TEC-P07-MI_1 : clés JSON inconnues ignorées (anti-crash sur scan hétérogène)."
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_mi1_modeles_frozen",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_mi1_modeles_frozen",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P07-MI_1"
+      ],
+      "docstring": "EXG-TEC-P07-MI_1 : les modèles Pydantic V2 sont immuables (frozen)."
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_mi1_scan_absent_pas_de_crash",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_mi1_scan_absent_pas_de_crash",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P07-MI_1"
+      ],
+      "docstring": "EXG-TEC-P07-MI_1 : scan absent → ERROR explicite (pas de crash, pas d'écriture)."
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_mi1_scan_bourre_extra_champs",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_mi1_scan_bourre_extra_champs",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P07-MI_1"
+      ],
+      "docstring": "EXG-TEC-P07-MI_1 : scan réel avec champs supplémentaires (fatigue d'outils) →"
+    },
+    {
+      "id": "test_agent_local_host_abox.py::test_exg_mi1_scan_malforme_pas_de_crash",
+      "fichier": "test_agent_local_host_abox.py",
+      "test": "test_exg_mi1_scan_malforme_pas_de_crash",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P07-MI_1"
+      ],
+      "docstring": "EXG-TEC-P07-MI_1 : scan JSON corrompu → issue ERROR explicite, jamais d'exception"
+    },
+    {
+      "id": "test_architecture_separation.py::test_exg_inc1_api_ne_depend_pas_des_phases_ni_tests",
+      "fichier": "test_architecture_separation.py",
+      "test": "test_exg_inc1_api_ne_depend_pas_des_phases_ni_tests",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-INC_1"
+      ],
+      "docstring": "Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application."
+    },
+    {
+      "id": "test_architecture_separation.py::test_exg_inc1_core_ne_depend_pas_de_lapplicatif",
+      "fichier": "test_architecture_separation.py",
+      "test": "test_exg_inc1_core_ne_depend_pas_de_lapplicatif",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-INC_1"
+      ],
+      "docstring": "Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application."
+    },
+    {
+      "id": "test_architecture_separation.py::test_exg_inc1_exempts_declares_et_minimaux",
+      "fichier": "test_architecture_separation.py",
+      "test": "test_exg_inc1_exempts_declares_et_minimaux",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-INC_1"
+      ],
+      "docstring": "Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application."
+    },
+    {
+      "id": "test_architecture_separation.py::test_exg_inc1_phases_ne_dependent_pas_de_api_ni_tests",
+      "fichier": "test_architecture_separation.py",
+      "test": "test_exg_inc1_phases_ne_dependent_pas_de_api_ni_tests",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-INC_1"
+      ],
+      "docstring": "Recette : EXG-MET-P8-INC_1 — loi de séparation brique/application."
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_abo_4_cvss_hors_plage_rejete_cwa",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_abo_4_cvss_hors_plage_rejete_cwa",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P2-ABO_4"
+      ],
+      "docstring": "EXG-TEC-P2-ABO_4 (partie 3, recette fonctionnelle) : une instance"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_abo_4_plages_cvss_dans_graphe",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_abo_4_plages_cvss_dans_graphe",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P2-ABO_4"
+      ],
+      "docstring": "EXG-TEC-P2-ABO_4 (partie 1) : tout dkg:cvssScore du graphe est un"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_abo_4_shape_cvss_bornee_declaree",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_abo_4_shape_cvss_bornee_declaree",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P2-ABO_4"
+      ],
+      "docstring": "EXG-TEC-P2-ABO_4 (partie 2, preuve CWA) : la borne est DÉCLARÉE dans"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_fond1_record_smbv1_structure_complete",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P10-FOND_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-FOND_1 — record EOL SMBv1 au format canonique"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_gou_5_ssot_config_contrat",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_gou_5_ssot_config_contrat",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_5"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_5 : DKGConfig est le SSOT — instanciation propre,"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_gou_5_ssot_env_override",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_gou_5_ssot_env_override",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_5"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_5 : le SSOT reste pilotable par variable d environnement"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_gou_8_domaines_registre_conformes",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_gou_8_domaines_registre_conformes",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_8"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_8 (2/2) : tout code de domaine utilise dans le registre"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_gou_8_taxonomie_domaines_unique",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_gou_8_taxonomie_domaines_unique",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_8"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_8 (1/2) : la taxonomie officielle est unique (pas de"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_soc_1_api_asynchrone_contrat",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_soc_1_api_asynchrone_contrat",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_1"
+      ],
+      "docstring": "EXG-TEC-P8-SOC_1 (1/2) : toutes les routes exposees par routes_phase8"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_soc_1_reponse_bornee_30s",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_soc_1_reponse_bornee_30s",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_1"
+      ],
+      "docstring": "EXG-TEC-P8-SOC_1 (2/2) : recette de la borne — une route GET phase8"
+    },
+    {
+      "id": "test_dette_gouvernance.py::test_exg_soc_2_pipeline_ner_local",
+      "fichier": "test_dette_gouvernance.py",
+      "test": "test_exg_soc_2_pipeline_ner_local",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_2"
+      ],
+      "docstring": "EXG-TEC-P8-SOC_2 : le pipeline NER local extrait les entites CTI d un"
+    },
+    {
+      "id": "test_dkg_pipeline.py::test_dkg_simulator_benchmark",
+      "fichier": "test_dkg_pipeline.py",
+      "test": "test_dkg_simulator_benchmark",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SIM_1"
+      ],
+      "docstring": "Exigence: EXG-TEC-P8-SIM_1"
+    },
+    {
+      "id": "test_dkg_pipeline.py::test_frugal_engine_execution",
+      "fichier": "test_dkg_pipeline.py",
+      "test": "test_frugal_engine_execution",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-AGE_1"
+    },
+    {
+      "id": "test_dkg_pipeline.py::test_mitm_engine_indexing",
+      "fichier": "test_dkg_pipeline.py",
+      "test": "test_mitm_engine_indexing",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-CON_1"
+      ],
+      "docstring": "Exigence: EXG-TEC-P5-CON_1"
+    },
+    {
+      "id": "test_dkg_pipeline.py::test_soc_audit_pipeline",
+      "fichier": "test_dkg_pipeline.py",
+      "test": "test_soc_audit_pipeline",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-SOC_2"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-SOC_2"
+    },
+    {
+      "id": "test_dkg_pipeline.py::test_tbox_guardian_pipeline",
+      "fichier": "test_dkg_pipeline.py",
+      "test": "test_tbox_guardian_pipeline",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-AGE_1"
+    },
+    {
+      "id": "test_mcp_server.py::test_mcp_call_simulation_tool",
+      "fichier": "test_mcp_server.py",
+      "test": "test_mcp_call_simulation_tool",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_3"
+      ],
+      "docstring": "Exigence: EXG-TEC-P8-SOC_3"
+    },
+    {
+      "id": "test_mcp_server.py::test_mcp_resources_listing",
+      "fichier": "test_mcp_server.py",
+      "test": "test_mcp_resources_listing",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_3"
+      ],
+      "docstring": "Exigence: EXG-TEC-P8-SOC_3"
+    },
+    {
+      "id": "test_mcp_server.py::test_mcp_tools_listing",
+      "fichier": "test_mcp_server.py",
+      "test": "test_mcp_tools_listing",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_3"
+      ],
+      "docstring": "Exigence: EXG-TEC-P8-SOC_3"
+    },
+    {
+      "id": "test_mcp_server.py::test_mcp_unknown_tool_raises_error",
+      "fichier": "test_mcp_server.py",
+      "test": "test_mcp_unknown_tool_raises_error",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P8-SOC_3"
+      ],
+      "docstring": "Exigence: EXG-TEC-P8-SOC_3"
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P1-GOU_2"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_2 (doctrine P9, registre v2.3) : le figeage des"
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_qu_01_shacl_coverage",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_qu_01_shacl_coverage",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-T-R_6"
+      ],
+      "docstring": "EXG-QU-01    /  EXG-FWK-P1-T-R_6   : Vérifie la couverture des classes TBox par des NodeShapes SHACL."
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_tb_01_uri_delimiter",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_tb_01_uri_delimiter",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-T-R_1"
+      ],
+      "docstring": "EXG-FWK-P1-T-R_1 : Vérifie le namespace unique et le séparateur '#'."
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_tb_02_owl_typing",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_tb_02_owl_typing",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-T-R_2"
+      ],
+      "docstring": "EXG-TB-02  /  EXG-FWK-P1-T-R_2   : Vérifie le typage owl:Class et owl:ObjectProperty."
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_tb_03_domain_and_range",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_tb_03_domain_and_range",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-T-R_3"
+      ],
+      "docstring": "EXG-TB-03 / EXG-FWK-P1-T-R_3  : Vérifie la présence de rdfs:domain et rdfs:range."
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_tb_04_rbox_inverses",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_tb_04_rbox_inverses",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-T-R_4"
+      ],
+      "docstring": "EXG-TB-04  /  EXG-FWK-P1-T-R_4  : Vérifie la déclaration des axiomes d'inversion owl:inverseOf."
+    },
+    {
+      "id": "test_phase1_quality.py::test_exg_tb_05_skos_completeness",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_exg_tb_05_skos_completeness",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_18"
+      ],
+      "docstring": "EXG-FWK-P1-GOU_18    : Vérifie les annotations SKOS sur classes et propriétés."
+    },
+    {
+      "id": "test_phase1_quality.py::test_markdown_documentation_structure",
+      "fichier": "test_phase1_quality.py",
+      "test": "test_markdown_documentation_structure",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P1-GOU_3"
+      ],
+      "docstring": "exigence : EXG-FWK-P1-GOU_3"
+    },
+    {
+      "id": "test_phase2_abox.py::test_exg_fwk_02_01_referential_integrity",
+      "fichier": "test_phase2_abox.py",
+      "test": "test_exg_fwk_02_01_referential_integrity",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P2-ABO_1"
+      ],
+      "docstring": "EXG-FWK-02-01  /  EXG-FWK-P2-ABO_1   : Intégrité référentielle globale (0 instance ou ressource orpheline non typée)."
+    },
+    {
+      "id": "test_phase2_abox.py::test_exg_org_02_phase2_figeage_par_tag_master_vivant",
+      "fichier": "test_phase2_abox.py",
+      "test": "test_exg_org_02_phase2_figeage_par_tag_master_vivant",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P2-ABO_1"
+      ],
+      "docstring": "EXG-FWK-P2-ABO_1 (doctrine P9, registre v2.3) : le figeage des"
+    },
+    {
+      "id": "test_phase2_abox.py::test_exg_qual_02_03_shacl_validation",
+      "fichier": "test_phase2_abox.py",
+      "test": "test_exg_qual_02_03_shacl_validation",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-T-R_7",
+        "EXG-FWK-P2-ABO_2"
+      ],
+      "docstring": "EXG-QUAL-02 / EXG-QUAL-03  /   EXG-FWK-P2-ABO_2 / EXG-FWK-P1-T-R_7    : Validation SHACL sous CWA (0 violation tolérée)."
+    },
+    {
+      "id": "test_phase2_abox.py::test_exg_uc_abox_01_namespace_integrity",
+      "fichier": "test_phase2_abox.py",
+      "test": "test_exg_uc_abox_01_namespace_integrity",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P2-ABO_1"
+      ],
+      "docstring": "Exigence: EXG-TEC-P2-ABO_1 - Vérifie l'intégrité de l'espace de noms des instances ABox."
+    },
+    {
+      "id": "test_phase2_abox.py::test_exg_uc_abox_03_cyber_chain_completeness",
+      "fichier": "test_phase2_abox.py",
+      "test": "test_exg_uc_abox_03_cyber_chain_completeness",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P2-ABO_3"
+      ],
+      "docstring": "EXG-TEC-P2-ABO_3 : la chaîne cyber Asset → SoftwareComponent"
+    },
+    {
+      "id": "test_phase2_abox.py::test_exg_uc_abox_tlp_marking",
+      "fichier": "test_phase2_abox.py",
+      "test": "test_exg_uc_abox_tlp_marking",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P2-CAR_1"
+      ],
+      "docstring": "EXG-MET-P2-CAR_1 :   Vérifie l'application et la présence explicite du marquage TLP:RED sur les actifs (SPEC-METIER)."
+    },
+    {
+      "id": "test_phase3_cti_validation.py::test_cross_tlp_chain_link",
+      "fichier": "test_phase3_cti_validation.py",
+      "test": "test_cross_tlp_chain_link",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P3-CTI_3"
+      ],
+      "docstring": "Exigence: EXG-FWK-P3-CTI_3"
+    },
+    {
+      "id": "test_phase3_cti_validation.py::test_cti_entities_exist",
+      "fichier": "test_phase3_cti_validation.py",
+      "test": "test_cti_entities_exist",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P3-CTI_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P3-CTI_1"
+    },
+    {
+      "id": "test_phase3_cti_validation.py::test_cti_multi_hop_chain",
+      "fichier": "test_phase3_cti_validation.py",
+      "test": "test_cti_multi_hop_chain",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P5-CTI_1"
+      ],
+      "docstring": "Exigence: EXG-MET-P5-CTI_1"
+    },
+    {
+      "id": "test_phase3_cti_validation.py::test_shacl_conformance_phase3",
+      "fichier": "test_phase3_cti_validation.py",
+      "test": "test_shacl_conformance_phase3",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P3-CTI_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P3-CTI_1"
+    },
+    {
+      "id": "test_phase3_shacl_conformance.py::test_abox_shacl_conformance",
+      "fichier": "test_phase3_shacl_conformance.py",
+      "test": "test_abox_shacl_conformance",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P2-ABO_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P2-ABO_2"
+    },
+    {
+      "id": "test_phase3_shacl_conformance.py::test_artifacts_existence",
+      "fichier": "test_phase3_shacl_conformance.py",
+      "test": "test_artifacts_existence",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P2-ABO_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P2-ABO_2"
+    },
+    {
+      "id": "test_phase4_ner_validation.py::test_ner_confidence_score_threshold",
+      "fichier": "test_phase4_ner_validation.py",
+      "test": "test_ner_confidence_score_threshold",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-NER_2"
+      ],
+      "docstring": "EXG-NER-02  /  EXG-TEC-P5-NER_2    : Vérifie que l'intégralité des scores de confiance respecte le seuil min (>= 0.85)."
+    },
+    {
+      "id": "test_phase4_ner_validation.py::test_ner_entities_presence",
+      "fichier": "test_phase4_ner_validation.py",
+      "test": "test_ner_entities_presence",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-NER_2"
+      ],
+      "docstring": "Exigence: EXG-TEC-P5-NER_2 - Vérifie la présence et le seuil de confiance des entités NER."
+    },
+    {
+      "id": "test_phase4_ner_validation.py::test_ner_shacl_conformance",
+      "fichier": "test_phase4_ner_validation.py",
+      "test": "test_ner_shacl_conformance",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-NER_4"
+      ],
+      "docstring": "Exigence: EXG-TEC-P5-NER_4 - Vérifie la conformité SHACL des entités extraites par NER."
+    },
+    {
+      "id": "test_phase5_inference.py::test_exg_hw_01_performance",
+      "fichier": "test_phase5_inference.py",
+      "test": "test_exg_hw_01_performance",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P5-RUL_4"
+      ],
+      "docstring": "Exigence: EXG-FWK-P5-RUL_4 : Performance d'exécution (< 5 secondes)"
+    },
+    {
+      "id": "test_phase5_inference.py::test_exg_inf_01_high_risk_asset",
+      "fichier": "test_phase5_inference.py",
+      "test": "test_exg_inf_01_high_risk_asset",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-DAT_1"
+      ],
+      "docstring": "EXG-INF-01 /  EXG-TEC-P5-DAT_1  : Inférence HighRiskAsset (Règle R-01)"
+    },
+    {
+      "id": "test_phase5_inference.py::test_exg_inf_02_cascade_materialization",
+      "fichier": "test_phase5_inference.py",
+      "test": "test_exg_inf_02_cascade_materialization",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-DAT_2"
+      ],
+      "docstring": "Exigence :  EXG-TEC-P5-DAT_2    : Matérialisation Cascade (Règle R-02)"
+    },
+    {
+      "id": "test_phase5_inference.py::test_exg_se_01_tlp_segregation",
+      "fichier": "test_phase5_inference.py",
+      "test": "test_exg_se_01_tlp_segregation",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P5-RUL_3"
+      ],
+      "docstring": "Exigence: EXG-FWK-P5-RUL_3 - Vérifie la ségrégation stricte du TLP lors des inférences."
+    },
+    {
+      "id": "test_phase5_mitm.py::test_exg_hw_01_mitm_performance",
+      "fichier": "test_phase5_mitm.py",
+      "test": "test_exg_hw_01_mitm_performance",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-CON_5"
+      ],
+      "docstring": "EXG-HW-01 / EXG-TEC-P5-CON_5 : Temps de Réponse Offline (< 100 ms)"
+    },
+    {
+      "id": "test_phase5_mitm.py::test_exg_mitm_01_vectorization_and_similarity",
+      "fichier": "test_phase5_mitm.py",
+      "test": "test_exg_mitm_01_vectorization_and_similarity",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-CON_1"
+      ],
+      "docstring": "EXG-MITM-01 / EXG-TEC-P5-CON_1 : Interception & Calcul Similitude"
+    },
+    {
+      "id": "test_phase5_mitm.py::test_exg_mitm_02_reconciliation_threshold",
+      "fichier": "test_phase5_mitm.py",
+      "test": "test_exg_mitm_02_reconciliation_threshold",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-CON_1",
+        "EXG-TEC-P5-CON_2"
+      ],
+      "docstring": "EXG-TEC-P5-CON_1 / EXG-TEC-P5-CON_2 : Réconciliation Seuil 0.85"
+    },
+    {
+      "id": "test_phase5_mitm.py::test_exg_skos_01_taxonomic_consolidation",
+      "fichier": "test_phase5_mitm.py",
+      "test": "test_exg_skos_01_taxonomic_consolidation",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-CON_3"
+      ],
+      "docstring": "EXG-TEC-P5-CON_3 : Alignement Taxonomique SKOS & Consolidation (registre DKG_SKOS_Master)"
+    },
+    {
+      "id": "test_phase5_mitm.py::test_exg_skos_02_tlp_segregation_mitm",
+      "fichier": "test_phase5_mitm.py",
+      "test": "test_exg_skos_02_tlp_segregation_mitm",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P5-CON_4"
+      ],
+      "docstring": "EXG-SKOS-02 / EXG-TEC-P5-CON_4 : Ségrégation TLP en Ingestion Interceptée"
+    },
+    {
+      "id": "test_phase6_gateway.py::test_pydantic_immutability",
+      "fichier": "test_phase6_gateway.py",
+      "test": "test_pydantic_immutability",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P6-GAT_1"
+      ],
+      "docstring": "EXG-TEC-P6-GAT_1    Vérifie l'immutabilité des payloads Pydantic V2 (frozen=True)."
+    },
+    {
+      "id": "test_phase6_gateway.py::test_tlp_access_red",
+      "fichier": "test_phase6_gateway.py",
+      "test": "test_tlp_access_red",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P6-HAB_2"
+      ],
+      "docstring": "EXG-FWK-P6-HAB_2      Vérifie qu'un jeton TLP:RED accède aux données internes RED."
+    },
+    {
+      "id": "test_phase6_gateway.py::test_tlp_isolation_clear",
+      "fichier": "test_phase6_gateway.py",
+      "test": "test_tlp_isolation_clear",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P6-HAB_1"
+      ],
+      "docstring": "EXG-FWK-P6-HAB_1     Vérifie qu'un jeton TLP:CLEAR ne voit PAS les données TLP:RED (0 fuite)."
+    },
+    {
+      "id": "test_phase7_residential.py::test_advisor_agent_risk_evaluation",
+      "fichier": "test_phase7_residential.py",
+      "test": "test_advisor_agent_risk_evaluation",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P7-03"
+      ],
+      "docstring": "Exigence: EXG-MET-P7-03"
+    },
+    {
+      "id": "test_phase7_residential.py::test_external_cti_feed",
+      "fichier": "test_phase7_residential.py",
+      "test": "test_external_cti_feed",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-TEC-P07-MI_2"
+      ],
+      "docstring": "Exigence: EXG-TEC-P07-MI_2"
+    },
+    {
+      "id": "test_phase7_residential.py::test_family_inventory_loading",
+      "fichier": "test_phase7_residential.py",
+      "test": "test_family_inventory_loading",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P7-02"
+      ],
+      "docstring": "Exigence: EXG-MET-P7-02"
+    },
+    {
+      "id": "test_phase7_residential.py::test_local_inventory_loading",
+      "fichier": "test_phase7_residential.py",
+      "test": "test_local_inventory_loading",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P7-01"
+      ],
+      "docstring": "Exigence: EXG-MET-P7-01"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_r1_inventory_pure_zero_vulnerability",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_r1_inventory_pure_zero_vulnerability",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-CON_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-CON_1"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_r2_confrontation_produces_findings",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_r2_confrontation_produces_findings",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-CON_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-CON_1"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_r3_purge_restores_pure_inventory",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_r3_purge_restores_pure_inventory",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-CON_2"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-CON_2"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_r4_unaffected_version_zero_finding",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_r4_unaffected_version_zero_finding",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-CON_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-CON_1"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_r5_idempotent_no_duplicate",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_r5_idempotent_no_duplicate",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-CON_2"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-CON_2"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_r6_source_filter_selects_findings",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_r6_source_filter_selects_findings",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_2"
+      ],
+      "docstring": "R6 (EXG-MET-P8-DEM_2) : seules les CVE dont dkg:providedBy intersecte"
+    },
+    {
+      "id": "test_phase8_confrontation.py::test_res1_seeds_never_modified",
+      "fichier": "test_phase8_confrontation.py",
+      "test": "test_res1_seeds_never_modified",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_abox_tbox_vocabulary_coherence_exg_fwk_p1_gou_22",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_abox_tbox_vocabulary_coherence_exg_fwk_p1_gou_22",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_22"
+      ],
+      "docstring": "Exigence: EXG-FWK-P1-GOU_22"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_audit_air_gapped_zero_network_exg_met_p8_dem_2",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_audit_air_gapped_zero_network_exg_met_p8_dem_2",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_2"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_2 - 0 source cochée => 0 requête réseau émise (HTTP_Requests_Count == 0)."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_audit_tri_boxes_render_exg_met_p8_dem_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_audit_tri_boxes_render_exg_met_p8_dem_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_1"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_1 - Audit : les 3 zones Tri-Boîtes sont présentes dans la réponse."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_audit_with_network_toggle_exg_met_p8_dem_2",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_audit_with_network_toggle_exg_met_p8_dem_2",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_2"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_2 - N sources cochées => compteur réseau == N (consigne sélective)."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_bilan_computed_from_abox_exg_fwk_p8_age_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_bilan_computed_from_abox_exg_fwk_p8_age_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-AGE_1 - Le bilan NL est calculé depuis le contenu ABox réel (Local-First)."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_cti_lazy_select_and_buffer_exg_fwk_p8_age_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-AGE_1"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_ensure_workset_initialized_on_first_access_exg_met_p8_res_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_ensure_workset_initialized_on_first_access_exg_met_p8_res_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_frugality_abaque_green_dev_exg_fwk_p8_age_2",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_frugality_abaque_green_dev_exg_fwk_p8_age_2",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-AGE_2"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-AGE_2"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_get_external_sources_catalog_exg_fwk_p8_age_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_get_external_sources_catalog_exg_fwk_p8_age_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "Exigence: EXG-FWK-P8-AGE_1 - Catalogue maître JSON lu via le chemin SSOT (EXG-FWK-P8-AGE_1)."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_rbox_served_on_trigger_exg_met_p8_dem_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_rbox_served_on_trigger_exg_met_p8_dem_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_1"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_1 - La RBox est servie à chaque trigger (coche/mode) — raisonnement local."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_reset_restores_workset_seeds_intact_exg_met_p8_res_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_reset_restores_workset_seeds_intact_exg_met_p8_res_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_superposition_flags_undeclared_cti_vocab_exg_fwk_p1_gou_22",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_superposition_flags_undeclared_cti_vocab_exg_fwk_p1_gou_22",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-FWK-P1-GOU_22"
+      ],
+      "docstring": "Exigence: EXG-FWK-P1-GOU_22"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_superposition_graph_vertical_tlp_colors_exg_met_p8_dem_4b",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_superposition_graph_vertical_tlp_colors_exg_met_p8_dem_4b",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_4B"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_4B"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_tbox_loaded_on_start_exg_met_p8_dem_1",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_tbox_loaded_on_start_exg_met_p8_dem_1",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_1"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_1 - La TBox doit être servie dès l'ouverture (UI_Render_3_TTL_Zones)."
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_tbox_merge_hitl_gatekeeper_exg_met_p8_dem_3",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_tbox_merge_hitl_gatekeeper_exg_met_p8_dem_3",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_3"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_3"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_tbox_merge_idempotent_noop_exg_met_p8_dem_3",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_tbox_merge_idempotent_noop_exg_met_p8_dem_3",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_3"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_3"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_tbox_merge_never_automatic_exg_met_p8_dem_3",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_tbox_merge_never_automatic_exg_met_p8_dem_3",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_3"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_3"
+    },
+    {
+      "id": "test_phase8_demonstrateur.py::test_tbox_reject_journalized_exg_met_p8_dem_3",
+      "fichier": "test_phase8_demonstrateur.py",
+      "test": "test_tbox_reject_journalized_exg_met_p8_dem_3",
+      "domaine": "TEC",
+      "marqueurs": [
+        "non_regression"
+      ],
+      "recettes": [
+        "EXG-MET-P8-DEM_3"
+      ],
+      "docstring": "Exigence: EXG-MET-P8-DEM_3"
+    },
+    {
+      "id": "test_phase8_local_volumes.py::test_exg_age1_placeholder_pas_un_volume_actif",
+      "fichier": "test_phase8_local_volumes.py",
+      "test": "test_exg_age1_placeholder_pas_un_volume_actif",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P8-AGE_1"
+    },
+    {
+      "id": "test_phase8_local_volumes.py::test_exg_age1_volume_actif_detecte",
+      "fichier": "test_phase8_local_volumes.py",
+      "test": "test_exg_age1_volume_actif_detecte",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P8-AGE_1"
+    },
+    {
+      "id": "test_phase8_local_volumes.py::test_exg_res1_scan_absent_message_explicite",
+      "fichier": "test_phase8_local_volumes.py",
+      "test": "test_exg_res1_scan_absent_message_explicite",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase8_local_volumes.py::test_exg_res1_scan_reel_lecture_pure",
+      "fichier": "test_phase8_local_volumes.py",
+      "test": "test_exg_res1_scan_reel_lecture_pure",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti",
+      "fichier": "test_phase8_local_volumes.py",
+      "test": "test_exg_res1_seed_foyer_jamais_modifie_lecture_avec_cti",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase8_local_volumes.py::test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur",
+      "fichier": "test_phase8_local_volumes.py",
+      "test": "test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_eol1_ingestion_offline_ecrit_le_volume",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_eol1_ingestion_offline_ecrit_le_volume",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_1 — Integration EOL (moteur)."
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_eol2_namespace_et_marquage_tlp_par_sparql",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_eol2_namespace_et_marquage_tlp_par_sparql",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_2 — Namespace dedie dkg-eol."
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_eol3_dates_sourcenote_et_successeur",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_eol3_dates_sourcenote_et_successeur",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_3"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_3 — Date EOL sourcee, propagate, successeur."
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_fonds_corrompu_marqueur_visible_pas_de_crash",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_fonds_corrompu_marqueur_visible_pas_de_crash",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_1"
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_frg1_cumul_idempotent_double_ingestion",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_frg1_cumul_idempotent_double_ingestion",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-FRG_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-FRG_1 — Pipeline Frugal : cumul idempotent."
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_greffon_v4_finding_enrichi_eol",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_greffon_v4_finding_enrichi_eol",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_3"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_3"
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_greffon_v4_findings_non_eol_inchanges",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_greffon_v4_findings_non_eol_inchanges",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_3"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_3"
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_gtw2_sas_trace_m2_eol_ingest_unique",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_gtw2_sas_trace_m2_eol_ingest_unique",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-GTW_2 — Regimes d Ecriture via la passerelle (trace M2)."
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_intrant_absent_pas_de_crash",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_intrant_absent_pas_de_crash",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_1"
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_res1_fonds_et_seeds_intacts",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_res1_fonds_et_seeds_intacts",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "Recette : EXG-MET-P8-RES_1 — Fonds et seeds intacts."
+    },
+    {
+      "id": "test_phase9_eol_engine.py::test_v5_route_post_eol_ingest",
+      "fichier": "test_phase9_eol_engine.py",
+      "test": "test_v5_route_post_eol_ingest",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-EOL_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P9-EOL_1"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gat2_horodatage_utc_iso8601",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gat2_horodatage_utc_iso8601",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-TEC-P6-GAT_2"
+      ],
+      "docstring": "EXG-TEC-P6-GAT_2 (dette D5) : toute ligne du journal HITL porte un"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_01_merge_shacl_accept",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_01_merge_shacl_accept",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_2"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_02_merge_shacl_reject",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_02_merge_shacl_reject",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_2"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_03_validate_delta_shacl_pure",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_03_validate_delta_shacl_pure",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_2"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_04_merge_idempotent_noop",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_04_merge_idempotent_noop",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_3"
+      ],
+      "docstring": "EXG-MET-P8-DEM_3/GOU_5 : re-fusion du même delta → NOOP, aucun doublon."
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_05_merge_unparsable_reject",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_05_merge_unparsable_reject",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P1-GOU_22"
+      ],
+      "docstring": "    Recette : EXG-FWK-P1-GOU_22"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_06_merge_empty_reject",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_06_merge_empty_reject",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P1-GOU_22"
+      ],
+      "docstring": "    Recette : EXG-FWK-P1-GOU_22"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_07_reject_operator_traced",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_07_reject_operator_traced",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_3",
+        "EXG-MET-P8-DEM_5"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_3, EXG-MET-P8-DEM_5"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_08_record_write_m2",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_08_record_write_m2",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_2"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_09_record_write_m1_scan",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_09_record_write_m1_scan",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_2"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_10_reset_seed_intact",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_10_reset_seed_intact",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_11_ensure_init_auto_reset",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_11_ensure_init_auto_reset",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_12_mcp_tools_sas",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_12_mcp_tools_sas",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_1"
+    },
+    {
+      "id": "test_phase9_hitm_gateway.py::test_exg_gtw_13_mcp_tools_registered",
+      "fichier": "test_phase9_hitm_gateway.py",
+      "test": "test_exg_gtw_13_mcp_tools_registered",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_1"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_age1_rbox_locale_zero_reseau",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_age1_rbox_locale_zero_reseau",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P8-AGE_1"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_age2_frugalite",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_age2_frugalite",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P8-AGE_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P8-AGE_2"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem1_tbox_lue_depuis_workset",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem1_tbox_lue_depuis_workset",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_1"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem2_audit_foyer_bilan_nl",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem2_audit_foyer_bilan_nl",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_2"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_2"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem2_audit_scan_terrain_reel",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem2_audit_scan_terrain_reel",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_2"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_2"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem3_rejet_explicite_trace",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem3_rejet_explicite_trace",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_3"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_3"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem4b_graphes_mermaid",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem4b_graphes_mermaid",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_4B"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_4B"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem7_scan_echec_500_explicite",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem7_scan_echec_500_explicite",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_7"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_7"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_dem7_scan_reel_ok_hitl_m1",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_dem7_scan_reel_ok_hitl_m1",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-DEM_7"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-DEM_7"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_gtw1_merge_invalide_422",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_gtw1_merge_invalide_422",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_1"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_gtw1_merge_via_api",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_gtw1_merge_via_api",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_1"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_gtw2_cti_ingest_m2_journalise",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_gtw2_cti_ingest_m2_journalise",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "docstring": "    Recette : EXG-FWK-P9-GTW_2"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_res1_reset_via_api",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_res1_reset_via_api",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-MET-P8-RES_1"
+      ],
+      "docstring": "    Recette : EXG-MET-P8-RES_1"
+    },
+    {
+      "id": "test_routes_phase8.py::test_exg_sources_catalogue_ssqot",
+      "fichier": "test_routes_phase8.py",
+      "test": "test_exg_sources_catalogue_ssqot",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P8-AGE_1"
+      ],
+      "docstring": "    Recette : EXG-FWK-P8-AGE_1"
+    }
+  ]
+}

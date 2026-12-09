@@ -18,7 +18,9 @@ from config import (
 
 
 def test_artifacts_existence():
-    """Vérifie que tous les artefacts RDF nécessaires sont présents."""
+    """Recette : EXG-FWK-P2-ABO_2
+    Prérequis SSOT du contrôle zéro-violation : les artefacts (TBox, shapes SHACL,
+    ABox RED/CTI) existent aux chemins canoniques de config.py."""
     assert TBOX_MASTER_PATH.exists(), f"Fichier TBox introuvable : {TBOX_MASTER_PATH}"
     assert SHACL_MASTER_PATH.exists(), f"Fichier SHACL introuvable : {SHACL_MASTER_PATH}"
     assert ABOX_RED_PATH.exists(), f"Fichier ABox RED introuvable : {ABOX_RED_PATH}"
@@ -26,7 +28,8 @@ def test_artifacts_existence():
 
 
 def test_abox_shacl_conformance():
-    """Valide l'union des graphes (TBox + ABox RED + ABox CTI) vis-à-vis des contraintes SHACL Master."""
+    """Recette : EXG-FWK-P2-ABO_2
+    Sanity check : 0 violation sh:Violation sur l'ABox Master Consolidée (pyshacl)."""
     test_artifacts_existence()
 
     # Chargement du graphe de données consolidé
