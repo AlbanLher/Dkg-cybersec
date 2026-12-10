@@ -16,7 +16,7 @@ generated: true
 | **Hardware & Infrastructures** | 3 | 2 | 1 | PP5, PP9 |
 | **Inférence & Graph Analytics** | 7 | 4 | 3 | PP3, PP5, PP9 |
 | **Métier (usage SOC)** | 12 | 8 | 1 | PP5, PP7, PP8, PP9 |
-| **OR** | 11 | 6 | 3 | PP1, PP8 |
+| **OR** | 25 | 6 | 12 | PP1, PP8 |
 | **Qualité & Conformité** | 11 | 5 | 6 | PP1, PP12, PP2, PP5, PP8 |
 | **Sécurité & Isolation** | 21 | 13 | 6 | PP1, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
@@ -40,7 +40,16 @@ flowchart LR
   DIN --> XEXG_MET_P3_SIL_1
   DMET["Métier (usage SOC)<br/>12 EXG · 8 ancrées"]
   DMET --> XEXG_MET_P8_DEM_4A
-  DOR["OR<br/>11 EXG · 6 ancrées"]
+  DOR["OR<br/>25 EXG · 6 ancrées"]
+  DOR --> XEXG_FWK_P1_GOU_27
+  DOR --> XEXG_FWK_P1_GOU_28
+  DOR --> XEXG_FWK_P1_GOU_30
+  DOR --> XEXG_FWK_P1_GOU_31
+  DOR --> XEXG_FWK_P1_GOU_32
+  DOR --> XEXG_FWK_P1_GOU_33
+  DOR --> XEXG_FWK_P1_GOU_34
+  DOR --> XEXG_FWK_P1_GOU_35
+  DOR --> XEXG_FWK_P1_GOU_36
   DOR --> XEXG_FWK_P1_GOU_6
   DOR --> XEXG_FWK_P1_GOU_7
   DOR --> XEXG_FWK_P1_GOU_9

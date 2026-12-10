@@ -120,15 +120,15 @@ exigences:
   - id: EXG-FWK-P1-GOU_23
     domaine: OR
     core: true
-    titre: Un contenu = un fichier Référence
-    critere: "Toute affirmation, règle ou donnée possède exactement un fichier Référence ; les autres occurrences sont des perspectives (vues) qui pointent vers elle."
+    titre: Domicile unique des informations
+    critere: "Toute information de référence vit dans exactement un fichier (sa Référence) ; toute autre occurrence est une vue ou un renvoi. On ne recopie jamais une information de référence."
     test: Revue documentaire / 5S
     recette: inspection
   - id: EXG-FWK-P1-GOU_24
     domaine: OR
     core: true
-    titre: Une vue est une perspective, jamais une copie
-    critere: "Toute vue déclare en tête Source, Angle et Zoom, et ne contient rien qui n'existe pas dans sa source ; un contenu manquant enrichit d'abord la source."
+    titre: Une vue ne recopie jamais
+    critere: "Un document de type vue ne recopie jamais le contenu de ses Références : il les projette sous une perspective déclarée en tête (Source, Angle, Zoom) ; un contenu manquant enrichit d'abord la Référence."
     test: Revue documentaire
     recette: inspection
   - id: EXG-FWK-P1-GOU_25
@@ -388,6 +388,20 @@ Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (
 | `EXG-FWK-P1-GOU_18` | TB | ✅ | Couche Lexicale SKOS | Labels multilingues (FR/EN) et définitions SKOS. | Validation SKOS | auto |
 | `EXG-FWK-P1-GOU_20` | QU | ✅ | Contrôle Conformité Données | Datatypes, plages et formats validés sous CWA. | pySHACL CWA | auto |
 | `EXG-FWK-P1-GOU_22` | QU | ✅ | Vocabulaire TBox First | 0 prédicat hors-TBox Master utilisé dans le projet.[cite: 1] | Pytest (test_00)[cite: 1] | auto |
+| `EXG-FWK-P1-GOU_23` | OR | ✅ | Un contenu = un fichier Référence | Toute affirmation, règle ou donnée possède exactement un fichier Référence ; les autres occurrences sont des perspectives (vues) qui pointent vers elle. | Revue documentaire / 5S | inspection |
+| `EXG-FWK-P1-GOU_24` | OR | ✅ | Une vue est une perspective, jamais une copie | Toute vue déclare en tête Source, Angle et Zoom, et ne contient rien qui n'existe pas dans sa source ; un contenu manquant enrichit d'abord la source. | Revue documentaire | inspection |
+| `EXG-FWK-P1-GOU_25` | OR | ✅ | Zéro donnée d'état recopiée | Aucune version, compteur ou statut n'est recopié dans un document de présentation : tout état renvoie à sa source (registres, Atelier). | Revue documentaire | inspection |
+| `EXG-FWK-P1-GOU_26` | OR | ✅ | Un README par répertoire | Chaque répertoire du coffre porte sa carte locale (rôle, inventaire, renvois) ; le local renvoie au global, jamais l'inverse. | Revue arborescence | inspection |
+| `EXG-FWK-P1-GOU_27` | OR | ✅ | Capitalisation FWK / TEC | FWK ne capitalise que des principes et contrats ; TEC instancie. Une promotion TEC vers FWK passe par arbitrage explicite (critère de réutilisabilité), jamais par déplacement silencieux. | arbitrages.json (contrôle des promotions) | auto |
+| `EXG-FWK-P1-GOU_28` | OR | ✅ | Niveaux de test déclarés | Toute EXG peut porter test_niveau (unit|integration|nonreg) ; le registre des tests vérifie la cohérence marqueur/déclaration avant commit. | scripts/build_tests_registry.py | auto |
+| `EXG-FWK-P1-GOU_29` | OR | ✅ | Noms de documents sans numéros | Les documents de pilotage portent des noms parlants en MAJUSCULES (casse signal), sans préfixe numérique ; l'ordre de lecture est porté par la CARTE, pas par les noms. | Revue arborescence | inspection |
+| `EXG-FWK-P1-GOU_30` | OR | ✅ | La saga précède, les specs font foi | Le scénario est l'amont narratif de la Roadmap et ne déclare aucune exigence ; toute exigence vit dans les specs et le registre. | scripts/build_registry.py (aucune EXG hors specs) | auto |
+| `EXG-FWK-P1-GOU_31` | OR | ✅ | Centralisation des arbitrages | Les décisions d'arbitrage vivent uniquement dans arbitrages.json ; les specs les matérialisent par ligne datée, UID barré et renvoi, sans dupliquer le motif. | scripts/build_registry.py (application des arbitrages) | auto |
+| `EXG-FWK-P1-GOU_32` | OR | ✅ | Builder fail-fast | Frontmatter YAML invalide ou spec collectée avec zéro exigence interrompt le build ; aucune perte silencieuse n'est tolérée. | scripts/build_registry.py (code d'erreur) | auto |
+| `EXG-FWK-P1-GOU_33` | OR | ✅ | Nommage des fichiers de test | Tout fichier de test suit le schéma test_phase<N>_<suite>.py ; la phase dans le nom rend le fichier auto-localisable. | scripts/build_tests_registry.py (giron) | auto |
+| `EXG-FWK-P1-GOU_34` | OR | ✅ | La preuve rejoint la déclaration | Un test qui recette un comportement déclaré nulle part n'est pas rattachable par complaisance : le comportement est d'abord déclaré dans la spec compétente, puis le test l'ancre. | scripts/build_vue_ancrages.py (ancres fantômes à zéro) | auto |
+| `EXG-FWK-P1-GOU_35` | OR | ✅ | Giron unique des tests | Tout fichier test_*.py vit dans 03-Application/Test/ ; le registre scanne tout 03-Application et signale tout test hors giron. | scripts/build_tests_registry.py (violations giron) | auto |
+| `EXG-FWK-P1-GOU_36` | OR | ✅ | Frontmatter = Référence unique | La déclaration d'une exigence vit une seule fois, dans le frontmatter de sa spec ; la table §4 est une vue générée (marqueurs GENERATED) jamais éditée ; même loi pour toute future représentation. | scripts/build_tables_specs.py (marqueurs GENERATED) | auto |
 <!-- /GENERATED:TABLE_EXG -->
 ## 🛡️ 6. Outillage, CI/CD & Traçabilité Pytest
 

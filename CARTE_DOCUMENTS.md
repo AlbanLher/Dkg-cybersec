@@ -4,25 +4,27 @@
 
 ## 1. Principes essentiels (vue : titres → domiciles)
 
-> **Vue déclarée.** Source : registre des exigences (`GOU_*`) · Angle : sélection pour première contribution · Zoom : titres seulement. **Toute règle a pour domicile une EXG déclarée dans une spec** (principalement GOUVERNANCE) — jamais un document de pilotage. Rapatriement en cours (5S) : les lignes « à déclarer » désignent les principes à déclarer comme EXG lors du 5S de GOUVERNANCE ; `arbitrages.json` reste le domicile du *contenu* des décisions, pas de la *règle* de centralisation.
+> **Loi mère : on ne recopie jamais une information de référence.** On la déclare (domicile unique), on la projette (vue), ou on y renvoie. Les quinze règles ci-dessous en sont les instances.
+>
+> **Vue déclarée.** Source : registre des exigences (`GOU_*`) · Angle : sélection pour première contribution · Zoom : nom + formule. Toute règle a pour domicile une EXG — jamais un document de pilotage. Rapatriement complété le 2026-12-09 (commit 5914c5a, GOU_23..36) ; le principe 11 est scindé : la casse vit dans `GOU_9`, le fail-fast dans `GOU_32`.
 
-| # | Principe (titre) | Domicile (EXG) |
+| # | Règle : formule | Domicile (EXG) |
 | :--: | :--- | :--- |
-| 1 | Un contenu = un fichier Référence | GOU_* (à déclarer) |
-| 2 | Une vue est une perspective, jamais une copie | GOU_* (à déclarer) |
-| 3 | Aucune donnée d'état recopiée : renvoi à la source | GOU_* (à déclarer) |
-| 4 | Un `README_#` par répertoire, le local renvoie au global | GOU_* (à déclarer) |
-| 5 | FWK capitalise principes et contrats ; TEC instancie | GOU_* (à déclarer) |
-| 6 | Niveaux de test déclarés et vérifiés (`test_niveau`) | GOU_* (à déclarer) |
-| 7 | Noms sans numéros ; casse signal des documents | GOU_* (à déclarer) |
-| 8 | La saga précède, les specs font foi | GOU_* (à déclarer) |
-| 9 | Ancre EXG auto-suffisante dans tout docstring `test_*` | `EXG-FWK-P1-GOU_9` |
-| 10 | Arbitrages centralisés (règle → EXG ; contenu → `arbitrages.json`) | GOU_* (à déclarer) |
-| 11 | IDs en MAJUSCULES ; builder fail-fast | GOU_* (à déclarer) |
-| 12 | Tests : `test_phase<N>_<suite>.py` | GOU_* (à déclarer) |
-| 13 | La preuve rejoint la déclaration | GOU_* (à déclarer) |
-| 14 | Giron unique : `03-Application/Test/` | GOU_* (à déclarer) |
-| 15 | Frontmatter = Référence unique ; le reste est généré | GOU_* (à déclarer) |
+| 1 | **Domicile unique** : une information de référence vit dans un seul fichier ; toute autre occurrence est vue ou renvoi | `EXG-FWK-P1-GOU_23` |
+| 2 | **Une vue ne recopie jamais** : elle projette sa Référence, déclarée en tête (Source · Angle · Zoom) | `EXG-FWK-P1-GOU_24` |
+| 3 | **Zéro état recopié** : versions, compteurs, statuts renvoient à leur source | `EXG-FWK-P1-GOU_25` |
+| 4 | **Un README par répertoire** : le local renvoie au global | `EXG-FWK-P1-GOU_26` |
+| 5 | **Capitalisation** : FWK déclare principes et contrats, TEC instancie ; promotion par arbitrage explicite seulement | `EXG-FWK-P1-GOU_27` |
+| 6 | **Niveaux de test** : déclarés (`test_niveau`), vérifiés avant commit | `EXG-FWK-P1-GOU_28` |
+| 7 | **Noms sans numéros** : casse signal (MAJUSCULES = document de référence) | `EXG-FWK-P1-GOU_29` |
+| 8 | **La saga précède** : le scénario ne déclare rien ; les specs font foi | `EXG-FWK-P1-GOU_30` |
+| 9 | **Ancre EXG** : toute fonction `test_*` cite un ID complet du registre dans son docstring | `EXG-FWK-P1-GOU_9` |
+| 10 | **Arbitrages centralisés** : la règle est une EXG, le contenu vit dans `arbitrages.json` | `EXG-FWK-P1-GOU_31` |
+| 11 | **Casse et fail-fast** : IDs en MAJUSCULES ; un build invalide s'interrompt, jamais de perte silencieuse | `GOU_9` + `EXG-FWK-P1-GOU_32` |
+| 12 | **Nommage des scripts de test** : `test_phase<N>_<suite>.py` | `EXG-FWK-P1-GOU_33` |
+| 13 | **La preuve rejoint la déclaration** : pas d'ancrage par complaisance | `EXG-FWK-P1-GOU_34` |
+| 14 | **Giron unique** : tout test vit dans `03-Application/Test/` | `EXG-FWK-P1-GOU_35` |
+| 15 | **Le frontmatter est l'unique déclaration** : tables et vues sont générées, jamais éditées | `EXG-FWK-P1-GOU_36` |
 
 ## 2. Le parcours de lecture (ordre, pas niveaux)
 

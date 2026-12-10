@@ -1,5 +1,5 @@
 {
-  "version": "v2.26",
+  "version": "v2.27",
   "generated": "build_registry.py",
   "arbitrations_applied": 8,
   "exigences": [
@@ -95,8 +95,8 @@
       "id": "EXG-FWK-P1-GOU_23",
       "domaine": "OR",
       "core": true,
-      "titre": "Un contenu = un fichier Référence",
-      "critere": "Toute affirmation, règle ou donnée possède exactement un fichier Référence ; les autres occurrences sont des perspectives (vues) qui pointent vers elle.",
+      "titre": "Domicile unique des informations",
+      "critere": "Toute information de référence vit dans exactement un fichier (sa Référence) ; toute autre occurrence est une vue ou un renvoi. On ne recopie jamais une information de référence.",
       "test": "Revue documentaire / 5S",
       "recette": "inspection",
       "phase": "P1",
@@ -106,8 +106,8 @@
       "id": "EXG-FWK-P1-GOU_24",
       "domaine": "OR",
       "core": true,
-      "titre": "Une vue est une perspective, jamais une copie",
-      "critere": "Toute vue déclare en tête Source, Angle et Zoom, et ne contient rien qui n'existe pas dans sa source ; un contenu manquant enrichit d'abord la source.",
+      "titre": "Une vue ne recopie jamais",
+      "critere": "Un document de type vue ne recopie jamais le contenu de ses Références : il les projette sous une perspective déclarée en tête (Source, Angle, Zoom) ; un contenu manquant enrichit d'abord la Référence.",
       "test": "Revue documentaire",
       "recette": "inspection",
       "phase": "P1",

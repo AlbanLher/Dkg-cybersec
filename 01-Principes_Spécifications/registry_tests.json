@@ -1,12 +1,12 @@
 {
   "version": "auto",
-  "registre_exigences_ref": "v2.25",
+  "registre_exigences_ref": "v2.26",
   "stats": {
     "tests": 141,
     "ancres": 144,
     "exg_ancrees": 67,
-    "exg_registre": 104,
-    "exg_sans_test_recette_auto": 27
+    "exg_registre": 118,
+    "exg_sans_test_recette_auto": 36
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -290,6 +290,15 @@
   },
   "exg_sans_test_recette_auto": [
     "EXG-FWK-P1-GOU_20",
+    "EXG-FWK-P1-GOU_27",
+    "EXG-FWK-P1-GOU_28",
+    "EXG-FWK-P1-GOU_30",
+    "EXG-FWK-P1-GOU_31",
+    "EXG-FWK-P1-GOU_32",
+    "EXG-FWK-P1-GOU_33",
+    "EXG-FWK-P1-GOU_34",
+    "EXG-FWK-P1-GOU_35",
+    "EXG-FWK-P1-GOU_36",
     "EXG-FWK-P1-GOU_6",
     "EXG-FWK-P1-GOU_7",
     "EXG-FWK-P1-GOU_9",
