@@ -1,12 +1,8 @@
 """
-03-Application/core/agent_tbox_guardian.py
-Agent TBoxGuardian (Phase 8 / SOC_1) : orchestration du flux d'enrichissement
-TBox — déclenche le filtrage frugal du catalogue externe (frugal_engine),
-soumet le delta buffer à la validation HitM (hitm_gateway), qui seule
-applique ou rejette la fusion. L'analyse fine (GOU_22/GOU_18) vit dans
-audit_engine.py pour la route API /audit.
-traçability : EXG-TEC-P8-SOC_3 (outillage MCP-ready du pipeline Gardien),
-              EXG-FWK-P8-AGE_1 (filtrage frugal des référentiels externes)
+AGENT — orchestration du flux d'enrichissement TBox : filtrage frugal du catalogue externe (frugal_engine), delta buffer soumis à la validation HitM (hitm_gateway) qui seule applique ou rejette la fusion — recette/EXG tracées :
+  EXG-TEC-P8-SOC_3 (outillage MCP-ready du pipeline Gardien),
+  EXG-FWK-P8-AGE_1 (filtrage frugal des référentiels externes)
+L'analyse fine (GOU_22/GOU_18) vit dans audit_engine.py pour la route API /audit.
 """
 import logging
 from typing import Dict, Any

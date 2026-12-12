@@ -1,13 +1,12 @@
-# 03-Application/agents/local_host_scanner.py
-# =============================================================================
-# LocalHostScanner v2 — scan RÉEL non intrusif du poste (TLP:RED, .private/)
-# Terrain « scan » du démonstrateur P8, à côté des seeds foyer/hote simulés.
-# Non intrusif : lecture locale uniquement (hostname, IP, OS, runtime,
-# ports locaux en écoute sondés sur 127.0.0.1 — jamais de paquet vers
-# l'extérieur, jamais d'écriture hors .private/).
-# HITL : ce module ne s'exécute QUE sur clic explicite (routes_phase8
-# POST /scan) — jamais au chargement. Le consentement est journalisé.
-# =============================================================================
+"""
+INTAKE — scan RÉEL non intrusif du poste (TLP:RED, .private/), terrain « scan » du démonstrateur P8 — recette/EXG tracées :
+  (aucune EXG citée à ce jour)
+Non intrusif : lecture locale uniquement (hostname, IP, OS, runtime,
+ports locaux en écoute sondés sur 127.0.0.1 — jamais de paquet vers
+l'extérieur, jamais d'écriture hors .private/).
+HITL : ce module ne s'exécute QUE sur clic explicite (routes_phase8
+POST /scan) — jamais au chargement. Le consentement est journalisé.
+"""
 import sys
 from pathlib import Path
 import platform

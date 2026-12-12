@@ -1,13 +1,13 @@
-# 03-Application/agents/local_host_abox_agent.py
-# =============================================================================
-# HostScanAboxAgent — matérialise le scan réel du poste en ABox TTL (TLP:RED).
-# Chaîne : local_host_scanner.py (JSON .private/) → Pydantic frozen → rdflib
-# → DKG_ABox_HostScan.ttl (.private/ — jamais versionné, jamais purgé par le
-# reset : fait d'observation durable).
-# Vocabulaire STRICTEMENT conforme à la TBox de référence (§29.1) : la
-# confrontation P9 (CONFRONTATION_1), le bilan SPARQL et le Gardien TBox
-# fonctionnent sur cette ABox exactement comme sur les seeds simulés.
-# =============================================================================
+"""
+AGENT — matérialise le scan réel du poste en ABox TTL (TLP:RED, .private/) — recette/EXG tracées :
+  (aucune EXG citée à ce jour)
+Chaîne : local_host_scanner.py (JSON .private/) → Pydantic frozen → rdflib
+→ DKG_ABox_HostScan.ttl (.private/ — jamais versionné, jamais purgé par le
+reset : fait d'observation durable).
+Vocabulaire STRICTEMENT conforme à la TBox de référence (§29.1) : la
+confrontation P9 (CONFRONTATION_1), le bilan SPARQL et le Gardien TBox
+fonctionnent sur cette ABox exactement comme sur les seeds simulés.
+"""
 import sys
 import json
 import logging

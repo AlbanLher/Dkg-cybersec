@@ -1,11 +1,7 @@
 """
-03-Application/core/mcp_server.py
-GATEWAY|EXPOSITION — serveur MCP & API FastAPI central — recette/EXG :
+GATEWAY — serveur MCP & API FastAPI centrale : exposition standardisée et souveraine (Air-Gapped) de toutes les capacités (Simulateur, Filtre Frugal, Agent MITM, Orchestrateur SOC, Agent TBox, Passerelle HITL) + API REST pour l'IHM — recette/EXG tracées :
   EXG-TEC-P8-SOC_1 (API asynchrone timeout 30s), EXG-TEC-P8-SOC_3 (MCP-ready),
   EXG-FWK-P9-GTW_1 (P9 rév. 3 : exposition MCP du sas hitm_gateway).
-Expose l'ensemble des capacités (Simulateur, Filtre Frugal, Agent MITM,
-Orchestrateur SOC, Agent TBox, Passerelle HITL) sous un format standardisé
-et souverain (Air-Gapped) ainsi qu'en API REST pour l'IHM.
 Rév. 2026-11-23 — Design C1 greffon 3 : outils hitm_* (import direct core.*,
 jamais via api/ — loi de séparation).
 """

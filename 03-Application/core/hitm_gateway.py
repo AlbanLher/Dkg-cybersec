@@ -1,7 +1,7 @@
 # 03-Application/core/hitm_gateway.py
 """
 GATEWAY — sas HITL & régimes d'écriture (M1/M2/HITL) — recette/EXG :
-  EXG-MET-P8-DEM_3, DEM_5, DEM_6, RES_1 ; EXG-FWK-P8-SOC_1 ;
+  EXG-MET-P8-DEM_3, DEM_5, DEM_6, RES_1 ;
   EXG-FWK-P1-GOU_22 (parse) ; EXG-FWK-P9-GTW_1, GTW_2 (P9 rév. 3).
 Le sas tient la PREUVE unique des régimes (audit SHA-256 + UTC, §4 Design C1) ;
 l'écriture physique reste au module propriétaire (anti-monolithe inc_1).

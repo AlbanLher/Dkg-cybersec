@@ -1,7 +1,6 @@
 """
-03-Application/core/frugal_engine.py
-Moteur de filtrage amont & sobriété numérique (Green-by-Design).
-Périmètre SOC_1 : Menaces & Vulnérabilités.
+MOTEUR — filtrage frugal amont & sobriété numérique (Green-by-Design), périmètre SOC_1 : Menaces & Vulnérabilités — recette/EXG tracées :
+  (aucune EXG citée à ce jour)
 """
 
 import json

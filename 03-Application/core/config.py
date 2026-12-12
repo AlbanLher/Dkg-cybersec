@@ -1,10 +1,8 @@
 """
-03-Application/config.py
-Single Source of Truth (SSOT) - Configuration centralisée du projet DKG-CyberSec.
-Sécurisé et validé par Pydantic V2 (EXG-FWK-P1-GOU_5, GOU_7).
-Phase 8 Active : Démonstrateur Seed/Reset, HITL, Simulateur (résolution canonique).
-Tracability: EXG-FWK-P1-GOU_5 (SSOT — déclarée dans la spec demonstrateur §4.2),
-             EXG-TEC-P8-SIM_1 (profil simulateur, à corriger FWK→TEC)
+SSOT — configuration centralisée du projet DKG-CyberSec, sécurisée et validée par Pydantic V2 — recette/EXG tracées :
+  EXG-FWK-P1-GOU_5 (SSOT — déclarée dans la spec demonstrateur §4.2),
+  EXG-FWK-P1-GOU_7, EXG-TEC-P8-SIM_1 (profil simulateur)
+Phase 8 active : Démonstrateur Seed/Reset, HITL, Simulateur (résolution canonique).
 """
 
 from pathlib import Path

@@ -1,9 +1,9 @@
 # 03-Application/core/frugality_metrics.py
 """
-ratio de frugalité, TOP entités par SPARQL. Lecture pure.
+MOTEUR — ratios de frugalité & TOP entités par SPARQL, lecture pure — recette/EXG tracées :
+  EXG-FWK-P8-AGE_2 (GreenDev : volumes chargés vs disponibles),
+  EXG-TEC-P08-GR_1, EXG-MET-P8-DEM_4C (exclusion .private/)
 Extrait de api/routes_phase8.py lors du découpage v2 (logique inchangée).
-Traçability: EXG-FWK-P8-AGE_2 GreenDev volumes chargés versus dispo, 
-             EXG-TEC-P08-GR_1, + EXG-MET-P8-DEM_4C (exclusion .private/)
 """
 import core.config as settings
 from core.local_volumes import _read

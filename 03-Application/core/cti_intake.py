@@ -1,6 +1,6 @@
 # 03-Application/core/cti_intake.py
 """
-MOTEUR|INTAKE — ingestion CTI frugale v-live — recette/EXG :
+INTAKE — ingestion CTI frugale v-live (sonde des sources distantes, buffer workset TLP:CLEAR) — recette/EXG tracées :
   EXG-MET-P8-DEM_2, EXG-FWK-P8-AGE_1 ; EXG-FWK-P9-GTW_2 (P9 rév. 3 —
   écriture M2 tracée au sas hitm_gateway.record_write).
 Agent CTI / ingestion frugale : sonde v-live des sources distantes

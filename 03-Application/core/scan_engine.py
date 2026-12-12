@@ -1,8 +1,9 @@
 # 03-Application/core/scan_engine.py
 """
-Terrain « scan » (v-real) : orchestration du scan NON INTRUSIF du poste réel
-(TLP:RED). HITL : ne s'exécute que sur clic explicite — le consentement est
-journalisé dans l'audit trail (format gateway _audit, EXG-MET-P8-DEM_7).
+MOTEUR — terrain « scan » (v-real) : orchestration du scan NON INTRUSIF du poste réel (TLP:RED) — recette/EXG tracées :
+  EXG-MET-P8-DEM_7 (format journal, sas gateway)
+HITL : ne s'exécute que sur clic explicite — le consentement est
+journalisé dans l'audit trail (format gateway _audit).
 Chaîne : LocalHostScanner (JSON .private/) → HostScanAboxAgent
 (ABox TTL conforme TBox §29.1). La confrontation, le Gardien TBox et le HITL
 s'appliquent ensuite à l'identique des seeds simulés.

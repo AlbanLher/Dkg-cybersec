@@ -1,20 +1,19 @@
-# 03-Application/core/audit_engine.py
 """
-Moteur d'audit SOC  bilan NL par SPARQL sur le graphe ABox (Local-First) et
-détection Gardien TBox du vocabulaire non déclaré .
+MOTEUR — audit SOC : bilan NL par SPARQL sur l'ABox (Local-First) et détection Gardien du vocabulaire non déclaré — recette/EXG tracées :
+  EXG-MET-P8-DEM_1 (bilan NL), EXG-FWK-P1-GOU_22 (vocabulaire non déclaré →
+  proposition delta), EXG-FWK-P1-GOU_18 (couche SKOS), EXG-MET-P8-DEM_7
+  (adaptateur pur), EXG-FWK-P9-EOL_3 (greffon EOL, Brique C2 V4) ;
+  jointure EOL : EXG-FWK-P9-EOL_2, EXG-FWK-P9-FRG_1
 Contrôle Gardien de la couche lexicale SKOS (EXG-FWK-P1-GOU_18 — contrôle
 proposé par le Gardien, exigence dédiée en formalisation côté
 SPC-FWK-P8_Agent_Gardien_RefExt rév. 2) : toute classe/propriété de la
 TBox de référence sans skos:prefLabel FR+EN ou sans skos:definition
 génère un delta d'annotation HITL (jamais fusionné automatiquement).
 Extrait de api/routes_phase8.py lors du découpage v2 ; contrôle SKOS v3.
-GREFFON EOL_3 (Brique C2 V4, EXG-FWK-P9-EOL_3 + EOL_2/FRG_1) : les findings
+GREFFON EOL_3 (Brique C2 V4, EXG-FWK-P9-EOL_3) : les findings
 sont enrichis par jointure SPARQL composant ABox - instance dkg-eol du
 volume EOL de l ABox Externe (TLP:CLEAR), jamais par regex sur le .ttl ;
 les findings sans correspondance EOL restent strictement inchangés.
-Traçabilité : EXG-MET-P8-DEM_1 (bilan NL), EXG-FWK-P1-GOU_22
-(vocabulaire non déclaré → proposition delta), EXG-FWK-P1-GOU_18
-(couche SKOS), EXG-MET-P8-DEM_7 (adaptateur pur).
 """
 import re
 from typing import Optional, Tuple, List, Dict, Any

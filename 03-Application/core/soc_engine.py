@@ -1,6 +1,6 @@
 """
-03-Application/core/soc_engine.py
-Orchestrateur SOC et audit de conformité (Core Service).
+ORCHESTRATEUR — orchestration de l'audit SOC global et du rapport de conformité (Core Service) — recette/EXG tracées :
+  (aucune EXG citée à ce jour)
 """
 
 from typing import Dict, Any

@@ -1,0 +1,204 @@
+{
+  "version": "v0.2",
+  "generated_utc": "2026-12-12T14:42:00+00:00",
+  "core_dir": "03-Application/core",
+  "modules": [
+    {
+      "file": "agent_local_host_abox.py",
+      "nature": "AGENT",
+      "role": "matérialise le scan réel du poste en ABox TTL (TLP:RED, .private/)",
+      "exgs": [],
+      "loc": 116,
+      "has_docstring": true
+    },
+    {
+      "file": "agent_tbox_guardian.py",
+      "nature": "AGENT",
+      "role": "orchestration du flux d'enrichissement TBox : filtrage frugal du catalogue externe (frugal_engine), delta buffer soumis à la validation HitM (hitm_gateway) qui seule applique ou rejette la fusion",
+      "exgs": [
+        "EXG-FWK-P8-AGE_1",
+        "EXG-TEC-P8-SOC_3"
+      ],
+      "loc": 27,
+      "has_docstring": true
+    },
+    {
+      "file": "audit_engine.py",
+      "nature": "MOTEUR",
+      "role": "audit SOC : bilan NL par SPARQL sur l'ABox (Local-First) et détection Gardien du vocabulaire non déclaré",
+      "exgs": [
+        "EXG-FWK-P1-GOU_18",
+        "EXG-FWK-P1-GOU_22",
+        "EXG-FWK-P9-EOL_2",
+        "EXG-FWK-P9-EOL_3",
+        "EXG-FWK-P9-FRG_1",
+        "EXG-MET-P8-DEM_1",
+        "EXG-MET-P8-DEM_7"
+      ],
+      "loc": 369,
+      "has_docstring": true
+    },
+    {
+      "file": "config.py",
+      "nature": "SSOT",
+      "role": "configuration centralisée du projet DKG-CyberSec, sécurisée et validée par Pydantic V2",
+      "exgs": [
+        "EXG-FWK-P1-GOU_5",
+        "EXG-FWK-P1-GOU_7",
+        "EXG-TEC-P8-SIM_1"
+      ],
+      "loc": 318,
+      "has_docstring": true
+    },
+    {
+      "file": "confrontation.py",
+      "nature": "MOTEUR",
+      "role": "la seule porte d'entrée des vulnérabilités dans le graphe local (standard P9 : le scan/seed ne produit que de l'inventaire)",
+      "exgs": [
+        "EXG-FWK-P8-AGE_1",
+        "EXG-MET-P8-RES_1"
+      ],
+      "loc": 176,
+      "has_docstring": true
+    },
+    {
+      "file": "cti_intake.py",
+      "nature": "INTAKE",
+      "role": "ingestion CTI frugale v-live (sonde des sources distantes, buffer workset TLP:CLEAR)",
+      "exgs": [
+        "EXG-FWK-P8-AGE_1",
+        "EXG-FWK-P9-GTW_2",
+        "EXG-MET-P8-DEM_2"
+      ],
+      "loc": 237,
+      "has_docstring": true
+    },
+    {
+      "file": "eol_engine.py",
+      "nature": "MOTEUR",
+      "role": "intégration EOL (source)",
+      "exgs": [
+        "EXG-FWK-P9-EOL_1",
+        "EXG-FWK-P9-EOL_2",
+        "EXG-FWK-P9-EOL_3",
+        "EXG-FWK-P9-GTW_2"
+      ],
+      "loc": 165,
+      "has_docstring": true
+    },
+    {
+      "file": "frugal_engine.py",
+      "nature": "MOTEUR",
+      "role": "filtrage frugal amont & sobriété numérique (Green-by-Design), périmètre SOC_1 : Menaces & Vulnérabilités",
+      "exgs": [],
+      "loc": 52,
+      "has_docstring": true
+    },
+    {
+      "file": "frugality_metrics.py",
+      "nature": "MOTEUR",
+      "role": "ratios de frugalité & TOP entités par SPARQL, lecture pure",
+      "exgs": [
+        "EXG-FWK-P8-AGE_2",
+        "EXG-MET-P8-DEM_4C",
+        "EXG-TEC-P08-GR_1"
+      ],
+      "loc": 78,
+      "has_docstring": true
+    },
+    {
+      "file": "hitm_gateway.py",
+      "nature": "GATEWAY",
+      "role": "sas HITL & régimes d'écriture (M1/M2/HITL)",
+      "exgs": [
+        "EXG-FWK-P1-GOU_22",
+        "EXG-FWK-P9-GTW_1",
+        "EXG-MET-P8-DEM_3",
+        "EXG-MET-P8-RES_1"
+      ],
+      "loc": 173,
+      "has_docstring": true
+    },
+    {
+      "file": "local_host_scanner.py",
+      "nature": "INTAKE",
+      "role": "scan RÉEL non intrusif du poste (TLP:RED, .private/), terrain « scan » du démonstrateur P8",
+      "exgs": [],
+      "loc": 94,
+      "has_docstring": true
+    },
+    {
+      "file": "local_volumes.py",
+      "nature": "SSOT",
+      "role": "accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, scan réel .private/), buffer CTI actif, résolution catalogue",
+      "exgs": [
+        "EXG-FWK-P1-GOU_5",
+        "EXG-FWK-P8-AGE_1",
+        "EXG-MET-P8-RES_1"
+      ],
+      "loc": 95,
+      "has_docstring": true
+    },
+    {
+      "file": "mcp_server.py",
+      "nature": "GATEWAY",
+      "role": "serveur MCP & API FastAPI centrale : exposition standardisée et souveraine (Air-Gapped) de toutes les capacités (Simulateur, Filtre Frugal, Agent MITM, Orchestrateur SOC, Agent TBox, Passerelle HITL) + API REST pour l'IHM",
+      "exgs": [
+        "EXG-FWK-P9-GTW_1",
+        "EXG-TEC-P8-SOC_1",
+        "EXG-TEC-P8-SOC_3"
+      ],
+      "loc": 219,
+      "has_docstring": true
+    },
+    {
+      "file": "mermaid_views.py",
+      "nature": "VUE",
+      "role": "générateurs des vues Mermaid : classDiagram TBox (promotion des classes du delta HITL), classDiagram ABox, superposition verticale TLP:RED/TLP:CLEAR par alerte",
+      "exgs": [
+        "EXG-MET-P8-DEM_4A",
+        "EXG-MET-P8-DEM_4B"
+      ],
+      "loc": 199,
+      "has_docstring": true
+    },
+    {
+      "file": "mitm_engine.py",
+      "nature": "MOTEUR",
+      "role": "alignement sémantique & interception : rapprochement par embeddings (SentenceTransformer, seuil MITM_SIMILARITY_THRESHOLD)",
+      "exgs": [],
+      "loc": 81,
+      "has_docstring": true
+    },
+    {
+      "file": "scan_engine.py",
+      "nature": "MOTEUR",
+      "role": "terrain « scan » (v-real) : orchestration du scan NON INTRUSIF du poste réel (TLP:RED)",
+      "exgs": [
+        "EXG-MET-P8-DEM_7"
+      ],
+      "loc": 30,
+      "has_docstring": true
+    },
+    {
+      "file": "simulator.py",
+      "nature": "SIMULATOR",
+      "role": "banc d'essai de montée en charge : workload RDF synthétique et mesure de l'empreinte matérielle (Green-by-Design, Phase 10 & Transversal)",
+      "exgs": [
+        "EXG-TEC-P8-SIM_1",
+        "EXG-TEC-P8-SIM_2"
+      ],
+      "loc": 64,
+      "has_docstring": true
+    },
+    {
+      "file": "soc_engine.py",
+      "nature": "ORCHESTRATEUR",
+      "role": "orchestration de l'audit SOC global et du rapport de conformité (Core Service)",
+      "exgs": [],
+      "loc": 25,
+      "has_docstring": true
+    }
+  ],
+  "anomalies": []
+}

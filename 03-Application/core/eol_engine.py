@@ -1,6 +1,6 @@
 # 03-Application/core/eol_engine.py
 """
-MOTEUR — intégration EOL (source) — recette/EXG :
+MOTEUR — intégration EOL (source) — recette/EXG tracées :
   EXG-FWK-P9-EOL_1, EXG-FWK-P9-EOL_2, EXG-FWK-P9-EOL_3 (+ FRG_1,
   EXG-FWK-P9-GTW_2 : écriture M2 tracée au sas hitm_gateway.record_write).
 Ingestion EOL frugale par delta : sonde la source déclarée au registre

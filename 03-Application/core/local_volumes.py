@@ -1,10 +1,9 @@
 # 03-Application/core/local_volumes.py
 """
-Accès SSOT aux volumes locaux (EXG-FWK-P1-GOU_5 : chemins centralisés config.py).
-Lecture des ABox selon le terrain (foyer/hote simulés, scan réel .private/),
-volume CTI local actif (buffer workset cumulatif), résolution catalogue.
+SSOT — accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, scan réel .private/), buffer CTI actif, résolution catalogue — recette/EXG tracées :
+  EXG-FWK-P1-GOU_5 (chemins centralisés config.py),
+  EXG-FWK-P8-AGE_1, EXG-MET-P8-RES_1
 Extrait de api/routes_phase8.py lors du découpage v2 (logique inchangée).
-Traçability :  XG-MET-P8-RES_1, EXG-FWK-P8-AGE_1
 """
 import json
 import re

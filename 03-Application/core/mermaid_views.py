@@ -1,10 +1,9 @@
 # 03-Application/core/mermaid_views.py
 """
-Générateurs des vues Mermaid (EXG-MET-P8-DEM_4B) : classDiagram TBox
-(promotion des classes du delta HITL), classDiagram ABox, superposition
-verticale TLP:RED/TLP:CLEAR par alerte. Présentation PURE — aucun état,
-aucune écriture (DEM_3). Extrait de api/routes_phase8.py (v2, inchangé).
-Traçability: EXG-MET-P8-DEM_4B, EXG-MET-P8-DEM_4A (vue graphique)
+VUE — générateurs des vues Mermaid : classDiagram TBox (promotion des classes du delta HITL), classDiagram ABox, superposition verticale TLP:RED/TLP:CLEAR par alerte — recette/EXG tracées :
+  EXG-MET-P8-DEM_4B, EXG-MET-P8-DEM_4A (vue graphique)
+Présentation PURE — aucun état, aucune écriture (DEM_3).
+Extrait de api/routes_phase8.py (v2, inchangé).
 """
 import re
 

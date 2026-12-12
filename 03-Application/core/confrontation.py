@@ -24,8 +24,8 @@
 #   find_findings(g)                      -> list[dict]  (pour le bilan NL)
 # =============================================================================
 """
-Traçabilté : EXG-FWK-P8-AGE_1, EXG-MET-P8-RES_1, + EXG-CONF_1
-(P9 anticipé — non encore déclaré en spec)
+MOTEUR — la seule porte d'entrée des vulnérabilités dans le graphe local (standard P9 : le scan/seed ne produit que de l'inventaire) — recette/EXG tracées :
+  EXG-FWK-P8-AGE_1, EXG-MET-P8-RES_1
 """
 
 

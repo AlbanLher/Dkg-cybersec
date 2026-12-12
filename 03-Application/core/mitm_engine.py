@@ -1,6 +1,6 @@
 """
-03-Application/core/mitm_engine.py
-Moteur d'alignement sémantique et d'interception (Core Service).
+MOTEUR — alignement sémantique & interception : rapprochement par embeddings (SentenceTransformer, seuil MITM_SIMILARITY_THRESHOLD) — recette/EXG tracées :
+  (aucune EXG citée à ce jour)
 """
 
 import logging
