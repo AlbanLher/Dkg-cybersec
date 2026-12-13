@@ -113,4 +113,4 @@ Vous souhaitez adapter la méthode DKG-Framework à un autre cas d'usage (Santé
 1. **Adoptez la démarche _Spec-Driven_ :** Adaptez les exigences formelles dans `01-Principes_Spécifications/USECASE_METIER/` (le Framework capitalise des principes ; votre cas d'usage instancie).
 2. **Adaptez les données d'entrée :** Placez vos données dans `02-Donnees/Input_Phases/`.
 3. **Relancez les scripts :** Exécutez les scripts de chaque phase pour reconstruire TBox et ABox.
-4. **Interagissez avec le LLM :** Respectez les consignes de partage de données et de génération de contextes de fin de phase (`PROTOCOL_LLM.md`).
+4. **Interagissez avec le LLM :** Respectez les consignes de partage de données et de génération de contextes de fin de phase (`VUE_EXIGENCES_LLM.md`).

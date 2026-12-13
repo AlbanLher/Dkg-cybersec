@@ -172,7 +172,7 @@ Les **actions manuelles** restent celles qui engage le sens : rédiger le frontm
 Le triptyque du projet : **le LLM propose, le graphe garantit, l'humain arbitre.**
 
 - **Les défis de l'attention** : une session LLM dérive quand le contexte est trop long ou trop mou — nouvelle discussion à chaque phase, recalage avec des données compactes, et surtout la **vue corpus LLM** (voir CARTE_DOCUMENTS §4 pour le pack de démarrage complet) ;
-- **Le cadre** : `PROTOCOL_LLM.md` donne du cadre et le rappel des exigences qui gouvernent l'assistant (ancrage des tests, non-recopie, fail-fast, aucun rattachement par complaisance) ;
+- **Le cadre** : `VUE_EXIGENCES_LLM.md` donne du cadre et le rappel des exigences qui gouvernent l'assistant (ancrage des tests, non-recopie, fail-fast, aucun rattachement par complaisance) ;
 - **Les prompts d'étape** (cadre de session historique) restent rappelables quand le besoin revient : `[CONTEXT: CADRAGE-SPEC]` (cadrage et spécification, interdiction de coder), `[CONTEXT: DEV-DATA]` (code, données, tests sous contrainte SSOT), `[CONTEXT: RETRO-5S]` (rétrospective et clôture de phase) — peu utilisés récemment, mais à rappeler le cas échéant ;
 - **Les modes d'interaction** (web, CLI, selon l'activité adressée, l'OS et le LLM utilisé) : le socle reste le **contexte TSV de base** (vue corpus LLM + spec + `config.py`) et ce qui se **customise par tâche** (registres, vue domaines). La place exacte de chaque mode dans ce document reste à préciser.
 

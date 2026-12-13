@@ -1,4 +1,4 @@
-1. Lis /CARTE_DOCUMENTS.md à la racine, puis /01-Principes_Spécifications/PROTOCOL_LLM.md.  Respecte-les pendant toute la session.
+1. Lis /CARTE_DOCUMENTS.md à la racine, puis /01-Principes_Spécifications/VUE_EXIGENCES_LLM.md.  Respecte-les pendant toute la session.
     
 2. Ne touche jamais aux vues générées (tables §4 des specs, vue_ancrages_tests.md,  vue_domaines.md, registry_tests.json) : elles sont régénérées par le hook.
     
