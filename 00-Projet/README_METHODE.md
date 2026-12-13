@@ -58,7 +58,7 @@ graph LR
 ```
 
 
-### La trajectoire projet  _(00-Projet)_
+### La trajectoire projet  _( /00-Projet )_
 
 La descente du V commence par le sens. Le **SCENARIO** raconte l'histoire humaine : un chapitre par vague, amont narratif, ne déclare rien — les specs font foi. La **ROADMAP** découpe la trajectoire : **des phases regroupées en vagues**, et le sens de chacune.
 
@@ -69,7 +69,7 @@ La descente du V commence par le sens. Le **SCENARIO** raconte l'histoire humain
 
 Une vague n'est pas « un gros lot de phases » : les tests `integration` prouvent l'assemblage inter-phases, et la clôture exige le **rejeu de la saga** (chapitres 1..N vivants dans le démonstrateur) plus la gate d'arbitrage. Le cadrage de vague (transitoire, archivé à clôture) découpe la vague en phases et prépare les seeds.
 
-### Les déclarations d'exigence dans les spécifications & l'architecture  _(01-Principes_Spécifications)_
+### Les déclarations d'exigence dans les spécifications & l'architecture  _( /01-Principes_Spécifications/ )_
 
 **Où vivent les spécifications** — trois sous-répertoires stricts, dont le pourquoi est édicté par les principes (CARTE_DOCUMENTS §1, en particulier la **capitalisation** : FWK déclare principes et contrats, TEC/MET instancient le cas d'usage ; promotion par arbitrage explicite seulement, `EXG-FWK-P1-GOU_27`) :
 
@@ -117,14 +117,14 @@ Le rapport du dry-run liste : EXG nouvelles, disparues (à arbitrer `conservee`/
 
 La règle de l'imbrication : la spec porte le **contrat** (ce qui est attendu et vérifiable), l'architecture porte la **conception** (comment le système le réalise), les scripts portent l'**implémentation** — aucune redite entre les trois, et la couverture de l'une par l'autre se lit à l'ATELIER.
 
-### Le développement  : scripts et données  _(03-Application)_
+### Le développement  : scripts et données  _( /03-Application/ )_
 
 > [!NOTE]
 > **Section à discuter ensemble** — squelette provisoire.
 
 L'implémentation vit dans `03-Application/` : les scripts (`.py`, `.js`, `.html`), les données (`.json`, `.ttl`), sous l'autorité de `config.py` (SSOT : tous les chemins, variables et seuils en variables Pydantic V2, jamais de chaîne en dur) et de l'ARCHITECTURE qui leur donne sens. *(À développer ensemble : le flux de développement d'une phase, rôles du LLM et de l'humain, respect du SSOT, bornes des scripts d'une phase.)*
 
-### Les vérifications et tests  _( 03-Application/Test + GitHub/Action)_
+### Les vérifications et tests  _(  /03-Application/Test/  +  GitHub/Action)_
 
 **L'objectif de la couverture : recetter en `auto` au maximum.** Les docstrings d'ancrage (`Recette : EXG-…`) et le marquage pytest sont là pour aider **la gestion et la vérification de la couverture** : chaque test déclare l'exigence qu'il prouve, les registres générés en font l'index, l'ATELIER en fait la lecture.
 

@@ -4,9 +4,9 @@ TLP: CLEAR
 ---
 ![[NAV_DOCUMENTS]]
 
-Cette page scenario représente les cas d'usage metier cyber mise en place dans ce demonstrateur.
+cette page scenario représente les cas dusage metier cyber mise en place dans ce demonstrateur.
 Il s'agit d'un assistant SOC, il ne remplace pas l'humain
-Une sélection de fonctionnalités de l'assistant a été retenue et décomposée en 3 contenus : 
+Une sélection de fonctionnalités de l'assistant a été retenue et décomposée en 3 contenus :
 ![[ROADMAP#scenarii]]
 
 Chacun de ces contenus est développés dans les scenari dans chaque vagues et phase s qui les constituent.
@@ -18,8 +18,8 @@ Les scenari servent de fil directeur à la construction des phases, le développ
 | **M1 — État des lieux** | Maintenir la carte du parc machine & réseau : ajouter, modifier l'architecture du parc | ABox TLP:RED à jour (actifs, composants, topologie) | **Direct opérateur** : écriture graphe validée SHACL, provenance + horodatage. Pas de boucle HITL (l'humain écrit lui-même) |
 | **M2 — Sources externes** | Maintenir la liste des sources externes utiles pour identifier les vulnérabilités | Catalogue curaté `external_sources` (TLP:CLEAR) + deltas filtrés | **Gouverné** : ajout/retrait de source = décision opérateur journalisée |
 | **M3 — Confrontation** | Croiser M1 × M2 pour identifier, hiérarchiser et recommander | Findings + bilan hiérarchisé (CVSS, CISA KEV, exposition WAN, EOL) + **playbooks de remédiation détaillés** (ammorce SOAR, acté 17/11) | **Lecture seule** pour le diagnostic ; recommandations = propositions, jamais d'écriture graphe |
- 
- #  Perimetres
+
+#  Perimetres
 
 **Frontières actées (17/11/2026)** :
 1. M3 « recommander » = conseil **+ playbooks détaillés** (préfiguration de la vague SOAR V8).
@@ -33,20 +33,18 @@ Les scenari servent de fil directeur à la construction des phases, le développ
 (Master clôturé + delta didactique, resettable) → workset (seul espace écrit par la démo
 et les agents). Le didactique ne remonte au Master que via validation explicite.
 
-
-
 # Scenari
 ## 1. scenario vague 1(SOC_1)
-Représentation basique de graphes avec une référence terminologique appelée TBox, qui reste la garante de la cohérence du corpus de connaissance des graphes. 
+Représentation basique de graphes avec une référence terminologique appelée TBox, qui reste la garante de la cohérence du corpus de connaissance des graphes.
 La mise en place de données d'instance dans les ABox validée par SHACL
 L'évolution des instances peut conduire à la nécessité d'enrichir la terminologie (TBox). Cette évolution reste toujours sous le controle de l'humain.
 
 
 ## 2. Scenario vague 2(SOC_1)
-La représentation évolue avec des données externes. Suivant le principe qu'il n'est non seulement pas nécessaire de tout ré-inventer et mais aussi qu'il est souvent plus utile et efficace pouvoir intégrer des données externes fiables. 
-Dans le contexte cyber, il est évident que les listes de vulnérabilités publiques sont incontournables. 
+La représentation évolue avec des données externes. Suivant le principe qu'il n'est non seulement pas nécessaire de tout ré-inventer et mais aussi qu'il est souvent plus utile et efficace pouvoir intégrer des données externes fiables.
+Dans le contexte cyber, il est évident que les listes de vulnérabilités publiques sont incontournables.
 Illustration de l'évolution de la TBox imposée par les nouveaux élément externes et une demande d'approbation d'ajout dans la TBox
-La cohabitation des données externes et interne, est l'occasion d'introduire la notion de confidentialité avec un marque TLP 
+La cohabitation des données externes et interne, est l'occasion d'introduire la notion de confidentialité avec un marque TLP
 Enfin la superposition des graph illustre les capacité des graph a fournir une analyse explicable
 
 ## 3. Scenario vague 3 (SOC_1)
@@ -58,13 +56,13 @@ La vague 3 met en place une application avec api sur une partie du contexte SOC_
    Dans ces trois situations un certain nombre de ressources externes pré-définies peuvent être activées et l'application ira sélectionner les données sémantiquement proches de la configuration locale.
 ## 4. Scénario vague 4 (SOC_1)
 > En Phase 8, l'évolution principale a été d'intégrer le MCP
-> Rôle : **fil directeur du développement des phases P9, P10 et P11** et matière  première de la piste didactique. 
+> Rôle : **fil directeur du développement des phases P9, P10 et P11** et matière  première de la piste didactique.
 > Il consomme uniquement des briques PASSED  au moment où il les mobilise (loi de séparation brique/application, Roadmap § 4.bis) ; à chaque étape, le mode dégradé disponible est indiqué.
 > Références : ![[ARCHITECTURE##Huit assistances quotidiennes et périodiques (SOC_1, acté 18/11/2026)]] · ![[ARCHITECTURE##Frugalité face aux volumes externes]] · ![[ARCHITECTURE##3. Vocabulaire canonique et Qui Fait Quoi]] · ![[ARCHITECTURE##7. Registre agents & outils par scope SOC (registre évolutif)]]
 
 ### Rappel: la vulnérabilité n'est pas l'exploitabilité
 
-La phase précédente ne s'était basée que sur la vulnérabilités comme des faits bruts (« CVE critique présent »). 
+La phase précédente ne s'était basée que sur la vulnérabilités comme des faits bruts (« CVE critique présent »).
 Mais opérationnellement une fois ces vulnérabilités identifiées plusieurs enjeux se présentent évaluer leur exploitabilité dans le contexte et mettre en place des plan d'action pour éradiquer les risques ou par étape réduire la surface d'attaque.
 La vague a pour objectif pour compléter le scope du SOC_1 d'aborder ces points
 
@@ -84,7 +82,7 @@ Il n'existe pas de métrique canonique de surface d'attaque, seulement des **con
 > **Exploitabilité(finding, contexte) = atteignable ? × (sévérité × facteurs de contrôle)**
 
 - **Atteignabilité** : existe-t-il un chemin (zone réseau × règle de   filtrage × service exposé) vers le composant vulnérable ? Booléen   SPARQL, langue-neutre, déterministe — requête d'atteignabilité (brique P10).
-- **Sévérité** : CVSS, KEV, EOL — données sourcées de l'ABox Externe. 
+- **Sévérité** : CVSS, KEV, EOL — données sourcées de l'ABox Externe.
 - **Facteurs de contrôle** : posture de durcissement qui ferme des vecteurs   (assistance 8) — pondération conventionnelle, figée par arbitrage P10.
 
 **Critères d'acceptation de la métrique** (à recetter en P10) : comparable entre contexts, **reproductible par recette**, **sensible aux mitigations** (le what-if de l'étape 3 doit la faire bouger de façon visible et explicable). La surface d'un contexte s'agrège en nombre de findings exploitables pondérés — d'où les priorités P1-P4 de l'étape 2.
@@ -111,7 +109,7 @@ Tout paraît urgent partout : la vulnérabilité seule ne priorise rien.
 
 - L'**intégration EOL** (moteur ✔ livré, brique P9-C2 PASSED : `eol_engine`)   ingère la date d'obsolescence sourcée sur le composant → la vulnérabilité s'étoffe (CVE + KEV + EOL). La **vague EOL de P10** (ouverte 2026-11-25,   spec `SPC-FWK-P10-EOL_01`, registre v2.5) fournit le record SMBv1 du fonds   de recette (EXG-FWK-P10-FOND_1), l'imbrication composant/actif hôte   (EXG-FWK-P10-ABL_1) et l'adaptateur front pur du contrat findings C2  (EXG-FWK-P10-EOL_4 : rendu des champs eol_date / sourceNote / successorVersion dans les findings, zéro logique front).
 - Via **hitm_gateway** (sas commun, P9), l'**opérateur déclare** les règles de filtrage et la posture de durcissement de chaque contexte : écriture **directe opérateur** M1, SHACL-validée (pas de boucle HITL,
-  conformément aux régimes d'écriture du SCENARIO (table Missions, section Périmètres ci-dessus)). La TBox qui reçoit ces déclarations (règles de filtrage, posture de durcissement) est produite en **P10 — Modélisation Exposition & Métrique d'Exploitabilité**.
+  conformément aux régimes d'écriture du SCENARIO — table Missions, section Périmètres ci-dessus). La TBox qui reçoit ces déclarations (règles de filtrage, posture de durcissement) est produite en **P10 — Modélisation Exposition & Métrique d'Exploitabilité**.
 - **llm_bridge** (P9, **mode dégradé : templates figés**) produit la recommandation : « resserrer la règle de filtrage / durcir l'OS ».
 
 *Pré-requis de modélisation (questions ouvertes P9 à clore au cadrage) :
@@ -147,6 +145,7 @@ La hiérarchisation devient différenciée : C1 remonte seul en tête.
 
 Le scénario montre le pipeline frugal **en action**, pas seulement décrit :
 
+- *Illustration chiffrée (démo P8)* : un flux externe brut de 1,2 Go n'est jamais chargé — le filtrage frugal n'en capture qu'un delta de **42 Ko (84 triplets pertinents)**, traité en RAM locale avec un pic de **34 Mo**, une fraction infime des 16 Go de la machine. C'est cela, mesuré, le Green Dev.
 - Le **benchmark de durcissement** n'est capturé qu'en **sous-ensemble frugal** (contrôles retenus au cadrage), pas le check complet.
 - Le **delta CTI** arrive par capture large périodique (CVE/KEV/EOL),   jamais par requête ciblée — pas d'empreinte de requête.
 - La **confrontation parc × référentiels** se fait **en local**, par requêtes SPARQL sur le graphe ingéré — hors du pipeline de volume.
@@ -165,14 +164,14 @@ Le scénario montre le pipeline frugal **en action**, pas seulement décrit :
 
 **Règle de non-dérive** : le scénario ne mobilise jamais une brique non
 PASSED au moment de son étape ; si une brique manque, l'étape se joue en
-assistance v0 documentée — jamais suspendue (règle de dépendance § 3.2.4).
+assistance v0 documentée — jamais suspendue (règle de dépendance : ARCHITECTURE « Registre agents & outils par scope SOC (registre évolutif) »).
 
 ### Candidats EXG-* pour le cadrage P9 (spec rév. 3)
 
 1. **Rapport évolutionné** : colonnes vulnérabilité × exploitabilité par contexte, hiérarchisation différenciée (acté candidat 18/11).
 2. **Modélisation des règles de filtrage** dans l'ABox Interne (question ouverte — ARCHITECTURE « Huit assistances quotidiennes et périodiques (SOC_1, acté 18/11/2026) », item 7) — **brique P10**.
 3. **Modélisation de la posture de durcissement OS** dans l'ABox Interne (question ouverte — ARCHITECTURE « Huit assistances quotidiennes et périodiques (SOC_1, acté 18/11/2026) », item 8) — **brique P10**.
-4. **Métrique d'exploitabilité** : convention de pondération documentée, critères d'acceptation (comparable, reproductible, sensible aux mitigations) — **brique P10** (§ 1.bis ci-dessus).
+4. **Métrique d'exploitabilité** : convention de pondération documentée, critères d'acceptation (comparable, reproductible, sensible aux mitigations) — **brique P10** (métrique ci-dessus).
 5. **What-if en lecture seule** avant écriture opérateur (assistance 3) — requêtes d'atteignabilité **P10**, consommées en P11.
 6. **Clôture vérifiée / régression / MTTR** (assistance 2).
 7. **Pipeline frugal** comme exigence non fonctionnelle : RAM bornée par tâche, taille de lot, reprise sur checkpoint (ARCHITECTURE « Frugalité face aux volumes externes »).
