@@ -7,7 +7,7 @@ TLP: CLEAR
 ## Tableau Humain
 
 > **Pilotage Spec-Driven — rév. 2026-11-26 (v3)** : toutes les vues dynamiques de cette page lisent le **registre canonique `01-Principes_Spécifications/registry_exigences.json`** (index machine unique, Règle 2 du §7) et normalisent les UIDs **sans casse**. Les frontmatters des specs restent la déclaration humaine ; le registre fait foi.
-> **Vue d'ensemble du cycle (artefacts, pipeline, qui remplit quoi)** : `README_Gestion des Spécifications et Traçabilité_Spec-Driven-VModel.md` — la présente page en est le poste de pilotage opérationnel ; ses règles vivent au §7 et s'imposent au corpus entier, README compris.
+> **Vue d'ensemble du cycle (artefacts, pipeline, qui remplit quoi)** : `00-Projet/README_METHODE.md` — la présente page en est le poste de pilotage opérationnel ; ses règles vivent au §7 et s'imposent au corpus entier, README compris.
 
 ### À quoi sert cette page — le superviseur du cycle en V
 

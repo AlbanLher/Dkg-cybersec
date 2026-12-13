@@ -54,7 +54,7 @@
 - Reset : décharge le fonds CTI ET les findings produits (le graphe
   retourne à l'inventaire pur — assertion recette n°1).
 
-## D. CRITÈRES DE RECETTE (complètent PATCH_TBox_et_recette.md)
+## D. CRITÈRES DE RECETTE (complètent PATCH_TBox_et_recette.md — supprimé 2026-12-13, suppression sèche)
 - R1 : CTI décoché → 0 Vulnerability dans le graphe local (SPARQL + IHM).
 - R2 : CTI coché → exactement 2 findings, skos:exactMatch vers dkg-cti:.
 - R3 : décocher à nouveau (ou reset) → retour à 0 (les findings produits
