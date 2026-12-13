@@ -11,7 +11,7 @@ Pipeline Spec-Driven (arbitre architecture 2026-11-28) :
 - Le registre genere est l'index machine qui fait foi, versionne a chaque pose.
 
 Usage :
-  python3 scripts/build_registry.py --version 2.9 [--dry-run] \
+  python3 04-Scripts/build_registry.py --version 2.9 [--dry-run] \
       [--specs-dir 01-Principes_Spécifications] \
       [--arbitrations arbitrages.json] \
       [--compare 01-Principes_Spécifications/registry_exigences.json] \

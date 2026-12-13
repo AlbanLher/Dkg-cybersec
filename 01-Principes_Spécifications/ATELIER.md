@@ -363,7 +363,7 @@ Dans le cycle en V, chaque exigence descend (spécification → conception → c
 ### 4. Vérification de couverture & arbitrages (v3.8, 2026-11-28)
 
 > **Objet :** la vérification de couverture (registre × tests) et les décisions qui la façonnent. La couverture détaillée par exigence vit au §2 (registre fait foi × scan des tests) ; les orphelins vus du code au §5. Cette section rend lisible **`arbitrages.json`** : chaque divergence specs ↔ registre (abrogation, requalification, conservation/portage) avec sa date et son motif.
-> **Impact superviseur :** une décision non écrite ici n'existe pas ; une ligne sans motif est une alerte. Le registre étant **généré** (`scripts/build_registry.py` : specs frontmatter + arbitrages.json → registre versionné), cette table est le seul endroit où une divergence est déclarée — jamais d'édition manuelle du JSON.
+> **Impact superviseur :** une décision non écrite ici n'existe pas ; une ligne sans motif est une alerte. Le registre étant **généré** (`04-Scripts/build_registry.py` : specs frontmatter + arbitrages.json → registre versionné), cette table est le seul endroit où une divergence est déclarée — jamais d'édition manuelle du JSON.
 
 ```dataviewjs
 (async () => {
@@ -619,7 +619,7 @@ plancher de **130 tests**, jamais à chaud.
 - Toute publication du registre est une version finale unique (v2.5 → v2.8), jamais un brouillon écrasé ; le registre fait foi, les frontmatter des specs sont la déclaration humaine.
 
 **Registre généré (acté 28/11).** 
-- **`registry_exigences.json`** est un artefact généré par **`scripts/build_registry.py`** (specs frontmatter + `arbitrages.json` → registre versionné) : jamais édité à la main. 
+- **`registry_exigences.json`** est un artefact généré par **`04-Scripts/build_registry.py`** (specs frontmatter + `arbitrages.json` → registre versionné) : jamais édité à la main. 
 - L'ancrage canonique d'un test est le **docstring** de la fonction (UID registre en tête) ; le nom du test est un aide-mémoire non normatif, jamais porteur du sens officiel — symétrie exacte avec le slug de la Règle 8. Les arbitrages (divergences specs ↔ registre : abrogations, requalifications, portages) sont écrits dans `arbitrages.json`, visibles au §4, appliqués par le builder.
 
 **Règle 3 — Rejeu vs moteurs : jamais de copie.** 

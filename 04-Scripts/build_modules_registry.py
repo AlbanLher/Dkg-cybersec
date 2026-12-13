@@ -2,8 +2,8 @@
 """BUILDER — registre des modules de core/ et vue lisible — docstrings d'en-tête (règle nommage 23/11/2026).
 
 Usage :
-    python3 scripts/build_modules_registry.py                          # dry-run : rapport + anomalies
-    python3 scripts/build_modules_registry.py --output <fichier.json> # pose le registre + la vue .md à côté
+    python3 04-Scripts/build_modules_registry.py                          # dry-run : rapport + anomalies
+    python3 04-Scripts/build_modules_registry.py --output <fichier.json> # pose le registre + la vue .md à côté
 
 Scanne 03-Application/core/*.py, lit chaque docstring d'en-tête
 (\"\"\"NATURE — rôle — recette/EXG tracés\"\"\"), en extrait :

@@ -7,7 +7,7 @@ generated: true
 
 # Vue par domaine (générée)
 
-> `scripts/build_vue_domaines.py`. Ne pas éditer.
+> `04-Scripts/build_vue_domaines.py`. Ne pas éditer.
 
 | Domaine | EXG | Ancrées | Dette (auto sans test) | Phases |
 | :--- | :--: | :--: | :--: | :--- |

@@ -1,5 +1,5 @@
 {
-  "version": "v2.27",
+  "version": "2.28",
   "generated": "build_registry.py",
   "arbitrations_applied": 8,
   "exigences": [
@@ -152,7 +152,7 @@
       "core": true,
       "titre": "Niveaux de test déclarés",
       "critere": "Toute EXG peut porter test_niveau (unit|integration|nonreg) ; le registre des tests vérifie la cohérence marqueur/déclaration avant commit.",
-      "test": "scripts/build_tests_registry.py",
+      "test": "04-Scripts/build_tests_registry.py",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -185,7 +185,7 @@
       "core": true,
       "titre": "La saga précède, les specs font foi",
       "critere": "Le scénario est l'amont narratif de la Roadmap et ne déclare aucune exigence ; toute exigence vit dans les specs et le registre.",
-      "test": "scripts/build_registry.py (aucune EXG hors specs)",
+      "test": "04-Scripts/build_registry.py (aucune EXG hors specs)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -196,7 +196,7 @@
       "core": true,
       "titre": "Centralisation des arbitrages",
       "critere": "Les décisions d'arbitrage vivent uniquement dans arbitrages.json ; les specs les matérialisent par ligne datée, UID barré et renvoi, sans dupliquer le motif.",
-      "test": "scripts/build_registry.py (application des arbitrages)",
+      "test": "04-Scripts/build_registry.py (application des arbitrages)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -207,7 +207,7 @@
       "core": true,
       "titre": "Builder fail-fast",
       "critere": "Frontmatter YAML invalide ou spec collectée avec zéro exigence interrompt le build ; aucune perte silencieuse n'est tolérée.",
-      "test": "scripts/build_registry.py (code d'erreur)",
+      "test": "04-Scripts/build_registry.py (code d'erreur)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -218,7 +218,7 @@
       "core": true,
       "titre": "Nommage des fichiers de test",
       "critere": "Tout fichier de test suit le schéma test_phase<N>_<suite>.py ; la phase dans le nom rend le fichier auto-localisable.",
-      "test": "scripts/build_tests_registry.py (giron)",
+      "test": "04-Scripts/build_tests_registry.py (giron)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -229,7 +229,7 @@
       "core": true,
       "titre": "La preuve rejoint la déclaration",
       "critere": "Un test qui recette un comportement déclaré nulle part n'est pas rattachable par complaisance : le comportement est d'abord déclaré dans la spec compétente, puis le test l'ancre.",
-      "test": "scripts/build_vue_ancrages.py (ancres fantômes à zéro)",
+      "test": "04-Scripts/build_vue_ancrages.py (ancres fantômes à zéro)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -240,7 +240,7 @@
       "core": true,
       "titre": "Giron unique des tests",
       "critere": "Tout fichier test_*.py vit dans 03-Application/Test/ ; le registre scanne tout 03-Application et signale tout test hors giron.",
-      "test": "scripts/build_tests_registry.py (violations giron)",
+      "test": "04-Scripts/build_tests_registry.py (violations giron)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -251,7 +251,7 @@
       "core": true,
       "titre": "Frontmatter = Référence unique",
       "critere": "La déclaration d'une exigence vit une seule fois, dans le frontmatter de sa spec ; la table §4 est une vue générée (marqueurs GENERATED) jamais éditée ; même loi pour toute future représentation.",
-      "test": "scripts/build_tables_specs.py (marqueurs GENERATED)",
+      "test": "04-Scripts/build_tables_specs.py (marqueurs GENERATED)",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"

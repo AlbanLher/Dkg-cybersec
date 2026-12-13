@@ -16,7 +16,7 @@ for e in exigs:
     par_dom.setdefault(e.get("domaine", "?"), []).append((eid, e, eid in exg_tests))
 
 L = ["---", "type: vue", "titre_court: vue_domaines", "source: registres", "generated: true", "---",
-     "", "# Vue par domaine (générée)", "", "> `scripts/build_vue_domaines.py`. Ne pas éditer.", "",
+     "", "# Vue par domaine (générée)", "", "> `04-Scripts/build_vue_domaines.py`. Ne pas éditer.", "",
      "| Domaine | EXG | Ancrées | Dette (auto sans test) | Phases |", "| :--- | :--: | :--: | :--: | :--- |"]
 mm = ["```mermaid", "flowchart LR"]
 for dom in sorted(par_dom):

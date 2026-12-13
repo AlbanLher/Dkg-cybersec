@@ -9,7 +9,7 @@ generated: true
 
 # Ancrages de recette (vue générée)
 
-> Générée par `scripts/build_vue_ancrages.py`. Ne pas éditer.
+> Générée par `04-Scripts/build_vue_ancrages.py`. Ne pas éditer.
 > Règle : tout test exécuté ancre au moins une EXG présente au registre.
 
 ## EXG recetées par au moins un test
