@@ -39,7 +39,8 @@ node_modules/
 # Ignorer les données volumineuses reproductibe converver les sources de vérité est le code
 04-Video
 05-Bin/
-06-Archives/
+06-Archives/Video_Historique/
+06-Archives/Snapshots_Phases_Historique/
 07-Utiles/
 video_p8_Old/	
 
@@ -87,5 +88,7 @@ tree*.txt
 *.mp4
 *.zip
 .agents/
+06-Archives/Video_Historique/
+06-Archives/Snapshots_Phases_Historique/
 06-Archives/Video_Historique/
 06-Archives/Snapshots_Phases_Historique/

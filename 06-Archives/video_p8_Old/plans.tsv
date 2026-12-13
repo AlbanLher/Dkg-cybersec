@@ -1,0 +1,34 @@
+p00_intro	5	DKG-CyberSec — Phase 8 : un SOC sobre, souverain, Air-Gapped
+p00_vision	10	La puissance des standards au service de la confidentialité et du green development
+p00_archi	10	Standards W3C purs : .ttl + rdflib/SPARQL — pas de base propriétaire
+p00_constraints	10	16 Go RAM · sans GPU · zéro Internet
+p01_tree	8	SEEDS : la vérité d'origine — intouchables (RES_1)
+p01_principle	11	3 âges de la donnée : seed → workset → buffer
+p02_dashboard	10	Trois boîtes, trois cloisons : AMBER / RED / CLEAR
+p02_airgap	10	0 requête réseau — le monde est catalogué, jamais téléchargé (DEM_2)
+p02_cti_before	7	Chargement différé…
+p02_cti_after	8	Une coche = un sous-graphe, pas plus (AGE_1)
+p02_principle	15	Local-First : tout calculé par SPARQL local — zéro regex sur les .ttl
+p03_bilan	10	Le Bilan : le graphe raisonne, l'analyste lit (DEM_1)
+p03_log4j	12	Chaque finding porte sa preuve : composant → vulnérabilité → CTI
+p03_didactic	8	La pédagogie est dans l'IHM (DEM_4)
+p03_bulletin	10	La matière brute reste traçable (DEM_4d)
+p04_superpo_hote	10	Une alerte = une chaîne de raisonnement, vue verticalement
+p04_exactmatch	12	Vert = TLP:CLEAR — relié par skos:exactMatch, standard SKOS
+p04_knowledge	12	Ne pas réinventer les connaissances communes — les concilier aux privées
+p04_superpo_foyer	10	Ici le lien est un mot-clé — candidate Gardien ABox (§37)
+p05_hitl_card	10	Le Gardien PROPOSE — jamais n'écrit (DEM_3)
+p05_buttons	10	Deux décisions souveraines, en langage clair (DEM_4)
+p05_tbox_after	15	Le delta n'entre qu'après validation rdflib + décision humaine — fusion idempotente
+p05_audit_log	10	Chaque décision journalisée : approbations ET rejets (DEM_5)
+p05_llm	13	LLM/NER statistiques + graphe exact = l'explicabilité qui manque aux LLM
+p05_principle	5	Le Gardien propose · l'humain décide · le DKG raisonne (DEM_6)
+p06_frugality	10	L'abaque : chargé vs disponible — le ratio parle (AGE_2)
+p06_layers	13	4 couches mesurées : distant → fichiers → RAM → distribution
+p06_scaling	15	Repousser les limites : charge distribuée AVANT de déroger aux standards purs
+p06_benchmark	13	P9 : benchmark rdflib vs Oxigraph vs Neo4j — NON implémenté
+p07_soc1	10	SOC découpé en lots : SOC-1 aujourd'hui — développement agile
+p07_reset	10	Le reset : le workset revient aux seeds (RES_1)
+p07_generic	10	Le cas d'usage SOC illustre des principes applicables à de nombreux sujets d'entreprise
+p07_standards	13	Standards = intégrables par principe — plusieurs use cases, une architecture. L'humain au centre
+p07_final	10	Phase 8 recettée : 61/61 tests NonReg ✅ · version 3 · Spec-Driven · W3C · sobre
