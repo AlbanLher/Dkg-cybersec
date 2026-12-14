@@ -152,10 +152,9 @@ def main() -> int:
             print(f"  ⚠️ {a}")
     else:
         print("\nAucun ⚠️ — registre et docstrings cohérents.")
+
     if not args.dry_run:
         out = Path(args.output)
-        # version : celle passée, sinon la version courante du registre existant
-        # (jamais de downgrade silencieux en pose automatique)
         if args.version:
             version = args.version
         elif out.exists():
@@ -169,11 +168,24 @@ def main() -> int:
             "modules": modules,
             "anomalies": anomalies,
         }
-        out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        vue_path = out.with_name(out.stem + ".md")
-        vue_path.write_text(build_vue(modules), encoding="utf-8")
-        print(f"\nRegistre posé : {out}")
-        print(f"Vue écrite    : {vue_path}  (ne jamais éditer : générée)")
+        existing = None
+        if out.exists():
+            try:
+                existing = json.loads(out.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):
+                existing = None
+
+        def _sans_horodatage(d):
+            return {k: v for k, v in d.items() if k != "generated_utc"}
+
+        if existing is not None and _sans_horodatage(existing) == _sans_horodatage(payload):
+            print("\nRegistre inchangé — non reposé (idempotence du hook).")
+        else:
+            out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            vue_path = out.with_name(out.stem + ".md")
+            vue_path.write_text(build_vue(modules), encoding="utf-8")
+            print(f"\nRegistre posé : {out}")
+            print(f"Vue écrite    : {vue_path}  (ne jamais éditer : générée)")
     else:
         print("\nDry-run : contrôle seul, rien posé.")
 
