@@ -1,8 +1,11 @@
 ---
 TLP: CLEAR
 ---
+Étape 1/6 : **Rédiger la spec d'une phase**   · Précédent :  [[TUTO_RETRO-5S]] · Suivant : [[TUTO_REVUE_ARCHI]]
+**Jumeau assistant** : [[PROMPT_CADRAGE-SPEC]] · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
 
-**rédiger la spec d'une phase**
+---
+
 
 **Attendu** : 
 - Création ou mise a jour des spécification et exigences conformément aux exigences dev [ , ] 

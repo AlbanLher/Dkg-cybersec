@@ -2,7 +2,9 @@
 cssclasses: doc-projet
 TLP: CLEAR
 ---
-**rendre les fonctions visibles par curl**  _(avant Intégration)_
+
+Étape 4/6 : **Rendre les fonctions visibles par curl**  _(avant Intégration)_ · Précédent :  [[TUTO_DEV-BRIQUE]]] · Suivant : [[TUTO_INTEGRATION]]
+**Jumeau assistant** : [[PROMPT_STEP_RECETTE_BACKEND]] · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
 
 **Attendu** : 
 - pour chaque brique PASSED, ses lignes curl dans `01-Principes_Spécifications/vue_recette_backend.md` : endpoint, méthode, 

@@ -2,8 +2,11 @@
 cssclasses: doc-projet
 TLP: CLEAR
 ---
-**consommer les briques PASSED dans l'application**
 
+Étape 5/6 : **consommer les briques PASSED dans l'application** · Précédent :  [[TUTO_RECETTE-BACKEND]] · Suivant : [[TUTO_RETRO-5S]]
+**Jumeau assistant** : [[]]  · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
+
+---
 **Attendu** : 
 - routes/API consommant uniquement des briques PASSED au moment de leur mobilisation (loi de séparation brique/application), 
 - mode dégradé documenté par route, 

@@ -2,7 +2,10 @@
 cssclasses: doc-projet
 TLP: CLEAR
 ---
-**chasser les fossiles, purger, assainir le corpus**
+Étape 6/6 ** : Chasser les fossiles, purger, assainir le corpus** · Précédent :  [[TUTO_INTEGRATION]] · Suivant : [[TUTO_CADRAGE-SPEC]]
+**Jumeau assistant** : [[PROMPT_STEP_RETRO_5S]]  · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
+
+---
 
 **Attendu** : 
 - un coffre propre : 

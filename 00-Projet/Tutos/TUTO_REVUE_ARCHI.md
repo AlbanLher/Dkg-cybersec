@@ -2,7 +2,8 @@
 cssclasses: doc-projet
 TLP: CLEAR
 ---
-**arbitrer l'évolution d'architecture**  _(entre Spec et Dev)_
+Étape 2/6 : **Arbitrer l'évolution d'architecture** · Précédent :  [[TUTO_CADRAGE-SPEC]] · Suivant : [[TUTO_DEV-BRIQUE]]
+**Jumeau assistant** : [[PROMPT_STEP_REVUE_ARCHI]] · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
 
 **Attendu** : 
 - 2-3 options d'évolution comparées sur critères fixes (impact graphe/TBox et régimes d'écriture, frugalité : RAM bornée et taille de lot, charge de dev, réversibilité, conformité au canon des natures), 

@@ -2,7 +2,10 @@
 cssclasses: doc-projet
 TLP: CLEAR
 ---
-**développer une brique backend seule (TDD)**
+Étape 3/6 : **Développer une brique backend seule (TDD)** · Précédent : [[TUTO_REVUE_ARCHI]] · Suivant : [[TUTO_INTEGRATION]]  
+**Jumeau assistant** : [[PROMPT_STEP_DEV_DATA]] · **Doctrine** : [README_METHODE > 1. Le Cycle en V](app://obsidian.md/README_METHODE#1.%20Le%20Cycle%20en%20V)
+
+---
 
 **Attendu** : 
 - la brique dans `03-Application/core/` : module au docstring canon 
