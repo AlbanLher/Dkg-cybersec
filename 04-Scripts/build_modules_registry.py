@@ -2,8 +2,8 @@
 """BUILDER — registre des modules de core/ et vue lisible — docstrings d'en-tête (règle nommage 23/11/2026).
 
 Usage :
-    python3 04-Scripts/build_modules_registry.py                          # dry-run : rapport + anomalies
-    python3 04-Scripts/build_modules_registry.py --output <fichier.json> # pose le registre + la vue .md à côté
+    python3 04-Scripts/build_modules_registry.py    # pose registre + vue (défaut, usage hook)
+    python3 04-Scripts/build_modules_registry.py --dry-run   # contrôle : rapport seul
 
 Scanne 03-Application/core/*.py, lit chaque docstring d'en-tête
 (\"\"\"NATURE — rôle — recette/EXG tracés\"\"\"), en extrait :
@@ -27,7 +27,7 @@ GENERATED = "<!-- GENERATED:VUE_MODULES par build_modules_registry.py — ne pas
 NATURES = ("MOTEUR", "AGENT", "VUE", "GATEWAY", "INTAKE", "SIMULATOR", "ORCHESTRATEUR", "CONFIG")
 EXG_RE = re.compile(r"EXG-[A-Z0-9]+(?:[-_][A-Z0-9]+)*")
 NATURE_RE = re.compile(r"^\s*(MOTEUR|AGENT|VUE|GATEWAY|INTAKE|SIMULATOR|ORCHESTRATEUR|CONFIG|SSOT)\b")
-
+ROOT = Path(__file__).resolve().parent.parent          # ancrage file-relatif (doctrine SSOT)
 SEPARATORS = ("—", " - ", " – ")
 
 
@@ -129,7 +129,11 @@ def main() -> int:
     ap.add_argument("--core-dir", default="03-Application/core", help="répertoire core à scanner")
     ap.add_argument("--registry", default="01-Principes_Spécifications/registry_exigences.json",
                     help="registry_exigences.json pour le contrôle d'existence des EXG")
-    ap.add_argument("--output", default=None, help="fichier JSON de sortie (pose ; sinon dry-run)")
+    ap.add_argument("--output", default=str(ROOT / "01-Principes_Spécifications" / "registry_modules.json"),
+                help="fichier JSON de sortie (défaut : chemin canonique, usage hook)")
+    ap.add_argument("--dry-run", action="store_true",
+                help="contrôle seul : rapport + anomalies, rien posé")
+    # ap.add_argument("--output", default=None, help="fichier JSON de sortie (pose ; sinon dry-run)")
     ap.add_argument("--version", default=None, help="version à inscrire au registre posé")
     ap.add_argument("--strict", action="store_true", help="code retour 1 si anomalies")
     args = ap.parse_args()
@@ -148,11 +152,18 @@ def main() -> int:
             print(f"  ⚠️ {a}")
     else:
         print("\nAucun ⚠️ — registre et docstrings cohérents.")
-
-    if args.output:
+    if not args.dry_run:
         out = Path(args.output)
+        # version : celle passée, sinon la version courante du registre existant
+        # (jamais de downgrade silencieux en pose automatique)
+        if args.version:
+            version = args.version
+        elif out.exists():
+            version = json.loads(out.read_text(encoding="utf-8")).get("version", "v0.1")
+        else:
+            version = "v0.1"
         payload = {
-            "version": args.version or "v0.1",
+            "version": version,
             "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "core_dir": str(core_dir),
             "modules": modules,
@@ -161,9 +172,10 @@ def main() -> int:
         out.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         vue_path = out.with_name(out.stem + ".md")
         vue_path.write_text(build_vue(modules), encoding="utf-8")
-        print(f"\nPosé : {out}\nVue  : {vue_path}  (ne jamais éditer : générées)")
+        print(f"\nRegistre posé : {out}")
+        print(f"Vue écrite    : {vue_path}  (ne jamais éditer : générée)")
     else:
-        print("\nDry-run : rien posé (--output pour poser).")
+        print("\nDry-run : contrôle seul, rien posé.")
 
     return 1 if (args.strict and anomalies) else 0
 

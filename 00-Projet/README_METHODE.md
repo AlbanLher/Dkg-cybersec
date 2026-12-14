@@ -165,6 +165,17 @@ Présentés **dans la séquence du cycle en V** :
 4. **Git** — le **hook pre-commit** (via `04-Scripts/build_all.py`, idempotent) régénère toutes les vues et refuse le commit si le diff du registre n'est pas vierge ou si pytest échoue : contournable (`--no-verify`), c'est l'aide locale ;
 5. **GitHub** — l'**Action `ci.yml`** rejoue la fidélité registre↔sources en garde finale : non contournable, c'est la loi — `main` ne peut pas recevoir un registre divergent.
 
+> **Deux familles de générateurs — et ce qu'elles impliquent pour le contributeur.**  
+> La chaîne distingue les **registres de publication** (contrôlés par le hook, **posés par l'humain**) et les **vues** (**posées par le hook** à chaque commit). Concrètement :
+> 
+> - **J'ai modifié une spec** (bloc `exigences:` d'un `SPC-*`) : la spec fait foi, le registre suit. Au commit, le hook contrôle la fidélité specs↔registre **en dry-run** ; s'il signale un écart (EXG nouvelle, disparue ou modifiée), **je monte la version du registre moi-même** (`build_registry.py --version vN`) : c'est l'**acte de publication**, le seul geste de pose qui reste humain. Le commit repart alors sans écart.
+> - **J'ai ajouté, renommé ou ancré un test** (ancre `# [EXG-…]`, nom de fonction porteur de l'UID) : **rien à faire**. Au commit, `build_tests_registry.py`, `vue_ancrages_tests` et les tables §4 des specs se posent seuls ; je peux relire la vue générée pour vérifier l'ancrage, jamais l'éditer.
+> - **J'ai modifié une docstring `core/` ou ajouté un module** : **rien à faire non plus**. Au commit, `build_modules_registry.py` repose `registry_modules.json/.md` ; toute correction passe par la docstring (la source), jamais par la vue.
+> - **Le hook refuse mon commit** : c'est un échec sonore, pas un obstacle. Deux causes possibles — une divergence specs↔registre (je monte la version ou je corrige la spec à la source), un NonReg cassé (je corrige le code, jamais le test). `--no-verify` n'est pas un raccourci : c'est une décision, qui se trace.
+> 
+> Règle de construction : un builder **annonce sa famille dans son docstring d'en-tête** (« posé au hook » / « dry-run de fidélité, publication manuelle ») — le mode d'appel par défaut se déclare, il ne se devine pas.
+
+
 Les **actions manuelles** restent celles qui engage le sens : rédiger le frontmatter, monter une version du registre (`--version vN`), tracer toute décision divergente dans `arbitrages.json` (une ligne sans motif est une alerte), observer le plancher NonReg et le déclarer au commit. La règle : **tout ce qui peut être généré l'est ; tout ce qui engage le sens reste humain.**
 
 ## 4. Le LLM dans le développement
