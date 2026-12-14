@@ -14,12 +14,14 @@ Ce document est le **mode d'emploi complet** du projet DKG-CyberSec : la méthod
 Le principe en une phrase : **la spec est la déclaration humaine, le registre des exigences en est l'index machine généré, les tests en sont la preuve (indexée par le registre des tests), l'Atelier en est la lecture.**
 ### représentation du cycle
 
+
 ```mermaid
 graph LR
     subgraph PRJ["Projet · 00-Projet"]
         direction TB
         R["ROADMAP"]
         S["SCENARIO"]
+        T["Tutos/ + AssistanceLLM/<br/>(jumeaux par étape)"]
     end
     subgraph V["Vagues → Phases"]
         direction LR
@@ -31,6 +33,7 @@ graph LR
                 EX["Exigences<br/>frontmatter `exigences:`"]
             end
             SP --> REG["registry_exigences.json"]
+            REG --> RA["REVUE_ARCHI<br/>options comparées<br/>arbitrage humain tracé"]
         end
         subgraph P2["Développement · 03-Application"]
             direction LR
@@ -40,6 +43,7 @@ graph LR
                 SCR[".py · .js · .html"]
                 DON[".json · .ttl"]
             end
+            SD --> RB["RECETTE_BACKEND<br/>vue_recette_backend.md<br/>curl par brique PASSED"]
         end
         subgraph P3["Vérification · Test + Git"]
             direction LR
@@ -54,9 +58,26 @@ graph LR
     end
     S --> V
     R --> V
+    T -.->|"chapeau humain / assistant"| V
     P3 -->|"REX / plancher observé"| R
 ```
 
+### Les étapes du cycle, leurs tutos et leurs prompts
+
+Chaque étape du cycle a **deux faces jumelles** : 
+- un **tuto** (`00-Projet/Tutos/TUTO_<ÉTAPE>.md`, vu du contributeur humain : l'attendu, son rôle, l'automatique, le recours au CLI) et 
+- un **prompt** (`00-Projet/AssistanceLLM/Prompts/PROMPT_<ÉTAPE>.md`, vu de l'assistant), reliés par renvois, jamais par recopie.
+Le tuto ne répète ni la présente doctrine ni le contrat (`VUE_EXIGENCES_LLM`) : il renvoie. 
+
+### La séquence du Cycle en V
+`CADRAGE-SPEC → REVUE_ARCHI → DEV BRIQUE → RECETTE_BACKEND → INTÉGRATION → RETRO/5S`.
+
+- **CADRAGE-SPEC** — déclarer : la spec au frontmatter canon, le registre monté à la main (`--version vN`, acte de publication) ;
+- **REVUE_ARCHI**  — arbitrer : 2-3 options d'évolution d'architecture comparées sur critères fixes, arbitrage humain tracé (`arbitrages.json` + ARCHITECTURE). Aucune écriture de code de brique nouvelle sans cette étape passée ;
+- **DEV BRIQUE** — développer le backend seul, test d'abord (TDD), docstring au canon, aucun front ni route ;
+- **RECETTE_BACKEND**  — rendre visible : chaque brique PASSED obtient ses lignes curl dans `vue_recette_backend.md` ; une fonction exposée sans ligne curl n'est pas recettée ;
+- **INTÉGRATION** — consommer uniquement des briques PASSED (loi de séparation brique/application), mode dégradé documenté, front pur ;
+- **RETRO/5S** — assainir : fossiles abrogés avec bannières, noms qui portent le sens, index sans staleness, un chantier = un commit au message honnête.
 
 ### La trajectoire projet  _( /00-Projet )_
 
@@ -105,7 +126,7 @@ python3 04-Scripts/build_registry.py --version X.Y \
 python -m pytest -q 2>&1 | tail -1                                    # verdir d'abord
 python3 04-Scripts/build_registry.py --version X.Y \
     --output "01-Principes_Spécifications/registry_exigences.json"    # poser
-git add "01-Principes_Spécifications/" scripts/ && git commit -m "... vX.Y — plancher observé"
+git add "01-Principes_Spécifications/" 04-Scripts/ && git commit -m "... vX.Y — plancher observé"
 ```
 
 Le rapport du dry-run liste : EXG nouvelles, disparues (à arbitrer `conservee`/`abrogee`), champs modifiés, garde-fous. **On ne pose jamais sans avoir relu ce rapport.**
@@ -113,7 +134,7 @@ Le rapport du dry-run liste : EXG nouvelles, disparues (à arbitrer `conservee`/
 **L'Architecture, à cheval sur la spécification et le développement.** `ARCHITECTURE.md` a un double statut, assumé :
 
 - côté **déclaration** : elle **répond directement à de nombreuses exigences** (missions, vocabulaire canonique, règles de nommage) et est **plus abstraite que les scripts** — elle tend vers le régime EXG (phase P0, `EXG-FWK-P0-ARC_n`) pour que cette réponse soit elle-même vérifiable ;
-- côté **conception** : elle décrit **l'articulation des scripts de l'application** — c'est pourquoi le mermaid la place dans le bloc Développement — et sa représentation (modules, flux, TBox) est **cruciale pour la maintenance et l'évolution** du projet.
+- côté **conception** : elle décrit **l'articulation des scripts de l'application** — c'est pourquoi le mermaid la place dans le bloc Développement — et sa représentation (modules, flux, TBox) est **cruciale pour la maintenance et l'évolution** du projet. C'est la matière première de l'étape **REVUE_ARCHI** : avant tout code de brique nouvelle, ses options d'évolution sont comparées et l'arbitrage est tracé.
 
 La règle de l'imbrication : la spec porte le **contrat** (ce qui est attendu et vérifiable), l'architecture porte la **conception** (comment le système le réalise), les scripts portent l'**implémentation** — aucune redite entre les trois, et la couverture de l'une par l'autre se lit à l'ATELIER.
 
@@ -122,7 +143,15 @@ La règle de l'imbrication : la spec porte le **contrat** (ce qui est attendu et
 > [!NOTE]
 > **Section à discuter ensemble** — squelette provisoire.
 
-L'implémentation vit dans `03-Application/` : les scripts (`.py`, `.js`, `.html`), les données (`.json`, `.ttl`), sous l'autorité de `config.py` (SSOT : tous les chemins, variables et seuils en variables Pydantic V2, jamais de chaîne en dur) et de l'ARCHITECTURE qui leur donne sens. *(À développer ensemble : le flux de développement d'une phase, rôles du LLM et de l'humain, respect du SSOT, bornes des scripts d'une phase.)*
+L'implémentation vit dans `03-Application/` : les scripts (`.py`, `.js`, `.html`), les données (`.json`, `.ttl`), sous l'autorité de `config.py` (SSOT : tous les chemins, variables et seuils en variables Pydantic V2, jamais de chaîne en dur) et de l'ARCHITECTURE qui leur donne sens.
+
+Le développement se joue en trois étapes du cycle (tutos correspondants dans
+`00-Projet/Tutos/`) : **DEV BRIQUE** (backend seul, test d'abord, docstring au
+canon — la brique n'expose rien), **RECETTE_BACKEND** (curl par brique PASSED
+dans `vue_recette_backend.md` — le contrat observable, sans l'application),
+puis **INTÉGRATION** (consommer les briques PASSED, mode dégradé documenté,
+front pur). *(À développer ensemble : le flux de développement d'une phase,
+rôles du LLM et de l'humain, respect du SSOT, bornes des scripts d'une phase.)*
 
 ### Les vérifications et tests  _(  /03-Application/Test/  +  GitHub/Action)_
 
