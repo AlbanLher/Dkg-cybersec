@@ -4,7 +4,7 @@ ORCHESTRATEUR — orchestration de l'audit SOC global et du rapport de conformit
 """
 
 from typing import Dict, Any
-from core.config import DIR_SNAPSHOT_P8, DELTA_BUFFER_PATH, SOC_AUDIT_REPORT_PATH
+from core.config import DELTA_BUFFER_PATH, SOC_AUDIT_REPORT_PATH
 
 
 def run_soc_audit_pipeline() -> Dict[str, Any]:

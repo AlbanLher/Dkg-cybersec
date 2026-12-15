@@ -60,10 +60,6 @@ class DKGConfig(BaseSettings):
         return self.dir_data / "Input_Phases" / "Phase4_CTI"
 
     @property
-    def dir_snapshot_p5(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase5_Reasoning_MITM"
-
-    @property
     def dir_models(self) -> Path:
         return self.dir_app / "models" / "cache"
 
@@ -76,10 +72,6 @@ class DKGConfig(BaseSettings):
         return self.dir_models / "ner"
 
     @property
-    def dir_snapshot_p6(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase6_API_Gateway"
-
-    @property
     def dir_inputs_p6(self) -> Path:
         return self.dir_data / "Input_Phases" / "Phase6_API_Gateway"
 
@@ -90,10 +82,6 @@ class DKGConfig(BaseSettings):
     @property
     def dir_private_red(self) -> Path:
         return self.dir_root / ".private"
-
-    @property
-    def dir_snapshot_p8(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase8_Compliance"
 
     @property
     def dir_inputs_p8(self) -> Path:
@@ -258,9 +246,7 @@ DIR_TBOX_AMBER = _settings.dir_master_tbox
 DIR_ABOX_EXTERNE = _settings.dir_cti_abox
 DIR_INFERED_RED = _settings.dir_infered_red
 DIR_INPUTS_P4 = _settings.dir_inputs_p4
-DIR_SNAPSHOT_P5 = _settings.dir_snapshot_p5
 DIR_EMBEDDING_MODEL = _settings.dir_embedding_model
-DIR_SNAPSHOT_P6 = _settings.dir_snapshot_p6
 DIR_INPUTS_P6 = _settings.dir_inputs_p6
 DIR_INPUTS_P7 = _settings.dir_inputs_p7
 DIR_REGISTRES = _settings.dir_registres
@@ -270,7 +256,6 @@ DIR_INPUTS_P8 = _settings.dir_inputs_p8
 ABOX_EXTERNE_EOL_PATH = DIR_ABOX_EXTERNE / "DKG_EOL_Source.ttl"
 EOL_SOURCE_ID = "eol_source"
 EOL_FONDS_RECETTE_PATH = DIR_INPUTS_P8 / "eol_fonds_recette.ttl"
-DIR_SNAPSHOT_P8 = _settings.dir_snapshot_p8
 
 # Démonstrateur : WORKSET (seul espace écrit, TLP-segmenté)
 DIR_WORKSET_P8 = _settings.dir_workset_p8
@@ -362,7 +347,7 @@ RDF = Namespace("http://www.w3.org/1999/02/22-rdf-syntax-ns#")
 OWL = Namespace("http://www.w3.org/2002/07/owl#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
 
-# --- Relogements v2.3 (etape 3, vague 3) : P6/P7 quittent Snapshots_Phases (a abroger) ---
+# --- Relogements v2.3 (etape 3, vague 3) ---
 # P6 : zone Master TLP:GREEN de la passerelle API (audit HAB_3 + resultats de recette)
 DIR_API_GATEWAY_GREEN = DIR_TBOX_AMBER.parent / "TLP_GREEN_API_Gateway"
 PATH_P6_GATEWAY_LOG = DIR_API_GATEWAY_GREEN / "api_gateway_audit.log"
