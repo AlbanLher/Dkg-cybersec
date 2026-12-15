@@ -4,7 +4,7 @@ TLP: CLEAR
 ---
 
 Étape 5/6 : **consommer les briques PASSED dans l'application** · Précédent :  [[TUTO_RECETTE-BACKEND]] · Suivant : [[TUTO_RETRO-5S]]
-**Jumeau assistant** : [[]]  · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
+**Jumeau assistant** : [[PROMPT_STEP_INTEGRATION]]  · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
 
 ---
 **Attendu** : 
