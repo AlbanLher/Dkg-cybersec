@@ -110,14 +110,15 @@ async def ingest_eol():
 async def get_external_sources_catalog():
     catalog_path = settings.EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH
     if not catalog_path.exists():
-        catalog_path = settings.EXTERNAL_SOURCES_CATALOG_PATH
-    if not catalog_path.exists():
         raise HTTPException(status_code=404,
-            detail=f"Catalogue non trouvé sur le chemin SSOT : {catalog_path}")
-    with open(catalog_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    sources = data.get("cti_sources", data.get("sources", [])) if isinstance(data, dict) else data
-    return sources if sources is not None else []
+            detail="Registre des sources externes introuvable (02-Donnees/Registres/)")
+    data = json.loads(catalog_path.read_text(encoding="utf-8"))
+    items = data.get("cti_sources", []) if isinstance(data, dict) else data
+    return [SourceCatalogItem(**r) for r in items]
+    
+    # data = json.loads(catalog_path.read_text(encoding="utf-8"))
+    # return [SourceCatalogItem(id=r["source_id"], label=r["name"]) for r in data]
+
 
 @router.post("/audit", response_model=AuditResponse)
 async def run_phase8_audit(payload: AuditRequest):

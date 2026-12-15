@@ -139,6 +139,10 @@ class DKGConfig(BaseSettings):
     def dir_projet_p8(self) -> Path:
         return self.dir_root / "00-Projet" / "Phase8"
 
+    @property
+    def dir_registres(self) -> Path:
+        return self.dir_data / "Registres"    
+
     # ==========================================================================
     # 1.bis DÉMONSTRATEUR P8 — SEED (TLP-segmenté, EXG-MET-P8-RES_1, §31)
     # ==========================================================================
@@ -317,6 +321,7 @@ DIR_PROJET_P6 = _settings.dir_projet_p6
 DIR_SNAPSHOT_P7 = _settings.dir_snapshot_p7
 DIR_INPUTS_P7 = _settings.dir_inputs_p7
 DIR_PROJET_P7 = _settings.dir_projet_p7
+DIR_REGISTRES = _settings.dir_registres
 DIR_PRIVATE_RED = _settings.dir_private_red
 DIR_INPUTS_P8 = _settings.dir_inputs_p8
 # Brique C2 (EOL_1/2/3) : volume EOL de l ABox Externe + fonds de recette sandbox
@@ -391,8 +396,7 @@ SECURE_ABOX_HOST_SCAN_PATH = DIR_PRIVATE_RED / "DKG_ABox_HostScan.ttl"
 
 
 # Registres Phase 8
-INPUT_P8_REGULATION_PATH = DIR_INPUTS_P8 / "external_sources_compliance_registry.json"
-EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH = INPUT_P8_REGULATION_PATH
+EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH = DIR_REGISTRES / "external_sources_compliance_registry.json"
 ABOX_COMPLIANCE_STANDARDS_CLEAR_PATH = DIR_ABOX_EXTERNE / "abox_compliance_standards_clear.ttl"
 
 # --- 3. PARAMÈTRES DÉMO & SIMULATEUR ---
