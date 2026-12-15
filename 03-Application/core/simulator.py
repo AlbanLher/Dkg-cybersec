@@ -9,14 +9,14 @@ import os
 from pathlib import Path
 from typing import Dict, Any
 from rdflib import Graph, Literal, RDF, URIRef
-from core.config import DKG_TBOX, DKG_DATA, DIR_SNAPSHOT_P6
+from core.config import DKG_TBOX, DKG_DATA, SIMULATION_OUTPUT_DIR
 
 class DKGSimulator:
     """
     Banc d'essai automatisé pour tester la montée en charge progressive 
     du stockage RDF/W3C et mesurer l'impact sur un poste local contraint (16 Go RAM).
     """
-    def __init__(self, output_dir: Path = DIR_SNAPSHOT_P6):
+    def __init__(self, output_dir: Path = SIMULATION_OUTPUT_DIR):
         self.output_dir = output_dir
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.process = psutil.Process(os.getpid())

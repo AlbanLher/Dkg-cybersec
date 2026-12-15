@@ -36,20 +36,8 @@ class DKGConfig(BaseSettings):
         return self.dir_root / "02-Donnees"
 
     @property
-    def dir_snapshot_p1(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase1_Socle"
-
-    @property
     def dir_master_tbox(self) -> Path:
         return self.dir_data / "Master_Transversal" / "TLP_AMBER_Socle_TBox"
-
-    @property
-    def dir_input_p2(self) -> Path:
-        return self.dir_data / "Input_Phases" / "Phase2_ABox"
-
-    @property
-    def dir_snapshot_p2(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase2_ABox"
 
     @property
     def dir_master_abox(self) -> Path:
@@ -58,10 +46,6 @@ class DKGConfig(BaseSettings):
     @property
     def dir_inputs_p3(self) -> Path:
         return self.dir_data / "Input_Phases" / "Phase3_CTI"
-
-    @property
-    def dir_snapshot_p3(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase3_CTI"
 
     @property
     def dir_cti_abox(self) -> Path:
@@ -74,14 +58,6 @@ class DKGConfig(BaseSettings):
     @property
     def dir_inputs_p4(self) -> Path:
         return self.dir_data / "Input_Phases" / "Phase4_CTI"
-
-    @property
-    def dir_snapshot_p4(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase4_CTI"
-
-    @property
-    def dir_unstructured_cti(self) -> Path:
-        return self.dir_cti_abox / "Raw_Sources"
 
     @property
     def dir_snapshot_p5(self) -> Path:
@@ -108,20 +84,8 @@ class DKGConfig(BaseSettings):
         return self.dir_data / "Input_Phases" / "Phase6_API_Gateway"
 
     @property
-    def dir_projet_p6(self) -> Path:
-        return self.dir_root / "00-Projet" / "Phase6"
-
-    @property
-    def dir_snapshot_p7(self) -> Path:
-        return self.dir_data / "Snapshots_Phases" / "Phase7_Residential_Box"
-
-    @property
     def dir_inputs_p7(self) -> Path:
         return self.dir_data / "Input_Phases" / "Phase7_Residential_Box"
-
-    @property
-    def dir_projet_p7(self) -> Path:
-        return self.dir_root / "00-Projet" / "Phase7"
 
     @property
     def dir_private_red(self) -> Path:
@@ -134,10 +98,6 @@ class DKGConfig(BaseSettings):
     @property
     def dir_inputs_p8(self) -> Path:
         return self.dir_data / "Input_Phases" / "Phase8_Compliance"
-
-    @property
-    def dir_projet_p8(self) -> Path:
-        return self.dir_root / "00-Projet" / "Phase8"
 
     @property
     def dir_registres(self) -> Path:
@@ -167,10 +127,6 @@ class DKGConfig(BaseSettings):
         return self.dir_seed_tbox_amber / "DKG_TBox_DemoRef.ttl"
 
     @property
-    def seed_shacl_demo_path(self) -> Path:
-        return self.dir_seed_tbox_amber / "DKG_SHACL_DemoRef.ttl"
-
-    @property
     def seed_rules_demo_path(self) -> Path:
         return self.dir_seed_tbox_amber / "DKG_Rules_DemoRef.ttl"
 
@@ -192,7 +148,7 @@ class DKGConfig(BaseSettings):
     @property
     def dir_workset_p8(self) -> Path:
         # Workset vivant relogé hors snapshots (doctrine 24/11) : runtime, gitignoré, jamais figé
-        return self.dir_snapshot_p8.parent.parent / "Workset_P8"
+        return self.dir_data / "Workset_P8"
 
     @property
     def dir_workset_tbox_amber(self) -> Path:
@@ -241,14 +197,14 @@ class DKGConfig(BaseSettings):
         """Garantit l'existence de tous les dossiers critiques au lancement."""
         target_dirs = [
             self.dir_master_tbox, self.dir_master_abox, self.dir_cti_abox,
-            self.dir_inputs_p3,  self.dir_snapshot_p3,
-            self.dir_inputs_p4,  self.dir_snapshot_p4,
+            self.dir_inputs_p3, self.dir_inputs_p4,
             self.dir_infered_red, self.dir_models, self.dir_embedding_model,
-            self.dir_ner_model, self.dir_snapshot_p5,
-            self.dir_inputs_p6,  self.dir_snapshot_p6, self.dir_projet_p6,
-            self.dir_inputs_p7,  self.dir_snapshot_p7, self.dir_projet_p7,
+            self.dir_ner_model,
+            self.dir_inputs_p6,
+            self.dir_inputs_p7,
             self.dir_private_red,
-            self.dir_inputs_p8,  self.dir_snapshot_p8, self.dir_projet_p8,
+            self.dir_registres,
+            self.dir_inputs_p8,
             # Démonstrateur : seed (lecture seule) + workset (écriture démo)
             self.dir_seed_tbox_amber, self.dir_seed_abox_red,
             self.dir_seed_cti_clear,
@@ -293,34 +249,20 @@ _demo = DemoConfig()
 
 # --- 1. CHEMINS DE REPERTOIRES ---
 DIR_APP = _settings.dir_app
-DIR_ROOT = _settings.dir_root
-DIR_DATA = _settings.dir_data
 
-DIR_SNAPSHOT_P1 = _settings.dir_snapshot_p1
 DIR_MASTER_TBOX = _settings.dir_master_tbox
-DIR_INPUT_P2 = _settings.dir_input_p2
-DIR_SNAPSHOT_P2 = _settings.dir_snapshot_p2
 DIR_MASTER_ABOX = _settings.dir_master_abox
 DIR_INPUTS_P3 = _settings.dir_inputs_p3
-DIR_SNAPSHOT_P3 = _settings.dir_snapshot_p3
 DIR_TBOX_AMBER = _settings.dir_master_tbox
-DIR_ABOX_RED = _settings.dir_master_abox
 # ABox Externe (TLP:CLEAR) — canonique 01.2 §1.quater : ex-alias DIR_CTI_CLEAR (vivant) et DIR_CTI_ABOX (mort) abrogés en P9-LotD
 DIR_ABOX_EXTERNE = _settings.dir_cti_abox
 DIR_INFERED_RED = _settings.dir_infered_red
 DIR_INPUTS_P4 = _settings.dir_inputs_p4
-DIR_SNAPSHOT_P4 = _settings.dir_snapshot_p4
-DIR_UNSTRUCTURED_CTI = _settings.dir_unstructured_cti
 DIR_SNAPSHOT_P5 = _settings.dir_snapshot_p5
-DIR_MODELS = _settings.dir_models
 DIR_EMBEDDING_MODEL = _settings.dir_embedding_model
-DIR_NER_MODEL = _settings.dir_ner_model
 DIR_SNAPSHOT_P6 = _settings.dir_snapshot_p6
 DIR_INPUTS_P6 = _settings.dir_inputs_p6
-DIR_PROJET_P6 = _settings.dir_projet_p6
-DIR_SNAPSHOT_P7 = _settings.dir_snapshot_p7
 DIR_INPUTS_P7 = _settings.dir_inputs_p7
-DIR_PROJET_P7 = _settings.dir_projet_p7
 DIR_REGISTRES = _settings.dir_registres
 DIR_PRIVATE_RED = _settings.dir_private_red
 DIR_INPUTS_P8 = _settings.dir_inputs_p8
@@ -329,17 +271,16 @@ ABOX_EXTERNE_EOL_PATH = DIR_ABOX_EXTERNE / "DKG_EOL_Source.ttl"
 EOL_SOURCE_ID = "eol_source"
 EOL_FONDS_RECETTE_PATH = DIR_INPUTS_P8 / "eol_fonds_recette.ttl"
 DIR_SNAPSHOT_P8 = _settings.dir_snapshot_p8
-DIR_PROJET_P8 = _settings.dir_projet_p8          # (coquille dir_projet_p8i corrigée)
 
-# Démonstrateur : SEED (lecture seule) + WORKSET (seul espace écrit, TLP-segmenté)
-DIR_SEED_P8 = _settings.dir_seed_p8
+# Démonstrateur : WORKSET (seul espace écrit, TLP-segmenté)
 DIR_WORKSET_P8 = _settings.dir_workset_p8
 DIR_WORKSET_TBOX_AMBER = _settings.dir_workset_tbox_amber
-DIR_WORKSET_ABOX_RED = _settings.dir_workset_abox_red
 DIR_WORKSET_CTI_CLEAR = _settings.dir_workset_cti_clear
 
+# Sortie du banc d'essai simulateur — VIVANT (preuve d'usage : simulateur, core/simulator.py)
+SIMULATION_OUTPUT_DIR = DIR_WORKSET_P8 / "simulation"
+
 SEED_TBOX_DEMO_PATH = _settings.seed_tbox_demo_path
-SEED_SHACL_DEMO_PATH = _settings.seed_shacl_demo_path
 SEED_RULES_DEMO_PATH = _settings.seed_rules_demo_path
 SEED_ABOX_FOYER_PATH = _settings.seed_abox_foyer_path
 SEED_ABOX_HOTE_PATH = _settings.seed_abox_hote_path
@@ -349,18 +290,14 @@ WORKSET_TBOX_PATH = DIR_WORKSET_TBOX_AMBER / "DKG_TBox_Working.ttl"
 WORKSET_RULES_PATH = DIR_WORKSET_TBOX_AMBER / "DKG_Rules_Working.ttl"
 WORKSET_CTI_BUFFER_PATH = DIR_WORKSET_CTI_CLEAR / "selected_cti_clear_buffer.ttl"
 WORKSET_HITL_AUDIT_LOG_PATH = DIR_WORKSET_TBOX_AMBER / "hitl_validation_audit.log"
-WORKSET_SIM_ABAQUE_PATH = DIR_WORKSET_TBOX_AMBER / "abaques"
-WORKSET_RESOURCE_REPORT_PATH = DIR_WORKSET_TBOX_AMBER / "resource_profile_report.json"
 
 # --- 2. ARTEFACTS ET FICHIERS RDF (_PATH) ---
 TBOX_MASTER_PATH = DIR_MASTER_TBOX / "DKG_TBox_Master.ttl"
-TBOX_MASTER_MD_PATH = DIR_MASTER_TBOX / "DKG_TBox_Master.md"
 # Registre SKOS de consolidation (SPC-TEC-P5-CONSO_01 §5) — la TBox Master reste sas opérateur
 DKG_SKOS_MASTER_PATH = DIR_TBOX_AMBER / "DKG_SKOS_Master.ttl"
 DKG_SKOS_MASTER_MD_PATH = DIR_TBOX_AMBER / "DKG_SKOS_Master.md"
 MITM_ALIGNMENT_DEMO_PATH = DIR_TBOX_AMBER / "DKG_MITM_Test_Alignment.ttl"
 SHACL_MASTER_PATH = DIR_MASTER_TBOX / "DKG_SHACL_Master.ttl"
-SHACL_MASTER_MD_PATH = DIR_MASTER_TBOX / "DKG_SHACL_Master.md"
 ABOX_MASTER_PATH = DIR_MASTER_ABOX / "DKG_ABox_Master.ttl"
 ABOX_MASTER_MD_PATH = DIR_MASTER_ABOX / "DKG_ABox_Master.md"
 ABOX_RED_PATH = ABOX_MASTER_PATH
@@ -368,12 +305,9 @@ ABOX_RED_PATH = ABOX_MASTER_PATH
 INPUT_CTI_JSON_PATH = DIR_INPUTS_P3 / "external_nvd_capec_feed.json"
 ABOX_CTI_PATH = DIR_ABOX_EXTERNE / "DKG_ABox_CTI_External.ttl"
 ABOX_CTI_MD_PATH = DIR_ABOX_EXTERNE / "DKG_ABox_CTI_External.md"
-INPUT_CTI_U_JSON_PATH = DIR_INPUTS_P4 / "bulletin_apt29.txt"
 ABOX_CTI_U_PATH = DIR_ABOX_EXTERNE / "DKG_ABox_CTI_U_External.ttl"
 ABOX_CTI_U_MD_PATH = DIR_ABOX_EXTERNE / "DKG_ABox_CTI_U_External.md"
 
-RULES_MASTER_PATH = DIR_TBOX_AMBER / "DKG_Rules_Master.ttl"
-RULES_MASTER_MD_PATH = DIR_TBOX_AMBER / "DKG_Rules_Master.md"
 ABOX_INFERED_PATH = DIR_INFERED_RED / "DKG_ABox_Infered.ttl"
 ABOX_INFERED_MD_PATH = DIR_INFERED_RED / "DKG_ABox_Infered.md"
 
@@ -397,19 +331,10 @@ SECURE_ABOX_HOST_SCAN_PATH = DIR_PRIVATE_RED / "DKG_ABox_HostScan.ttl"
 
 # Registres Phase 8
 EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH = DIR_REGISTRES / "external_sources_compliance_registry.json"
-ABOX_COMPLIANCE_STANDARDS_CLEAR_PATH = DIR_ABOX_EXTERNE / "abox_compliance_standards_clear.ttl"
 
 # --- 3. PARAMÈTRES DÉMO & SIMULATEUR ---
-DEMO_PROFILE = _demo.profile
-SIM_PERSONAS = {
-    "foyer": _demo.persona_foyer_actifs,
-    "startup": _demo.persona_startup_actifs,
-    "pme": _demo.persona_pme_actifs,
-    "eti": _demo.persona_eti_actifs,
-}
-SIM_COMPOSANTS_PAR_ACTIF = _demo.composants_par_actif
-SIM_CVE_PAR_COMPOSANT = _demo.cve_par_composant
-BILAN_MAX_SECONDS = _demo.bilan_max_seconds
+# (exports DEMO_PROFILE / SIM_PERSONAS / SIM_COMPOSANTS_PAR_ACTIF / SIM_CVE_PAR_COMPOSANT /
+#  BILAN_MAX_SECONDS abrogés — audit SSOT 15/12 : zéro consommateur ; les champs DemoConfig restent)
 
 # --- 4. PASSERELLE API (env-driven) ---
 API_GATEWAY_HOST = _settings.api_gateway_host
@@ -424,7 +349,6 @@ TLP_RED_READ_GRAPH = TLP_AMBER_READ_GRAPH + [ABOX_MASTER_PATH, ABOX_INFERED_PATH
 EMBEDDING_MODEL_NAME = _settings.embedding_model_name
 MITM_SIMILARITY_THRESHOLD = _settings.mitm_similarity_threshold
 NER_MODEL_NAME = _settings.ner_model_name
-NER_FALLBACK_MODEL_NAME = _settings.ner_fallback_model_name
 
 # --- 7. NAMESPACES RDF CENTRALISÉS ---
 DKG_TBOX = Namespace(_settings.dkg_tbox_uri)
