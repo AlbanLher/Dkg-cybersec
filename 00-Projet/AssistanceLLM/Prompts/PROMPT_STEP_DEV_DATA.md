@@ -22,9 +22,7 @@ Fichiers à joindre : ci-dessous ; à défaut, demander. État des lieux avant t
 ## 📋 Check-list Qualité Code
 - [ ] **Traçabilité registre :** chaque fonction ou test inclut en docstring l'ID exact de l'exigence (ex. `# [EXG-FWK-P9-EOL_1]`) — et pour les tests, le **nom de la fonction** porte l'UID recetté (citation ≠ recette, convention de l'atelier).
 - [ ] **SSOT strict :** 100% des chemins et namespaces proviennent de `config.py` ; ancrage file-relatif `Path(__file__).resolve()…`, jamais  CWD-relatif.
-- [ ] **Nommage canonique** (![[ARCHITECTURE##3. Vocabulaire canonique et Qui Fait Quoi]]) :
-      `_engine` moteur, `agent_` agent, `_views`/`_gateway`/`_intake`/`_volumes`/`_simulator` selon la nature ; **docstring d'en-tête obligatoire** au canon **8 natures** : `MOTEUR|AGENT|VUE|GATEWAY|INTAKE|SIMULATOR|ORCHESTRATEUR|SSOT` (le registre modules est généré par `04-Scripts/build_modules_registry.py` ;
-      corriger la docstring, jamais la vue) — jamais d'énoncé d'`import` en toutes lettres dans les docstrings de core/.
+- [ ] **Nommage canonique** (se reporter à ARCHITECTURE, § « 3. Vocabulaire canonique et Qui Fait Quoi » — fourni dans le pack) :
 - [ ] **Loi des répertoires :** rejeu dans `phases/PhaseX/`, moteur partagé dans `core/` — jamais de copie entre les deux (l'import fait le pont) ;
       aucun module de `core` n'importe `phases` (test anti-monolithe).
 - [ ] **Conformité Pydantic V2 :** `ConfigDict(frozen=True)`.
@@ -36,8 +34,7 @@ Fichiers à joindre : ci-dessous ; à défaut, demander. État des lieux avant t
       réorientation n'est PAS commitable.
 - [ ] **Livraison en une version finale :** un livrable = UN fichier complet
       prêt à remplacer, jamais de fragments ni d'intermédiaires.
-- [ ] **Frugalité** (![[ARCHITECTURE##Frugalité face aux volumes externes]]) :
-      traitement par lots bornés en RAM, tampon disque, reprise sur point de contrôle — jamais le volume total en mémoire vive.
+- [ ] **Frugalité** (se reporter à ARCHITECTURE, § « Frugalité face aux volumes externes » — fourni dans le pack) :
 - [ ] **Gestes bornés :** un geste = un commit, chemins explicites (jamais `git add -A`) ; jamais d'apostrophes dans les sed/heredoc livrés.
 
 ---

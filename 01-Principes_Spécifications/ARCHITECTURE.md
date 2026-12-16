@@ -5,7 +5,7 @@ TLP: CLEAR
 
 ![[NAV_DOCUMENTS]]
 
-> **Rôle de ce document.** L'architecture décrit **comment l'application répond aux fonctions** du cas d'usage, et explicite **la localisation des fonctions dans les modules**. La trajectoire (vagues, phases) vit dans ROADMAP ; l'histoire dans SCENARIO ; l'état de la couverture dans ATELIER ; le mode d'emploi dans README_METHODE ; les missions de l'analyste et les régimes d'écriture (M1/M2/M3, pyramide de données) sont **déclarés dans SCENARIO** — ce document en consomme le résultat.
+> **Rôle de ce document.** L'architecture décrit **comment l'application répond aux fonctions** du cas d'usage, et explicite **la localisation des fonctions dans les modules**. La trajectoire (vagues, phases) vit dans ROADMAP ; l'histoire dans SCENARIO ; l'état de la couverture dans ATELIER ; le mode d'emploi dans README_METHODE ; les missions de l'analyste, les régimes d'écriture (M1/M2/M3, pyramide de données) **et les assistances** (la boucle quotidienne de l'analyste) sont **déclarés dans SCENARIO** — ce document en consomme le résultat et en garde la lecture structurelle : le mapping assistance → outils (§ 7), les contraintes techniques, les conventions de calcul.
 
 ## 1. Vue d'ensemble
 
@@ -33,7 +33,7 @@ graph LR
         AMBER["TLP:AMBER — TBox & SHACL Master"]
         RED["TLP:RED — ABox & .private/ (hors Git)"]
         CLEAR["TLP:CLEAR — ABox Externe<br/>(CTI · EOL · registres)"]
-        WS["Seed & Workset<br/>(Master → seed de phase → espace jetable)"]
+        WS["Seed & Workset<br/>(Master → seed → espace jetable)"]
     end
 
     Humain --> Frontend --> API
@@ -74,7 +74,9 @@ Règle structurante (décision A2) : **aucune logique de gouvernance ne vit dans
 │   ├─ Raw_Data_Interne/                    # Fichiers bruts, logs et rapports à vectoriser/trancher
 │   └─ Input_Phases/                        # Fonds de recette et seeds — le rejeu didactique
 │       └─ PhaseX/
-│           └── seed/                       # Seed de phase = Master clôturé + delta didactique (resettable)
+│           └── seed/                       # Seed de terrain (TLP-segmenté) : consommé à l'init du
+│                                           #   workset ; le rejeu des phases = tags git phaseX-vN
+│                                           #   (arbitrage TO_seeds rév. 2)
 │
 ├─ 03-Application/                           # Tout l'outillage exécutable — aucune donnée de référence ici
 │   ├─ core/                                # BACKEND — toute la logique métier : moteurs *_engine,
@@ -108,41 +110,21 @@ L'IA locale est **frugale par contrat** : l'empreinte RAM de chaque famille (emb
 
 Le détail (provisionnement, empreinte RAM, air-gapped) est en § 6 (Socle d'IA locale) ; le rôle sémantique est développé en § 2 (Portage du sens).
 
-## 2. L'assistant IA applicatif : apports, assistances, frugalité, rôles des modèles
+## 2. L'assistant IA applicatif : apports, contraintes structurelles, conventions de calcul
 
 > **Deux assistants, deux terrains — ne pas confondre.**
 > (1) L'**assistant de développement** est *hors système* : il lit le coffre (pack de démarrage, dont la vue condensée du § 8) et aide à produire specs, code, recettes ; il n'est jamais livré, jamais recetté, ne porte aucune EXG.
 > (2) L'**Assistant SOC applicatif** est *dans le système* : incarné par l'orchestrateur et ses agents, appuyé sur les modèles locaux de `models/` — air-gapped, EXG tracées, recettés.
 > **Ce chapitre ne parle que du second.** La vue condensée du § 8 ne parle que du premier.
 
-### Les quatre aides
+### Les huit assistances (déclarées au SCENARIO)
 
-Les trois missions sont celles de l'analyste ; l'assistant IA lui apporte quatre aides transversales. **Aide ≠ décision** : l'assistant détecte, propose, recommande — l'humain écrit et arbitre.
+> **Relogées au SCENARIO** (fin de vague V4, 2026-12-16) : la boucle quotidienne de l'analyste est du récit — voir ![[SCENARIO#Famille B — la boucle SOC de l'analyste (huit, acté 18/11/2026)]]#].
+> Le présent document en garde la lecture **structurelle** : le mapping assistance → briques au § 7 (registre par scope), la contrainte de discrétion (§ Frugalité ci-dessous) et les étages de capacité.
 
-1. **Cohérence de la TBox dans ses évolutions** (rôle Gardien) : supervision de chaque proposition d'enrichissement (vocabulaire déclaré, doublons, axiomes), recommandations d'alignement (SKOS, `owl:equivalentProperty`), garde de l'ontologie-avant-sources.
+**Frontières d'assistance (perspectives, à ne pas anticiper)** : navigation en langage naturel sur le graphe (V7 GraphRAG), vérification de conformité réglementaire (SOC_2), corrélation d'événements (SOC_3).
 
-2. **Cohérence de l'ABox interne dans ses évolutions** (rôle Gardien ABox) : détection des liens implicites non formalisés (littéraux, services exposés), proposition de delta ABox avec preuve et confiance, validation HITL, puis le formel prime.
-
-3. **Cohérence ET SOBRIÉTÉ de l'ABox Externe** (CTI, EOL et autres apports publics) : profiter des communs sans réinventer, sans charger les référentiels complets en local (filtrage frugal à haute densité sémantique). **Contrainte de discrétion** : des requêtes trop ciblées sur les sources publiques divulgueraient indirectement la composition du parc privé (empreinte de requête). L'assistant privilégie donc la **capture périodique large** (deltas de catalogues) à l'interrogation ciblée (CVE par CVE), et le croisement parc×sources se fait **en local**, après capture — jamais côté source.
-
-4. **Analyse de la superposition des graphes** : faire ressortir les vulnérabilités du croisement TBox × ABox parc × CTI, tant **formelles** (pass SPARQL, findings raisonnés, hiérarchisation CVSS/KEV/exposition/EOL) qu'**implicites** (mot-clé, rapprochement sémantique cosinus) — le formalisme n'étant jamais qu'un delta d'approbation HITL derrière l'implicite (boucle vertueuse).
-
-### Huit assistances quotidiennes et périodiques (SOC_1, acté 18/11/2026)
-
-La boucle quotidienne de l'analyste — import des deltas externes + réévaluation interne (post-mitigation) → état des lieux → vulnérabilités hiérarchisées et recommandations — est le cœur battant de SOC_1. Huit assistances complémentaires l'entourent, toutes conformes aux régimes d'écriture (lecture seule ou propositions HITL, jamais d'écriture directe par l'assistant) :
-
-1. **Réévaluation de l'existant** : la valeur d'une source ne réside pas que dans ses nouvelles lignes, mais dans ses **changements d'état** — un CVE déjà connu qui passe en CISA KEV, un CVSS réévalué, une date EOL annoncée, un exploit rendu public. L'assistant détecte le delta de **statut** et ré-agit sur la priorisation des findings existants, distinct de l'import du nouveau.
-2. **Suivi des remédiations et clôture vérifiée** : après implémentation d'une mitigation, confronter l'état revendiqué du parc au graphe — finding réellement clos ? **régression** (rollback, composant vulnérable réintroduit) ? Dette : findings ouverts par âge, MTTR, taux de recouvrement.
-3. **Analyse d'impact préalable (what-if)** : avant un ajout/modification du parc (M1), simuler l'impact en lecture seule — « si j'expose ce service sur cette zone, quels findings/expositions en résultent ? ». La confrontation M1×M2 jouée en prospective, avant l'écriture opérateur.
-4. **Hygiène et fraîcheur du graphe parc (M1)** : actifs orphelins, composants sans version ni source, état des lieux périmé (dernier scan daté de X jours), incohérences topologiques. Sans cette assistance, les recommandations M3 se dégradent silencieusement.
-5. **Santé du catalogue de sources (M2)** : fraîcheur des deltas par source, volumétrie utile vs bruit, sources muettes ou redondantes → recommandations d'ajustement du catalogue. La métrologie de M2, alignée sur la sobriété.
-6. **Bilan de posture et tendance** : consolidation périodique (semaine/mois) — évolution des findings par sévérité, courbe de dette, KPI de posture remédiable. L'état de sortie de la boucle quotidienne, adressable à une revue de direction.
-7. **Assistance à la configuration du firewall (acté 18/11)** : les règles de filtrage conditionnent l'**exploitabilité** des vulnérabilités — un CVE critique sur un service isolé par un firewall strict n'appelle pas la même urgence que le même CVE exposé sur le WAN. L'assistant (a) importe l'état des règles de filtrage comme donnée du parc (M1), (b) hiérarchise les findings M3 selon l'exposition réelle (présence ≠ exploitabilité), (c) détecte règles permissives, redondantes ou obsolètes, et (d) **recommande** un durcissement (règle à resserrer, à ajouter, à retirer) avec le what-if de l'assistance 3 pour en simuler l'effet. **Recommandation uniquement** : l'écriture de règles firewall est un acte opérateur ; leur automatisation relève du SOAR (V8). *Question ouverte pour la spec P9 : modélisation des règles de filtrage dans l'ABox Interne (zone, service, port, direction) et source de l'import (export firewall vs re-saisie opérateur).*
-8. **Assistance au durcissement des systèmes d'exploitation (acté 18/11)** : même mécanique que le firewall, appliquée à la configuration des OS — Linux, Windows, iOS, Android. Les référentiels publics de durcissement (ex. CIS Benchmarks, guides ANSSI) sont des **sources** à cataloguer (M2, apports de l'ABox Externe, TLP:CLEAR) ; la posture de configuration de chaque actif du parc (durcisseurs appliqués, services actifs, politiques) est une **donnée du parc** (M1, ABox Interne, TLP:RED). L'assistant confronte l'une à l'autre : détection des écarts (drift de configuration), hiérarchisation des findings par surface d'attaque réellement ouverte, et **recommandation** de durcissement (à l'échelle de l'actif ou du parc), simulable via le what-if de l'assistance 3. **Frontières** : (a) recommandation uniquement — appliquer un durcissement est un acte opérateur, l'automatiser relève du SOAR (V8) ; (b) **le durcissement est une posture technique, pas une conformité réglementaire** : les audits RGPD/NIS2 restent le périmètre SOC_2 ; (c) la capture des référentiels est générique (pas d'empreinte de requête : on télécharge des benchmarks publics, on ne les interroge pas par actif — la confrontation est locale). *Questions ouvertes pour la spec P9 : modélisation de la posture de configuration dans l'ABox Interne (par actif : profil de durcissement, services, politiques), granularité des contrôles benchmark retenus (check complet vs sous-ensemble frugal), source de l'import (agents de configuration vs re-saisie).*
-
-**Perspectives frontalières (hors périmètre SOC_1, à ne pas anticiper)** : navigation en langage naturel sur le graphe (V7 GraphRAG), vérification de conformité réglementaire (SOC_2), corrélation d'événements (SOC_3).
-
-**Capacité d'assistance proportionnelle aux moyens alloués** : les aides ci-dessus se déclinent par niveau (détection mot-clé v0, NER local, embeddings, modèle local 1-8B fine-tuné via l'audit trail HITL). Le développement est **par étages**, conformément à la loi de séparation brique/application de la Roadmap : chaque étage d'assistance est une brique évaluée (spéc + recette + abaque de coût) avant son intégration — l'assistance se paie en ressources mesurées, jamais en hypothèses.
+**Capacité d'assistance proportionnelle aux moyens alloués** : les aides se déclinent par niveau (détection mot-clé v0, NER local, embeddings, modèle local 1-8B fine-tuné via l'audit trail HITL). Le développement est **par étages**, conformément à la loi de séparation brique/application de la Roadmap : chaque étage d'assistance est une brique évaluée (spéc + recette + abaque de coût) avant son intégration — l'assistance se paie en ressources mesurées, jamais en hypothèses.
 
 ### Frugalité face aux volumes externes
 
@@ -195,6 +177,18 @@ flowchart LR
 ```
 
 **Lecture du schéma** : le volume ne traverse jamais une frontière en RAM totale — il est **arbitré au catalogue** (axe 1), **tamponné sur disque**, puis **réduit en lots** par des tâches interchangeables (axe 2). La confrontation avec le parc (ABox Interne) intervient ensuite en local, par requêtes SPARQL sur le graphe ingéré — elle n'est jamais dans le pipeline de volume.
+
+### Conventions de calcul (P10 — à figer en spec au cadrage)
+
+Il n'existe pas de métrique canonique de surface d'attaque, seulement des **conventions de pondération** (comptage pondéré de points d'exposition, graphes d'attaque probabilistes, métriques environnementales CVSS, couverture de contrôles). Le projet retient la convention la plus frugale et la plus **calculable dans le graphe** — pas de score probabiliste invérifiable :
+
+> **Exploitabilité(finding, contexte) = atteignable ? × (sévérité × facteurs de contrôle)**
+
+- **Atteignabilité** : existe-t-il un chemin (zone réseau × règle de filtrage × service exposé) vers le composant vulnérable ? Booléen SPARQL, langue-neutre, déterministe — requête d'atteignabilité (brique P10).
+- **Sévérité** : CVSS, KEV, EOL — données sourcées de l'ABox Externe.
+- **Facteurs de contrôle** : posture de durcissement qui ferme des vecteurs (assistance 8) — pondération conventionnelle, figée par arbitrage P10.
+
+**Critères d'acceptation de la métrique** (à recetter en P10) : comparable entre contextes, **reproductible par recette**, **sensible aux mitigations** (le what-if de l'étape 3 du fil directeur doit la faire bouger de façon visible et explicable). La surface d'un contexte s'agrège en nombre de findings exploitables pondérés. On ne recherche **jamais un chiffre absolu** : l'assistance se paie en ressources mesurées, jamais en hypothèses.
 
 ### Portage du sens : sémantique, relations et multilinguisme
 
@@ -294,9 +288,9 @@ Deux règles d'entretien associées : (1) **docstring d'en-tête obligatoire** p
   - **TLP:CLEAR — ABox Externe** : instances d'origine publique rattachées à la TBox (CTI filtrée, fonds EOL de recette, registres de conformité).
   - **TLP:GREEN — API_Gateway** : passerelle applicative démo (acté P6/P7, reprise) : journal HAB_3 `api_gateway_audit.log` versionné dans Git (exception .gitignore), `execution_results.json`.
 - **`Raw Data Interne`** : fichiers bruts, logs et rapports à vectoriser/trancher.
-- **`Snapshots_Phases/`** : **ABROGÉ** (reprise 2026-11-25, a015a37 → `06-Archives/Snapshots_Phases_Historique`). La consolidation se fait désormais en **delta Master direct** ; seeds et fonds de recette vivent en Input_Phases.
+- **`Snapshots_Phases/`** : **ABROGÉ** (reprise 2026-11-25, a015a37 → `06-Archives/Snapshots_Phases_Historique` ; constantes SSOT abrogées le 2026-12-16, chantier 5 G1-bis/G1-ter). La consolidation se fait désormais en **delta Master direct** ; le rejeu des phases se fait par **tags git** (`phaseX-vN`), les seeds de terrain et fonds de recette vivent en `Input_Phases/PhaseX/seed/` (arbitrage `TO_seeds` rév. 2).
 
-> 📝 **Note de migration (à jour 2026-11-25)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents. Les renommages **physiques** (dossier `TLP_CLEAR_CTI_External`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique C2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud. (La dette « snapshots ≤ 2 » est résolue : Snapshots_Phases abrogé, reconstruction par rejeu depuis les seeds.)
+> 📝 **Note de migration (à jour 2026-12-16)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents. Les renommages **physiques** (dossier `TLP_CLEAR_CTI_External`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique C2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud.
 
 ### Les Communs externes — sources publiques de référence (M2)
 
@@ -395,11 +389,48 @@ Air-Gapped strict : tout modèle est provisionné localement, jamais interrogé 
 
 La table de vérité **module → nature → rôle → EXG tracées** est **générée** par `04-Scripts/build_modules_registry.py` depuis les docstrings d'en-tête du `core/` : `![[registry_modules]]` (vue `registry_modules.md` dans 01-Principes_Spécifications — **générée, ne jamais éditer**). La prose ci-dessus la lit et la raconte ; sa complétude se lit comme la couverture des tests — un module « aucune EXG tracée » est une **dette de traçabilité indexée**, pas une anomalie.
 
+
+### Séquence d'orchestration (P8, flux nominal)
+La vue ci-dessus montre les dépendances ; celle-ci montre l'**ordre du déroulé nominal** de l'orchestration P8 (scope Groupe 1) :
+
+
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Analyste as Analyste (HitM)
+    participant MCP as mcp_server.py (MCP)
+    participant Frugal as frugal_engine.py (Ext. Data)
+    participant Guardian as tbox_guardian.py (Gardien TBox)
+    participant MITM as mitm_engine.py (Rapprochement)
+    participant Sim as simulator.py (Green-by-Design)
+
+    Note over Analyste, Sim: Phase 8 - Scope Groupe 1 (Actifs, Vulnérabilités & Menaces)
+
+    MCP->>Frugal: Déclenche la capture des sources publiques ("Les Communs")
+    Frugal-->>MCP: Retourne le subset frugal (TLP:CLEAR)
+    
+    MCP->>Guardian: Soumet le subset pour analyse d'écart ontologique
+    Guardian-->>MCP: Formule une proposition formelle d'enrichissement TBox
+    
+    MCP->>Analyste: Expose la proposition sur le Dashboard HitM
+    Analyste->>MCP: Valide ou amende la proposition d'alignement
+    
+    MCP->>MITM: Lance le rapprochement sémantique (TBox enrichie vs ABox TLP:RED)
+    MITM-->>MCP: Confirme l'alignement des menaces sur les actifs du foyer
+    
+    MCP->>Sim: Exécute le benchmark de charge (Green-by-Design)
+    Sim-->>Analyste: Restitue les abaques de performance et le statut d'exécution
+```
+
+
+
+
 ## 7. Registre agents & outils par scope SOC (registre évolutif)
 
 Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant des outils (briques techniques partageables)**. Les briques s'ajoutent au fil des vagues : un agent démarre avec l'outillage disponible (assistance v0) et monte en gamme à mesure que ses briques passent le statut PASSED — l'agent, lui, ne change pas de mission.
 
-**Articulation avec le registre des modules** : cette table est la lecture **par scope** (curation humaine, état par vague) ; la vue `registry_modules` (§ 6) est la lecture **par implémentation** (générée, EXG tracées). Les deux se croisent : l'état ✔/🚧/◻ ci-dessous se vérifie dans la vue générée, la traçabilité EXG se lit uniquement dans la vue générée.
+**Articulation avec le registre des modules** : cette table est la lecture **par scope** (curation humaine, état par vague) ; la vue `registry_modules` (§ 6) est la lecture **par implémentation** (générée, EXG tracées). Les deux se croisent : l'état ✔/🚧/◻ ci-dessous se vérifie dans la vue générée, la traçabilité EXG se lit uniquement dans la vue générée. Les huit assistances alimentant chaque agent sont **déclarées au SCENARIO**.
 
 **État des outils** : ✔ disponible · 🚧 en cours · ◻ à développer (vague indiquée).
 
@@ -407,13 +438,13 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 |---|---|---|
 | **SOC_1** (V4) | **Gardien TBox** — superviser l'ingestion des deltas externes, garantir la cohérence de l'ontologie | frugal_engine ✔ · intégration EOL ✔ (P9-C2 PASSED) · SHACL/TBox ✔ · hitm_gateway ✔ (sas commun) |
 | **SOC_1** (V4) | **Gardien ABox** — détecter les liens implicites du parc, proposer un delta ABox avec preuve | mitm_engine ✔ (mot-clé v0 / cosinus) · embeddings ✔ · llm_bridge ◻ (P9) · modèle local v1 ◻ (P11+) · hitm_gateway ✔ |
-| **SOC_1** (V4) | **Assistant SOC / orchestrateur** — auditer la superposition, hiérarchiser, recommander ; porte les huit assistances du § 2 (réévaluation, suivi des remédiations, what-if, hygiène du graphe, santé des sources, bilan de posture, assistance firewall, assistance durcissement OS) | soc_engine ✔ · simulateur ✔ · abaque 4 couches ◻ (P11) · générateur de playbooks ◻ (P11) · bilan NL ✔ · what-if ◻ (P11) · suivi MTTR/dette ◻ (P11) · modélisation des règles de filtrage ◻ (P10) · modélisation de la posture OS ◻ (P10) · métrique d'exploitabilité (SPARQL) ◻ (P10) |
+| **SOC_1** (V4) | **Assistant SOC / orchestrateur** — auditer la superposition, hiérarchiser, recommander ; porte les huit assistances du SCENARIO (réévaluation, suivi des remédiations, what-if, hygiène du graphe, santé des sources, bilan de posture, assistance firewall, assistance durcissement OS) | soc_engine ✔ · simulateur ✔ · abaque 4 couches ◻ (P11) · générateur de playbooks ◻ (P11) · bilan NL ✔ · what-if ◻ (P11) · suivi MTTR/dette ◻ (P11) · modélisation des règles de filtrage ◻ (P10) · modélisation de la posture OS ◻ (P10) · métrique d'exploitabilité (SPARQL) ◻ (P10) |
 | **SOC_2** (V5) | *Agent conformité (à cadrer en V5)* — RGPD/NIS2, taxonomies SKOS, i18n | hitm_gateway (réutilisé) · SKOS poly-hiérarchies & labels multilingues ◻ (P12) · registres TLP:CLEAR ✔ |
 | **SOC_3** (V6) | *Agent surveillance (à cadrer en V6)* — montée en charge logs, seuils | simulateur ✔ · méthode abaque (produite en P11) · ingestion logs par deltas ◻ (P13) |
 
 **Règle de dépendance** : un agent ne peut être recetté qu'avec des outils PASSED ; si un outil manque, l'agent fonctionne en **assistance v0** (moteurs disponibles, mode dégradé) — jamais en mode suspendu.
 
-**Périmètre des assistances** : les huit assistances SOC_1 sont définies au § 2 ; les assistances frontalières (NL-to-graph = V7 GraphRAG, conformité réglementaire = SOC_2, corrélation d'événements = SOC_3) restent en **perspectives** et ne doivent pas être anticipées.
+**Périmètre des assistances** : les huit assistances SOC_1 sont définies au SCENARIO ; les assistances frontalières (NL-to-graph = V7 GraphRAG, conformité réglementaire = SOC_2, corrélation d'événements = SOC_3) restent en **perspectives** et ne doivent pas être anticipées.
 
 **État d'outillage du démonstrateur** (lecture projet) :
 
@@ -431,16 +462,16 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 > Si générée par le builder, conserver le marqueur GENERATED et ne jamais l'éditer ; si tenue à la main, sa régénération est un point ouvert (elle dérive sinon).
 
 ```tsv
-[CONTEXT: DKG-CyberSec — Architecture & Assistant SOC_1 (canonique 2026-12-12)]
+[CONTEXT: DKG-CyberSec — Architecture & Assistant SOC_1 (canonique 2026-12-16)]
 - TWO LLM ROLES (do not confuse): (1) DEVELOPMENT ASSISTANT — outside the system (reads this corpus for cold start, helps author specs/docs/tests; never shipped, no EXG). (2) APPLICATIVE RUNTIME MODELS — inside the system (models/: embeddings, NER, local LLM via llm_bridge; air-gapped, EXG-traced, propose-only, graceful degradation to fixed templates). This corpus serves the former only.
 - GOAL: SOC Assistant (scope SOC_1). Three missions:
   * M1 maintain machine & network inventory (operator DIRECT graph writes, SHACL-validated, provenance+timestamp; no HITL loop for human edits).
   * M2 maintain curated external sources catalog (governed add/remove, TLP:CLEAR) + frugal delta filtering.
   * M3 confront park x sources: identify, prioritize (CVSS/CISA-KEV/WAN-exposure/EOL), recommend + DETAILED remediation playbooks (SOAR seed, acted 2026-11-17).
-- AI ASSISTANCE (helps, never decides): TBox coherence (guardian role, alignment recommendations), internal ABox coherence (ABox guardian, implicit-link formalization), external ABox coherence AND SOBRIETY (frugal filtering; DISCRETION: no overly targeted public queries that would leak the private park — wide periodic delta capture, local-only park x sources crossing), graph superposition analysis (formal SPARQL pass + implicit keyword/cosine). Assistance level scales with allocated means (keyword v0 -> NER -> embeddings -> local fine-tuned model); developed IN STAGES per brick/application separation law.
+- AI ASSISTANCE (helps, never decides): TBox coherence (guardian role, alignment recommendations), internal ABox coherence (ABox guardian, implicit-link formalization), external ABox coherence AND SOBRIETY (frugal filtering; DISCRETION: no overly targeted public queries that would leak the private park — wide periodic delta capture, local-only park x sources crossing), graph superposition analysis (formal SPARQL pass + implicit keyword/cosine). Eight daily/periodic assistances DECLARED IN SCENARIO (re-assessment of existing, remediation tracking & verified closure, what-if impact analysis, park graph hygiene, source catalog health, posture & trend report, firewall configuration assistance, OS hardening assistance). Assistance level scales with allocated means (keyword v0 -> NER -> embeddings -> local fine-tuned model); developed IN STAGES per brick/application separation law.
 - MEANING CARRIERS: structural meaning lives in graph RELATIONS (TBox axioms, inverseOf — language-neutral, deterministic SPARQL reasoning); lexical meaning is carried by NER/embeddings bridging raw text to concepts, with SKOS as the multilingual pivot (prefLabel/altLabel per language @fr/@en, exactMatch/closeMatch across languages & jargons). International context: single structural graph, per-language SKOS labels; sources mostly English, analyst's language may differ; findings rendered via labels in analyst language. The more multilingual the context, the more weight on standards (verifiable, language-neutral) over models — models bridge text-to-concept, never guard meaning.
 - TWO WRITE REGIMES: operator direct write (M1, SHACL-validated) vs hitm_gateway sas for ALL agent proposals (TBox enrichment, ABox deltas). Agents never write; the formal SPARQL pass always prevails; LLM is a molded proposer (TTL/SPARQL) with degraded fixed-template mode, 0 token without need.
-- DATA PYRAMID & ABOX VOCABULARY: Master_Transversal (TLP: AMBER TBox / RED internal ABox + .private / CLEAR EXTERNAL ABOX / GREEN API gateway zone) -> phase seed (Master+delta, resettable) -> workset (only writable space). Canonical: ABox Interne (TLP:RED) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; CTI is one feed of the external ABox, not its name.
+- DATA PYRAMID & ABOX VOCABULARY: Master_Transversal (TLP: AMBER TBox / RED internal ABox + .private / CLEAR EXTERNAL ABOX / GREEN API gateway zone) -> seed (phase replay via git tags phaseX-vN + terrain seed dirs Input_Phases/PhaseX/seed/, resettable — TO_seeds rev.2) -> workset (only writable space). Canonical: ABox Interne (TLP:RED) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; CTI is one feed of the external ABox, not its name.
 - CORE (03-Application/core/): config.py (SSOT Pydantic V2), hitm_gateway (sas module in core/: audit trail, idempotent merge; no governance logic in routes), frugal_engine, agent_tbox_guardian, mitm_engine (cosinus -> skos:exactMatch), simulator (personas Foyer->ETI, green abacuses), soc_engine, eol_engine (EOL source ingestion, PASSED, frozen findings contract), scan_engine + agent_local_host_abox (real non-intrusive host scan, TLP:RED, .private/), audit_engine (NL SOC audit + TBox guardian vocabulary control), ABox Guardian agent (planned: keyword v0 -> local model v1, HITL-validated delta, provenance+confidence), llm_bridge (planned), playbook generator (planned). Module nature/role/EXG truth lives in the GENERATED registry (registry_modules.md — never edit by hand).
 - CANONICAL VOCABULARY: SOURCE = data reference (no goal, no behaviour). ENGINE/module = deterministic reusable tool with a recipe ("a goal makes an agent, a recipe makes an engine"). AGENT = specialized assistant with a GOAL, uses shared engines via MCP, proposes — never decides/writes. ORCHESTRATOR = the SOC Assistant itself (soc_engine + mcp_server), does not decide — the human arbitrates. Adding an agent = adding an MCP client combining existing tools, core untouched.
 - AI LAYER (models/): fetch_models.py, cached embeddings (sentence-transformers), NER (GLiNER); local LLM runtime for llm_bridge (planned, RAM footprint in abacus layer 3). Local AI is frugal BY CONTRACT: measured before integration, never suffered.
