@@ -10,9 +10,9 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
 
 | Brique                   | Contenu                                                                                                                                                             | Statut                                                                                               |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| **C1 — hitm_gateway**    | Refactor du contrôle HITL vers `core/hitm_gateway.py` (validation rdflib, audit trail, fusion idempotente), exposition API démo + MCP, re-validation du Golden Path | ✔ ancré — M1 journalisé, `merge`/`reject` rejoués verts sur les routes réelles                       |
-| **C2 — intégration EOL** | Moteur `core/eol_engine.py` + greffon `audit_engine` + route `/api/phase8/eol/ingest`, recette `test_eol_engine.py`                                                 | ✔ **PASSED (2026-11-25, 11 tests)** — contrat findings figé, consommé par la vague EOL P10           |
-| **C3 — llm_bridge**      | Propositionneur moulé (TTL/SPARQL, jamais d'écriture graphe), autodétection ollama/llama.cpp, mode dégradé templates figés                                          | ◻ **NON implémenté** — LLM_1..3 sans test ; arbitrage requis (réaliser en P9 ou reporter avec motif) |
+| **BQ1 — hitm_gateway**    | Refactor du contrôle HITL vers `core/hitm_gateway.py` (validation rdflib, audit trail, fusion idempotente), exposition API démo + MCP, re-validation du Golden Path | ✔ ancré — M1 journalisé, `merge`/`reject` rejoués verts sur les routes réelles                       |
+| **BQ2 — intégration EOL** | Moteur `core/eol_engine.py` + greffon `audit_engine` + route `/api/phase8/eol/ingest`, recette `test_eol_engine.py`                                                 | ✔ **PASSED (2026-11-25, 11 tests)** — contrat findings figé, consommé par la vague EOL P10           |
+| **BQ3 — llm_bridge**      | Propositionneur moulé (TTL/SPARQL, jamais d'écriture graphe), autodétection ollama/llama.cpp, mode dégradé templates figés                                          | ◻ **NON implémenté** — LLM_1..3 sans test ; arbitrage requis (réaliser en P9 ou reporter avec motif) |
 
 ## 2. L'acquis (à date du 2026-12-16, à revendiquer tel quel)
 
@@ -27,17 +27,17 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
    tracée dans le graphe), `EXG-FWK-P9-EOL_3` (sourceNote lisible).
 2. **FRG_1** : checkpoint de reprise frugale, à recetter sur lot (cf. découpage en tâches séquentielles bornées, ARCHITECTURE § Frugalité).
 3. **Recette sur fonds, pas sur le vivant** : rejouer l'ingestion sur `eol_fonds_recette.ttl` (volume dédié) plutôt que sur le volume Master en exploitation.
-4. **Arbitrage C3 (llm_bridge)** : réaliser en P9 ou reporter avec motif. En attendant, mode dégradé assumé : **templates figés** (« resserrer la règle de filtrage / durcir l'OS »).
+4. **Arbitrage BQ3 (llm_bridge)** : réaliser en P9 ou reporter avec motif. En attendant, mode dégradé assumé : **templates figés** (« resserrer la règle de filtrage / durcir l'OS »).
 5. **Frontière P9/P10 à écrire noir sur blanc** : la vague EOL de P10 (`SPC-FWK-P10-EOL_01`, registre v2.5 : FOND_1 record SMBv1, ABL_1 imbrication composant/actif hôte, EOL_4
-   adaptateur front) **ne rejoue pas le déjà-livré C2** — P10 consomme le findings EOL de P9, P9 ne ré-ouvre pas son périmètre.
+   adaptateur front) **ne rejoue pas le déjà-livré BQ2** — P10 consomme le findings EOL de P9, P9 ne ré-ouvre pas son périmètre.
 
 ## 4. Critères de sortie P9 (à l'acte de clôture)
 
 - [ ] Les 10 EXG de `SPC-FWK-P9-Briques_Coeur_01` rév. 3 recettées (1 brique = 1 étape bornée).
 - [ ] Sas M2 recetté (GTW_2, EOL_1, EOL_3) — point 3.1 du carnet.
 - [ ] FRG_1 recetté sur lot — point 3.2.
-- [ ] Recette C2 rejouée sur fonds `eol_fonds_recette.ttl` — point 3.3.
-- [ ] Arbitrage C3 documenté (réalisation ou report avec motif) — point 3.4.
+- [ ] Recette BQ2 rejouée sur fonds `eol_fonds_recette.ttl` — point 3.3.
+- [ ] Arbitrage BQ3 documenté (réalisation ou report avec motif) — point 3.4.
 - [ ] Plancher NonReg maintenu (141+ verts), Golden Path re-validé.
 - [ ] Registre des sources sans doublon au SSOT.
 - [ ] Fil directeur étape 1 lisible dans le SCENARIO (niveau haut).
@@ -48,12 +48,12 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
 - Posture de durcissement (profil, services actifs, contrôles benchmark retenus) dans l'ABox Interne.
 - Granularité frugale des contrôles benchmark (sous-ensemble, pas le check complet).
 
-*(Ces questions appartiennent à P10 par leurs réponses, mais leur existence conditionne l'arbitrage C3 : tant qu'elles sont ouvertes, le mode dégradé templates figés est le régime de croisière de la recommandation.)*
+*(Ces questions appartiennent à P10 par leurs réponses, mais leur existence conditionne l'arbitrage BQ3 : tant qu'elles sont ouvertes, le mode dégradé templates figés est le régime de croisière de la recommandation.)*
 
 ## 6. Journal de travail
 
 - **2026-11-17** : cadrage P9 (10 EXG, rév. 3) — loi 1 brique = 1 étape bornée.
-- **2026-11-25** : C2 PASSED (11 tests), contrat findings figé ; ouverture vague EOL P10 (spec `SPC-FWK-P10-EOL_01` posée, commit a8b877d).
+- **2026-11-25** : BQ2 PASSED (11 tests), contrat findings figé ; ouverture vague EOL P10 (spec `SPC-FWK-P10-EOL_01` posée, commit a8b877d).
 - **2026-12-09 → 16** : chantier 5 clos (G1/G1-bis/G1-ter : e4b37bf, 5b907b7, e89a438) — registre sources SSOT, purge fossiles, Snapshots démontés ; recette backend rejouée 19/19 ; écart 1 requalifié après lecture de la spec P9 (destination Master = contrat).
-- **2026-12-16** : reprise P9 acceptée — revendication du Lot A (chantier 5) actée ; ce fichier créé comme zone de travail vivante (doctrine relogement docs).
+- **2026-12-16** : reprise P9 acceptée — revendication du Lot A (chantier 5) actée ; ce fichier créé comme zone de travail vivante (doctrine relogement docs).  spec rév. 4 posée (alignement routes, statuts réels, critères de sortie) + registre v2.29.
 - *(compléter à chaque session — c'est la matière du résumé de clôture)*

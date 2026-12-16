@@ -43,22 +43,29 @@ Chaque assistance se développe **par étages** (détection mot-clé v0 → NER 
 
 ## Famille A — gouvernance du DKG (le bien commun)
 
-**A1. Cohérence de la TBox dans ses évolutions** (rôle *Gardien TBox*). La TBox est la garante du sens : toute évolution du vocabulaire (nouvelle classe, nouvelle propriété, alignement entre concepts) est supervisée. L'assistant contrôle les propositions d'enrichissement (vocabulaire déclaré, doublons, axiomes, domaines/ranges), recommande des alignements (SKOS, `owl:equivalentProperty`) et garde l'ontologie-avant-sources : une source externe ne peut pas imposer une structure, elle propose, l'humain tranche via la boucle HITL. *Ce que l'assistant ne fait jamais* : écrire dans la TBox Master sans approbation.
+**AA1. Cohérence de la TBox dans ses évolutions** (rôle *Gardien TBox*). La TBox est la garante du sens : toute évolution du vocabulaire (nouvelle classe, nouvelle propriété, alignement entre concepts) est supervisée. L'assistant contrôle les propositions d'enrichissement (vocabulaire déclaré, doublons, axiomes, domaines/ranges), recommande des alignements (SKOS, `owl:equivalentProperty`) et garde l'ontologie-avant-sources : une source externe ne peut pas imposer une structure, elle propose, l'humain tranche via la boucle HITL. *Ce que l'assistant ne fait jamais* : écrire dans la TBox Master sans approbation.
 
-**A2. Cohérence de l'ABox interne dans ses évolutions** (rôle *Gardien ABox*). Le parc décrit par l'opérateur recèle des liens implicites non formalisés : un littéral textuel qui désigne un service, un composant mentionné sans être rattaché, une topologie lisible entre les lignes. L'assistant détecte ces implicites, propose un delta ABox avec **preuve et confiance** (vocabulaire TBox uniquement), soumet à la boucle HITL ; après approbation, **le pass SPARQL formel prime** sur le mot-clé. Les décisions humaines (approbations comme rejets) nourrissent l'audit trail — la matière première du détecteur v1. *Ce que l'assistant ne fait jamais* : enrichir le parc en dehors du sas, ni au-delà du vocabulaire TBox.
+**AA2. Cohérence de l'ABox interne dans ses évolutions** (rôle *Gardien ABox*). Le parc décrit par l'opérateur recèle des liens implicites non formalisés : un littéral textuel qui désigne un service, un composant mentionné sans être rattaché, une topologie lisible entre les lignes. L'assistant détecte ces implicites, propose un delta ABox avec **preuve et confiance** (vocabulaire TBox uniquement), soumet à la boucle HITL ; après approbation, **le pass SPARQL formel prime** sur le mot-clé. Les décisions humaines (approbations comme rejets) nourrissent l'audit trail — la matière première du détecteur v1. *Ce que l'assistant ne fait jamais* : enrichir le parc en dehors du sas, ni au-delà du vocabulaire TBox.
 
-**A3. Cohérence et sobriété de l'ABox Externe** (rôles *Gardien TBox* + moteurs d'ingestion). Profiter des communs (CTI, EOL, référentiels de durcissement) sans réinventer, **sans charger les référentiels complets en local** : filtrage frugal à haute densité sémantique, ingestion par deltas idempotents, séparation des sources par origine (namespace dédié), chaque donnée porte sa source. La **contrainte de discrétion** s'applique ici : des requêtes trop ciblées sur les sources publiques divulgueraient indirectement la composition du parc privé — capture périodique large, croisement en local, jamais côté source. *Ce que l'assistant ne fait jamais* : requêter une source publique par actif du parc.
+**AA3. Cohérence et sobriété de l'ABox Externe** (rôles *Gardien TBox* + moteurs d'ingestion). Profiter des communs (CTI, EOL, référentiels de durcissement) sans réinventer, **sans charger les référentiels complets en local** : filtrage frugal à haute densité sémantique, ingestion par deltas idempotents, séparation des sources par origine (namespace dédié), chaque donnée porte sa source. La **contrainte de discrétion** s'applique ici : des requêtes trop ciblées sur les sources publiques divulgueraient indirectement la composition du parc privé — capture périodique large, croisement en local, jamais côté source. *Ce que l'assistant ne fait jamais* : requêter une source publique par actif du parc.
 
 ## Famille B — la boucle SOC de l'analyste (huit, acté 18/11/2026)
 
-1. **Réévaluation de l'existant** : la valeur d'une source ne réside pas que dans ses nouvelles lignes, mais dans ses **changements d'état** — un CVE déjà connu qui passe en CISA KEV, un CVSS réévalué, une date EOL annoncée, un exploit rendu public. L'assistant détecte le delta de **statut** et ré-agit sur la priorisation des findings existants, distinct de l'import du nouveau.
-2. **Suivi des remédiations et clôture vérifiée** : après implémentation d'une mitigation, confronter l'état revendiqué du parc au graphe — finding réellement clos ? **régression** (rollback, composant vulnérable réintroduit) ? Dette : findings ouverts par âge, MTTR, taux de recouvrement.
-3. **Analyse d'impact préalable (what-if)** : avant un ajout/modification du parc (M1), simuler l'impact en lecture seule — « si j'expose ce service sur cette zone, quels findings/expositions en résultent ? ». La confrontation M1×M2 jouée en prospective, avant l'écriture opérateur.
-4. **Hygiène et fraîcheur du graphe parc (M1)** : actifs orphelins, composants sans version ni source, état des lieux périmé (dernier scan daté de X jours), incohérences topologiques. Sans cette assistance, les recommandations M3 se dégradent silencieusement.
-5. **Santé du catalogue de sources (M2)** : fraîcheur des deltas par source, volumétrie utile vs bruit, sources muettes ou redondantes → recommandations d'ajustement du catalogue. La métrologie de M2, alignée sur la sobriété.
-6. **Bilan de posture et tendance** : consolidation périodique (semaine/mois) — évolution des findings par sévérité, courbe de dette, KPI de posture remédiable. L'état de sortie de la boucle quotidienne, adressable à une revue de direction.
-7. **Assistance à la configuration du firewall** : les règles de filtrage conditionnent l'**exploitabilité** des vulnérabilités — un CVE critique sur un service isolé par un firewall strict n'appelle pas la même urgence que le même CVE exposé sur le WAN. L'assistant (a) importe l'état des règles de filtrage comme donnée du parc (M1), (b) hiérarchise les findings M3 selon l'exposition réelle (présence ≠ exploitabilité), (c) détecte règles permissives, redondantes ou obsolètes, et (d) **recommande** un durcissement, simulable par le what-if. **Recommandation uniquement** : l'écriture de règles firewall est un acte opérateur ; leur automatisation relève du SOAR (V8).
-8. **Assistance au durcissement des systèmes d'exploitation** : même mécanique que le firewall, appliquée à la configuration des OS — Linux, Windows, iOS, Android. Les référentiels publics de durcissement (ex. CIS Benchmarks, guides ANSSI) sont des **sources** à cataloguer (M2, TLP:CLEAR) ; la posture de configuration de chaque actif est une **donnée du parc** (M1, ABox Interne, TLP:RED). L'assistant confronte l'une à l'autre : détection des écarts (drift), hiérarchisation par surface d'attaque réellement ouverte, **recommandation** de durcissement, simulable par le what-if. **Frontières** : recommandation uniquement (l'automatisation relève du SOAR, V8) ; le durcissement est une posture technique, pas une conformité réglementaire (SOC_2) ; la capture des référentiels est générique, la confrontation est locale.
+**AB1. Réévaluation de l'existant** : la valeur d'une source ne réside pas que dans ses nouvelles lignes, mais dans ses **changements d'état** — un CVE déjà connu qui passe en CISA KEV, un CVSS réévalué, une date EOL annoncée, un exploit rendu public. L'assistant détecte le delta de **statut** et ré-agit sur la priorisation des findings existants, distinct de l'import du nouveau.
+
+**AB2. Suivi des remédiations et clôture vérifiée** : après implémentation d'une mitigation, confronter l'état revendiqué du parc au graphe — finding réellement clos ? **régression** (rollback, composant vulnérable réintroduit) ? Dette : findings ouverts par âge, MTTR, taux de recouvrement.
+
+**AB3. Analyse d'impact préalable (what-if)** : avant un ajout/modification du parc (M1), simuler l'impact en lecture seule — « si j'expose ce service sur cette zone, quels findings/expositions en résultent ? ». La confrontation M1×M2 jouée en prospective, avant l'écriture opérateur.
+
+**AB4. Hygiène et fraîcheur du graphe parc (M1)** : actifs orphelins, composants sans version ni source, état des lieux périmé (dernier scan daté de X jours), incohérences topologiques. Sans cette assistance, les recommandations M3 se dégradent silencieusement.
+
+**AB5. Santé du catalogue de sources (M2)** : fraîcheur des deltas par source, volumétrie utile vs bruit, sources muettes ou redondantes → recommandations d'ajustement du catalogue. La métrologie de M2, alignée sur la sobriété.
+
+**AB6. Bilan de posture et tendance** : consolidation périodique (semaine/mois) — évolution des findings par sévérité, courbe de dette, KPI de posture remédiable. L'état de sortie de la boucle quotidienne, adressable à une revue de direction.
+
+**AB7. Assistance à la configuration du firewall** : les règles de filtrage conditionnent l'**exploitabilité** des vulnérabilités — un CVE critique sur un service isolé par un firewall strict n'appelle pas la même urgence que le même CVE exposé sur le WAN. L'assistant (a) importe l'état des règles de filtrage comme donnée du parc (M1), (b) hiérarchise les findings M3 selon l'exposition réelle (présence ≠ exploitabilité), (c) détecte règles permissives, redondantes ou obsolètes, et (d) **recommande** un durcissement, simulable par le what-if. **Recommandation uniquement** : l'écriture de règles firewall est un acte opérateur ; leur automatisation relève du SOAR (V8).
+
+**AB8. Assistance au durcissement des systèmes d'exploitation** : même mécanique que le firewall, appliquée à la configuration des OS — Linux, Windows, iOS, Android. Les référentiels publics de durcissement (ex. CIS Benchmarks, guides ANSSI) sont des **sources** à cataloguer (M2, TLP:CLEAR) ; la posture de configuration de chaque actif est une **donnée du parc** (M1, ABox Interne, TLP:RED). L'assistant confronte l'une à l'autre : détection des écarts (drift), hiérarchisation par surface d'attaque réellement ouverte, **recommandation** de durcissement, simulable par le what-if. **Frontières** : recommandation uniquement (l'automatisation relève du SOAR, V8) ; le durcissement est une posture technique, pas une conformité réglementaire (SOC_2) ; la capture des référentiels est générique, la confrontation est locale.
 
 ## 3. Statut cumulé des assistances (au 2026-12-16, vague 4 en cours)
 
@@ -66,22 +73,22 @@ Légende : ◻ absente · 🚧 initiée (un étage fonctionne) · ✔ finalisée
 
 | #   | Assistance                               | Famille     | Statut     | Acquis en                                                                       | Récit de développement porté par                                              |
 | --- | ---------------------------------------- | ----------- | ---------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| A1  | Cohérence TBox (Gardien TBox)            | Gouvernance | 🚧 initiée | V1 (évolutions sous contrôle humain), V2 (approbation d'ajout TBox via HITL)    | V4/P9-P10 (vocabulaire exposition), P11+ (alignements, modèle local v1)       |
-| A2  | Cohérence ABox interne (Gardien ABox)    | Gouvernance | 🚧 initiée | V3 (détection mot-clé v0, HITL journalisé : merge/reject)                       | P11+ (modèle local v1 sur l'audit trail, pass formel premier)                 |
-| A3  | Sobriété ABox Externe                    | Gouvernance | 🚧 initiée | V2 (TLP, sources externes), V3 (filtrage frugal), V4 (EOL par delta idempotent) | P10+ (référentiels durcissement frugaux), continu (métrologie)                |
-| 1   | Réévaluation de l'existant               | Boucle SOC  | 🚧 initiée | V2-V3 (findings CVE/KEV), V4 (étoffe EOL)                                       | P9 (étoffe CVE+KEV+EOL), P11 (réévaluation post-mitigation, étape 3)          |
-| 2   | Suivi des remédiations, clôture vérifiée | Boucle SOC  | ◻ absente  | —                                                                               | P11 (étape 4 : clôture, MTTR, régression)                                     |
-| 3   | What-if                                  | Boucle SOC  | ◻ absente  | —                                                                               | P10 (requêtes d'atteignabilité), P11 (étape 3 : simulation lecture seule)     |
-| 4   | Hygiène et fraîcheur du graphe parc      | Boucle SOC  | 🚧 initiée | V1 (validation SHACL systématique)                                              | P10+ (orphelins, fraîcheur des scans, incohérences)                           |
-| 5   | Santé du catalogue de sources            | Boucle SOC  | 🚧 initiée | V3 (catalogue curaté + ratios distant/local/RAM)                                | P10+ (fraîcheur, bruit, sources muettes)                                      |
-| 6   | Bilan de posture et tendance             | Boucle SOC  | 🚧 initiée | V3 (bilan NL par findings)                                                      | P11 (consolidation périodique, courbe de dette)                               |
-| 7   | Assistance firewall                      | Boucle SOC  | ◻ absente  | —                                                                               | P10 (modélisation des règles, donnée du parc), P11 (recommandation simulable) |
-| 8   | Assistance durcissement OS               | Boucle SOC  | ◻ absente  | —                                                                               | P10 (modélisation de la posture), P11 (drift, recommandation)                 |
+| AA1 | Cohérence TBox (Gardien TBox)            | Gouvernance | 🚧 initiée | V1 (évolutions sous contrôle humain), V2 (approbation d'ajout TBox via HITL)    | V4/P9-P10 (vocabulaire exposition), P11+ (alignements, modèle local v1)       |
+| AA2 | Cohérence ABox interne (Gardien ABox)    | Gouvernance | 🚧 initiée | V3 (détection mot-clé v0, HITL journalisé : merge/reject)                       | P11+ (modèle local v1 sur l'audit trail, pass formel premier)                 |
+| AA3 | Sobriété ABox Externe                    | Gouvernance | 🚧 initiée | V2 (TLP, sources externes), V3 (filtrage frugal), V4 (EOL par delta idempotent) | P10+ (référentiels durcissement frugaux), continu (métrologie)                |
+| AB1 | Réévaluation de l'existant               | Boucle SOC  | 🚧 initiée | V2-V3 (findings CVE/KEV), V4 (étoffe EOL)                                       | P9 (étoffe CVE+KEV+EOL), P11 (réévaluation post-mitigation, étape 3)          |
+| AB2 | Suivi des remédiations, clôture vérifiée | Boucle SOC  | ◻ absente  | —                                                                               | P11 (étape 4 : clôture, MTTR, régression)                                     |
+| AB3 | What-if                                  | Boucle SOC  | ◻ absente  | —                                                                               | P10 (requêtes d'atteignabilité), P11 (étape 3 : simulation lecture seule)     |
+| AB4 | Hygiène et fraîcheur du graphe parc      | Boucle SOC  | 🚧 initiée | V1 (validation SHACL systématique)                                              | P10+ (orphelins, fraîcheur des scans, incohérences)                           |
+| AB5 | Santé du catalogue de sources            | Boucle SOC  | 🚧 initiée | V3 (catalogue curaté + ratios distant/local/RAM)                                | P10+ (fraîcheur, bruit, sources muettes)                                      |
+| AB6 | Bilan de posture et tendance             | Boucle SOC  | 🚧 initiée | V3 (bilan NL par findings)                                                      | P11 (consolidation périodique, courbe de dette)                               |
+| AB7 | Assistance firewall                      | Boucle SOC  | ◻ absente  | —                                                                               | P10 (modélisation des règles, donnée du parc), P11 (recommandation simulable) |
+| AB8 | Assistance durcissement OS               | Boucle SOC  | ◻ absente  | —                                                                               | P10 (modélisation de la posture), P11 (drift, recommandation)                 |
 
 **Règles de lecture** : une assistance initiée fonctionne à l'étage disponible (le mode dégradé est documenté, jamais suspendu) ; une assistance ne passe à ✔ que recettée sur son étage cible au moment de sa vague ; le statut se met à jour **à la clôture de chaque vague**, en même temps que le résumé figé.
 
-# 4. Contenu des scenarios so1..
-_(remise a jour en fin de vague)_
+# 4. Contenu des scenarios so1..so3 _(remise a jour fin de phase)_
+
 
 Chaque scénario suit le même patron, en cinq temps :
 
@@ -96,29 +103,29 @@ Chaque scénario suit le même patron, en cinq temps :
 - **TBox initiale**, observable en TTL et en graphe.
 - Liste des ressources externes pré-définies, activables en un clic : MITRE, bulletins ANSSI, CISA KEV, NVD NIST.
 - **Manipulations types de l'utilisateur** : observation de la TBox initiale → lancement de l'analyse, qui **ne donne rien tant que les sources externes n'ont pas été sélectionnées** → sélection frugale des données externes au plus proche sémantique du parc (l'ABox Externe se construit, propositions d'évolution TBox et ABox soumises au SOC ; la TBox n'évolue que si acceptée) → lecture du bilan NL de l'assistant, avec lien vers la représentation en graphes superposés → dans le bilan, on observe la **différence entre analyse formelle et implicite**.
-- Assistances mobilisées par ce parcours commun : **A1**, **A3**, n° **1**, n° **4**, n° **5**.
+- Assistances mobilisées par ce parcours commun : **AA1**, **AA3**, **AB1**, **AB4**, **AB5**.
 - **La lecture des graphes superposés** : comme des calques transparents sur une carte — le calque SI interne (TLP:RED), le calque CTI externe (TLP:CLEAR), le calque modèle et règles (TLP:AMBER) ; leur superposition fait apparaître des connexions invisibles à l'œil nu.
 ## so1 — Scénario familial
 
 
-- **Situation** : un foyer, un enjeu de sécurité compréhensible sans jargon. **Mode agent conseil** inclus : avant toute installation d'un nouveau logiciel, l'assistant évalue la réputation du dépôt, les failles associées, et propose des alternatives sûres — la confrontation M1×M2 jouée _en prospective_ (assistance n°3, what-if).
-- **Donnée à construire** : parc figé de **cinq actifs hétérogènes** — un PC Windows 10 (partage SMB), un PC Fedora 44 (serveur Plex exposé sur le WAN), une caméra IP (Telnet ouvert), une tablette Android, un thermostat à API (ABox interne en seed, TBox initiale) ; sources externes activées sur les composants réels du parc. _Ce parc préfigure les contextes d'exposition de la vague 4 : service exposé WAN (futur C1), service filtré (C2), service legacy non maintenu (C3)._
-- **Assistance qui se joue** : A3 (sélection frugale des sources — capture large, croisement local, jamais requêtée par actif), n°1 (étoffe des findings), A1 (propositions d'évolution TBox arbitrées par le SOC), n°3 en prospective (conseil avant installation).
+- **Situation** : un foyer, un enjeu de sécurité compréhensible sans jargon. **Mode agent conseil** inclus : avant toute installation d'un nouveau logiciel, l'assistant évalue la réputation du dépôt, les failles associées, et propose des alternatives sûres — la confrontation M1×M2 jouée _en prospective_ (assistance **AB3**, what-if).
+- **Donnée à construire** : parc figé de **cinq actifs hétérogènes** — un PC Windows 10 (partage SMB), un PC Fedora 44 (serveur Plex exposé sur le WAN), une caméra IP (Telnet ouvert), une tablette Android, un thermostat à API (ABox interne en seed, TBox initiale) ; sources externes activées sur les composants réels du parc.
+- **Assistance qui se joue** : AA3 (sélection frugale des sources — capture large, croisement local, jamais requêtée par actif), AB1 (étoffe des findings), AA1 (propositions d'évolution TBox arbitrées par le SOC), AB3 en prospective (conseil avant installation).
 - **Observable de démo** : le **graphe du foyer** (5 actifs × composants × topologie) qui se construit, puis les **graphes superposés** (parc × ABox Externe × findings) ; le bilan NL de l'assistant, où se lit la différence entre analyse formelle et implicite.
 - **Recette** : à figer au cadrage du scénario (réseau local simulé, aucune télémétrie réelle du foyer).
 ## so2 — Scénario PC individuel (pilote de la vague 4)
 
 - **Situation** : un PC individuel, avec un serveur **SMBv1** — composant en fin de support.
 - **Donnée à construire** : seed ABox interne (PC + serveur SMBv1) ; catalogue sources CVE / CISA KEV / EOL ; fonds de recette dédié (`eol_fonds_recette.ttl`, pas le volume Master).
-- **Assistance qui se joue** : **A3** (delta EOL idempotent, chaque donnée porte sa source) et **n°1** (étoffe CVE + KEV + EOL des findings) ; recommandation en mode dégradé (**templates figés**, llm_bridge à l'arbitrage) ; en P10-P11 : n°3 (what-if) et n°2 (clôture vérifiée).
-- **Observable de démo** : findings hiérarchisés avec date EOL sourcée ; en P11, le rapport vulnérabilité × exploitabilité par contexte (C1/C2/C3).
-- **Recette** : recette backend (19 routes, `vue_recette_backend.md`) + ingestion du delta EOL sur fonds — l'étape 1 du fil directeur (§5).
+- **Assistance qui se joue** : **AA3** (delta EOL idempotent, chaque donnée porte sa source) et **AB1** (étoffe CVE + KEV + EOL des findings) ; recommandation en mode dégradé (**templates figés**, llm_bridge à l'arbitrage) ; en P10-P11 : AB3 (what-if) et AB2 (clôture vérifiée).
+- **Observable de démo** : findings hiérarchisés avec date EOL sourcée ; en P11, le rapport vulnérabilité × exploitabilité par contexte (CTXT1/CTXT2/CTXT3).
+- **Recette** : recette backend (19 routes, `vue_recette_backend.md`) + ingestion du delta EOL sur fonds — l'étape 1 du fil directeur (§6).
 
 ## so3 — Scénario scan du PC local
 
 - **Situation** : le parc n'est pas figé ; il est **scanné à partir du PC hôte** de l'application — démo dynamique qui s'adapte au contexte réel de l'auditoire. *C'est le côté démonstratif convaincant.*
 - **Donnée à construire** : outillage de scan local (à cadrer : périmètre, format de sortie, mapping vers l'ABox interne), puis sources externes sur les composants découverts.
-- **Assistance qui se joue** : n°4 (hygiène et fraîcheur du graphe parc), A2 (implicites du scan à formaliser), n°5 (santé du catalogue).
+- **Assistance qui se joue** : AB4 (hygiène et fraîcheur du graphe parc), AA2 (implicites du scan à formaliser), AB5 (santé du catalogue).
 - **Observable de démo** : graphe parc actualisé sur le contexte réel, findings sur les composants réellement présents.
 - **Recette** : à cadrer (dépend de l'outillage scan — proposition : ne l'ouvrir qu'en fin de vague 4).
 
@@ -128,7 +135,7 @@ Chaque scénario suit le même patron, en cinq temps :
 
 > Rappel de la règle : ces résumés sont figés — **un discours unifié par vague**, sans décomposition par phase : c'est l'intégration qui fait le récit. Tout ajout s'écrit dans la vague en cours ; le design vit en ARCHITECTURE, les contrats dans les specs.
 
-**V1-V3 — la montée intégrée.** Le démonstrateur s'est construit comme une seule histoire : les standards W3C d'abord (TBox OWL2, SHACL sous CWA, SSOT) ; le parc privé ensuite (ABox Interne TLP:RED — actifs, composants, topologie) ; les communs qui entrent frugalement (NVD, CAPEC, CISA KEV en deltas TLP:CLEAR, NER air-gapped sur le textuel) ; la superposition qui fait apparaître les risques invisibles (rapprochement sémantique cosinus, inférence locale, bilan NL) ; la gateway qui garantit la ségrégation TLP cross-zone avec audit ; enfin le SOC résidentiel qui se joue sur cinq actifs hétérogènes du foyer — inventaire, exposition WAN, rapport de remédiations. Chaque vague a rejoué et consommé la précédente : le démonstrateur des chapitres 1..N, jamais le chapitre isolé. Le terrain du foyer ainsi constitué vit au §4 (so1 en est l'héritage direct) et préfigure les contextes C1/C2/C3 de la vague en cours.
+**V1-V3 — la montée intégrée.** Le démonstrateur s'est construit comme une seule histoire : les standards W3C d'abord (TBox OWL2, SHACL sous CWA, SSOT) ; le parc privé ensuite (ABox Interne TLP:RED — actifs, composants, topologie) ; les communs qui entrent frugalement (NVD, CAPEC, CISA KEV en deltas TLP:CLEAR, NER air-gapped sur le textuel) ; la superposition qui fait apparaître les risques invisibles (rapprochement sémantique cosinus, inférence locale, bilan NL) ; la gateway qui garantit la ségrégation TLP cross-zone avec audit ; enfin le SOC résidentiel qui se joue sur cinq actifs hétérogènes du foyer — inventaire, exposition WAN, rapport de remédiations. Chaque vague a rejoué et consommé la précédente : le démonstrateur des chapitres 1..N, jamais le chapitre isolé. Le terrain du foyer ainsi constitué vit au §4 (so1 en est l'héritage direct).
 
 # 6. Vague en cours _( 4 )_ 
 
@@ -136,19 +143,46 @@ Chaque scénario suit le même patron, en cinq temps :
 > Rôle : **fil directeur du développement des phases P9, P10 et P11** et matière première de la piste didactique.
 > Il consomme uniquement des briques PASSED au moment où il les mobilise (loi de séparation brique/application, Roadmap § 4.bis) ; à chaque étape, le mode dégradé disponible est indiqué.
 > Le fil consomme les assistances des deux familles (statuts ci-dessus) et la frugalité structurelle (voir ARCHITECTURE).
-
-#### Fait Phase 8 
-Le SOC résidentiel se joue : l'agent explorateur capture frugalement les communs (MITRE, CVE) en deltas TLP:CLEAR ; le **Gardien TBox** analyse l'écart ontologique et formule une proposition d'enrichissement ; l'**analyste humain** valide, amende ou rejette via le dashboard (HitM) ; la **confrontation** croise les menaces validées avec la cartographie TLP:RED du foyer, pendant que le **simulateur** trace les abaques de performance — Green-by-Design. Aucune donnée TLP:RED brute ne fuit vers les flux externes : la corrélation est sémantique et locale.
-
-
+> 
 ### Niveau haut de la vague : assistances et scénarios illustrateurs
 
-|Phase|Assistances à intégrer|Scénario illustrateur|Détail vivant|
-|---|---|---|---|
-|**P9** (en cours)|**A3** + **n°1** (EOL, delta idempotent) ; A2 consolidée par le journal M1 ; recommandation en mode dégradé (templates figés — llm_bridge à l'arbitrage)|**so2** (PC + serveur SMBv1)|`00-Projet/phases/Phase9/Phase_Content.md` + spec P9 rév. 3|
-|**P10**|**A1** (vocabulaire exposition sous gouvernance TBox) ; **n°7** et **n°8** s'initient (règles et postures = données du parc) ; **n°3** s'initie (atteignabilité)|**so2** enrichi des règles/postures du parc|`Phase_Content.md` de P10 (au cadrage) + specs P10|
-|**P11**|**n°2**, **n°3**, **n°6** finalisées ; **n°1** (réévaluation post-mitigation)|**so2** (rapport C1/C2/C3, boucle remédiation, régression) ; **so3** (démo dynamique)|spec P11|
+| Phase             | Assistances à intégrer                                                                                                                                            | Scénario illustrateur                                                                 | Détail vivant                                               |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| **P9** (en cours) | **AA3** + **AB1** (EOL, delta idempotent) ; AA2 consolidée par le journal M1 ; recommandation en mode dégradé (templates figés — llm_bridge à l'arbitrage)        | **so2** (PC + serveur SMBv1)                                                          | `00-Projet/phases/Phase9/Phase_Content.md` + spec P9 rév. 3 |
+| **P10**           | **AA1** (vocabulaire exposition sous gouvernance TBox) ; **AB7** et **AB8** s'initient (règles et postures = données du parc) ; **AB3** s'initie (atteignabilité) | **so2** enrichi des règles/postures du parc                                           | `Phase_Content.md` de P10 (au cadrage) + specs P10          |
+| **P11**           | **AB2**, **AB3**, **AB6** finalisées ; **AB1** (réévaluation post-mitigation)                                                                                     | **so2** (rapport CTXT1/CTXT2/CTXT3, boucle remédiation, régression) ; **so3** (démo dynamique) | spec P11                                                    |
 
+
+Nouvelles notions : le rapport évolutionné (livrable nouveau)
+
+> **Les trois contextes d'exposition de la vague — déclarés ici (leur domicile)**. Un contexte est l'environnement de contrôle d'un actif : **CTXT1 — exposé** (service accessible depuis le WAN), **CTXT2 — filtré** (même service, isolé par un filtrage strict), **CTXT3 — durci+filtré** (filtré, plus posture de durcissement). Ils incarnent la nuance présence ≠ exploitabilité : la même vulnérabilité, trois environnements de contrôle, trois priorités. Le terrain du foyer (§4, so1) les incarne : le serveur Plex exposé sur le WAN (CTXT1), le partage SMB (CTXT2), la caméra IP en Telnet, service legacy non maintenu (CTXT3).
+
+Deux colonnes par finding — vulnérabilité × exploitabilité :
+
+| Contexte             | Vulnérabilité          | Exploitabilité                         | Priorité        |
+| -------------------- | ---------------------- | -------------------------------------- | --------------- |
+| CTXT1 — Exposé       | Critique (CVE+KEV+EOL) | **Élevée** (WAN accessible, non durci) | P1 — urgent     |
+| CTXT2 — Filtré       | Critique (identique)   | **Réduite** (filtrage strict)          | P3 — sous seuil |
+| CTXT3 — Durci+filtré | Critique (identique)   | **Nulle** (filtré + durci)             | P4 — surveiller |
+
+La hiérarchisation devient différenciée : CTXT1 remonte seul en tête.
+*La même donnée, une priorisation enfin exploitable.*
+
+#### Fait Phase 8 
+Le SOC résidentiel se joue : 
+- l'agent explorateur capture frugalement les communs (MITRE, CVE) en deltas TLP:CLEAR ; 
+- le **Gardien TBox** analyse l'écart ontologique et formule une proposition d'enrichissement ; 
+- l'**analyste humain** valide, amende ou rejette via le dashboard (HitM) ; 
+- la **confrontation** croise les menaces validées avec la cartographie TLP:RED du foyer, pendant que 
+- le **simulateur** trace les abaques de performance — Green-by-Design. 
+Aucune donnée TLP:RED brute ne fuit vers les flux externes : la corrélation est sémantique et locale.
+
+### Le fil en étapes — récit condensé
+
+- **Étape 1 (P9-P10, en cours)** : les briques arment le démonstrateur — ingestion EOL sourcée, sas hitm_gateway, recommandation dégradée, puis TBox exposition. _Détail vivant : `Phase_Content` de chaque phase._
+- **Étape 2 (P11)** : le rapport évolutionné — deux colonnes par finding, hiérarchisation différenciée par contexte (la table ci-dessus).
+- **Étape 3 (P11, cœur du récit)** : la boucle de remédiation — recommandation, what-if en lecture seule, **application opérateur seule**, réévaluation : l'exploitabilité de CTXT1 tombe à zéro, la vulnérabilité **reste tracée**. Illustration exacte de présence ≠ exploitabilité.
+- **Étape 4 (P11)** : clôture vérifiée — finding clos, MTTR mesuré, dette à jour ; et **régression** : un rollback qui réintroduit l'exposition **réouvre** le finding. Le graphe continue de veiller après la clôture.
 
 ### Synthèse : étapes ↔ phases et briques
 
@@ -166,13 +200,11 @@ Les exigences issues de ce fil directeur sont toutes tracées dans les specs : c
 
 ### Recette de bout en bout (lecture d'étapes)
 
-Le fil directeur se recette comme une lecture continue : à chaque étape, une commande documentée et un résultat attendu.
-
-| Étape | Commande (préfiguration) | Résultat attendu |
+|Étape|Commande (préfiguration)|Résultat attendu|
 |---|---|---|
-| 1 | Ingestion du delta EOL + saisie opérateur des règles/postures (M1) | Graphe mis à jour, SHACL vert, date EOL sourcée |
-| 2 | Génération du rapport | Table vulnérabilité×exploitabilité par contexte, C1 en tête |
-| 3 | What-if puis écriture opérateur puis réévaluation | Exploitabilité C1 → nulle, vulnérabilité toujours tracée |
-| 4 | Rollback simulé | Finding C1 réouvert, régression détectée |
+|1|Ingestion du delta EOL + saisie opérateur des règles/postures (M1)|Graphe mis à jour, SHACL vert, date EOL sourcée|
+|2|Génération du rapport|Table vulnérabilité×exploitabilité par contexte, CTXT1 en tête|
+|3|What-if puis écriture opérateur puis réévaluation|Exploitabilité CTXT1 → nulle, vulnérabilité toujours tracée|
+|4|Rollback simulé|Finding CTXT1 réouvert, régression détectée|
 
 Chaque recette détaillée (curl + résultat attendu) sera figée dans la spec de la phase concernée, conformément au protocole de l'atelier 01.1.
