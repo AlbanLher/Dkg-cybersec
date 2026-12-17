@@ -10,6 +10,11 @@ Tout est délégué aux modules core/ (découpage v2) :
   core/scan_engine.py    — terrain « scan » réel (HITL journalisé)
   core/eol_engine.py     — moteur EOL (brique BQ2) — ingestion frugale
   core/hitm_gateway.py   — Gatekeeper HITL  — inchangé
+  core/llm_bridge.py     — propositionneur moulé BQ3 socle (OPT-2 16/12) :
+                           autodétection runtime local (LLM_2, air-gapped
+                           strict), mode dégradé templates figés (LLM_3),
+                           propose-only — moulage LLM_1 au cadrage P10
+                           (TBox exposition, spec rév. 5, recette prevue)
 Lectures : TBox/RBox = WORKING SET ; ABox = SEEDS ou scan .private/ ;
 CTI = buffer workset (cumul frugal, seul /reset purge — RES_1) ;
 EOL = volume ABox Externe TLP:CLEAR (greffon V4 câblé à l'audit —
@@ -18,7 +23,9 @@ EXG-FWK-P9-EOL_3 ; volume absent => enrichissement vide, jamais de crash).
 Traçabilité : EXG-MET-P8-DEM_1, EXG-MET-P8-DEM_2, EXG-MET-P8-DEM_3, EXG-MET-P8-DEM_4B,
               EXG-MET-P8-RES_1, EXG-FWK-P8-AGE_1, EXG-FWK-P8-AGE_2, EXG-FWK-P1-GOU_22, 
               EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_13, + EXG-MET-P8-DEM_7,
-              + EXG-FWK-P9-EOL_1/2/3 (BQ2), EXG-FWK-P9-GTW_1/GTW_2 (BQ1)
+              + EXG-FWK-P9-EOL_1/2/3 (BQ2), EXG-FWK-P9-GTW_1/GTW_2 (BQ1),
+              + EXG-FWK-P9-LLM_2/LLM_3 (BQ3 socle, fenêtre V4-P9-BQ3 étape 5,
+              17/12) ; LLM_1 propose-only recette prevue (moulage P10)
 """
 import json
 from typing import List, Dict, Any, Optional
@@ -37,6 +44,7 @@ from core.mermaid_views import (tbox_graph_mermaid, abox_graph_mermaid,
                                  _generate_superposition_mermaid)
 from core.frugality_metrics import _generate_frugality_metrics
 from core.scan_engine import scan_orchestrate
+from core import llm_bridge
 
 router = APIRouter(prefix="/api/phase8", tags=["Phase 8 - Demonstrator MCP"])
 
@@ -109,6 +117,21 @@ async def ingest_eol():
     except Exception as e:
         raise HTTPException(status_code=500,
             detail=f"Ingestion EOL échouée : {str(e)[:120]}")
+
+@router.get("/recommend")
+async def recommend_finding(finding: str = ""):
+    """EXG-FWK-P9-LLM_2/LLM_3 (brique BQ3 socle, V4-P9-BQ3 étape 5) :
+    adaptateur FIN — délégation pure au propositionneur core/llm_bridge.
+    Autodétection du runtime local (LLM_2, boucle locale uniquement) puis
+    recommandation en mode dégradé templates figés (LLM_3, déterministe) ;
+    même si un runtime est détecté, le moulage LLM_1 est renvoyé au cadrage
+    P10 (OPT-2 16/12) — run=None, le régime de croisière documenté est le
+    mode dégradé. PROPOSE-ONLY : la proposition porte regime=HITL, aucune
+    écriture du graphe ici (GTW_2 : toute écriture passe par la passerelle)."""
+    runtime = llm_bridge.detect_local_runtime()
+    out = llm_bridge.recommend({"component": finding}, runtime=runtime)
+    return {"mode": out["mode"], "template": out["template"],
+            "run": out["run"], "proposition": out["proposition"]}
 
 @router.get("/sources", response_model=List[SourceCatalogItem])
 async def get_external_sources_catalog():

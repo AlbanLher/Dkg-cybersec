@@ -316,7 +316,7 @@ Toute la logique métier vit ici ; les couches d'accès (voir plus bas) n'en con
 - ✔ **`agent_tbox_guardian.py`** (M2/M3) : supervise l'ingestion des deltas externes, prépare les propositions d'enrichissement.
 - ✔ **`eol_engine.py`** (brique BQ2, **PASSED 2026-11-25**) : moteur d'ingestion de la source EOL, dates d'obsolescence sourcées sur SoftwareComponent (statut non-supported ⇒ source obligatoire), greffon `audit_engine`, route `/api/phase8/eol/ingest`, recette `test_eol_engine.py` (11 tests). Contrat findings figé, consommé par la vague EOL P10.
 - ◻ **Gardien ABox** (architecture cible actée) : détection hybride mot-clé v0 → modèle local v1 ; propose un delta ABox (vocabulaire TBox uniquement, preuve + confiance) ; après approbation HITL, **le pass SPARQL formel prime** sur le mot-clé.
-- ◻ **`llm_bridge.py`** : LLM propositionneur moulé (TTL/SPARQL), jamais d'écriture graphe ; autodétection ollama/llama.cpp ; mode dégradé = templates figés (0 token).
+- ✔ **`llm_bridge.py`** (brique BQ3 — **socle P9**, arbitrage OPT-2 du 16/12) : propositionneur moulé (lecture seule, propose via hitm_gateway), autodétection ollama/llama.cpp (LLM_2), mode dégradé templates figés (LLM_3) ; moulage LLM_1 renvoyé au cadrage P10 (TBox exposition, spec rév. 5, recette prevue) ; runtime LLM ◻ maintenu (empreinte RAM à inscrire à l'abaque couche 3 avant branchement).
 - ◻ **Générateur de playbooks** (M3, acté 17/11) : recommandations de remédiation détaillées par finding — amorce de la vague SOAR (V8).
 
 ### Vue détaillée des flux
@@ -341,7 +341,7 @@ graph TD
         MITM["mitm_engine (M3)"]
         GA["Gardien ABox ◻"]
         EOL["Intégration EOL ✔ (eol_engine, P9-BQ2 PASSED)"]
-        LLM["llm_bridge ◻ — propose, n'écrit jamais"]
+        LLM["llm_bridge ✔ socle (P9, OPT-2) — propose, n'écrit jamais"]
         PB["Playbooks ◻"]
         SIM["simulator"]
         SOC["soc_engine (M3)"]
@@ -439,7 +439,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 | Scope (Vague) | Agent — son but | Outils mobilisés (briques) |
 |---|---|---|
 | **SOC_1** (V4) | **Gardien TBox** — superviser l'ingestion des deltas externes, garantir la cohérence de l'ontologie | frugal_engine ✔ · intégration EOL ✔ (P9-BQ2 PASSED) · SHACL/TBox ✔ · hitm_gateway ✔ (sas commun) |
-| **SOC_1** (V4) | **Gardien ABox** — détecter les liens implicites du parc, proposer un delta ABox avec preuve | mitm_engine ✔ (mot-clé v0 / cosinus) · embeddings ✔ · llm_bridge ◻ (P9) · modèle local v1 ◻ (P11+) · hitm_gateway ✔ |
+| **SOC_1** (V4) | **Gardien ABox** — détecter les liens implicites du parc, proposer un delta ABox avec preuve | mitm_engine ✔ (mot-clé v0 / cosinus) · embeddings ✔ · llm_bridge ✔ socle (P9, OPT-2 — moulage P10) · modèle local v1 ◻ (P11+) · hitm_gateway ✔ |
 | **SOC_1** (V4) | **Assistant SOC / orchestrateur** — auditer la superposition, hiérarchiser, recommander ; porte les huit assistances du SCENARIO (réévaluation, suivi des remédiations, what-if, hygiène du graphe, santé des sources, bilan de posture, assistance firewall, assistance durcissement OS) | soc_engine ✔ · simulateur ✔ · abaque 4 couches ◻ (P11) · générateur de playbooks ◻ (P11) · bilan NL ✔ · what-if ◻ (P11) · suivi MTTR/dette ◻ (P11) · modélisation des règles de filtrage ◻ (P10) · modélisation de la posture OS ◻ (P10) · métrique d'exploitabilité (SPARQL) ◻ (P10) |
 | **SOC_2** (V5) | *Agent conformité (à cadrer en V5)* — RGPD/NIS2, taxonomies SKOS, i18n | hitm_gateway (réutilisé) · SKOS poly-hiérarchies & labels multilingues ◻ (P12) · registres TLP:CLEAR ✔ |
 | **SOC_3** (V6) | *Agent surveillance (à cadrer en V6)* — montée en charge logs, seuils | simulateur ✔ · méthode abaque (produite en P11) · ingestion logs par deltas ◻ (P13) |
@@ -454,7 +454,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 |---|---|---|
 | hitm_gateway | ✔ Sas en module `core/` (audit trail, fusion idempotente) | Exposition API+MCP consolidée (P9) |
 | Détection implicites | Mot-clé `CONTAINS` v0 | Modèle local v1 + SPARQL formel premier (P11) |
-| llm_bridge | Absent — aucun runtime LLM | Propositionneur moulé + templates figés en dégradé (P9) |
+| llm_bridge | ✔ Socle P9 (autodétection + dégradé templates figés, propose-only ; arbitrage OPT-2) | Moulage LLM_1 + branchement runtime (P10) |
 | Intégration EOL | ✔ Moteur recetté (P9-BQ2 : eol_engine, contrat findings figé) | Consommé par le front P10 (adaptateur pur) |
 | Abaque & playbooks | Non couverts | Abaque 4 couches + playbooks détaillés (P11) |
 
@@ -474,7 +474,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 - MEANING CARRIERS: structural meaning lives in graph RELATIONS (TBox axioms, inverseOf — language-neutral, deterministic SPARQL reasoning); lexical meaning is carried by NER/embeddings bridging raw text to concepts, with SKOS as the multilingual pivot (prefLabel/altLabel per language @fr/@en, exactMatch/closeMatch across languages & jargons). International context: single structural graph, per-language SKOS labels; sources mostly English, analyst's language may differ; findings rendered via labels in analyst language. The more multilingual the context, the more weight on standards (verifiable, language-neutral) over models — models bridge text-to-concept, never guard meaning.
 - TWO WRITE REGIMES: operator direct write (M1, SHACL-validated) vs hitm_gateway sas for ALL agent proposals (TBox enrichment, ABox deltas). Agents never write; the formal SPARQL pass always prevails; LLM is a molded proposer (TTL/SPARQL) with degraded fixed-template mode, 0 token without need.
 - DATA PYRAMID & ABOX VOCABULARY: Master_Transversal (TLP: AMBER TBox / RED internal ABox + .private / CLEAR EXTERNAL ABOX / GREEN API gateway zone) -> seed (phase replay via git tags phaseX-vN + terrain seed dirs Input_Phases/PhaseX/seed/, resettable — TO_seeds rev.2) -> workset (only writable space). Canonical: ABox Interne (TLP:RED) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; CTI is one feed of the external ABox, not its name.
-- CORE (03-Application/core/): config.py (SSOT Pydantic V2), hitm_gateway (sas module in core/: audit trail, idempotent merge; no governance logic in routes), frugal_engine, agent_tbox_guardian, mitm_engine (cosinus -> skos:exactMatch), simulator (personas Foyer->ETI, green abacuses), soc_engine, eol_engine (EOL source ingestion, PASSED, frozen findings contract), scan_engine + agent_local_host_abox (real non-intrusive host scan, TLP:RED, .private/), audit_engine (NL SOC audit + TBox guardian vocabulary control), ABox Guardian agent (planned: keyword v0 -> local model v1, HITL-validated delta, provenance+confidence), llm_bridge (planned), playbook generator (planned). Module nature/role/EXG truth lives in the GENERATED registry (registry_modules.md — never edit by hand).
+- CORE (03-Application/core/): config.py (SSOT Pydantic V2), hitm_gateway (sas module in core/: audit trail, idempotent merge; no governance logic in routes), frugal_engine, agent_tbox_guardian, mitm_engine (cosinus -> skos:exactMatch), simulator (personas Foyer->ETI, green abacuses), soc_engine, eol_engine (EOL source ingestion, PASSED, frozen findings contract), scan_engine + agent_local_host_abox (real non-intrusive host scan, TLP:RED, .private/), audit_engine (NL SOC audit + TBox guardian vocabulary control), ABox Guardian agent (planned: keyword v0 -> local model v1, HITL-validated delta, provenance+confidence), llm_bridge (socle livré P9 — moulage P10), playbook generator (planned). Module nature/role/EXG truth lives in the GENERATED registry (registry_modules.md — never edit by hand).
 - CANONICAL VOCABULARY: SOURCE = data reference (no goal, no behaviour). ENGINE/module = deterministic reusable tool with a recipe ("a goal makes an agent, a recipe makes an engine"). AGENT = specialized assistant with a GOAL, uses shared engines via MCP, proposes — never decides/writes. ORCHESTRATOR = the SOC Assistant itself (soc_engine + mcp_server), does not decide — the human arbitrates. Adding an agent = adding an MCP client combining existing tools, core untouched.
 - AI LAYER (models/): fetch_models.py, cached embeddings (sentence-transformers), NER (GLiNER); local LLM runtime for llm_bridge (planned, RAM footprint in abacus layer 3). Local AI is frugal BY CONTRACT: measured before integration, never suffered.
 - ACCESS LAYER (no business logic): FastAPI (api_backend + per-phase routes) + MCP server (new agent = new MCP client) + operator frontend (static/, tri-pane TLP dashboard + NL bilan) + pytest Test/ (EXG traceability, NonReg).
