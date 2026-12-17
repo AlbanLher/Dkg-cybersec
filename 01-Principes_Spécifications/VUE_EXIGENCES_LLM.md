@@ -34,6 +34,7 @@ Règles observées en pratique mais non encore déclarées. Chacune devient une 
 - **Aucune convention implicite** : toute convention née en session (format, script, vocabulaire) est codifiée dans la même session (fm, CARTE ou protocole) — leçon de vitesse du 2026-12-09.
 - **Vues du hook : correction à la source** : les vues posées au commit (tables §4 des  specs, `vue_ancrages_tests`, `vue_domaines`, `registry_tests.json`,  `registry_modules.json/.md`) ne s'éditent jamais — toute correction passe par la  source (frontmatter, docstring, test) ; prolonge `EXG-FWK-P1-GOU_36` aux vues du  hook.
 - **Deux familles de générateurs** : le registre des exigences est un registre de  **publication** (versionné à la main, `--version vN` = acte de publication, le  hook n'en fait que le contrôle de fidélité) ; les vues sont **posées au hook** ;  `--no-verify` n'est pas un raccourci, c'est une décision tracée (doctrine :  README_METHODE §3 ; candidate EXG au prochain cadrage).
+- **Vérification contre le fichier explicite du jour** : les fichiers joints des sessions précédentes survivent côté assistant (répertoire d'uploads persistant) — toute lecture, comparaison ou diff de contrôle pointe le fichier explicitement fourni dans la session courante, jamais un glob ou le « plus récent trouvé » ; un diff de vérification pointé sur un fichier périmé fabrique de faux écarts (leçon P9, 17/12).
 
 ## 3. Maintenance
 

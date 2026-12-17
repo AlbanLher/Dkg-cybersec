@@ -24,7 +24,7 @@ Fichiers à joindre : ci-dessous ; à défaut, demander. État des lieux avant t
       Master courant, n'accepter que le delta attendu (doctrine delta Master direct — Snapshots_Phases abrogé).
 - [ ] **Grep de sûreté sur le diff :** distinguer le bruit attendu (re-ID de
       BNodes déterministes, score MiniLM flottant) d'un vrai rajeunissement générationnel. Un Master jamais rejouable à l'identique = suspect de
-      pollution manuelle — à auditer, pas à commiter.
+      pollution manuelle — à auditer, pas à commiter. **Troisième cas (leçon P9, 17/12) : le rattrapage cumulatif attendu** — un delta non nul peut être le comportement documenté du générateur (ex. ingestion par delta idempotente : +1 record manquant au 1er appel, +0 ensuite, volume stable). Il se prouve par deux témoins : le comportement déjà consigné en recette, et le croisement avec le témoin observable documenté (frontière de phase / § témoins du Phase_Content) — un vivant en retard sur son témoin se révèle au rejeu. Accepter ou restaurer tranche chez l'humain, avec la preuve jointe.
 - [ ] **Delta Master :** fusion ABROGÉE ; un delta = un delta. Zones Master :
       voir `config.py` (SSOT des chemins).
 - [ ] **Vue générée à la demande :** `core/mermaid_views.py` (marquée

@@ -26,9 +26,14 @@ git add 00-Projet/ROADMAP.md 00-Projet/SCENARIO.md \
         00-Projet/phases/Phase9/Phase_Content.md \
         03-Application/core/config.py \
         02-Donnees/Master_Transversal/TLP_CLEAR_CTI_External/DKG_EOL_Source.ttl
+# Capitalisation méthodologique (mêmes domiciles que les originaux) :
+git add 00-Projet/Tutos/TUTO_GENERIQUE-Pense_Bete_Commandes.md \
+        00-Projet/AssistanceLLM/Prompts/PROMPT_STEP_RETRO_5S.md \
+        00-Projet/VUE_EXIGENCES_LLM.md
 git commit -m "Clôture P9 (V4-P9, RETRO_5S) : phase PASSED - plancher 146 passed, registre v2.30"
 git push
 ```
+*(Chemins des 3 fichiers de capitalisation à ajuster aux domiciles réels dans le coffre : le pense-bête selon l'arbitrage de domiciliation encore ouvert, le prompt dans `AssistanceLLM/Prompts/`, la vue à son domicile actuel.)*
 
 Attendu au hook : dry-run registre **0/0/0** contre v2.30, **146 passed**, vues régénérées.
 (Anomalie connue réaffichée `EXG-CONF_1 introuvable` : dette consignée, attendue.)
