@@ -3,6 +3,8 @@ SSOT — configuration centralisée du projet DKG-CyberSec, sécurisée et valid
   EXG-FWK-P1-GOU_5 (SSOT — déclarée dans la spec demonstrateur §4.2),
   EXG-FWK-P1-GOU_7, EXG-TEC-P8-SIM_1 (profil simulateur)
 Phase 8 active : Démonstrateur Seed/Reset, HITL, Simulateur (résolution canonique).
+Greffon EOL V4-P9-BQ2-Seq6 (RECETTE_BACKEND, étape 4 du V) : terrain de recette
+`so2` (seed dédié, doctrine TO_seeds) — EXG-FWK-P9-EOL_3.
 """
 
 from pathlib import Path
@@ -91,6 +93,11 @@ class DKGConfig(BaseSettings):
     def dir_registres(self) -> Path:
         return self.dir_data / "Registres"    
 
+    @property
+    def dir_inputs_p9(self) -> Path:
+        # Seq6 : entrées P9 Briques_Coeur (doctrine TO_seeds)
+        return self.dir_data / "Input_Phases" / "Phase9_Briques_Coeur"
+
     # ==========================================================================
     # 1.bis DÉMONSTRATEUR P8 — SEED (TLP-segmenté, EXG-MET-P8-RES_1, §31)
     # ==========================================================================
@@ -125,6 +132,11 @@ class DKGConfig(BaseSettings):
     @property
     def seed_abox_hote_path(self) -> Path:
         return self.dir_seed_abox_red / "DKG_ABox_Master.ttl"
+
+    @property
+    def seed_abox_so2_path(self) -> Path:
+        # Seq6 : terrain de recette EOL (V4-P9-BQ2, TO_seeds)
+        return self.dir_inputs_p9 / "seed" / "so2_terrain_v0.ttl"
 
     @property
     def seed_cti_clear_path(self) -> Path:
@@ -193,6 +205,7 @@ class DKGConfig(BaseSettings):
             self.dir_private_red,
             self.dir_registres,
             self.dir_inputs_p8,
+            self.dir_inputs_p9,
             # Démonstrateur : seed (lecture seule) + workset (écriture démo)
             self.dir_seed_tbox_amber, self.dir_seed_abox_red,
             self.dir_seed_cti_clear,
@@ -252,6 +265,7 @@ DIR_INPUTS_P7 = _settings.dir_inputs_p7
 DIR_REGISTRES = _settings.dir_registres
 DIR_PRIVATE_RED = _settings.dir_private_red
 DIR_INPUTS_P8 = _settings.dir_inputs_p8
+DIR_INPUTS_P9 = _settings.dir_inputs_p9
 # Brique C2 (EOL_1/2/3) : volume EOL de l ABox Externe + fonds de recette sandbox
 ABOX_EXTERNE_EOL_PATH = DIR_ABOX_EXTERNE / "DKG_EOL_Source.ttl"
 EOL_SOURCE_ID = "eol_source"
@@ -269,6 +283,8 @@ SEED_TBOX_DEMO_PATH = _settings.seed_tbox_demo_path
 SEED_RULES_DEMO_PATH = _settings.seed_rules_demo_path
 SEED_ABOX_FOYER_PATH = _settings.seed_abox_foyer_path
 SEED_ABOX_HOTE_PATH = _settings.seed_abox_hote_path
+# Seq6 : terrain de recette EOL (V4-P9-BQ2, TO_seeds)
+SEED_ABOX_SO2_PATH = _settings.seed_abox_so2_path
 SEED_CTI_CLEAR_PATH = _settings.seed_cti_clear_path
 
 WORKSET_TBOX_PATH = DIR_WORKSET_TBOX_AMBER / "DKG_TBox_Working.ttl"

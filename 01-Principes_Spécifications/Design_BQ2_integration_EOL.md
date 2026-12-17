@@ -1,9 +1,9 @@
-# DESIGN — Brique C2 : Intégration EOL (moteur source)
+# DESIGN — Brique BQ2 : Intégration EOL (moteur source)
 
-**Projet** : DKG-CyberSec — Phase P9 « Briques Cœur » · **Étape bornée 4** (C2 + Lot D)
+**Projet** : DKG-CyberSec — Phase P9 « Briques Cœur » · **Étape bornée 4** (BQ2 + Lot D)
 **Date** : 2026-11-24 · **Statut** : DESIGN — à valider avant impl
 **Exigences portées** : EXG-FWK-P9-EOL_1, EOL_2, EOL_3 (+ FRG_1, GB GTW_2)
-**NonReg plancher** : 119 passed (toute étape C2 ne peut descendre sous ce plancher)
+**NonReg plancher** : 119 passed (toute étape BQ2 ne peut descendre sous ce plancher)
 
 ---
 
@@ -71,7 +71,7 @@ Les findings sans correspondance EOL restent strictement inchangés
 
 **A5 — Couplage Lot D (ordre d'impl, pas d'entrelacement).**
 Les renommages ABox Externe et la suppression `DELTA_BUFFER_PATH` **précèdent**
-la brique : C2 écrit dans l'arborescence finale, pas dans celle qu'on va renommer.
+la brique : BQ2 écrit dans l'arborescence finale, pas dans celle qu'on va renommer.
 Tout l'ancien nom (`DIR_CTI_ABOX`/`DIR_CTI_CLEAR` alias) est abrogé dans le
 même geste — renommage physique des répertoires + config.py SSOT + replay
 NonReg immédiat, avant toute ligne du moteur EOL.
@@ -97,7 +97,7 @@ NonReg immédiat, avant toute ligne du moteur EOL.
 **Route (exposition, adaptateur fin)** — `POST /api/phase8/eol/ingest` dans
 `routes_phase8.py`, pur délégué au moteur, réponse = dict du moteur.
 Non ajoutée au registre MCP cette étape (P11 arbitrera l'exposition MCP des
-moteurs ; C2 reste serveable en API REST, contrat minimal).
+moteurs ; BQ2 reste serveable en API REST, contrat minimal).
 
 ---
 
@@ -131,12 +131,12 @@ des tests ; toute chute sous 119 = régression bloquante).
 |---|---|---|
 | V0 | Vérification stand-by : le registre des sources contient-il une entrée EOL ? Sinon la créer (recette : source publique de recette sandbox, jamais réseau en test) | grep + extrait |
 | V1 | **Lot D** : renommages ABox Externe + abrogation alias `DIR_CTI_*` + suppression `DELTA_BUFFER_PATH` (arbitrage : suppression) | NonReg 119 passed |
-| V2 | Préfixe `dkg-eol` dans TBox Master (acte M1 via sas, une ligne) + `config.py` (chemins C2) | parse OK + NonReg 119 |
+| V2 | Préfixe `dkg-eol` dans TBox Master (acte M1 via sas, une ligne) + `config.py` (chemins BQ2) | parse OK + NonReg 119 |
 | V3 | `core/eol_engine.py` complet (livrable remplaçable, comme toujours) | py_compile + NonReg 119 |
 | V4 | Greffon `audit_engine` EOL_3 (enrichissement SPARQL, aucun regex .ttl) | NonReg 119 (findings non-EOL inchangés) |
 | V5 | Route `POST /eol/ingest` (adaptateur fin) + Live UI check | curl + 200 |
 | V6 | `test_eol_engine.py` (~10 tests) + recettes + update conftest mapping | full ~129 passed |
-| V7 | Commit de clôture C2+D, statut release α au dashboard | git log |
+| V7 | Commit de clôture BQ2+D, statut release α au dashboard | git log |
 
 ---
 

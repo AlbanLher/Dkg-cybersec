@@ -1,4 +1,4 @@
-# Design C1 — hitm_gateway (option A2) — P9, 23/11/2026
+# Design BQ1 — hitm_gateway (option A2) — P9, 23/11/2026
 
 > Étape bornée DESIGN (pas de code applicatif dans ce step). Source : lecture de
 > `core/hitm_gateway.py` (rév. du 23/11, 149 l.) et `api/routes_phase8.py` (189 l.).
@@ -101,7 +101,7 @@ contrats Pydantic frozen inchangés (`MergeTBoxRequest`, etc. — restent dans
 
 Import direct `from core.hitm_gateway import ...` — **jamais via api/** (couple
 inverse interdit ; corrige au passage pattern actuel de mcp_server qui importe
-`run_phase8_audit` de api.routes_phase8 → à tracer pour P11, pas C1).
+`run_phase8_audit` de api.routes_phase8 → à tracer pour P11, pas BQ1).
 
 ## 4. Régimes d'écriture (GTW_2) — table de vérité cible
 
@@ -126,7 +126,7 @@ inverse interdit ; corrige au passage pattern actuel de mcp_server qui importe
 # R6 — audit : grep HITL_APPROVE log → lignes [UTC] ... delta_sha256=12 hex
 # R7 — MCP : appel des 4 outils via le registre (test_mcp_server étendu)
 # R8 — CLI inchangé : HITM_AUTO_APPROVE=1 pipeline P3 → validation true
-# NonReg : 73 passed diff nul (les nouveaux tests C1 s'AJOUTENT : 73+N)
+# NonReg : 73 passed diff nul (les nouveaux tests BQ1 s'AJOUTENT : 73+N)
 ```
 
 ## 6. Plan d'implémentation (une étape bornée, une session)
@@ -142,7 +142,7 @@ inverse interdit ; corrige au passage pattern actuel de mcp_server qui importe
 4. docstrings A4 des fichiers touchés ;
 5. recettes R1→R8 + NonReg 73 → commit.
 
-**Hors périmètre C1 (tracé)** : répartition 2 apps FastAPI & import
+**Hors périmètre BQ1 (tracé)** : répartition 2 apps FastAPI & import
 mcp_server→api (P11) ; TBox exposition/M1 déclarations parc (structuration P10 —
 le sas les accepte en M1 dès maintenant, forme figée en P10) ; GOU_7 (validation
 aux frontières renforcée globally).

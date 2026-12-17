@@ -6,7 +6,7 @@ voici quelques éléments résultant du retour d'expérience
 
 ## 1 - les Prompts
 point d'entrée les prompt.
-
+_Dans tout prompt LLM : citation des documents du pack par **renvoi texte** (document + section), jamais par transclusion `![[...]]` — la transclusion est pour le rendu humain, le renvoi pour la machine. Les documents du pack à froid sont réputés fournis : le prompt les mobilise, il ne les transporte pas._
 ### 2 - Les kits d'Amorçage
 
 Les Kit d'amorçage, sont des documents générés en fin de phase, ayant l'objectif de faire une synthèse cumulative permettant à une nouvelle discussion , d'apporter le contexte nécessaire au travail des phases suivantes.

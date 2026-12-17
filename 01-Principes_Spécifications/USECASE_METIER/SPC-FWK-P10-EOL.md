@@ -31,7 +31,7 @@ exigences:
     domaine: UI
     core: false
     titre: Adaptateur Front EOL Pur
-    critere: Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique C2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant.
+    critere: Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique BQ2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant.
     test: Recette front + NonReg (le front ne casse jamais le plancher).
     recette: prevue
 ---
@@ -41,7 +41,7 @@ exigences:
 ## 📖 1. Résumé Exécutif & Glossaire
 
 ### 1.1 Objectif
-Cette spécification ouvre la vague EOL de la phase P10. Elle clôt les 3 enjeux restés hors périmètre à la fermeture de l'étape 3 : le record EOL SMBv1 structuré (le terrain portait une greffe manuelle SMBv1/CTI-EOL, purgée de la zone CTI au commit 0947758, il faut désormais le fait canonique au bon endroit : le fonds), l'imbrication composants/actifs dans l'ABox locale (un EOL protocole n'a de sens que rattaché à un actif), et l'adaptateur front EOL (le contrat findings de la brique C2 est figé et stable, l'adaptateur pur peut donc être écrit).
+Cette spécification ouvre la vague EOL de la phase P10. Elle clôt les 3 enjeux restés hors périmètre à la fermeture de l'étape 3 : le record EOL SMBv1 structuré (le terrain portait une greffe manuelle SMBv1/CTI-EOL, purgée de la zone CTI au commit 0947758, il faut désormais le fait canonique au bon endroit : le fonds), l'imbrication composants/actifs dans l'ABox locale (un EOL protocole n'a de sens que rattaché à un actif), et l'adaptateur front EOL (le contrat findings de la brique BQ2 est figé et stable, l'adaptateur pur peut donc être écrit).
 
 ### 1.2 Glossaire
 | Concept | Définition | Contexte DKG |
@@ -54,14 +54,14 @@ Cette spécification ouvre la vague EOL de la phase P10. Elle clôt les 3 enjeux
 ## 🏗️ 2. Périmètre & Architecture Technique
 
 - **Positionnement** : Niveau 3 — Cas d'Usage Technique, vague EOL de P10.
-- **Hors périmètre** : toute réécriture de la brique C2 (eol_engine, contrat findings figé) ; tout EOL sur données du poste réel hors faits publics circulables ; la métrique d'exposition P10 complète (vague suivante).
+- **Hors périmètre** : toute réécriture de la brique BQ2 (eol_engine, contrat findings figé) ; tout EOL sur données du poste réel hors faits publics circulables ; la métrique d'exposition P10 complète (vague suivante).
 
 ```mermaid
 flowchart LR
     subgraph Fond["Fonds recette (TLP:CLEAR)"]
         F1[dkg-eol:eol-smbv1<br/>EndOfLife complet]
     end
-    subgraph Brique["Backend core (C2, figé)"]
+    subgraph Brique["Backend core (BQ2, figé)"]
         E[eol_engine + audit_engine<br/>contrat findings]
     end
     subgraph ABox["ABox résidentielle (TLP:RED)"]
@@ -89,7 +89,7 @@ Critères de recette : rejeu du moteur eol_engine idempotent sur le fonds enrich
 `agent_local_host_abox` matérialise la relation dédiée (ex. `dkg-data:runsOn` / propriété TBox arbitée lors du geste) entre chaque composant détecté et son actif hôte. Interdits : greffe manuelle ad hoc dans le `.ttl` (l'incident SMB/cvss 9.8 de la zone résidentielle est l'exemple à ne pas reproduire), relation non déclarée dans la TBox. L'ABox résidentielle régularisée reste rejeuable à l'identique près le bruit attendu (re-ID de BNodes déterministes).
 
 ### 3.3 EXG-FWK-P10-EOL_4 — Adaptateur front pur
-Le front ajoute une case à cocher « source EOL ». Cochée : les findings rendus affichent les champs `eol_date`, `sourceNote`, `successorVersion` tels qu'ils viennent du contrat findings (brique C2, déjà figé et stable). Aucun calcul, aucun seuil, aucune interprétation front. Champ manquant dans le contrat : affichage d'une erreur explicite (échec sonore), jamais de valeur par défaut silencieuse.
+Le front ajoute une case à cocher « source EOL ». Cochée : les findings rendus affichent les champs `eol_date`, `sourceNote`, `successorVersion` tels qu'ils viennent du contrat findings (brique BQ2, déjà figé et stable). Aucun calcul, aucun seuil, aucune interprétation front. Champ manquant dans le contrat : affichage d'une erreur explicite (échec sonore), jamais de valeur par défaut silencieuse.
 
 ## 📊 Matrice des Exigences & Critères d'Acceptation (EXG-) — vue générée
 
@@ -99,7 +99,7 @@ Le front ajoute une case à cocher « source EOL ». Cochée : les findings rend
 | :--- | :--: | :--: | :--- | :--- | :--- | :--: |
 | `EXG-FWK-P10-FOND_1` | DAT |  | Record EOL SMBv1 Structuré (Fonds) | Le fonds EOL de recette (TLP:CLEAR, faits publics uniquement) porte un record protocole SMBv1 au format canonique dkg-eol:EndOfLife complet (productName, componentVersion, supportStatus, eolDate, successorVersion, sourceNote, hasTLPMarking, providedBy). La date est sourcée et sa source est tracée dans sourceNote (convention EXG-FWK-P9-EOL_3). | Pytest EOL (rejeu moteur eol_engine depuis le fonds) + inspection du fonds. | prevue |
 | `EXG-FWK-P10-ABL_1` | TEC |  | Imbrication Composants/Actifs (ABox locale) | L'agent local ABox relie chaque composant logiciel servi/détecté à son actif hôte (relation dédiée de la TBox, pas de greffe manuelle ad hoc), pour qu'un record EOL protocole ou logiciel se rattache au périmètre d'exposition de l'actif. | Pytest agent_local_host_abox + validation SHACL de l'ABox résidentielle. | prevue |
-| `EXG-FWK-P10-EOL_4` | UI |  | Adaptateur Front EOL Pur | Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique C2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant. | Recette front + NonReg (le front ne casse jamais le plancher). | prevue |
+| `EXG-FWK-P10-EOL_4` | UI |  | Adaptateur Front EOL Pur | Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique BQ2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant. | Recette front + NonReg (le front ne casse jamais le plancher). | prevue |
 <!-- /GENERATED:TABLE_EXG -->
 ## ✅ 5. Critères de Recevabilité
 1. Le rejeu `eol_engine` sur le fonds enrichi passe la recette EOL existante (11 tests) et le plancher NonReg reste **130 passed**.

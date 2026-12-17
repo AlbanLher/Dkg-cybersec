@@ -566,24 +566,6 @@ Dans le cycle en V, chaque exigence descend (spécification → conception → c
 ```
 
 
-```dataviewjs
-(async () => {
-    const f = app.vault.getAbstractFileByPath("00-Projet/phases/Phase8/Phase8_content.md");
-    if (!f) { dv.paragraph("❌ fichier introuvable"); return; }
-    const lines = (await app.vault.read(f)).split("\n");
-    const hits = [];
-    lines.forEach((line, i) => {
-        if (/^#{1,4}\s/.test(line)) {           // tous les headings
-            const m = line.match(/^#{1,4}\s*(?:§)?\s*(\d+(?:\.\d+)*)\s*[—–-]?\s*(.*)/);
-            hits.push(`${m ? "✅" : "❌"} L${i+1} : ${line.slice(0, 80)}`);
-        }
-    });
-    dv.paragraph(hits.length
-        ? `<br>${hits.join("<br>")}`
-        : "❌ Aucun heading trouvé dans ce fichier.");
-})();
-```
-
 
 ---
 

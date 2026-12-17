@@ -3,7 +3,8 @@ cssclasses: doc-protocolllm
 TLP: CLEAR
 ---
 ![[NAV_DOCUMENTS]]
-# PROTOCOL_LLM — Règles de collaboration avec un assistant IA
+
+**Règles de collaboration avec un assistant IA**
 
 > **Vue déclarée.** Source : registre des exigences (`GOU_*`) · Angle : les règles dont un assistant IA est un destinataire prioritaire · Zoom : nom + formule + domicile. Cette page ne déclare rien : chaque règle vit dans sa spec ; la table ci-dessous renvoie. Curation manuelle en attendant le champ `public_vise` aux EXG, qui permettra de **générer** cette vue par filtrage du registre (même loi que la vue domaines).
 >
@@ -31,6 +32,8 @@ Règles observées en pratique mais non encore déclarées. Chacune devient une 
 - **Champ `public_vise` aux EXG** : axe destinataire (humain / llm), distinct du `domaine` (axe sujet) ; permettra la génération de cette vue.
 - **Marquage SOURCE/VUE par callouts** : convention `[!SOURCE]` (vert) / `[!VUE]` (orange) + snippet CSS pour signaler la nature de chaque chapitre à la lecture.
 - **Aucune convention implicite** : toute convention née en session (format, script, vocabulaire) est codifiée dans la même session (fm, CARTE ou protocole) — leçon de vitesse du 2026-12-09.
+- **Vues du hook : correction à la source** : les vues posées au commit (tables §4 des  specs, `vue_ancrages_tests`, `vue_domaines`, `registry_tests.json`,  `registry_modules.json/.md`) ne s'éditent jamais — toute correction passe par la  source (frontmatter, docstring, test) ; prolonge `EXG-FWK-P1-GOU_36` aux vues du  hook.
+- **Deux familles de générateurs** : le registre des exigences est un registre de  **publication** (versionné à la main, `--version vN` = acte de publication, le  hook n'en fait que le contrôle de fidélité) ; les vues sont **posées au hook** ;  `--no-verify` n'est pas un raccourci, c'est une décision tracée (doctrine :  README_METHODE §3 ; candidate EXG au prochain cadrage).
 
 ## 3. Maintenance
 

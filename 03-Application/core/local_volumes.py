@@ -1,9 +1,13 @@
 # 03-Application/core/local_volumes.py
 """
-SSOT — accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, scan réel .private/), buffer CTI actif, résolution catalogue — recette/EXG tracées :
+SSOT — accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, so2 recette BQ2, scan réel .private/), buffer CTI actif, résolution catalogue — recette/EXG tracées :
   EXG-FWK-P1-GOU_5 (chemins centralisés config.py),
   EXG-FWK-P8-AGE_1, EXG-MET-P8-RES_1
 Extrait de api/routes_phase8.py lors du découpage v2 (logique inchangée).
+Greffon EOL V4-P9-BQ2-Seq6 (RECETTE_BACKEND, étape 4 du V) : terrain `so2`
+(SEED_ABOX_SO2_PATH, doctrine TO_seeds 02-Donnees/Input_Phases/Phase9_Briques_Coeur/seed/)
+— EXG-FWK-P9-EOL_3 (richesse EOL du finding via greffon câblé Seq7) ;
+traitement CTI identique aux terrains simulés (EXG-CONF_1).
 """
 import json
 import re
@@ -29,11 +33,14 @@ def _local_cti_active() -> Optional[str]:
     return text
 
 def _load_abox_by_mode(mode: str) -> str:
-    """EXG-MET-P8-RES_1 : ABox = SEED (foyer/hote simulés) ou SCAN RÉEL.
+    """EXG-MET-P8-RES_1 : ABox = SEED (foyer/hote/so2 simulés) ou SCAN RÉEL.
     mode='scan' (v-real) : ABox du poste réel (TLP:RED, .private/ — produite
     par POST /scan sur clic HITL). Jamais purgée par le reset : fait
     d'observation durable. Absente => marqueur visible (démo continue sur
     le message, le bilan signalera l'ABox non chargée).
+    mode='so2' : terrain de recette V4-P9-BQ2-Seq6 — seed dédié (TLP:RED,
+    PC individuel + SoftwareComponent Windows 7 + Vuln CVE-2017-0144),
+    même traitement que les terrains simulés ci-dessous.
     EXG-CONF_1 + FRUGALITÉ : si le volume CTI LOCAL contient des données
     chargées, CONFRONTATION_1 s'exécute sur le graphe EN MÉMOIRE contre ce
     buffer (seeds intacts, jamais le réseau) : les findings naissent du
@@ -46,7 +53,13 @@ def _load_abox_by_mode(mode: str) -> str:
             return ("# ⚠️ Aucun scan du poste enregistré — cliquez "
                     "« Scanner mon poste » (consentement HITL, TLP:RED).\n")
         return ttl
-    path = settings.SEED_ABOX_FOYER_PATH if mode == "foyer" else settings.SEED_ABOX_HOTE_PATH
+    if mode == "so2":
+        # Seq6 : terrain de recette EOL — seed SSOT (EXG-FWK-P1-GOU_5)
+        path = settings.SEED_ABOX_SO2_PATH
+    elif mode == "foyer":
+        path = settings.SEED_ABOX_FOYER_PATH
+    else:
+        path = settings.SEED_ABOX_HOTE_PATH
     abox_ttl = _read(path)
     cti = _local_cti_active()
     if cti is None:

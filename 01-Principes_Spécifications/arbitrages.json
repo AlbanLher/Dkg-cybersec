@@ -51,5 +51,18 @@
   "type": "override",
   "critere": "Le calcul de similarité pour un candidat consomme moins de 3 000 ms de CPU (médiane de 5 passes après échauffement), invariante à la charge machine. Le temps de réponse horloge est un observable journalisé (~190-350 ms selon le parallélisme disponible).",
   "motif": "La borne horloge initiale de 100 ms n'était tenue que machine inoccupée, camouflée par la parallélisation BLAS (~2 100 ms CPU réels). Contrat requalifié en coût de calcul, stable machine dédiée ou non ; le mapping CPU→horloge dépend du nombre de cœurs et n'est pas promis par l'EXG." 
+},
+{
+  "date": "2026-12-16",
+  "objet": "BQ3 llm_bridge — calendrier d'incarnation en P9",
+  "decision": "OPT-2 — socle P9, moulage P10 : llm_bridge livré en P9 comme socle (autodétection runtime local, mode dégradé templates figés, route recommend en dégradé, propose-only via hitm_gateway) ; le moulage LLM_1 (candidats TTL/SPARQL pré-contraints) est renvoyé au cadrage P10 avec sa TBox exposition",
+  "motif": "Le critère de sortie 7 (spec rév. 4 § 8) exige une recommandation dégradée produite en mode réel sur l'étape 1 du fil directeur ; le moulage LLM_1 dépend de la TBox exposition (règles de filtrage, postures, granularité benchmark — questions ouvertes, Phase9_content § 5) modélisée en P10 ; l'empreinte RAM du runtime local sera mesurée et inscrite à l'abaque frugalité couche 3 avant tout branchement ; le mode dégradé templates figés est le régime de croisière documenté tant que ces questions sont ouvertes",
+  "options_ecartees": {
+    "OPT-1": "réalisation complète en P9 — moulage figé sur une TBox P10 non modélisée, risque de reprise",
+    "OPT-3": "report complet en P11 — ampute le critère de sortie 7 (recommandation en mode réel)"
+  },
+  "specs_impactees": ["SPC-FWK-P9-Briques_Coeur_01 (rév. 5 à l'étape 5 : LLM_1 recette auto→prevue avec motif daté ; § 7 étape 5 reformulée ; § 8 critère 5 reformulé)"],
+  "registre": "v2.30 à l'étape 5, même fenêtre que la pose du socle (dry-run attendu : 0 nouvelles, 0 disparues, 1 modifiée — EXG-FWK-P9-LLM_1) ; GOU_4 intact (aucune EXG créée ni supprimée)",
+  "revue": "REVUE_ARCHI-P9-BQ3 (16/12) — table critères × options, recommandation OPT-2"
 }
 ]

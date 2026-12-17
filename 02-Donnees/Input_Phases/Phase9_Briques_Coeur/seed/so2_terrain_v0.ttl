@@ -1,0 +1,52 @@
+# 02-Donnees/Input_Phases/Phase9_Briques_Coeur/seed/so2_terrain_v0.ttl
+# Terrain so2 (SCENARIO §4) — PC individuel, serveur SMBv1 — seed P9 v0
+# TLP:RED (parc réel simulé, ABox Interne). Données synthétiques de recette,
+# aucun scan réel, aucune donnée du poste. Arbitrage 2026-12-17 (option a) :
+# l'OS est explicité en SoftwareComponent pour matcher le fonds EOL ;
+# SMBv1 reste modélisé Service (exposesService) — son raccord au record
+# dkg-eol:eol-smbv1 est le périmètre P10 (ABL_1/EOL_4), pas un oubli.
+# Recette d'acceptation : V4-P9-BQ2-Seq6 (DEV_DATA) — audit so2 → finding
+# étoffé (Windows 7 EOL + CVE-2017-0144) + recommandation dégradée.
+@prefix dkg: <http://dkg.cybersec.org/tbox#> .
+@prefix dkg-data: <http://dkg.cybersec.org/data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dkg-data:ABox_so2 a owl:Ontology ;
+    rdfs:label "DKG ABox terrain so2 - PC individuel, serveur SMBv1"@fr ;
+    dkg:hasTLPMarking dkg-data:TLP-RED .
+
+dkg-data:Zone-LAN-Domicile a dkg:NetworkZone ;
+    rdfs:label "LAN Domicile (so2)"@fr .
+
+dkg-data:Asset-PC-Individuel-so2 a dkg:Asset ;
+    rdfs:label "PC individuel (so2)"@fr ;
+    dkg:assetId "asset_pc_so2_01" ;
+    dkg:exposesService "SMB (Port 445, SMBv1)" ;
+    dkg:hasInstalledComponent dkg-data:Comp-Win7-so2 ;
+    dkg:hasOperatingSystem "Windows 7" ;
+    dkg:hasTLPMarking dkg-data:TLP-RED ;
+    dkg:hostname "pc-individuel-so2" ;
+    dkg:inNetworkZone dkg-data:Zone-LAN-Domicile ;
+    dkg:ipAddress "192.168.1.30" .
+
+dkg-data:Comp-Win7-so2 a dkg:SoftwareComponent ;
+    rdfs:label "Windows 7"@fr ;
+    dkg:componentId "comp-win7-so2" ;
+    dkg:hasVulnerability dkg-data:Local-CVE-2017-0144 ;
+    dkg:isComponentOf dkg-data:Asset-PC-Individuel-so2 ;
+    dkg:supportStatus "unknown" ;
+    dkg:version "6.1" .
+
+dkg-data:Local-CVE-2017-0144 a dkg:Vulnerability ;
+    rdfs:label "SMBv1 Remote Code Execution (EternalBlue, MS17-010)"@en ;
+    dkg:cveId "CVE-2017-0144" ;
+    dkg:cvssScore "8.1"^^xsd:float ;
+    dkg:hasTLPMarking dkg-data:TLP-RED ;
+    dkg:isVulnerabilityOf dkg-data:Comp-Win7-so2 ;
+    skos:exactMatch <http://dkg.cybersec.org/cti#CVE-2017-0144> .
+
+dkg-data:TLP-RED a dkg:TLPMarking ;
+    rdfs:label "TLP:RED"@en .

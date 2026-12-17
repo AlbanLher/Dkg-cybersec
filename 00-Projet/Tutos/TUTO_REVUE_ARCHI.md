@@ -2,7 +2,7 @@
 cssclasses: doc-projet
 TLP: CLEAR
 ---
-Étape 2/6 : **Arbitrer l'évolution d'architecture** · Précédent :  [[TUTO_CADRAGE-SPEC]] · Suivant : [[TUTO_DEV-BRIQUE]]
+git adÉtape 2/6 : **Arbitrer l'évolution d'architecture** · Précédent :  [[TUTO_CADRAGE-SPEC]] · Suivant : [[TUTO_DEV-BRIQUE]]
 **Jumeau assistant** : [[PROMPT_STEP_REVUE_ARCHI]] · **Doctrine** : [[README_METHODE#1. Le Cycle en V]]
 
 **Attendu** : 

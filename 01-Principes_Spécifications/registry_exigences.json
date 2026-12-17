@@ -1,5 +1,5 @@
 {
-  "version": "2.28",
+  "version": "v2.29",
   "generated": "build_registry.py",
   "arbitrations_applied": 8,
   "exigences": [
@@ -422,7 +422,7 @@
       "domaine": "UI",
       "core": false,
       "titre": "Adaptateur Front EOL Pur",
-      "critere": "Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique C2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant.",
+      "critere": "Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique BQ2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant.",
       "test": "Recette front + NonReg (le front ne casse jamais le plancher).",
       "recette": "prevue",
       "phase": "P10",
@@ -650,7 +650,7 @@
       "core": true,
       "phase": "P9",
       "titre": "Pipeline Frugal (non fonctionnelle transversale)",
-      "critere": "L'ingestion et les traitements s'exécutent en tâches séquentielles bornées : RAM bornée par tâche, taille de lot fixée, reprise sur checkpoint — capture sélective, jamais de requête ciblée source (01.2 § 1.bis.2).",
+      "critere": "L'ingestion et les traitements s'exécutent en tâches séquentielles bornées : RAM bornée par tâche, taille de lot fixée, reprise sur checkpoint — capture sélective, jamais de requête ciblée source (ARCHITECTURE, § Frugalité face aux volumes externes).",
       "test": "Recette : ingestion d'un delta avec checkpoint interrompu puis repris (aucune perte, mémoire mesurée sous seuil)",
       "recette": "auto",
       "spec_source": "SPC-FWK-P9-Briques_Coeur_01"
@@ -722,8 +722,8 @@
       "core": true,
       "phase": "P9",
       "titre": "Rapport Évolutionné Vulnérabilité × Exploitabilité",
-      "critere": "Le rapport affiche deux colonnes par finding (vulnérabilité, exploitabilité par contexte) avec hiérarchisation différenciée C1 > C2 > C3 — exigence déclarée ici (canonique, candidat acté 18/11), réalisée en P11 avec la métrique P10 ; P11 y renvoie.",
-      "test": "Rappel : la recette complète (table C1/C2/C3, priorités P1-P4) se recette en P11 avec le fil directeur 01.3 § 7",
+      "critere": "Le rapport affiche deux colonnes par finding (vulnérabilité, exploitabilité par contexte) avec hiérarchisation différenciée CTXT1 > CTXT2 > CTXT3 — exigence déclarée ici (canonique, candidat acté 18/11), réalisée en P11 avec la métrique P10 ; P11 y renvoie.",
+      "test": "Rappel : la recette complète (table CTXT1/CTXT2/CTXT3, priorités P1-P4) se recette en P11 avec le fil directeur (SCENARIO §6, recette de bout en bout — RAP_1)",
       "recette": "inspection",
       "spec_source": "SPC-FWK-P9-Briques_Coeur_01"
     },

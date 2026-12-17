@@ -16,7 +16,9 @@ TLP: CLEAR
 **Le développeur (le sens)** : 
 - Rédiger le frontmatter (jamais délégué), 
 - Trancher les questions ouvertes (frontières, conventions), 
-- Monter la version du registre si des EXG bougent   >   (`build_registry.py --version vN` : acte de publication), 
+- Monter la version du registre si des EXG bougent   > 
+    `build_registry.py --version vN` : acte dry run ne change pas le fichier, 
+    `build_registry.py --version vN--output 01-Principes_Spécifications/registry_exigences.json` PUBLICATION 
 - Tacer toute divergence dans >   `arbitrages.json` (une ligne sans motif est une alerte).
 
 **Machine (automatique)** : 

@@ -15,16 +15,11 @@ Fichiers à joindre : ci-dessous ; à défaut, demander. État des lieux avant t
 4. Le backlog de la phase (l'étape bornée active)
 
 ## 📋 Check-list du travail délégué
-- [ ] produire la **table critères × options** : impact graphe/TBox et régimes
-      d'écriture, frugalité (RAM bornée, taille de lot), charge de dev,
-      réversibilité, conformité au canon des natures ;
+- [ ] produire la **table critères × options** : impact graphe/TBox et régimes d'écriture, frugalité (RAM bornée, taille de lot), charge de dev,       réversibilité, conformité au canon des natures ;
 - [ ] citer `ARCHITECTURE` §3 (canon) et §8 (TSV) comme corpus de référence ;
-- [ ] lister les **répercutions en cascade** de chaque option (specs, docstrings,
-      vues, données, tests) ;
-- [ ] **ne jamais arbitrer** : proposition + recommandation motivée,
-      l'humain tranche ;
-- [ ] proposer le **texte de traçage** après décision : `arbitrages.json`
-      (décision + motif daté) + section ARCHITECTURE à mettre à jour.
+- [ ] lister les **répercutions en cascade** de chaque option (specs, docstrings,       vues, données, tests) ;
+- [ ] **ne jamais arbitrer** : proposition + recommandation motivée, l'humain tranche ;
+- [ ] proposer le **texte de traçage** après décision : `arbitrages.json` (décision + motif daté) + section ARCHITECTURE à mettre à jour.
 
 ## 📤 Livrables attendus
 1. La table critères × options (2-3 options minimum)

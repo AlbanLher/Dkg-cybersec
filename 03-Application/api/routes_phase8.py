@@ -8,13 +8,17 @@ Tout est délégué aux modules core/ (découpage v2) :
   core/mermaid_views.py   — vues Mermaid (DEM_4b) — présentation pure
   core/frugality_metrics.py — abaque Green-Dev 
   core/scan_engine.py    — terrain « scan » réel (HITL journalisé)
-  core/eol_engine.py     — moteur EOL (Brique C2) — ingestion frugale
+  core/eol_engine.py     — moteur EOL (brique BQ2) — ingestion frugale
   core/hitm_gateway.py   — Gatekeeper HITL  — inchangé
 Lectures : TBox/RBox = WORKING SET ; ABox = SEEDS ou scan .private/ ;
-CTI = buffer workset (cumul frugal, seul /reset purge — RES_1).
+CTI = buffer workset (cumul frugal, seul /reset purge — RES_1) ;
+EOL = volume ABox Externe TLP:CLEAR (greffon V4 câblé à l'audit —
+V4-P9-BQ2-Seq7, arbitrage du 17/12 : le finding s'étoffe CVE + KEV + EOL,
+EXG-FWK-P9-EOL_3 ; volume absent => enrichissement vide, jamais de crash).
 Traçabilité : EXG-MET-P8-DEM_1, EXG-MET-P8-DEM_2, EXG-MET-P8-DEM_3, EXG-MET-P8-DEM_4B,
               EXG-MET-P8-RES_1, EXG-FWK-P8-AGE_1, EXG-FWK-P8-AGE_2, EXG-FWK-P1-GOU_22, 
-              EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_13, + EXG-MET-P8-DEM_7
+              EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_13, + EXG-MET-P8-DEM_7,
+              + EXG-FWK-P9-EOL_1/2/3 (BQ2), EXG-FWK-P9-GTW_1/GTW_2 (BQ1)
 """
 import json
 from typing import List, Dict, Any, Optional
@@ -94,7 +98,7 @@ async def select_cti_sources(payload: CtiSelectRequest):
 
 @router.post("/eol/ingest")
 async def ingest_eol():
-    """EXG-FWK-P9-EOL_1 (Brique C2 V5) : adaptateur FIN — délégation pure
+    """EXG-FWK-P9-EOL_1 (brique BQ2 V5) : adaptateur FIN — délégation pure
     au moteur EOL core/eol_engine (ingestion frugale par delta idempotent,
     offline-first, sas M2 EOL_INGEST côté moteur). La réponse est le dict
     du moteur (ratios distant/local/RAM, volume EOL ABox Externe
@@ -132,7 +136,14 @@ async def run_phase8_audit(payload: AuditRequest):
     cti_content = (_read(settings.WORKSET_CTI_BUFFER_PATH)
                    if settings.WORKSET_CTI_BUFFER_PATH.exists()
                    else "# CTI buffer vide — sélectionnez des sources TLP:CLEAR.")
-    nl_bilan, delta_tbox = _generate_risk_analysis(abox_content, cti_content)
+    # EXG-FWK-P9-EOL_3 (V4-P9-BQ2-Seq7, câblé 2026-12-17) : le greffon V4
+    # reçoit le volume EOL de l'ABox Externe (lecture SSOT pure, TLP:CLEAR).
+    # Volume absent => chaîne vide : enrichissement vide, jamais de crash
+    # (offline-first). Aucune logique métier ici : aiguillage pur.
+    eol_content = (_read(settings.ABOX_EXTERNE_EOL_PATH)
+                   if settings.ABOX_EXTERNE_EOL_PATH.exists() else "")
+    nl_bilan, delta_tbox = _generate_risk_analysis(abox_content, cti_content,
+                                                   eol=eol_content)
     return AuditResponse(tbox_ttl=tbox_content, abox_ttl=abox_content,
         cti_clear_ttl=cti_content, nl_bilan=nl_bilan,
         delta_tbox_proposed=delta_tbox, network_requests_made=network_counter)
