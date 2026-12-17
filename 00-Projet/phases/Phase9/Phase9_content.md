@@ -124,6 +124,8 @@ P10 **consomme** les findings EOL de P9 ; il ne rejoue pas BQ2.
 - Règles de filtrage (zone, service, port, direction) dans l'ABox Interne — saisie M1 structurée.
 - Posture de durcissement (profil, services actifs, contrôles benchmark retenus) dans l'ABox Interne.
 - Granularité frugale des contrôles benchmark (sous-ensemble, pas le check complet).
+- **Statut des liens implicites et vigilance du moteur** (ouvert 17/12, suite au cas SMBv1 — § 3.7) : les enrichissements reposant sur une correspondance de littéral (lien implicite par propriété, ex. `exposesService` « SMBv1 » vs record du fonds) doivent-ils porter un statut visible dans le finding, et déclencher une recommandation d'évolution du graphe (TBox/parc) par l'assistant — généralisation du rôle AA2 (le gardien détecte aujourd'hui les implicites des saisies ; il s'agit d'étendre la vigilance aux implicites **du raisonnement du moteur lui-même**) ? Greps de preuve à jouer au cadrage : où les liens implicites sont-ils typés dans les superpositions d'analyse actuelles, sous quel vocabulaire.
+- **Le modèle comme source de connaissance métier cyber** (ouvert 17/12) : le moulage LLM_1 n'est pas qu'un formateur de phrases (NLP) — sur une TBox riche, l'assistant recommande l'évolution du modèle (nouveaux nœuds/propriétés, formalisation des implicites), l'humain restant garant de la TBox (HITL, audit trail nourrissant le détecteur v1). Frontière à préciser au cadrage P10 : ce qui relève du savoir métier porté par le modèle vs de la décision opérateur.
 
 *(Ces questions appartiennent à P10 par leurs réponses, mais leur existence conditionne le moulage LLM_1 (arbitrage OPT-2) : tant qu'elles sont ouvertes, le mode dégradé templates figés est le régime de croisière de la recommandation.)*
 
