@@ -1,4 +1,4 @@
-# Phase_Content.md — Phase 9 : Briques Cœur SOC_1 (hitm_gateway · EOL · llm_bridge)
+	2reg# Phase_Content.md — Phase 9 : Briques Cœur SOC_1 (hitm_gateway · EOL · llm_bridge)
 
 > ⚠️ **Zone temporaire de travail** (doctrine du 2026-12-16) : ce fichier est la zone vivante de la phase 9. Le SCENARIO n'en porte que le niveau haut (assistances visées, scénario illustrateur) ; les specs portent les contrats. À la clôture P9 : le récit se condense dans SCENARIO (§ Vague en cours), le design migre en ARCHITECTURE, les EXG restent dans la spec — puis ce fichier devient historique.
 
@@ -27,7 +27,7 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
    tracée dans le graphe), `EXG-FWK-P9-EOL_3` (sourceNote lisible).
 2. **FRG_1** : checkpoint de reprise frugale, à recetter sur lot (cf. découpage en tâches séquentielles bornées, ARCHITECTURE § Frugalité).
 3. **Recette sur fonds, pas sur le vivant** : rejouer l'ingestion sur `eol_fonds_recette.ttl` (volume dédié) plutôt que sur le volume Master en exploitation.
-4. **Arbitrage BQ3 (llm_bridge)** : réaliser en P9 ou reporter avec motif. En attendant, mode dégradé assumé : **templates figés** (« resserrer la règle de filtrage / durcir l'OS »).
+4. **Arbitrage BQ3 (llm_bridge)** : arbitrage tranché OPT-2, moulage LLM_1 renvoyé à P10.
 5. **Frontière P9/P10 à écrire noir sur blanc** : la vague EOL de P10 (`SPC-FWK-P10-EOL_01`, registre v2.5 : FOND_1 record SMBv1, ABL_1 imbrication composant/actif hôte, EOL_4
    adaptateur front) **ne rejoue pas le déjà-livré BQ2** — P10 consomme le findings EOL de P9, P9 ne ré-ouvre pas son périmètre.
 
@@ -56,4 +56,5 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
 - **2026-11-25** : BQ2 PASSED (11 tests), contrat findings figé ; ouverture vague EOL P10 (spec `SPC-FWK-P10-EOL_01` posée, commit a8b877d).
 - **2026-12-09 → 16** : chantier 5 clos (G1/G1-bis/G1-ter : e4b37bf, 5b907b7, e89a438) — registre sources SSOT, purge fossiles, Snapshots démontés ; recette backend rejouée 19/19 ; écart 1 requalifié après lecture de la spec P9 (destination Master = contrat).
 - **2026-12-16** : reprise P9 acceptée — revendication du Lot A (chantier 5) actée ; ce fichier créé comme zone de travail vivante (doctrine relogement docs).  spec rév. 4 posée (alignement routes, statuts réels, critères de sortie) + registre v2.29.
+  arbitrage Architecture foralisé.
 - *(compléter à chaque session — c'est la matière du résumé de clôture)*

@@ -128,7 +128,7 @@ Le détail (provisionnement, empreinte RAM, air-gapped) est en § 6 (Socle d'IA 
 
 ### Frugalité face aux volumes externes
 
-Les assistances 7 (firewall) et 8 (durcissement OS) introduisent des référentiels externes **volumineux** (benchmarks complets, règles de filtrage, catalogues CVE). La logique frugale du Green Dev devient cruciale, sur **deux axes distincts** :
+Les assistances **AB7** (firewall) et **AB8** (durcissement OS) introduisent des référentiels externes **volumineux** (benchmarks complets, règles de filtrage, catalogues CVE). La logique frugale du Green Dev devient cruciale, sur **deux axes distincts** :
 
 **Axe 1 — Ne pas tout télécharger (capture sélective)**. Le catalogue de sources (M2) décrit la volumétrie **par descripteur** avant tout téléchargement : on capture un delta ciblé à haute densité sémantique, jamais le référentiel complet. Pour les benchmarks : un **sous-ensemble de contrôles frugal** (question ouverte P9), pas le check complet ; pour la CTI : les deltas, pas le NVD intégral ; pour le firewall : l'état des règles **du parc concerné**, pas la base de règles du distributeur.
 
@@ -186,7 +186,7 @@ Il n'existe pas de métrique canonique de surface d'attaque, seulement des **con
 
 - **Atteignabilité** : existe-t-il un chemin (zone réseau × règle de filtrage × service exposé) vers le composant vulnérable ? Booléen SPARQL, langue-neutre, déterministe — requête d'atteignabilité (brique P10).
 - **Sévérité** : CVSS, KEV, EOL — données sourcées de l'ABox Externe.
-- **Facteurs de contrôle** : posture de durcissement qui ferme des vecteurs (assistance 8) — pondération conventionnelle, figée par arbitrage P10.
+- **Facteurs de contrôle** : posture de durcissement qui ferme des vecteurs (assistance **AA8**) — pondération conventionnelle, figée par arbitrage P10.
 
 **Critères d'acceptation de la métrique** (à recetter en P10) : comparable entre contextes, **reproductible par recette**, **sensible aux mitigations** (le what-if de l'étape 3 du fil directeur doit la faire bouger de façon visible et explicable). La surface d'un contexte s'agrège en nombre de findings exploitables pondérés. On ne recherche **jamais un chiffre absolu** : l'assistance se paie en ressources mesurées, jamais en hypothèses.
 
@@ -213,12 +213,13 @@ Le sens ne vit pas au même endroit selon sa nature, et cette distinction fonde 
 ## 3. Vocabulaire canonique et Qui Fait Quoi
 
 Précision de vocabulaire **à respecter dans tout le corpus** (specs, code, docs) :
+### Vocabulaire
 
 | Terme | Définition | Exemples canoniques |
 |---|---|---|
 | **Source** | Référentiel de **données** externe ou interne, à ingérer. Une source n'a ni but ni comportement. | NVD, CISA KEV, MITRE ATT&CK, **base EOL**, scan du parc (M1) |
-| **Moteur / module (outil)** | Brique de code **déterministe, sans but propre**, réutilisable, appelée par les agents ou les routes. Ne fait que ce qu'on lui demande, avec recette vérifiable. | frugal_engine, mitm_engine, simulator, hitm_gateway, llm_bridge, **intégration EOL** |
-| **Agent** | **Assistant spécialisé** : il a un **but**, mobilise des moteurs **partagés** (outils communs, via MCP), **propose** — jamais ne décide ni n'écrit le graphe. | Gardien TBox, Gardien ABox |
+| **Moteur / module (outil)** (`*_engine`) | Brique de code **déterministe, sans but propre**, réutilisable, appelée par les agents ou les routes. Ne fait que ce qu'on lui demande, avec recette vérifiable. | frugal_engine, mitm_engine, simulator, hitm_gateway, llm_bridge, **intégration EOL** |
+| **Agent**(`agent_*`) | **Assistant spécialisé** : il a un **but**, mobilise des moteurs **partagés** (outils communs, via MCP), **propose** — jamais ne décide ni n'écrit le graphe. | Gardien TBox, Gardien ABox |
 | **Orchestrateur** | **L'Assistant SOC lui-même** : coordonne agents et moteurs, expose le tout à l'humain. Ne décide pas : l'humain arbitre. | soc_engine + mcp_server (socle d'orchestration) |
 
 **Corrections apportées par ce vocabulaire** :
@@ -290,7 +291,7 @@ Deux règles d'entretien associées : (1) **docstring d'en-tête obligatoire** p
 - **`Raw Data Interne`** : fichiers bruts, logs et rapports à vectoriser/trancher.
 - **`Snapshots_Phases/`** : **ABROGÉ** (reprise 2026-11-25, a015a37 → `06-Archives/Snapshots_Phases_Historique` ; constantes SSOT abrogées le 2026-12-16, chantier 5 G1-bis/G1-ter). La consolidation se fait désormais en **delta Master direct** ; le rejeu des phases se fait par **tags git** (`phaseX-vN`), les seeds de terrain et fonds de recette vivent en `Input_Phases/PhaseX/seed/` (arbitrage `TO_seeds` rév. 2).
 
-> 📝 **Note de migration (à jour 2026-12-16)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents. Les renommages **physiques** (dossier `TLP_CLEAR_CTI_External`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique C2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud.
+> 📝 **Note de migration (à jour 2026-12-16)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents. Les renommages **physiques** (dossier `TLP_CLEAR_CTI_External`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique BQ2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud.
 
 ### Les Communs externes — sources publiques de référence (M2)
 
@@ -312,7 +313,7 @@ Toute la logique métier vit ici ; les couches d'accès (voir plus bas) n'en con
 - ✔ **`simulator.py`** (M3/abaques) : DKGSimulator, montée en charge, personas Foyer→ETI, abaques Green-by-Design.
 - ✔ **`soc_engine.py`** (M3) : orchestrateur d'audits, contraintes SHACL, rapports.
 - ✔ **`agent_tbox_guardian.py`** (M2/M3) : supervise l'ingestion des deltas externes, prépare les propositions d'enrichissement.
-- ✔ **`eol_engine.py`** (brique C2, **PASSED 2026-11-25**) : moteur d'ingestion de la source EOL, dates d'obsolescence sourcées sur SoftwareComponent (statut non-supported ⇒ source obligatoire), greffon `audit_engine`, route `/api/phase8/eol/ingest`, recette `test_eol_engine.py` (11 tests). Contrat findings figé, consommé par la vague EOL P10.
+- ✔ **`eol_engine.py`** (brique BQ2, **PASSED 2026-11-25**) : moteur d'ingestion de la source EOL, dates d'obsolescence sourcées sur SoftwareComponent (statut non-supported ⇒ source obligatoire), greffon `audit_engine`, route `/api/phase8/eol/ingest`, recette `test_eol_engine.py` (11 tests). Contrat findings figé, consommé par la vague EOL P10.
 - ◻ **Gardien ABox** (architecture cible actée) : détection hybride mot-clé v0 → modèle local v1 ; propose un delta ABox (vocabulaire TBox uniquement, preuve + confiance) ; après approbation HITL, **le pass SPARQL formel prime** sur le mot-clé.
 - ◻ **`llm_bridge.py`** : LLM propositionneur moulé (TTL/SPARQL), jamais d'écriture graphe ; autodétection ollama/llama.cpp ; mode dégradé = templates figés (0 token).
 - ◻ **Générateur de playbooks** (M3, acté 17/11) : recommandations de remédiation détaillées par finding — amorce de la vague SOAR (V8).
@@ -338,7 +339,7 @@ graph TD
         TG["agent_tbox_guardian (M2/M3)"]
         MITM["mitm_engine (M3)"]
         GA["Gardien ABox ◻"]
-        EOL["Intégration EOL ✔ (eol_engine, P9-C2 PASSED)"]
+        EOL["Intégration EOL ✔ (eol_engine, P9-BQ2 PASSED)"]
         LLM["llm_bridge ◻ — propose, n'écrit jamais"]
         PB["Playbooks ◻"]
         SIM["simulator"]
@@ -436,7 +437,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 
 | Scope (Vague) | Agent — son but | Outils mobilisés (briques) |
 |---|---|---|
-| **SOC_1** (V4) | **Gardien TBox** — superviser l'ingestion des deltas externes, garantir la cohérence de l'ontologie | frugal_engine ✔ · intégration EOL ✔ (P9-C2 PASSED) · SHACL/TBox ✔ · hitm_gateway ✔ (sas commun) |
+| **SOC_1** (V4) | **Gardien TBox** — superviser l'ingestion des deltas externes, garantir la cohérence de l'ontologie | frugal_engine ✔ · intégration EOL ✔ (P9-BQ2 PASSED) · SHACL/TBox ✔ · hitm_gateway ✔ (sas commun) |
 | **SOC_1** (V4) | **Gardien ABox** — détecter les liens implicites du parc, proposer un delta ABox avec preuve | mitm_engine ✔ (mot-clé v0 / cosinus) · embeddings ✔ · llm_bridge ◻ (P9) · modèle local v1 ◻ (P11+) · hitm_gateway ✔ |
 | **SOC_1** (V4) | **Assistant SOC / orchestrateur** — auditer la superposition, hiérarchiser, recommander ; porte les huit assistances du SCENARIO (réévaluation, suivi des remédiations, what-if, hygiène du graphe, santé des sources, bilan de posture, assistance firewall, assistance durcissement OS) | soc_engine ✔ · simulateur ✔ · abaque 4 couches ◻ (P11) · générateur de playbooks ◻ (P11) · bilan NL ✔ · what-if ◻ (P11) · suivi MTTR/dette ◻ (P11) · modélisation des règles de filtrage ◻ (P10) · modélisation de la posture OS ◻ (P10) · métrique d'exploitabilité (SPARQL) ◻ (P10) |
 | **SOC_2** (V5) | *Agent conformité (à cadrer en V5)* — RGPD/NIS2, taxonomies SKOS, i18n | hitm_gateway (réutilisé) · SKOS poly-hiérarchies & labels multilingues ◻ (P12) · registres TLP:CLEAR ✔ |
@@ -453,7 +454,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 | hitm_gateway | ✔ Sas en module `core/` (audit trail, fusion idempotente) | Exposition API+MCP consolidée (P9) |
 | Détection implicites | Mot-clé `CONTAINS` v0 | Modèle local v1 + SPARQL formel premier (P11) |
 | llm_bridge | Absent — aucun runtime LLM | Propositionneur moulé + templates figés en dégradé (P9) |
-| Intégration EOL | ✔ Moteur recetté (P9-C2 : eol_engine, contrat findings figé) | Consommé par le front P10 (adaptateur pur) |
+| Intégration EOL | ✔ Moteur recetté (P9-BQ2 : eol_engine, contrat findings figé) | Consommé par le front P10 (adaptateur pur) |
 | Abaque & playbooks | Non couverts | Abaque 4 couches + playbooks détaillés (P11) |
 
 ## 8. Vue condensée pour l'assistant de développement (corpus LLM)
