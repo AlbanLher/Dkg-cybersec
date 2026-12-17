@@ -219,6 +219,13 @@ Le triptyque du projet : **le LLM propose, le graphe garantit, l'humain arbitre.
 > [!NOTE]
 > **Point ouvert — `public_vise`.** Le champ distingue aujourd'hui le public d'une **spec entière** (humain, LLM, les deux). Or le besoin est au niveau **exigence** : identifier les règles dont un assistant est le destinataire prioritaire, qu'un humain n'aurait pas besoin qu'on lui rappelle. L'extension du champ au bloc `exigences:` (permettant de générer le PROTOCOL_LLM par filtrage) reste à préciser — décision à tracer.
 
+
+## 5. Le versionnage et les branches Git 
+- **Deux axes, jamais confondus** : le registre des exigences (`v2.X`) = version du **contrat** ; la **GitHub Release** (archive) = version du **produit visible**. Vos deux pratiques actuelles, nommées et séparées.
+- **La Release est un acte d'INTÉGRATION, au jugé de l'opérateur** : elle se pose quand le démonstrateur montre du nouveau à l'humain (P8 en est l'exemple) ; les phases briques n'en produisent normalement pas — donc **P9 n'en porte pas, votre réflexe était juste** — mais aucune règle stricte : la main reste à l'opérateur, au cas par cas, tel qu'arbitré.
+- **Contenu normé** : titre `V<vague>-P<phase>`, notes avec étape du fil directeur, plancher NonReg observé, version du registre, commit de tête — une Release devient un témoin rejouable, pas un simple repère.
+- **Branche unique par défaut** (`main` toujours livrable : plancher au commit + CI en garde) ; la branche reste l'exception motivée : un chantier long cassant le plancher (la dette B2, le futur benchmark P11) ouvre une éphémère `chantier/<nom>` à clôture tracée, sinon pas de branche.
+
 ## Règles transverses
 
 1. **Registres générés** : dry-run relu → pytest vert → `--output` → commit unique. Aucun ⚠️ ne sort sans être traité.
