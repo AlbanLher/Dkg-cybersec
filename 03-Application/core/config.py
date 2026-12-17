@@ -2,9 +2,11 @@
 SSOT — configuration centralisée du projet DKG-CyberSec, sécurisée et validée par Pydantic V2 — recette/EXG tracées :
   EXG-FWK-P1-GOU_5 (SSOT — déclarée dans la spec demonstrateur §4.2),
   EXG-FWK-P1-GOU_7, EXG-TEC-P8-SIM_1 (profil simulateur)
-Phase 8 active : Démonstrateur Seed/Reset, HITL, Simulateur (résolution canonique).
-Greffon EOL V4-P9-BQ2-Seq6 (RECETTE_BACKEND, étape 4 du V) : terrain de recette
-`so2` (seed dédié, doctrine TO_seeds) — EXG-FWK-P9-EOL_3.
+Phase 9 close le 2026-12-17 (V4-P9, RETRO_5S) : briques cœur SOC_1 livrées et
+recettées — hitm_gateway (sas M1/HITL), intégration EOL (BQ2 ; terrain de
+recette `so2`, seed dédié doctrine TO_seeds — EXG-FWK-P9-EOL_3), llm_bridge
+socle OPT-2 (BQ3 ; moulage et runtime portés à P10). Plancher NonReg : 146
+passed ; registre exigences : v2.30.
 """
 
 from pathlib import Path

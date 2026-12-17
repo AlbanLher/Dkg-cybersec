@@ -67,7 +67,7 @@ Chaque assistance se développe **par étages** (détection mot-clé v0 → NER 
 
 **AB8. Assistance au durcissement des systèmes d'exploitation** : même mécanique que le firewall, appliquée à la configuration des OS — Linux, Windows, iOS, Android. Les référentiels publics de durcissement (ex. CIS Benchmarks, guides ANSSI) sont des **sources** à cataloguer (M2, TLP:CLEAR) ; la posture de configuration de chaque actif est une **donnée du parc** (M1, ABox Interne, TLP:RED). L'assistant confronte l'une à l'autre : détection des écarts (drift), hiérarchisation par surface d'attaque réellement ouverte, **recommandation** de durcissement, simulable par le what-if. **Frontières** : recommandation uniquement (l'automatisation relève du SOAR, V8) ; le durcissement est une posture technique, pas une conformité réglementaire (SOC_2) ; la capture des référentiels est générique, la confrontation est locale.
 
-## 3. Statut cumulé des assistances (au 2026-12-16, vague 4 en cours)
+## 3. Statut cumulé des assistances (au 2026-12-17, vague 4 en cours — P9 close)
 
 Légende : ◻ absente · 🚧 initiée (un étage fonctionne) · ✔ finalisée (recettée sur son étage cible).
 
@@ -117,7 +117,7 @@ Chaque scénario suit le même patron, en cinq temps :
 
 - **Situation** : un PC individuel, avec un serveur **SMBv1** — composant en fin de support.
 - **Donnée à construire** : seed ABox interne (PC + serveur SMBv1) ; catalogue sources CVE / CISA KEV / EOL ; fonds de recette dédié (`eol_fonds_recette.ttl`, pas le volume Master).
-- **Assistance qui se joue** : **AA3** (delta EOL idempotent, chaque donnée porte sa source) et **AB1** (étoffe CVE + KEV + EOL des findings) ; recommandation en mode dégradé (**templates figés**, llm_bridge à l'arbitrage) ; en P10-P11 : AB3 (what-if) et AB2 (clôture vérifiée).
+- **Assistance qui se joue** : **AA3** (delta EOL idempotent, chaque donnée porte sa source) et **AB1** (étoffe CVE + KEV + EOL des findings) ; recommandation en mode dégradé (**templates figés** — socle llm_bridge livré et recetté le 17/12, moulage P10) ; en P10-P11 : AB3 (what-if) et AB2 (clôture vérifiée).
 - **Observable de démo** : findings hiérarchisés avec date EOL sourcée ; en P11, le rapport vulnérabilité × exploitabilité par contexte (CTXT1/CTXT2/CTXT3).
 - **Recette** : recette backend (19 routes, `vue_recette_backend.md`) + ingestion du delta EOL sur fonds — l'étape 1 du fil directeur (§6).
 
@@ -148,14 +148,23 @@ Chaque scénario suit le même patron, en cinq temps :
 
 | Phase             | Assistances à intégrer                                                                                                                                            | Scénario illustrateur                                                                 | Détail vivant                                               |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| **P9** (en cours) | **AA3** + **AB1** (EOL, delta idempotent) ; AA2 consolidée par le journal M1 ; recommandation en mode dégradé (templates figés — llm_bridge à l'arbitrage)        | **so2** (PC + serveur SMBv1)                                                          | `00-Projet/phases/Phase9/Phase_Content.md` + spec P9 rév. 3 |
+| **P9** ✔ PASSED (17/12) | **AA3** + **AB1** (EOL, delta idempotent) ; AA2 consolidée par le journal M1 ; recommandation en mode dégradé (socle llm_bridge, templates figés)                                                              | **so2** (PC + serveur SMBv1)                                                          | `00-Projet/phases/Phase9/Phase_Content.md` (historique) + spec P9 rév. 5 |
 | **P10**           | **AA1** (vocabulaire exposition sous gouvernance TBox) ; **AB7** et **AB8** s'initient (règles et postures = données du parc) ; **AB3** s'initie (atteignabilité) | **so2** enrichi des règles/postures du parc                                           | `Phase_Content.md` de P10 (au cadrage) + specs P10          |
 | **P11**           | **AB2**, **AB3**, **AB6** finalisées ; **AB1** (réévaluation post-mitigation)                                                                                     | **so2** (rapport CTXT1/CTXT2/CTXT3, boucle remédiation, régression) ; **so3** (démo dynamique) | spec P11                                                    |
 
 
 Nouvelles notions : le rapport évolutionné (livrable nouveau)
 
-> **Les trois contextes d'exposition de la vague — déclarés ici (leur domicile)**. Un contexte est l'environnement de contrôle d'un actif : **CTXT1 — exposé** (service accessible depuis le WAN), **CTXT2 — filtré** (même service, isolé par un filtrage strict), **CTXT3 — durci+filtré** (filtré, plus posture de durcissement). Ils incarnent la nuance présence ≠ exploitabilité : la même vulnérabilité, trois environnements de contrôle, trois priorités. Le terrain du foyer (§4, so1) les incarne : le serveur Plex exposé sur le WAN (CTXT1), le partage SMB (CTXT2), la caméra IP en Telnet, service legacy non maintenu (CTXT3).
+**Les trois contextes d'exposition de la vague — déclarés ici (leur domicile)**. Un contexte est l'environnement de contrôle d'un actif : 
+- **CTXT1 — exposé** (service accessible depuis le WAN), 
+- **CTXT2 — filtré** (même service, isolé par un filtrage strict), 
+- **CTXT3 — durci+filtré** (filtré, plus posture de durcissement). Ils incarnent la nuance présence ≠ exploitabilité : 
+	- la même vulnérabilité, trois environnements de contrôle, trois priorités. 
+	  Le terrain du foyer (§4, so1) les incarne : 
+		  le serveur Plex exposé sur le WAN (CTXT1), 
+		  le partage SMB (CTXT2), 
+		  la caméra IP en Telnet, 
+		  service legacy non maintenu (CTXT3).
 
 Deux colonnes par finding — vulnérabilité × exploitabilité :
 
@@ -168,6 +177,9 @@ Deux colonnes par finding — vulnérabilité × exploitabilité :
 La hiérarchisation devient différenciée : CTXT1 remonte seul en tête.
 *La même donnée, une priorisation enfin exploitable.*
 
+#### Fait P9 — les briques arment le démonstrateur (clôturée le 2026-12-17)
+Les trois briques cœur sont livrées et recettées, aucune intégration applicative dans le palier : le **sas hitm_gateway** garantit les régimes d'écriture (M1/M2/HITL, audit trail) ; l'**intégration EOL** ingère par delta idempotent (fonds TLP:CLEAR, chaque donnée porte sa source) et étoffe les findings du triptyque CVE+KEV+EOL ; le **socle llm_bridge** propose en mode dégradé, lecture seule, jamais d'écriture. L'acte d'intégration a été rejoué de bout en bout le 17/12 : audit du terrain `so2` → finding « Windows 7 » étoffé de sa date EOL sourcée (2020-01-14, Microsoft Lifecycle) → recommandation dégradée (`tpl_durcissement`, régime HITL, run null). Le graphe dit, la passerelle garantit, le propositionneur propose, l'humain décide. Le moulage du LLM et le raccord exposition (rôle AA2) ouvrent P10. *Détail figé : `Phase_Content` P9 (historique), Synthèse de Clôture § 7.*
+
 #### Fait Phase 8 
 Le SOC résidentiel se joue : 
 - l'agent explorateur capture frugalement les communs (MITRE, CVE) en deltas TLP:CLEAR ; 
@@ -179,7 +191,7 @@ Aucune donnée TLP:RED brute ne fuit vers les flux externes : la corrélation es
 
 ### Le fil en étapes — récit condensé
 
-- **Étape 1 (P9-P10, en cours)** : les briques arment le démonstrateur — ingestion EOL sourcée, sas hitm_gateway, recommandation dégradée, puis TBox exposition. _Détail vivant : `Phase_Content` de chaque phase._
+- **Étape 1 (P9 ✔ 17/12, P10 en cours)** : les briques arment le démonstrateur — ingestion EOL sourcée, sas hitm_gateway, recommandation dégradée (toutes trois livrées, recettées et enchaînées en un acte d'intégration PASS le 17/12), puis TBox exposition. _Détail vivant : `Phase_Content` de P10 ; P9 est figé (historique)._
 - **Étape 2 (P11)** : le rapport évolutionné — deux colonnes par finding, hiérarchisation différenciée par contexte (la table ci-dessus).
 - **Étape 3 (P11, cœur du récit)** : la boucle de remédiation — recommandation, what-if en lecture seule, **application opérateur seule**, réévaluation : l'exploitabilité de CTXT1 tombe à zéro, la vulnérabilité **reste tracée**. Illustration exacte de présence ≠ exploitabilité.
 - **Étape 4 (P11)** : clôture vérifiée — finding clos, MTTR mesuré, dette à jour ; et **régression** : un rollback qui réintroduit l'exposition **réouvre** le finding. Le graphe continue de veiller après la clôture.
@@ -196,7 +208,7 @@ Aucune donnée TLP:RED brute ne fuit vers les flux externes : la corrélation es
 
 **Règle de non-dérive** : le scénario ne mobilise jamais une brique non PASSED au moment de son étape ; si une brique manque, l'étape se joue en assistance v0 documentée — jamais suspendue.
 
-Les exigences issues de ce fil directeur sont toutes tracées dans les specs : cadrage P9 rév. 3 (`SPC-FWK-P9-Briques_Coeur_01`, 10 EXG), vague EOL P10 (`SPC-FWK-P10-EOL_01`), et à venir : specs P10 (modélisation exposition, métrique) et P11 (rapport, boucle, clôture).
+Les exigences issues de ce fil directeur sont toutes tracées dans les specs : cadrage P9 rév. 5 (`SPC-FWK-P9-Briques_Coeur_01`, 10 EXG, clôture 17/12), vague EOL P10 (`SPC-FWK-P10-EOL_01`), et à venir : specs P10 (modélisation exposition, métrique) et P11 (rapport, boucle, clôture).
 
 ### Recette de bout en bout (lecture d'étapes)
 

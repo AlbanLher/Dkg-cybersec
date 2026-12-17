@@ -1,9 +1,9 @@
 # Phase_Content.md — Phase 9 : Briques Cœur SOC_1 (hitm_gateway · EOL · llm_bridge)
 
-> ⚠️ **Zone temporaire de travail** (doctrine du 2026-12-16) : ce fichier est la zone vivante de la phase 9. Le SCENARIO n'en porte que le niveau haut (assistances visées, scénario illustrateur) ; les specs portent les contrats. À la clôture P9 : le récit se condense dans SCENARIO (§ Vague en cours), le design migre en ARCHITECTURE, les EXG restent dans la spec — puis ce fichier devient historique.
+> **HISTORIQUE depuis le 2026-12-17 (clôture RETRO_5S)** : ce fichier était la zone vivante de la phase 9 (doctrine du 2026-12-16). Le récit s'est condensé dans SCENARIO (§ Vague en cours), le design a migré en ARCHITECTURE, les EXG restent dans la spec — il n'est plus amendé ; la Synthèse de Clôture (§ 7) fait foi.
 
 **Scope (Roadmap)** : briques cœur développées seules — 1 brique = 1 étape bornée avec spec `SPC-*` + recette. **Aucune intégration applicative dans ce palier.**
-Spec : `SPC-FWK-P9-Briques_Coeur_01` (rév. 4, 10 EXG ; rév. 5 réservée à la fenêtre BQ3). Statut : 🟡 ACTIVE.
+Spec : `SPC-FWK-P9-Briques_Coeur_01` (rév. 5, 10 EXG). Statut : 🟢 **PASSED (2026-12-17)** — clôture de scope par arbitrage documenté (§ 7).
 Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL).
 
 ## 1. État des trois briques
@@ -12,7 +12,7 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | **BQ1 — hitm_gateway**    | Refactor du contrôle HITL vers `core/hitm_gateway.py` (validation rdflib, audit trail, fusion idempotente), exposition API démo + MCP, re-validation du Golden Path | ✔ ancré — M1 journalisé, `merge`/`reject` rejoués verts sur les routes réelles                       |
 | **BQ2 — intégration EOL** | Moteur `core/eol_engine.py` + greffon `audit_engine` + route `/api/phase8/eol/ingest`, recette `test_eol_engine.py` (12 tests)                                      | ✔ **PASSED (2026-11-25)** ; **sas M2 régularisé le 17/12 — Seq2..Seq7 PASSED actés, étape RECETTE_BACKEND close** |
-| **BQ3 — llm_bridge**      | Propositionneur moulé (TTL/SPARQL, jamais d'écriture graphe), autodétection ollama/llama.cpp, mode dégradé templates figés                                          | ◻ **arbitré OPT-2 (16/12)** : socle en P9, moulage en P10 — fenêtre unique spec rév. 5 + registre v2.30 |
+| **BQ3 — llm_bridge**      | Propositionneur moulé (TTL/SPARQL, jamais d'écriture graphe), autodétection ollama/llama.cpp, mode dégradé templates figés                                          | ✔ **socle livré et recetté (17/12, OPT-2)** : LLM_2/LLM_3 PASSED, LLM_1 `prevue` (amendement rév. 5, registre v2.30) — moulage et runtime en P10 |
 
 ## 2. L'acquis (à date du 2026-12-17, à revendiquer tel quel)
 
@@ -22,13 +22,15 @@ Scénario illustrateur : **so2** (PC individuel, serveur SMBv1 — composant EOL
 - **Le chantier 5 (structure des données) est clos** = **Lot A de l'étape 2 du §7 de la spec** : registre des sources au SSOT, route `/sources`, config nettoyée (e4b37bf, 5b907b7, e89a438).
 - **Plancher NonReg tenu : 141 tests verts** (rejoué le 17/12 à Seq6 et au commit).
 - **Spéc rév. 4 posée + registre v2.29** (118 EXG, zéro doublon) ; grammaire de positionnement `V-P-BQ-Seq` ancrée à ARCHITECTURE § 3.
+- **Fenêtre BQ3 close (17/12, commit `b6d0d7e`)** : socle `core/llm_bridge.py` (OPT-2 : autodétection LLM_2 boucle locale, templates figés LLM_3 `tpl_durcissement`/`tpl_filtrage`, `recommend()` → degrade/run null/régime HITL, propose-only), 5 tests `test_phase9_llm_bridge.py`, route `GET /api/phase8/recommend`, spec **rév. 5** (LLM_1 `auto→prevue`), ARCHITECTURE retouché (§ 6/§ 7/§ 8, diagramme, roadmap). **Plancher 146 passed** ; registre **v2.30** (dry-run 0/0/1 au bump, 0/0/0 au commit — preuve formelle critère de sortie).
+- **Acte INTEGRATION rejoué et PASS acté (17/12 soir)** : le fil directeur étape 1 de bout en bout en un run — `POST /audit` mode `so2` → finding « Windows 7 — SMBv1 RCE (EternalBlue, MS17-010) (Local-CVE-2017-0144) » étoffé (`eol_date` 2020-01-14) + finding SMB témoin nu ; `GET /recommend?finding=Windows%207` → `mode degrade`, `tpl_durcissement`, `run null`, `regime HITL`. Les trois briques enchaînées : le graphe dit (BQ2), la passerelle garantit (BQ1), le propositionneur propose (BQ3 socle), l'humain décide.
 
 ## 3. Le carnet de reprise — reste à régulariser
 
 1. **Sas M2 (GTW_2, EOL_1, EOL_3, contrôle d'erreur) : RECETTE JOUÉE et ACTÉE le 17/12** — verdicts Seq2..Seq7 **PASSED actés** (voir § 3.bis) ; étape RECETTE_BACKEND (étape 4 du V) **close**, témoin foyer conforme validé par l'utilisateur.
-2. **FRG_1** : checkpoint de reprise frugale — déjà recetté en NonReg (`test_frg1_cumul_idempotent_double_ingestion` : double ingestion = 0 ajout, volume stable) ; **seul point de recette encore à arbitrer** : ce témoignage suffit-il, ou rejeu interrompu/repris sur lot.
+2. **FRG_1 : SOLDÉ (arbitré 17/12)** — le témoignage NonReg `test_frg1_cumul_idempotent_double_ingestion` suffit (pas de rejeu interrompu/repris) ; confirmé in vivo au rejeu témoin de clôture (delta idempotent : +1 SMBv1 au premier appel, +0 ensuite, 54 triplets stables — comportement Seq2 rejoué à l'identique).
 3. **Recette sur fonds, pas sur le vivant** : ✅ fait le 17/12 (Seq2 : ingestion depuis `eol_fonds_recette.ttl`, volume Master restauré par git, fonds intact RES_1). *Écart domiciliation tracé* : le fonds reste en `02-Donnees/Input_Phases/Phase8_Compliance/` (option A actée 17/12 — SSOT `EOL_FONDS_RECETTE_PATH` déjà aligné, actif partagé P8/P9/P10).
-4. **Arbitrage BQ3 : TRANCHÉ OPT-2 le 16/12** (arbitrages.json, revue `REVUE_ARCHI-P9-BQ3`) — socle en P9, moulage LLM_1 en P10, fenêtre unique : spec rév. 5 + registre v2.30 (attendu : 1 modifiée, LLM_1).
+4. **Arbitrage BQ3 : TRANCHÉ OPT-2 le 16/12, EXÉCUTÉ le 17/12** (arbitrages.json, revue `REVUE_ARCHI-P9-BQ3`) — socle en P9, moulage LLM_1 en P10, fenêtre unique : spec rév. 5 + registre v2.30 (LLM_1 modifiée, `auto→prevue`). **Fenêtre close (commit `b6d0d7e`).**
 5. **Seed terrain so2 v0** : arbitré option a (17/12) — livré, **câblé et recetté** (Seq6 PASSED) : `02-Donnees/Input_Phases/Phase9_Briques_Coeur/seed/so2_terrain_v0.ttl` : OS explicité en `SoftwareComponent` (Windows 7 / 6.1 = match fonds), SMBv1 reste Service (raccord = P10 ABL_1/EOL_4).
 6. **Câblage du greffon EOL dans la route audit** : écart repéré le 17/12, arbitré « trancher maintenant » — **livré et recetté** (Seq7 PASSED, commit `35da931`) : `/audit` passe `eol=eol_content` au greffon, lecture SSOT pure.
 7. **Frontière P9/P10 : ÉCRITE — voir § 3.7 ci-après.**
@@ -106,17 +108,17 @@ P10 **consomme** les findings EOL de P9 ; il ne rejoue pas BQ2.
 - `POST /audit` mode `so2` → 2 findings : « Windows 7 » étoffé (chemin de graphe composant) + « SMBv1 » enrichi par match de littéral, **sans** chemin de graphe.
 - `POST /audit` mode `foyer` → 2 findings, aucun champ `eol_*` (aucun composant EOL, aucune correspondance de littéral).
 
-## 4. Critères de sortie P9 (à l'acte de clôture)
+## 4. Critères de sortie P9 (actés à la clôture, 2026-12-17)
 
-- [ ] Les 10 EXG de `SPC-FWK-P9-Briques_Coeur_01` rév. 4 recettées (1 brique = 1 étape bornée) — restent : FRG_1 (arbitrage point 3.2) et fenêtre BQ3.
+- [x] Les 10 EXG de `SPC-FWK-P9-Briques_Coeur_01` **rév. 5** recettées (1 brique = 1 étape bornée) — LLM_1 `prevue` par amendement, les 9 autres `auto`/recettées.
 - [x] Sas M2 recetté (GTW_2, EOL_1, EOL_3, contrôle d'erreur, Seq2..Seq5) — **verdicts PASSED actés 17/12**.
 - [x] **Seq6 (terrain so2) et Seq7 (câblage /audit) recettés — PASSED actés 17/12, commit `35da931`.**
-- [ ] FRG_1 recetté sur lot — point 3.2 (NonReg existant, arbitrage témoignage vs rejeu).
+- [x] FRG_1 recetté — témoignage NonReg suffisant (arbitré 17/12), confirmé in vivo au rejeu témoin de clôture.
 - [x] Recette BQ2 rejouée sur fonds `eol_fonds_recette.ttl` — fait le 17/12 (Seq2).
-- [x] Arbitrage BQ3 documenté — tranché OPT-2 le 16/12 (arbitrages.json).
-- [x] Plancher NonReg maintenu (141 verts rejetés à Seq6 et au commit `35da931`), route audit revalidée en live (rejeus so2 + foyer du 17/12).
-- [ ] Registre des sources sans doublon au SSOT — v2.29 zéro doublon ✓, confirmation formelle à l'acte de clôture.
-- [x] Fil directeur étape 1 lisible dans le SCENARIO (niveau haut) **et jouable en mode réel** : seed so2 (Seq6) + câblage (Seq7) livrés et recettés le 17/12.
+- [x] Arbitrage BQ3 documenté — tranché OPT-2 le 16/12, **exécuté et close le 17/12** (commit `b6d0d7e`).
+- [x] **Plancher NonReg maintenu : 146 passed** (rejeté au commit `b6d0d7e`), route audit revalidée en live (rejeus so2 + foyer du 17/12).
+- [x] Registre des sources sans doublon au SSOT — **v2.30 confirmée formellement** (dry-run 0/0/0 au commit `b6d0d7e`, 118 EXG, zéro doublon).
+- [x] Fil directeur étape 1 lisible dans le SCENARIO (niveau haut) **et jouable en mode réel** : seed so2 (Seq6) + câblage (Seq7) livrés et recettés ; **acte INTEGRATION rejoué et PASS acté 17/12**.
 - [x] **Frontière P9/P10 écrite noir sur blanc** (§ 3.7).
 
 ## 5. Pré-requis de modélisation (questions ouvertes, à clore au cadrage P10)
@@ -137,4 +139,44 @@ P10 **consomme** les findings EOL de P9 ; il ne rejoue pas BQ2.
 - **2026-12-16** : reprise P9 acceptée — revendication du Lot A actée ; zone de travail vivante (doctrine relogement). Spec rév. 4 posée (alignement routes, statuts réels, critères de sortie) + registre v2.29. Revue d'architecture BQ3 → **arbitrage OPT-2** « socle P9, moulage P10 » (arbitrages.json).
 - **2026-12-17 (matin)** : grammaire `V-P-BQ-Seq` + les 6 étapes du V ancrées (ARCHITECTURE § 3, protocole). Pré-M2 vert (141 passed). Recette du sas M2 jouée (Seq2..Seq5, verdicts PASSED proposés) ; diagnostic Seq4 = frontière P10 (ABL_1/EOL_4), pas un échec ; seed so2 v0 livré (option a) ; écart câblage greffon EOL dans la route audit repéré (Seq7 à arbitrer). Registre v2.30 réservé à la fenêtre BQ3.
 - **2026-12-17 (soir)** : Seq7 arbitré « trancher maintenant » → patch `routes_phase8.py` livré et posé ; Seq6 livré (config.py `@property` + `local_volumes.py` mode so2). **Recettes Seq6 et Seq7 jouées puis PASSED actés par l'utilisateur** ; témoin foyer rejeté et validé. Frontière P9/P10 écrite (§ 3.7, réécrite en narratif fonctionnel : modélisation d'exposition, homonymie vs chemin de graphe). Commit **`35da931`** poussé (hooks verts : dry-run 0/0/0, plancher 141, vues régénérées). **Étape RECETTE_BACKEND (étape 4 du V) close pour V4-P9-BQ2.** Restent à la clôture P9 : FRG_1 (arbitrage), fenêtre BQ3 (socle llm_bridge + spec rév. 5 + registre v2.30), INTEGRATION puis RETRO_5S. Dette nouvelle tracée : `EXG-CONF_1` absente du registre (hook modules_registry). Cohérence du lexique « modélisation d'exposition » à vérifier dans spec P10 / REVUE_ARCHI / TRACE à la fenêtre BQ3.
+- **2026-12-17 (clôture — RETRO_5S)** : fenêtre BQ3 close (commit `b6d0d7e`, plancher 146, registre v2.30, dry-run 0/0/0) ; acte INTEGRATION rejoué et **PASS acté** (audit so2 → Windows 7 étoffé 2020-01-14 + témoin SMB nu → recommend degrade/tpl_durcissement/run null/HITL) ; FRG_1 soldé par témoignage NonReg. **Rejeu témoin zone Master** (`TLP_CLEAR_CTI_External/DKG_EOL_Source.ttl`, porte M1) : delta **accepté par arbitrage** — +record SMBv1 (fonds 6 records vs vivant 5, comportement Seq2 rejoué à l'identique), volume commité à 6 records/54 triplets, réconciliant le vivant avec le témoin observable § 3.7 (« SMBv1 enrichi par match de littéral ») et la recette Seq6. Grep de sûreté : zéro re-ID de BNodes, zéro bruit — pas de pollution manuelle. Condensation SCENARIO (§ Vague en cours, couvre l'acte d'intégration — arbitré), ROADMAP P9 → 🟢 PASSED, config.py synchronisé, ce fichier devient **historique** ; Synthèse de Clôture au § 7. Un geste unique de clôture.
 - *(compléter à chaque session — c'est la matière du résumé de clôture)*
+
+## 7. Synthèse de Clôture — P9 Briques Cœur SOC_1 (2026-12-17, RETRO_5S)
+
+> Positionnement : `V4-P9-BQ1/BQ2/BQ3-Seq8` (étape RETRO_5S, clôture de phase). Ce résumé fait foi ; le fichier est historique, le design vit en ARCHITECTURE, les contrats dans la spec rév. 5.
+
+### Ce que la phase a livré
+
+Trois briques cœur, chacune à son étape bornée, aucune intégration applicative dans le palier :
+
+- **BQ1 — hitm_gateway** : sas HITL et régimes d'écriture (M1 opérateur / M2 sources externes / HITL), validation rdflib, audit trail, fusion idempotente ; exposition API démo + MCP ; Golden Path revalidé.
+- **BQ2 — intégration EOL** : moteur `eol_engine.py` (ingestion SPARQL par delta idempotent, offline-first, source tracée), greffon `audit_engine` (triptyque CVE+KEV+EOL, findings `eol_*` figés), route `/api/phase8/eol/ingest`, terrain de recette `so2` (seed figé TLP:RED, doctrine TO_seeds). Sas M2 régularisé : Seq2..Seq7 PASSED actés.
+- **BQ3 — llm_bridge (socle OPT-2)** : propositionneur moulé lecture seule, autodétection LLM_2 (boucle locale), templates figés LLM_3, route `/api/phase8/recommend` (propose-only, mode degrade, régime HITL). Moulage LLM_1 et runtime : P10.
+
+### Les preuves de clôture
+
+| Critère | Preuve |
+|---|---|
+| NonReg au plancher | **146 passed** (rejeté au commit `b6d0d7e`) |
+| Registre exigences | **v2.30**, 118 EXG, zéro doublon ; dry-run 0/0/1 au bump (LLM_1) → 0/0/0 au commit |
+| Acte INTEGRATION | **PASS acté 17/12** : audit so2 (Windows 7 étoffé 2020-01-14, témoin SMB nu) → recommend (degrade, tpl_durcissement, run null, HITL) — les trois briques enchaînées |
+| Rejeu témoin zone Master | Delta **accepté** : +record SMBv1 (5→6 records, 54 triplets stables), idempotence FRG_1 confirmée in vivo ; grep de sûreté : zéro pollution, zéro bruit BNode |
+| Vitrines | ROADMAP P9 → 🟢 PASSED (arbitrage documenté = ce § 7) ; README propagé par inclusion ; config.py synchronisé |
+
+### Dettes re-portées (fenêtres assignées, aucune fermée à ce geste)
+
+| Dette | Fenêtre |
+|---|---|
+| Lot rouge B2 (8-9 tests) | Fenêtre B2 (phase dédiée) |
+| `conftest` FILE_DOMAIN_MAPPING : 6 fichiers de test non mappés | Consolidation conftest |
+| `EXG-CONF_1` citée dans `local_volumes.py`, absente du registre (anomalie hook modules_registry) | À arbitrer : porter au registre ou retirer la citation |
+| Résidus lexique « Brique C2 » (`eol_engine.py`, en-tête test, `config.py` l.255) | Fenêtre BQ2 |
+| Renommage `routes_phase8.py` + préfixe `/api/phase8` | **Candidat P11** (arbitrage main.py vs mcp_server non tranché) |
+| Fichier tutos-par-étape à la racine ; domiciliation du pense-bête générique | Sort non arbitré |
+| Bind `dkg-eol` au SSOT (moteur, pas config) | Consolidation Lot D |
+| `mcp_server` port 8000 en dur + stubs | P11 |
+
+### Ce que P10 hérite
+
+La frontière § 3.7 (commitée) : findings `eol_*` figés, fonds EOL 6 records au SSOT, moteur de matching + greffon câblé. P10 ajoute : formalisation des implicites d'exposition (rôle AA2 — `exposesService` littéral sur Asset, EOL sur SoftwareComponent, SMBv1 = match de littéral), raccord Service/SoftwareComponent (ABL_1/EOL_4), TBox exposition (filtrage, postures, granularité benchmark), jointure exploitabilité (AB7/CTXT1-3), moulage LLM_1 (rév. 5, `prevue`), branchement runtime avec mesure RAM à l'abaque couche 3. Les deux questions ouvertes du § 5 (statut des liens implicites ; le modèle comme source de connaissance métier cyber) se closent au cadrage P10. Cohérence du lexique « modélisation d'exposition » (spec P10 / REVUE_ARCHI / TRACE) à vérifier au cadrage P10.
