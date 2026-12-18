@@ -8,6 +8,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 <http://dkg.cybersec.org/shacl#SHACL_Exposition_P10> a owl:Ontology ;
     rdfs:label "Shapes SHACL Exposition P10"@fr .
@@ -92,3 +93,25 @@
         sh:name "au plus une posture par actif (TBX_2)" ;
         sh:message "Un actif porte au plus une posture de durcissement." ;
     ] .
+# --- Shapes ControlCoverage (CWA, EXG-FWK-P10-MET_1) -------------------------
+<urn:shacl:ControlCoverageShape> a sh:NodeShape ;
+    sh:targetClass dkg:ControlCoverage ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path dkg:controlId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] , [
+        sh:path dkg:coversPort ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] , [
+        sh:path dkg:controlFactor ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ( "0.1"^^xsd:decimal "0.5"^^xsd:decimal ) ;
+    ] .
+
+
+

@@ -13,6 +13,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dkg-data: <http://dkg.cybersec.org/data#> .
 
 dkg:TBox_Exposition a owl:Ontology ;
     rdfs:label "DKG TBox Exposition P10 (filtrage, postures)"@fr .
@@ -70,3 +71,35 @@ dkg:control a owl:DatatypeProperty ;
     rdfs:domain dkg:HardeningPosture ; rdfs:range xsd:string ;
     skos:definition "Controle benchmark ACTIF (sous-ensemble frugal, vocabulaire ferme SHACL ; un controle absent = facteur 1.0 — ce qui ne joint pas ne reste pas)."@fr ;
     skos:prefLabel "controle actif"@fr, "active control"@en .
+# --- Couverture contrôle->vecteur + marquage KEV (arbitrage A2, EXG-FWK-P10-MET_1) ---
+dkg:inKEV a owl:DatatypeProperty ;
+    rdfs:domain dkg:Vulnerability ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Marquage KEV d une vulnérabilité (sévérité conventionnelle 1.0)."@fr .
+
+dkg:ControlCoverage a owl:Class ;
+    rdfs:label "couverture de contrôle"@fr, "control coverage"@en ;
+    rdfs:comment "Joint un contrôle de posture (littéral dkg:control) au vecteur qu il couvre et à son facteur d atténuation (convention {1.0/0.5/0.1}, plancher 0.1)."@fr .
+
+dkg:controlId a owl:DatatypeProperty ;
+    rdfs:domain dkg:ControlCoverage ;
+    rdfs:range xsd:string ;
+    rdfs:comment "Clé de jointure avec le littéral dkg:control des postures."@fr .
+
+dkg:coversPort a owl:DatatypeProperty ;
+    rdfs:domain dkg:ControlCoverage ;
+    rdfs:range xsd:string .
+
+dkg:controlFactor a owl:DatatypeProperty ;
+    rdfs:domain dkg:ControlCoverage ;
+    rdfs:range xsd:decimal .
+
+dkg-data:Cov-Desactivation-SMBv1 a dkg:ControlCoverage ;
+    dkg:controlId "desactivation-smbv1" ;
+    dkg:coversPort "445" ;
+    dkg:controlFactor "0.1"^^xsd:decimal .
+
+dkg-data:Cov-Filtrage-Port-445 a dkg:ControlCoverage ;
+    dkg:controlId "filtrage-port-445" ;
+    dkg:coversPort "445" ;
+    dkg:controlFactor "0.1"^^xsd:decimal .
