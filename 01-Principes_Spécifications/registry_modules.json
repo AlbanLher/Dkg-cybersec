@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-17T15:34:27+00:00",
+  "generated_utc": "2026-12-18T10:55:56+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -146,10 +146,10 @@
       "nature": "SSOT",
       "role": "accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, so2 recette BQ2, scan réel .private/), buffer CTI actif, résolution catalogue",
       "exgs": [
-        "EXG-CONF_1",
         "EXG-FWK-P1-GOU_5",
         "EXG-FWK-P8-AGE_1",
         "EXG-FWK-P9-EOL_3",
+        "EXG-MET-P8-CON_1",
         "EXG-MET-P8-RES_1"
       ],
       "loc": 107,
@@ -216,7 +216,5 @@
       "has_docstring": true
     }
   ],
-  "anomalies": [
-    "local_volumes.py : EXG citée introuvable au registre -> EXG-CONF_1"
-  ]
+  "anomalies": []
 }
