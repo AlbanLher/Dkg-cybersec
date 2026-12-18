@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-15T15:33:02+00:00",
+  "generated_utc": "2026-12-17T15:34:27+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -45,9 +45,10 @@
       "exgs": [
         "EXG-FWK-P1-GOU_5",
         "EXG-FWK-P1-GOU_7",
+        "EXG-FWK-P9-EOL_3",
         "EXG-TEC-P8-SIM_1"
       ],
-      "loc": 240,
+      "loc": 253,
       "has_docstring": true
     },
     {
@@ -120,6 +121,19 @@
       "has_docstring": true
     },
     {
+      "file": "llm_bridge.py",
+      "nature": "MOTEUR",
+      "role": "propositionneur moulé lecture seule (brique BQ3, socle P9, arbitrage OPT-2 du 16/12)",
+      "exgs": [
+        "EXG-FWK-P9-GTW_2",
+        "EXG-FWK-P9-LLM_1",
+        "EXG-FWK-P9-LLM_2",
+        "EXG-FWK-P9-LLM_3"
+      ],
+      "loc": 82,
+      "has_docstring": true
+    },
+    {
       "file": "local_host_scanner.py",
       "nature": "INTAKE",
       "role": "scan RÉEL non intrusif du poste (TLP:RED, .private/), terrain « scan » du démonstrateur P8",
@@ -130,13 +144,15 @@
     {
       "file": "local_volumes.py",
       "nature": "SSOT",
-      "role": "accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, scan réel .private/), buffer CTI actif, résolution catalogue",
+      "role": "accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, so2 recette BQ2, scan réel .private/), buffer CTI actif, résolution catalogue",
       "exgs": [
+        "EXG-CONF_1",
         "EXG-FWK-P1-GOU_5",
         "EXG-FWK-P8-AGE_1",
+        "EXG-FWK-P9-EOL_3",
         "EXG-MET-P8-RES_1"
       ],
-      "loc": 95,
+      "loc": 107,
       "has_docstring": true
     },
     {
@@ -200,5 +216,7 @@
       "has_docstring": true
     }
   ],
-  "anomalies": []
+  "anomalies": [
+    "local_volumes.py : EXG citée introuvable au registre -> EXG-CONF_1"
+  ]
 }

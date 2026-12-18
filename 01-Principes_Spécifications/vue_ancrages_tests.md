@@ -48,6 +48,9 @@ generated: true
 | `EXG-FWK-P9-FRG_1` | test_phase9_eol_engine.py::test_frg1_cumul_idempotent_double_ingestion |
 | `EXG-FWK-P9-GTW_1` | test_phase9_hitm_gateway.py::test_exg_gtw_12_mcp_tools_sas, test_phase9_hitm_gateway.py::test_exg_gtw_13_mcp_tools_registered, test_routes_phase8.py::test_exg_gtw1_merge_invalide_422, test_routes_phase8.py::test_exg_gtw1_merge_via_api |
 | `EXG-FWK-P9-GTW_2` | test_phase9_eol_engine.py::test_gtw2_sas_trace_m2_eol_ingest_unique, test_phase9_hitm_gateway.py::test_exg_gtw_01_merge_shacl_accept, test_phase9_hitm_gateway.py::test_exg_gtw_02_merge_shacl_reject, test_phase9_hitm_gateway.py::test_exg_gtw_03_validate_delta_shacl_pure, test_phase9_hitm_gateway.py::test_exg_gtw_08_record_write_m2, test_phase9_hitm_gateway.py::test_exg_gtw_09_record_write_m1_scan, test_routes_phase8.py::test_exg_gtw2_cti_ingest_m2_journalise |
+| `EXG-FWK-P9-LLM_1` | test_phase9_llm_bridge.py::test_llm1_propose_only_aucune_ecriture_ni_import_fastapi |
+| `EXG-FWK-P9-LLM_2` | test_phase9_llm_bridge.py::test_llm2_runtime_simule_candidats_descriptifs, test_phase9_llm_bridge.py::test_llm2_sans_runtime_mode_degrade_sans_erreur |
+| `EXG-FWK-P9-LLM_3` | test_phase9_llm_bridge.py::test_llm3_mode_degrade_deterministe_bit_a_bit, test_phase9_llm_bridge.py::test_llm3_selection_de_template_figee_et_stable |
 | `EXG-MET-P2-CAR_1` | test_phase2_abox.py::test_exg_uc_abox_tlp_marking |
 | `EXG-MET-P5-CTI_1` | test_phase3_cti_validation.py::test_cti_multi_hop_chain |
 | `EXG-MET-P7-01` | test_phase7_residential.py::test_local_inventory_loading |

@@ -13,12 +13,12 @@ generated: true
 | :--- | :--: | :--: | :--: | :--- |
 | **Cyber Threat Intelligence** | 10 | 8 | 2 | PP2, PP3, PP5, PP9 |
 | **DAT** | 1 | 1 | 0 | PP10 |
-| **Hardware & Infrastructures** | 3 | 2 | 1 | PP5, PP9 |
+| **Hardware & Infrastructures** | 3 | 3 | 0 | PP5, PP9 |
 | **Inférence & Graph Analytics** | 7 | 4 | 3 | PP3, PP5, PP9 |
 | **Métier (usage SOC)** | 12 | 8 | 1 | PP5, PP7, PP8, PP9 |
 | **OR** | 25 | 6 | 12 | PP1, PP8 |
 | **Qualité & Conformité** | 11 | 5 | 6 | PP1, PP12, PP2, PP5, PP8 |
-| **Sécurité & Isolation** | 21 | 13 | 6 | PP1, PP2, PP3, PP5, PP6, PP8, PP9 |
+| **Sécurité & Isolation** | 21 | 15 | 4 | PP1, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
 | **TBox & Ontologies Master** | 8 | 7 | 1 | PP1, PP2, PP5 |
 | **Sobriété & Local-First** | 18 | 12 | 4 | PP10, PP6, PP7, PP8 |
@@ -32,8 +32,7 @@ flowchart LR
   DCT --> XEXG_TEC_P2_ABO_2
   DCT --> XEXG_TEC_P5_NER_1
   DDAT["DAT<br/>1 EXG · 1 ancrées"]
-  DHW["Hardware & Infrastructures<br/>3 EXG · 2 ancrées"]
-  DHW --> XEXG_FWK_P9_LLM_2
+  DHW["Hardware & Infrastructures<br/>3 EXG · 3 ancrées"]
   DIN["Inférence & Graph Analytics<br/>7 EXG · 4 ancrées"]
   DIN --> XEXG_FWK_P5_RUL_1
   DIN --> XEXG_FWK_P5_RUL_2
@@ -60,9 +59,7 @@ flowchart LR
   DQU --> XEXG_TEC_P2_ABO_5
   DQU --> XEXG_TEC_P5_DAT_3
   DQU --> XEXG_TEC_P5_NER_3
-  DSE["Sécurité & Isolation<br/>21 EXG · 13 ancrées"]
-  DSE --> XEXG_FWK_P9_LLM_1
-  DSE --> XEXG_FWK_P9_LLM_3
+  DSE["Sécurité & Isolation<br/>21 EXG · 15 ancrées"]
   DSE --> XEXG_MET_P3_SIL_2
   DSE --> XEXG_MET_P5_CTI_2
   DSE --> XEXG_MET_P8_DEM_4C

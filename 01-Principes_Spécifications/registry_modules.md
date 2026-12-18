@@ -17,10 +17,11 @@ Source : docstrings d'en-tête de `03-Application/core/` (règle de nommage).
 | `eol_engine.py` | MOTEUR | intégration EOL (source) | EXG-FWK-P9-EOL_1<br>EXG-FWK-P9-EOL_2<br>EXG-FWK-P9-EOL_3<br>EXG-FWK-P9-GTW_2 |
 | `frugal_engine.py` | MOTEUR | filtrage frugal amont & sobriété numérique (Green-by-Design), périmètre SOC_1 : Menaces & Vulnérabilités | — |
 | `frugality_metrics.py` | MOTEUR | ratios de frugalité & TOP entités par SPARQL, lecture pure | EXG-FWK-P8-AGE_2<br>EXG-MET-P8-DEM_4C<br>EXG-TEC-P08-GR_1 |
+| `llm_bridge.py` | MOTEUR | propositionneur moulé lecture seule (brique BQ3, socle P9, arbitrage OPT-2 du 16/12) | EXG-FWK-P9-GTW_2<br>EXG-FWK-P9-LLM_1<br>EXG-FWK-P9-LLM_2<br>EXG-FWK-P9-LLM_3 |
 | `mitm_engine.py` | MOTEUR | alignement sémantique & interception : rapprochement par embeddings (SentenceTransformer, seuil MITM_SIMILARITY_THRESHOLD) | — |
 | `scan_engine.py` | MOTEUR | terrain « scan » (v-real) : orchestration du scan NON INTRUSIF du poste réel (TLP:RED) | EXG-MET-P8-DEM_7 |
 | `soc_engine.py` | ORCHESTRATEUR | orchestration de l'audit SOC global et du rapport de conformité (Core Service) | — |
 | `simulator.py` | SIMULATOR | banc d'essai de montée en charge : workload RDF synthétique et mesure de l'empreinte matérielle (Green-by-Design, Phase 10 & Transversal) | EXG-TEC-P8-SIM_1<br>EXG-TEC-P8-SIM_2 |
-| `config.py` | SSOT | configuration centralisée du projet DKG-CyberSec, sécurisée et validée par Pydantic V2 | EXG-FWK-P1-GOU_5<br>EXG-FWK-P1-GOU_7<br>EXG-TEC-P8-SIM_1 |
-| `local_volumes.py` | SSOT | accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, scan réel .private/), buffer CTI actif, résolution catalogue | EXG-FWK-P1-GOU_5<br>EXG-FWK-P8-AGE_1<br>EXG-MET-P8-RES_1 |
+| `config.py` | SSOT | configuration centralisée du projet DKG-CyberSec, sécurisée et validée par Pydantic V2 | EXG-FWK-P1-GOU_5<br>EXG-FWK-P1-GOU_7<br>EXG-FWK-P9-EOL_3<br>EXG-TEC-P8-SIM_1 |
+| `local_volumes.py` | SSOT | accès unique en lecture aux volumes locaux : ABox par terrain (foyer/hote simulés, so2 recette BQ2, scan réel .private/), buffer CTI actif, résolution catalogue | EXG-CONF_1<br>EXG-FWK-P1-GOU_5<br>EXG-FWK-P8-AGE_1<br>EXG-FWK-P9-EOL_3<br>EXG-MET-P8-RES_1 |
 | `mermaid_views.py` | VUE | générateurs des vues Mermaid : classDiagram TBox (promotion des classes du delta HITL), classDiagram ABox, superposition verticale TLP:RED/TLP:CLEAR par alerte | EXG-MET-P8-DEM_4A<br>EXG-MET-P8-DEM_4B |

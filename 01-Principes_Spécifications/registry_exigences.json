@@ -1,7 +1,7 @@
 {
-  "version": "v2.29",
+  "version": "2.30",
   "generated": "build_registry.py",
-  "arbitrations_applied": 8,
+  "arbitrations_applied": 9,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -687,8 +687,8 @@
       "phase": "P9",
       "titre": "Propositionneur Moulé Lecture Seule",
       "critere": "llm_bridge est un propositionneur moulé sur l'ontologie (candidats TTL/SPARQL pré-contraints) ; il ne produit jamais une écriture directe — toute proposition transite par la passerelle et son régime.",
-      "test": "Recette : toute sortie LLM est une proposition, aucune route d'écriture directe n'existe dans llm_bridge (grep d'imports = preuve de vie)",
-      "recette": "auto",
+      "test": "Recette : toute sortie LLM est une proposition, aucune route d'écriture directe n'existe dans llm_bridge (grep d'imports = preuve de vie). Recette prevue (rév. 5, OPT-2 16/12) : le moulage des candidats pré-contraints dépend de la TBox exposition modélisée en P10 — motif daté : arbitrages.json 16/12 ; en P9, la preuve de vie propose-only est recettée au socle (grep d'imports + régime HITL).",
+      "recette": "prevue",
       "spec_source": "SPC-FWK-P9-Briques_Coeur_01"
     },
     {

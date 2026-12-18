@@ -1,12 +1,12 @@
 {
   "version": "auto",
-  "registre_exigences_ref": "v2.29",
+  "registre_exigences_ref": "2.30",
   "stats": {
-    "tests": 141,
-    "ancres": 144,
-    "exg_ancrees": 67,
+    "tests": 146,
+    "ancres": 149,
+    "exg_ancrees": 70,
     "exg_registre": 118,
-    "exg_sans_test_recette_auto": 36
+    "exg_sans_test_recette_auto": 33
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -136,6 +136,17 @@
       "test_phase9_hitm_gateway.py::test_exg_gtw_08_record_write_m2",
       "test_phase9_hitm_gateway.py::test_exg_gtw_09_record_write_m1_scan",
       "test_routes_phase8.py::test_exg_gtw2_cti_ingest_m2_journalise"
+    ],
+    "EXG-FWK-P9-LLM_1": [
+      "test_phase9_llm_bridge.py::test_llm1_propose_only_aucune_ecriture_ni_import_fastapi"
+    ],
+    "EXG-FWK-P9-LLM_2": [
+      "test_phase9_llm_bridge.py::test_llm2_runtime_simule_candidats_descriptifs",
+      "test_phase9_llm_bridge.py::test_llm2_sans_runtime_mode_degrade_sans_erreur"
+    ],
+    "EXG-FWK-P9-LLM_3": [
+      "test_phase9_llm_bridge.py::test_llm3_mode_degrade_deterministe_bit_a_bit",
+      "test_phase9_llm_bridge.py::test_llm3_selection_de_template_figee_et_stable"
     ],
     "EXG-MET-P2-CAR_1": [
       "test_phase2_abox.py::test_exg_uc_abox_tlp_marking"
@@ -305,9 +316,6 @@
     "EXG-FWK-P1-T-R_5",
     "EXG-FWK-P5-RUL_1",
     "EXG-FWK-P5-RUL_2",
-    "EXG-FWK-P9-LLM_1",
-    "EXG-FWK-P9-LLM_2",
-    "EXG-FWK-P9-LLM_3",
     "EXG-MET-P12-COM_1",
     "EXG-MET-P3-SIL_1",
     "EXG-MET-P3-SIL_2",
@@ -1884,6 +1892,61 @@
         "EXG-FWK-P9-GTW_1"
       ],
       "docstring": "    Recette : EXG-FWK-P9-GTW_1"
+    },
+    {
+      "id": "test_phase9_llm_bridge.py::test_llm1_propose_only_aucune_ecriture_ni_import_fastapi",
+      "fichier": "test_phase9_llm_bridge.py",
+      "test": "test_llm1_propose_only_aucune_ecriture_ni_import_fastapi",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-LLM_1"
+      ],
+      "docstring": "EXG-FWK-P9-LLM_1 (preuve de vie, grep d'imports) : le module ne porte"
+    },
+    {
+      "id": "test_phase9_llm_bridge.py::test_llm2_runtime_simule_candidats_descriptifs",
+      "fichier": "test_phase9_llm_bridge.py",
+      "test": "test_llm2_runtime_simule_candidats_descriptifs",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-LLM_2"
+      ],
+      "docstring": "EXG-FWK-P9-LLM_2 (SIDEBAR, présence runtime simulée) : la sonde des"
+    },
+    {
+      "id": "test_phase9_llm_bridge.py::test_llm2_sans_runtime_mode_degrade_sans_erreur",
+      "fichier": "test_phase9_llm_bridge.py",
+      "test": "test_llm2_sans_runtime_mode_degrade_sans_erreur",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-LLM_2"
+      ],
+      "docstring": "EXG-FWK-P9-LLM_2 : dégradation silencieuse — la sonde ne lève jamais,"
+    },
+    {
+      "id": "test_phase9_llm_bridge.py::test_llm3_mode_degrade_deterministe_bit_a_bit",
+      "fichier": "test_phase9_llm_bridge.py",
+      "test": "test_llm3_mode_degrade_deterministe_bit_a_bit",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-LLM_3"
+      ],
+      "docstring": "EXG-FWK-P9-LLM_3 : deux exécutions => sorties identiques bit-à-bit."
+    },
+    {
+      "id": "test_phase9_llm_bridge.py::test_llm3_selection_de_template_figee_et_stable",
+      "fichier": "test_phase9_llm_bridge.py",
+      "test": "test_llm3_selection_de_template_figee_et_stable",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P9-LLM_3"
+      ],
+      "docstring": "EXG-FWK-P9-LLM_3 : le choix du template est figé — finding EOL =>"
     },
     {
       "id": "test_routes_phase8.py::test_exg_age1_rbox_locale_zero_reseau",
