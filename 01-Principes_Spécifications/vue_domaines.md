@@ -18,7 +18,7 @@ generated: true
 | **Pertinence métier SOC_1** | 13 | 8 | 2 | PP10, PP5, PP7, PP8, PP9 |
 | **OR** | 25 | 6 | 12 | PP1, PP8 |
 | **Qualité & Conformité** | 13 | 5 | 8 | PP1, PP10, PP12, PP2, PP5, PP8 |
-| **Sécurité & Isolation** | 23 | 15 | 6 | PP1, PP10, PP2, PP3, PP5, PP6, PP8, PP9 |
+| **Sécurité & Isolation** | 23 | 17 | 4 | PP1, PP10, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
 | **TBox & Ontologies Master** | 8 | 7 | 1 | PP1, PP2, PP5 |
 | **Sobriété & Local-First** | 20 | 12 | 6 | PP10, PP6, PP7, PP8 |
@@ -62,9 +62,7 @@ flowchart LR
   DQU --> XEXG_TEC_P2_ABO_5
   DQU --> XEXG_TEC_P5_DAT_3
   DQU --> XEXG_TEC_P5_NER_3
-  DSE["Sécurité & Isolation<br/>23 EXG · 15 ancrées"]
-  DSE --> XEXG_FWK_P10_TBX_1
-  DSE --> XEXG_FWK_P10_TBX_2
+  DSE["Sécurité & Isolation<br/>23 EXG · 17 ancrées"]
   DSE --> XEXG_MET_P3_SIL_2
   DSE --> XEXG_MET_P5_CTI_2
   DSE --> XEXG_MET_P8_DEM_4C

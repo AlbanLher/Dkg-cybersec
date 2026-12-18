@@ -30,6 +30,8 @@ generated: true
 | `EXG-FWK-P1-T-R_6` | test_phase1_quality.py::test_exg_qu_01_shacl_coverage |
 | `EXG-FWK-P1-T-R_7` | test_phase2_abox.py::test_exg_qual_02_03_shacl_validation |
 | `EXG-FWK-P10-FOND_1` | test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete |
+| `EXG-FWK-P10-TBX_1` | test_phase10_exposition.py::test_exg_tbx1_budget_frugalite, test_phase10_exposition.py::test_exg_tbx1_raccord_formel_et_plancher, test_phase10_exposition.py::test_exg_tbx1_regles_filtrage_shacl_et_sparql |
+| `EXG-FWK-P10-TBX_2` | test_phase10_exposition.py::test_exg_tbx2_posture_durcissement |
 | `EXG-FWK-P2-ABO_1` | test_phase2_abox.py::test_exg_fwk_02_01_referential_integrity, test_phase2_abox.py::test_exg_org_02_phase2_figeage_par_tag_master_vivant |
 | `EXG-FWK-P2-ABO_2` | test_phase2_abox.py::test_exg_qual_02_03_shacl_validation, test_phase3_shacl_conformance.py::test_abox_shacl_conformance, test_phase3_shacl_conformance.py::test_artifacts_existence |
 | `EXG-FWK-P2-ABO_3` | test_agent_local_host_abox.py::test_exg_abo3_paires_inverses_completes |

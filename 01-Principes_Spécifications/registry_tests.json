@@ -2,11 +2,11 @@
   "version": "auto",
   "registre_exigences_ref": "2.31",
   "stats": {
-    "tests": 146,
-    "ancres": 149,
-    "exg_ancrees": 70,
+    "tests": 150,
+    "ancres": 153,
+    "exg_ancrees": 72,
     "exg_registre": 125,
-    "exg_sans_test_recette_auto": 40
+    "exg_sans_test_recette_auto": 38
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -55,6 +55,14 @@
     ],
     "EXG-FWK-P10-FOND_1": [
       "test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete"
+    ],
+    "EXG-FWK-P10-TBX_1": [
+      "test_phase10_exposition.py::test_exg_tbx1_budget_frugalite",
+      "test_phase10_exposition.py::test_exg_tbx1_raccord_formel_et_plancher",
+      "test_phase10_exposition.py::test_exg_tbx1_regles_filtrage_shacl_et_sparql"
+    ],
+    "EXG-FWK-P10-TBX_2": [
+      "test_phase10_exposition.py::test_exg_tbx2_posture_durcissement"
     ],
     "EXG-FWK-P2-ABO_1": [
       "test_phase2_abox.py::test_exg_fwk_02_01_referential_integrity",
@@ -319,8 +327,6 @@
     "EXG-FWK-P10-LLM_1M",
     "EXG-FWK-P10-MET_1",
     "EXG-FWK-P10-REQ_1",
-    "EXG-FWK-P10-TBX_1",
-    "EXG-FWK-P10-TBX_2",
     "EXG-FWK-P5-RUL_1",
     "EXG-FWK-P5-RUL_2",
     "EXG-MET-P12-COM_1",
@@ -733,6 +739,50 @@
         "EXG-TEC-P8-SOC_3"
       ],
       "docstring": "Exigence: EXG-TEC-P8-SOC_3"
+    },
+    {
+      "id": "test_phase10_exposition.py::test_exg_tbx1_budget_frugalite",
+      "fichier": "test_phase10_exposition.py",
+      "test": "test_exg_tbx1_budget_frugalite",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-TBX_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-TBX_1 (§4.bis du Phase_Content : budget par brique)"
+    },
+    {
+      "id": "test_phase10_exposition.py::test_exg_tbx1_raccord_formel_et_plancher",
+      "fichier": "test_phase10_exposition.py",
+      "test": "test_exg_tbx1_raccord_formel_et_plancher",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-TBX_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-TBX_1"
+    },
+    {
+      "id": "test_phase10_exposition.py::test_exg_tbx1_regles_filtrage_shacl_et_sparql",
+      "fichier": "test_phase10_exposition.py",
+      "test": "test_exg_tbx1_regles_filtrage_shacl_et_sparql",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-TBX_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-TBX_1"
+    },
+    {
+      "id": "test_phase10_exposition.py::test_exg_tbx2_posture_durcissement",
+      "fichier": "test_phase10_exposition.py",
+      "test": "test_exg_tbx2_posture_durcissement",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-TBX_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-TBX_2"
     },
     {
       "id": "test_phase1_quality.py::test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout",
