@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-FWK-P10-Exposition_01
-revision: 1
+revision: 2
 titre: Modélisation Exposition & Métrique d'Exploitabilité (TBox · Métrique · Atteignabilité · Moulage)
 titre_court: exposition_exploitabilite
 description: "Cadrage P10 rév. 1 (18/12) : phase brique — TBox de l'exposition (filtrage AB7, postures AB8), métrique d'exploitabilité conventionnelle, requêtes d'atteignabilité (what-if AB3), chaîne de formalisation des implicites moteur (généralisation AA2), moulage LLM_1 « (b) bornée » (amendement P9 rév. 5 exécuté). Aucune intégration applicative (loi de séparation). 7 EXG nouvelles + 3 vague EOL = 10 EXG en P10, GOU_4 tenu."
@@ -16,6 +16,7 @@ public_vise:
 fichier_source: "ARCHITECTURE.md (§ Conventions de calcul P10, § 3 Vocabulaire canonique) ; SCENARIO.md §6 (contextes CTXT1-3, fil directeur étape 1) ; Phase9_content.md §3.7 (frontière P9/P10)"
 mise_a_niveau:
   - "2026-12-18 — rév. 1 : cadrage. Étape 0 close (gatekeeper vert : P9 PASSED, plancher 146, registre v2.30 ; QO n°1 close en trois couches ; QO n°2 close : moulage « (b) bornée » ; garde-fou croissance §4.bis du Phase_Content). Périmètre complet en une phase (arbitrage opérateur 18/12), 10 EXG P10, GOU_4 tenu."
+  - "2026-12-18 — rév. 2 : figage REVUE_ARCHI-P10 (OPT-1) : domaines/ranges/cardinalités de la modélisation exposition (table §4 de la revue), porte d'entrée M1 via hitm_gateway, convention de pondération figée (sévérité = max(CVSS/10, KEV 1.0, EOL 0.7) ; facteurs de contrôle {1.0/0.5/0.1}, plancher 0.1) ; littéral exposesService en dépréciation progressive (plancher de jointure) ; aucune EXG modifiée."
 exigences:
   - id: EXG-FWK-P10-LKG_1
     domaine: QU
@@ -90,17 +91,37 @@ renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
 
 ## 📖 1. Résumé
 Phase brique de la vague 4 : le terrain so2 gagne sa TBox d'exposition (règles de filtrage, postures de durcissement), sa métrique d'exploitabilité conventionnelle et son pass d'atteignabilité lecture seule. Le fil : l'implicite du moteur devient visible (`linkage`), formalisable par proposition au sas — le « D » de DKG à l'œuvre.
+## 2. Modélisation détaillée proposée (OPT-1) — à figer en spec rév. 2
 
-## 🏗️ 2. Critères d'entrée (gatekeeper)
+| Élément | Type | Domaine → Range | Cardinalité | TLP / domicile |
+|---|---|---|---|---|
+| `dkg:Service` | owl:Class | — | — | TBox Master (AMBER) |
+| `dkg:exposes` | owl:ObjectProperty | `dkg:Asset → dkg:Service` | `0..n` (un actif expose 0..n services) | TBox (AMBER) |
+| `dkg:providedBy` | owl:ObjectProperty | `dkg:Service → dkg:SoftwareComponent` | `1..n` (fonctionnel : un service tourne sur ≥1 composant) | TBox (AMBER) ; `owl:inverseOf` `dkg:runsOn` |
+| `dkg:FilteringRule` | owl:Class (instances = données du parc) | — | — | ABox Interne (**RED**), saisie M1 |
+| `dkg:filters` (règle → service) | owl:ObjectProperty | `dkg:FilteringRule → dkg:Service` | `1..n` (une règle cible ≥1 service — par littéral ou URI) | ABox Interne (RED) |
+| `dkg:inZone` / `dkg:direction` | DatatypeProperty (URI/chaîne close-world) | `FilteringRule → zone, direction` | `1..1` chacun | ABox Interne (RED) ; vocabulaire fermé (SHACL `in`) |
+| `dkg:HardeningPosture` + `dkg:control` | Classe + propriété | `Asset → Posture ; Posture → contrôle (vocabulaire fermé)` | `1..1` posture par actif, `0..n` contrôles | ABox Interne (RED) |
+| Littéral `dkg:exposesService` | DatatypeProperty existante | conservé **tel quel** | — | **Plancher de jointure** : dépréciation progressive, le formel prime après proposition approuvée (principe d'articulation n°2) |
+
+**Porte d'entrée (à figer)** : saisie opérateur **M1** via `hitm_gateway` (SHACL-validé, provenance+timestamp) — l'export/replay (OPT-3) est écarté comme voie principale : la box réelle n'a pas d'API canonique, la discrétion AA3 s'oppose à une sonde ciblée, et le terrain so2 est un seed rejouable. *Si* un export existe un jour, il entrera comme **source M2 cataloguée** (même porte que le reste du catalogue), jamais comme schéma du graphe.
+
+**Convention de pondération proposée** (à figer par arbitrage, `MET_1`) :
+- `atteignable ?` ∈ {0, 1} — booléen `REQ_1` ;
+- `sévérité` = max(CVSS base /10 ; KEV → 1.0 ; EOL `non-supported` → 0.7) — sourcées ABox Externe ;
+- `facteurs de contrôle` = produit des facteurs des contrôles actifs fermant le vecteur : {absent = 1.0 ; partiel = 0.5 ; fermé = 0.1}, plancher 0.1 ;
+- agrégat d'un contexte = somme des findings exploitables pondérés — **jamais un chiffre absolu**, comparaison CTXT1/2/3 uniquement.
+
+## 🏗️ 3. Critères d'entrée (gatekeeper)
 - P9 🟢 PASSED (clôture 17/12, réconciliation 18/12) ; plancher NonReg 146 passed ; registre v2.30, dry-run 0/0/0.
 - Frontière §3.7 héritée : findings `eol_*` figés (amendés par LKG_1, ajout rétro-compatible), fonds EOL 6 records au SSOT, moteur + greffon câblés dans /audit.
 
-## 🎯 3. Critères de sortie (Definition of Done)
+## 🎯 4. Critères de sortie (Definition of Done)
 - Les 7 EXG ci-dessus recettées (`auto`, preuve de commits) + vague EOL (FOND_1, ABL_1, EOL_4) close.
 - **Clôture = arbitrage documenté** : convention de pondération figée + granularité benchmark retenue.
 - Registre publié (v2.31 attendu à la pose) ; plancher NonReg au commit ; budgets mesurés par brique (triplets, persisté/RAM, durée) au §4.bis du Phase_Content.
 
-## 📊 4. Matrice des Exigences & Critères d'Acceptation (EXG-)
+## 📊 5. Matrice des Exigences & Critères d'Acceptation (EXG-)
 <!-- GENERATED:TABLE_EXG ne pas éditer -->
 
 

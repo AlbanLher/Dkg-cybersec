@@ -182,13 +182,12 @@ flowchart LR
 
 Il n'existe pas de métrique canonique de surface d'attaque, seulement des **conventions de pondération** (comptage pondéré de points d'exposition, graphes d'attaque probabilistes, métriques environnementales CVSS, couverture de contrôles). Le projet retient la convention la plus frugale et la plus **calculable dans le graphe** — pas de score probabiliste invérifiable :
 
-> **Exploitabilité(finding, contexte) = atteignable ? × (sévérité × facteurs de contrôle)**
+- **Exploitabilité(finding, contexte) = atteignable ? × (sévérité × facteurs de contrôle)**
+- **Atteignabilité** : existe-t-il un chemin (zone réseau × règle de filtrage × service exposé) vers le composant vulnérable ? Booléen SPARQL sur le raccord formel `Asset --exposes--> Service --providedBy--> SoftwareComponent` (OPT-1), langue-neutre, déterministe — requête d'atteignabilité (brique P10).
+- **Sévérité** (convention figée) : max(CVSS base score /10 ; KEV → 1.0 ; EOL `non-supported` → 0.7) — données sourcées de l'ABox Externe.
+- **Facteurs de contrôle** (convention figée) : produit des facteurs des contrôles actifs fermant le vecteur — {absent = 1.0 ; partiel = 0.5 ; fermé = 0.1}, plancher 0.1 — posture de durcissement = donnée du parc (AA8, saisie M1).
 
-- **Atteignabilité** : existe-t-il un chemin (zone réseau × règle de filtrage × service exposé) vers le composant vulnérable ? Booléen SPARQL, langue-neutre, déterministe — requête d'atteignabilité (brique P10).
-- **Sévérité** : CVSS, KEV, EOL — données sourcées de l'ABox Externe.
-- **Facteurs de contrôle** : posture de durcissement qui ferme des vecteurs (assistance **AA8**) — pondération conventionnelle, figée par arbitrage P10.
-
-**Critères d'acceptation de la métrique** (à recetter en P10) : comparable entre contextes, **reproductible par recette**, **sensible aux mitigations** (le what-if de l'étape 3 du fil directeur doit la faire bouger de façon visible et explicable). La surface d'un contexte s'agrège en nombre de findings exploitables pondérés. On ne recherche **jamais un chiffre absolu** : l'assistance se paie en ressources mesurées, jamais en hypothèses.
+**Modélisation (OPT-1)** : `dkg:Service` première classe (TBox AMBER) ; `dkg:exposes` (Asset→Service, 0..n), `dkg:providedBy` (Service→SoftwareComponent, 1..n, `inverseOf runsOn`) ; `dkg:FilteringRule` et `dkg:HardeningPosture` = instances de l'ABox Interne (TLP:RED), **saisie opérateur M1** via `hitm_gateway` (SHACL, provenance+timestamp). Le littéral `dkg:exposesService` survit comme plancher de jointure (dépréciation progressive — le formel prime après approbation).
 
 ### Portage du sens : sémantique, relations et multilinguisme
 
@@ -228,6 +227,7 @@ Précision de vocabulaire **à respecter dans tout le corpus** (specs, code, doc
 - Le graphe TLP:CLEAR est rebaptisé **ABox Externe** : ses instances (CVE, CWE, EOL à venir, registres de conformité) sont des instances de la TBox au même titre que l'ABox Interne (TLP:RED). L'axe de segmentation est la **provenance + le TLP** (Interne/RED vs Externe/CLEAR), pas le domaine métier (CTI, EOL) — la CTI n'est qu'un apport de l'ABox Externe, elle n'en est pas le nom. Vocabulaire canonique : **ABox Interne (TLP:RED)** · **ABox Externe (TLP:CLEAR)**.
 - Les moteurs vivent dans `core/` et sont exposés comme **outils** via MCP : ajouter un agent = ajouter un client MCP qui combine des outils existants, sans modifier le cœur.
 - La règle anti-dérive : **un agent se reconnaît à son but, un moteur à sa recette**. Si un composant n'a ni boucle d'assistance ni but autonome, c'est un moteur — ne pas le baptiser agent.
+-  littéral `dkg:exposesService` : plancher de jointure toléré, dépréciation progressive — le formel prime après approbation
 
 ### Le « Qui Fait Quoi »
 
@@ -328,7 +328,7 @@ graph TD
         Feeds["Catalogues externes (ATT&CK, CVE, CISA KEV, EOL)"]
     end
     subgraph Data ["02-Donnees (SSOT externe)"]
-        AMB["TLP:AMBER — TBox & SHACL"]
+		AMB["TLP:AMBER — TBox & SHACL<br/>(+ exposition P10 : dkg:Service, règles, postures)"]
         RED["TLP:RED — ABox parc & .private"]
         CLR["TLP:CLEAR — ABox Externe<br/>(CTI · EOL · registres)"]
         GRN["TLP:GREEN — API_Gateway<br/>(journal HAB_3 versionné)"]
@@ -353,7 +353,7 @@ graph TD
         UI["Frontend opérateur"]
     end
 
-    Op -->|M1 : écriture directe SHACL| RED
+    Op -->|M1 : écriture directe SHACL -parc, règles de filtrage & postures P10-| RED
     Op --> UI --> API --> HITM
     Agents["🤖 Agents externes"] --> MCP --> HITM
     Feeds --> FRU --> CLR
@@ -370,6 +370,8 @@ graph TD
     SIM --> SOC
     CFG --> Core
 ```
+
+**Flux de saisie M1 (règles de filtrage & postures, P10)** : l'opérateur saisit ses règles de filtrage (zone, service, port, direction) et postures de durcissement (profil, contrôles frugaux) — `hitm_gateway` valide SHACL sur la TBox exposition, écrit dans le workset avec provenance + timestamp ; les référentiels publics (CIS, ANSSI) restent des sources M2 cataloguées, jamais ingérés en bloc (« ce qui ne joint pas ne reste pas »).
 
 ### Exposition et tests (api/ · static/ · Test/)
 
@@ -392,7 +394,7 @@ Air-Gapped strict : tout modèle est provisionné localement, jamais interrogé 
 La table de vérité **module → nature → rôle → EXG tracées** est **générée** par `04-Scripts/build_modules_registry.py` depuis les docstrings d'en-tête du `core/` : `![[registry_modules]]` (vue `registry_modules.md` dans 01-Principes_Spécifications — **générée, ne jamais éditer**). La prose ci-dessus la lit et la raconte ; sa complétude se lit comme la couverture des tests — un module « aucune EXG tracée » est une **dette de traçabilité indexée**, pas une anomalie.
 
 
-### Séquence d'orchestration (P8, flux nominal)
+### Séquence d'orchestration ( flux nominal)
 La vue ci-dessus montre les dépendances ; celle-ci montre l'**ordre du déroulé nominal** de l'orchestration P8 (scope Groupe 1) :
 
 
@@ -457,6 +459,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 | llm_bridge | ✔ Socle P9 (autodétection + dégradé templates figés, propose-only ; arbitrage OPT-2) | Moulage LLM_1 + branchement runtime (P10) |
 | Intégration EOL | ✔ Moteur recetté (P9-BQ2 : eol_engine, contrat findings figé) | Consommé par le front P10 (adaptateur pur) |
 | Abaque & playbooks | Non couverts | Abaque 4 couches + playbooks détaillés (P11) |
+| TBox exposition (OPT-1) | ◻ Cadrée P10 : spec rév. 2 + REVUE_ARCHI 18/12 (Service première classe, règles/postures données M1, métrique figée) | Réalisation P10 : seed so2 enrichi (DEV_DATA), requête d'atteignabilité + moulage LLM_1M (IMPL/RECETTE) |
 
 ## 8. Vue condensée pour l'assistant de développement (corpus LLM)
 
@@ -473,6 +476,7 @@ Chaque scope SOC se lit comme : **des agents (assistants avec un but) mobilisant
 - AI ASSISTANCE (helps, never decides): TBox coherence (guardian role, alignment recommendations), internal ABox coherence (ABox guardian, implicit-link formalization), external ABox coherence AND SOBRIETY (frugal filtering; DISCRETION: no overly targeted public queries that would leak the private park — wide periodic delta capture, local-only park x sources crossing), graph superposition analysis (formal SPARQL pass + implicit keyword/cosine). Eight daily/periodic assistances DECLARED IN SCENARIO (re-assessment of existing, remediation tracking & verified closure, what-if impact analysis, park graph hygiene, source catalog health, posture & trend report, firewall configuration assistance, OS hardening assistance). Assistance level scales with allocated means (keyword v0 -> NER -> embeddings -> local fine-tuned model); developed IN STAGES per brick/application separation law.
 - MEANING CARRIERS: structural meaning lives in graph RELATIONS (TBox axioms, inverseOf — language-neutral, deterministic SPARQL reasoning); lexical meaning is carried by NER/embeddings bridging raw text to concepts, with SKOS as the multilingual pivot (prefLabel/altLabel per language @fr/@en, exactMatch/closeMatch across languages & jargons). International context: single structural graph, per-language SKOS labels; sources mostly English, analyst's language may differ; findings rendered via labels in analyst language. The more multilingual the context, the more weight on standards (verifiable, language-neutral) over models — models bridge text-to-concept, never guard meaning.
 - TWO WRITE REGIMES: operator direct write (M1, SHACL-validated) vs hitm_gateway sas for ALL agent proposals (TBox enrichment, ABox deltas). Agents never write; the formal SPARQL pass always prevails; LLM is a molded proposer (TTL/SPARQL) with degraded fixed-template mode, 0 token without need.
+- EXPOSITION MODELING (P10, OPT-1 arbitrated 2026-12-18): dkg:Service first-class (TBox AMBER); Asset --exposes--> Service --providedBy--> SoftwareComponent (inverseOf runsOn); dkg:FilteringRule + dkg:HardeningPosture = PARK DATA (ABox Interne RED) entered by operator M1 via hitm_gateway (SHACL, provenance+timestamp); literal dkg:exposesService = tolerated join floor, progressive deprecation, formal prevails after approval; metric Exploitability(finding, context) = reachable ? x (severity x control factors) with severity = max(CVSS/10, KEV=1.0, EOL=0.7), factors {1.0 absent, 0.5 partial, 0.1 closed, floor 0.1}, no absolute score; reachability = deterministic bool SPARQL path (zone x rule x service).  
 - DATA PYRAMID & ABOX VOCABULARY: Master_Transversal (TLP: AMBER TBox / RED internal ABox + .private / CLEAR EXTERNAL ABOX / GREEN API gateway zone) -> seed (phase replay via git tags phaseX-vN + terrain seed dirs Input_Phases/PhaseX/seed/, resettable — TO_seeds rev.2) -> workset (only writable space). Canonical: ABox Interne (TLP:RED) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; CTI is one feed of the external ABox, not its name.
 - CORE (03-Application/core/): config.py (SSOT Pydantic V2), hitm_gateway (sas module in core/: audit trail, idempotent merge; no governance logic in routes), frugal_engine, agent_tbox_guardian, mitm_engine (cosinus -> skos:exactMatch), simulator (personas Foyer->ETI, green abacuses), soc_engine, eol_engine (EOL source ingestion, PASSED, frozen findings contract), scan_engine + agent_local_host_abox (real non-intrusive host scan, TLP:RED, .private/), audit_engine (NL SOC audit + TBox guardian vocabulary control), ABox Guardian agent (planned: keyword v0 -> local model v1, HITL-validated delta, provenance+confidence), llm_bridge (socle livré P9 — moulage P10), playbook generator (planned). Module nature/role/EXG truth lives in the GENERATED registry (registry_modules.md — never edit by hand).
 - CANONICAL VOCABULARY: SOURCE = data reference (no goal, no behaviour). ENGINE/module = deterministic reusable tool with a recipe ("a goal makes an agent, a recipe makes an engine"). AGENT = specialized assistant with a GOAL, uses shared engines via MCP, proposes — never decides/writes. ORCHESTRATOR = the SOC Assistant itself (soc_engine + mcp_server), does not decide — the human arbitrates. Adding an agent = adding an MCP client combining existing tools, core untouched.

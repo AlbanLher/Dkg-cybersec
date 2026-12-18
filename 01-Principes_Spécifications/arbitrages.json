@@ -80,5 +80,14 @@
   "motif": "Le fossile était une référence relâchée à des exigences existantes, pas une exigence manquante : créer une EXG « résilience » sous un sens différent de la famille fragmentait le contrat. Le comportement résilient (fonds absent → inventaire pur) est couvert par le critère de CON_1. L'anomalie du hook « EXG citée introuvable » (dette P9) est soldée par le ré-alignement.",
   "registre": "v2.31 — dry-run attendu : 7 nouvelles (P10), 0 disparues, 1 modifiée (EXG-MET-P8-CON_1 amendée) ; registre 125 EXG",
   "specs_impactees": ["SPC-MET-P8-demonstrateur_phase8_01 (rév. 4 : amendement CON_1, suppression du bloc CON_3 posé par erreur)"]
-}       
+},
+{
+  "date": "2026-12-18",
+  "objet": "REVUE_ARCHI-P10 — modélisation de l'exposition (raccord Service/règles/postures)",
+  "decision": "OPT-1 — Service première classe + règles données du parc : dkg:Service (TBox AMBER), dkg:exposes / dkg:providedBy (inverseOf runsOn), dkg:FilteringRule et dkg:HardeningPosture instanciées en ABox Interne (TLP:RED) par saisie opérateur M1 via hitm_gateway (SHACL, provenance+timestamp) ; le littéral dkg:exposesService survit comme plancher de jointure (dépréciation progressive, le formel prime après approbation) ; l'export/replay natif constructeur est écarté comme voie principale (une future exportation entrerait comme source M2 cataloguée, jamais comme schéma du graphe).",
+  "motif": "Seule option compatible avec le contrat P10 publié (LKG_2 formalisation des implicites et LLM_1M moulage exigent une cible formelle) ; respecte le canon des natures (règle = donnée M1, requête = moteur, aucun agent n'écrit) ; frugale à la mesure du besoin (~15-25 triplets/actif) ; ouvre l'homonymie contextuelle (deux services homonymes = deux individus + contexte différenciateur) ; rien ne casse rétroactivement (plancher toléré). REVUE_ARCHI-P10-Exposition, table critères x options.",
+  "registre": "dry-run attendu selon l'option : OPT-1 → 0 nouvelle / 0 disparue / 0-2 modifiées (mise_a_niveau et figage des conventions suffisent si les critères EXG tiennent) ; GOU_4 : 10 EXG P10 inchangées",
+  "specs_impactees": ["SPC-FWK-P10-Exposition_01 (rév. 2 : domaines/ranges/cardinalités + convention de pondération figée)"],
+  "revue": "REVUE_ARCHI-P10-Exposition (table critères × options, recommandation OPT-1)"
+}    
 ]
