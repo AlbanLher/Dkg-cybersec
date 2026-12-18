@@ -4,6 +4,18 @@ TLP: CLEAR
 ---
 ![[NAV_DOCUMENTS]]
 
+
+---
+---
+Dans la table « assistances visées / scénario illustrateur » : ligne P10 inchangée (AA1, AB7/AB8 initiées, AB3 initiée, so2 enrichi) — elle est déjà juste.
+Dans « Le fil en étapes — récit condensé », l'étape 1 (P10 en cours) se précise :
+
+> **Étape 1 (P10, en cours)** : les briques arment le démonstrateur (P9 ✔), puis la TBox exposition : règles de filtrage et postures deviennent des données du parc (M1), l'implicite du moteur devient visible (`linkage`) et formalisable par proposition au sas — le D de DKG à l'œuvre : l'assistant propose l'évolution, l'humain arbitre, le graphe devient maintenable. *(Détail vivant : `Phase_Content` P10.)*
+---
+---
+
+
+
 Cette page représente les cas d'usage métier cyber mis en place dans ce démonstrateur.
 Il s'agit d'un assistant SOC, il ne remplace pas l'humain.
 Une sélection de fonctionnalités de l'assistant a été retenue et décomposée en 3 contenus :
@@ -67,7 +79,7 @@ Chaque assistance se développe **par étages** (détection mot-clé v0 → NER 
 
 **AB8. Assistance au durcissement des systèmes d'exploitation** : même mécanique que le firewall, appliquée à la configuration des OS — Linux, Windows, iOS, Android. Les référentiels publics de durcissement (ex. CIS Benchmarks, guides ANSSI) sont des **sources** à cataloguer (M2, TLP:CLEAR) ; la posture de configuration de chaque actif est une **donnée du parc** (M1, ABox Interne, TLP:RED). L'assistant confronte l'une à l'autre : détection des écarts (drift), hiérarchisation par surface d'attaque réellement ouverte, **recommandation** de durcissement, simulable par le what-if. **Frontières** : recommandation uniquement (l'automatisation relève du SOAR, V8) ; le durcissement est une posture technique, pas une conformité réglementaire (SOC_2) ; la capture des référentiels est générique, la confrontation est locale.
 
-## 3. Statut cumulé des assistances (au 2026-12-17, vague 4 en cours — P9 close)
+## 3. Statut cumulé des assistances (au 2026-12-17, vague 4 en cours — P10 initiée)
 
 Légende : ◻ absente · 🚧 initiée (un étage fonctionne) · ✔ finalisée (recettée sur son étage cible).
 
@@ -191,10 +203,11 @@ Aucune donnée TLP:RED brute ne fuit vers les flux externes : la corrélation es
 
 ### Le fil en étapes — récit condensé
 
-- **Étape 1 (P9 ✔ 17/12, P10 en cours)** : les briques arment le démonstrateur — ingestion EOL sourcée, sas hitm_gateway, recommandation dégradée (toutes trois livrées, recettées et enchaînées en un acte d'intégration PASS le 17/12), puis TBox exposition. _Détail vivant : `Phase_Content` de P10 ; P9 est figé (historique)._
-- **Étape 2 (P11)** : le rapport évolutionné — deux colonnes par finding, hiérarchisation différenciée par contexte (la table ci-dessus).
-- **Étape 3 (P11, cœur du récit)** : la boucle de remédiation — recommandation, what-if en lecture seule, **application opérateur seule**, réévaluation : l'exploitabilité de CTXT1 tombe à zéro, la vulnérabilité **reste tracée**. Illustration exacte de présence ≠ exploitabilité.
-- **Étape 4 (P11)** : clôture vérifiée — finding clos, MTTR mesuré, dette à jour ; et **régression** : un rollback qui réintroduit l'exposition **réouvre** le finding. Le graphe continue de veiller après la clôture.
+- **(P9 ✔ 17/12, P10 en cours)** : les briques arment le démonstrateur — ingestion EOL sourcée, sas hitm_gateway, recommandation dégradée (toutes trois livrées, recettées et enchaînées en un acte d'intégration PASS le 17/12), puis TBox exposition. _Détail vivant : `Phase_Content` de P10 ; P9 est figé (historique)._
+- **(P10, en cours)** : les briques arment le démonstrateur (P9 ![✔](https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/72x72/2714.png)), puis la TBox exposition : règles de filtrage et postures deviennent des données du parc (M1), l'implicite du moteur devient visible (`linkage`) et formalisable par proposition au sas — le D de DKG à l'œuvre : l'assistant propose l'évolution, l'humain arbitre, le graphe devient maintenable. _(Détail vivant : `Phase_Content` P10.)_
+- **(P11)** : le rapport évolutionné — deux colonnes par finding, hiérarchisation différenciée par contexte (la table ci-dessus).
+- **(P11, cœur du récit)** : la boucle de remédiation — recommandation, what-if en lecture seule, **application opérateur seule**, réévaluation : l'exploitabilité de CTXT1 tombe à zéro, la vulnérabilité **reste tracée**. Illustration exacte de présence ≠ exploitabilité.
+- **(P11)** : clôture vérifiée — finding clos, MTTR mesuré, dette à jour ; et **régression** : un rollback qui réintroduit l'exposition **réouvre** le finding. Le graphe continue de veiller après la clôture.
 
 ### Synthèse : étapes ↔ phases et briques
 

@@ -164,7 +164,7 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
     Exécute EXG-FWK-P8-AGE_1 : bilan NL calculé par SPARQL sur le graphe ABox
     (Local-First, ordre de sérialisation indépendant). Regex INTERDITE sur le
     contenu des .ttl ; échec de parse = ligne visible (jamais silencieux).
-    EXG-CONF_1 : les findings de confrontation (présents dans l'ABox passée
+    EXG-MET-P8-CON_1 : les findings de confrontation (présents dans l'ABox passée
     quand le CTI est coché) sont détectés par la même requête SPARQL — aucun
     code dédié : le delta avant/après CTI est automatique.
     GREFFON EOL_3 (Brique C2 V4) : le paramètre eol (texte TTL du volume EOL
@@ -264,7 +264,7 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
             except (TypeError, ValueError):
                 score = None
             cited = vid.lower() in cti_lower or vlabel.lower() in cti_lower
-            # EXG-CONF_1 : finding né de la confrontation (exactMatch vers CTI)
+            # EXG-MET-P8-CON_1 : finding né de la confrontation (exactMatch vers CTI)
             # = confirmation FORMELLE par le fonds TLP:CLEAR.
             if getattr(row, "exact", None) is not None:
                 status = (f"Révélé par confrontation CTI (TLP:CLEAR) — CVSS {score}"

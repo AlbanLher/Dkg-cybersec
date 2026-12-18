@@ -1,14 +1,14 @@
 # 03-Application/Test/test_confrontation.py
 # =============================================================================
 # Recette CONFRONTATION_1 (P9 anticipé) — R1..R5 du DIFF_integration_applicative.
-# Traçabilité : EXG-CONF_1, RES_1 (seeds jamais modifiés), AGE_1 (Local-First
+# Traçabilité : EXG-MET-P8-CON_1, RES_1 (seeds jamais modifiés), AGE_1 (Local-First
 # SPARQL), GOU_22 (affects* déclarées en TBox).
 # Fixtures EN MÉMOIRE (jamais le workspace réel ni les seeds) — même esprit
 # que test_phase8_demonstrateur.py (workset tmp).
 # =============================================================================
 """
 Tracabilite : EXG-MET-P8-RES_1 (test_res1), EXG-MET-P8-DEM_2 (R6, filtre de provenance),
-              + EXG-CONF_1 (R1–R5, non déclaré — dette P9)
+              + EXG-MET-P8-CON_1 (R1–R5, non déclaré — dette P9)
 """
 from pathlib import Path
 

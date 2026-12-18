@@ -116,7 +116,7 @@ def run_confrontation(g: Graph,
     """CTI COCHÉ : exécution de CONFRONTATION_1 contre le fonds CLEAR
     (SEED_CTI_CLEAR_PATH) — sans jamais polluer l'ABox locale.
 
-    EXG-CONF_1 : le fonds est parsé dans un graphe TEMPORAIRE ; la règle
+    EXG-MET-P8-CON_1 : le fonds est parsé dans un graphe TEMPORAIRE ; la règle
     s'exécute sur l'union (inventaire + fonds) ; seuls les findings
     produits (IRI dkg-data:Local-*) sont ajoutés à g. Aucune instance du
     fonds (namespace dkg.cti) n'entre dans le graphe local.

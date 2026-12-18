@@ -149,3 +149,11 @@ Tout chemin nouveau passe par un `@property` + export dans `config.py`
 7. **Diff vérifié ligne à ligne avant remise** : toute livraison se compare à l'état
    reçu du coffre avant d'être posée — deux coquilles (URI RDF, déplacement de
    property) ont été évitées ainsi en P9.
+## 8. build registery - dry-run
+
+```bash
+python 04-Scripts/build_registry.py --version v2.31 \
+  --compare 01-Principes_Spécifications/registry_exigences.json
+```
+
+

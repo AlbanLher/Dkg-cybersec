@@ -95,7 +95,7 @@ def _generate_superposition_mermaid(abox: str, cti: str, equipment: str) -> str:
     fonds CTI externe (TLP:CLEAR) via skos:exactMatch. Tout est SPARQL sur
     graphe (EXG-FWK-P8-AGE_1) ; un lien CTI non déclaré en TBox porte ⚠️
     (EXG-FWK-P1-GOU_22) — la rupture de raisonnement d'un rejet y est visible.
-    EXG-CONF_1 : l'ABox reçue contient déjà les findings de CONFRONTATION_1
+    EXG-MET-P8-CON_1 : l'ABox reçue contient déjà les findings de CONFRONTATION_1
     (produits par _load_abox_by_mode quand le CTI est coché) : la chaîne
     rouge -> vert s'affiche nativement, sans code dédié ici."""
     from rdflib import Graph, RDF, RDFS, Namespace

@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-FWK-P9-Briques_Coeur_01
-revision: 5
+revision: 6
 titre: Briques Cœur SOC_1 (hitm_gateway, EOL, llm_bridge)
 titre_court: briques_coeur
 description: "Cadrage P9 rév. 5 — fenêtre étape 5 (17/12) : amendement BQ3 OPT-2 « socle P9, moulage P10 » (16/12) — LLM_1 recette auto→prevue (moulage renvoyé au cadrage P10 avec sa TBox exposition), § 7 étape 5 reformulée (socle), § 8 critère 5 reformulé. Le reste de la rév. 4 est inchangé (routes réelles, statuts, critères de sortie)."
@@ -15,6 +15,7 @@ mise_a_niveau:
   - "2026-11-23 — rév. 3 : cadrage complet. Étape 0 exécutée (purge S5, questions ouvertes closes). 10 EXG-P9 nouvelles tracées, budget GOU_4 respecté, aucune intégration applicative (loi de séparation brique/application, Roadmap § 4.bis)."
   - "2026-12-16 — rév. 4 : reprise. Lot A (étape 2) clos et revendiqué (chantier 5 : e4b37bf, 5b907b7, e89a438) ; BQ1 ancré, BQ2 PASSED (25/11) ; § 7 statuts réels, § 8 recadré sur le registre v2.28 et les critères de régularisation ; renvois 01.2/01.3 relogés vers ARCHITECTURE/SCENARIO (doctrine de domiciliation 16/12) ; codes briques BQx, contextes CTXTx ; recettes § 4 alignées sur les routes réelles livrées et recettées (arbitrage utilisateur du 16/12 : le PASSED est le contrat incarné)."
   - "2026-12-17 — rév. 5 : fenêtre étape 5, arbitrage BQ3 OPT-2 (16/12, arbitrages.json / REVUE_ARCHI-P9-BQ3) exécuté. LLM_1 recette auto→prevue : le moulage (candidats TTL/SPARQL pré-contraints) dépend de la TBox exposition modélisée en P10 (règles de filtrage, postures, granularité benchmark — questions ouvertes, Phase9_content § 5 ; frontière § 3.7). § 7 étape 5 reformulée : socle llm_bridge.py (autodétection LLM_2 + dégradé templates figés LLM_3, propose-only via hitm_gateway). § 8 critère 5 reformulé en conséquence. Registre v2.30 posé dans la même fenêtre (dry-run attendu : 0 nouvelles, 0 disparues, 1 modifiée — EXG-FWK-P9-LLM_1) ; GOU_4 intact."
+  - "2026-12-18 — rév. 6 : fenêtre P10 (cadrage 18/12). Amendement du contrat findings figé (rév. 4/5) : le champ linkage (mode de jointure, vocabulaire fermé) est ajouté aux findings enrichis par EXG-FWK-P10-LKG_1 (SPC-FWK-P10-Exposition_01) — extension rétro-compatible, aucun champ existant modifié, motif daté arbitrages.json 18/12. LLM_1 (recette prevue, rév. 5) est exécutée par EXG-FWK-P10-LLM_1M dans la spec P10. Aucune EXG de la présente spec n'est modifiée."
 exigences:
   - id: EXG-FWK-P9-GTW_1
     domaine: SE

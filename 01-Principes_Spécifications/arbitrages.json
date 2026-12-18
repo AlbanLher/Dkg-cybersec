@@ -72,5 +72,13 @@
   "motif": "Le nom du répertoire ne disait plus son contenu : la CTI n'est qu'un apport de l'ABox Externe (avec EOL et registres de conformité) — vocabulaire canonique ARCHITECTURE §3. Geste opérateur immédiat du 18/12 précisant l'arbitrage du 16/12 ; maintenance de nommage sans sémantique de données, NonReg exigé.",
   "registre": "v2.30 inchangée — aucun critère d'EXG en frontmatter ne cite le chemin ; dry-run attendu 0/0/0",
   "specs_impactees": ["SPC-MET-P8-demonstrateur_phase8_01 (rév. 3 : chemins en prose)", "SPC-FWK-P8_Agent_Gardien_RefExt_01 (rév. 3 : chemins en prose)"]
-}
+},
+{
+  "date": "2026-12-18",
+  "objet": "Fossile EXG-CONF_1 : ré-alignement vers les EXG existantes (famille CON) + amendement CON_1",
+  "decision": "Les 11 citations code du fossile « EXG-CONF_1 » (6 fichiers, depuis P8) sont ré-alignées vers les exigences déjà déclarées de la spec démonstrateur — EXG-MET-P8-CON_1 pour l'essentiel, EXG-MET-P8-CON_2 pour les mentions de réversibilité/idempotence ; aucune EXG nouvelle n'est créée. EXG-MET-P8-CON_1 est en outre amendée : « scan×CTI » devient « scan×ABox Externe (CTI, EOL, registres de conformité) », à parité du renommage canonique ABox Externe du 18/12.",
+  "motif": "Le fossile était une référence relâchée à des exigences existantes, pas une exigence manquante : créer une EXG « résilience » sous un sens différent de la famille fragmentait le contrat. Le comportement résilient (fonds absent → inventaire pur) est couvert par le critère de CON_1. L'anomalie du hook « EXG citée introuvable » (dette P9) est soldée par le ré-alignement.",
+  "registre": "v2.31 — dry-run attendu : 7 nouvelles (P10), 0 disparues, 1 modifiée (EXG-MET-P8-CON_1 amendée) ; registre 125 EXG",
+  "specs_impactees": ["SPC-MET-P8-demonstrateur_phase8_01 (rév. 4 : amendement CON_1, suppression du bloc CON_3 posé par erreur)"]
+}       
 ]

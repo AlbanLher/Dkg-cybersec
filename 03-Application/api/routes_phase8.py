@@ -153,7 +153,7 @@ async def run_phase8_audit(payload: AuditRequest):
     ensure_workset_initialized()
     network_counter = len(payload.enabled_network_sources) if payload.enabled_network_sources else 0
     tbox_content = _read(settings.WORKSET_TBOX_PATH)
-    # EXG-CONF_1 : CONFRONTATION_1 s'applique au chargement du terrain ; le
+    # EXG-MET-P8-CON_1 : CONFRONTATION_1 s'applique au chargement du terrain ; le
     # bilan SPARQL détecte naturellement les findings du capital local.
     abox_content = _load_abox_by_mode(payload.mode)
     cti_content = (_read(settings.WORKSET_CTI_BUFFER_PATH)
@@ -212,7 +212,7 @@ async def get_tbox_graph():
 @router.get("/abox/graph")
 async def get_abox_graph(mode: str = "foyer"):
     """EXG-MET-P8-DEM_4B : vue Mermaid de l'ABox du terrain (inventaire pur —
-    EXG-CONF_1 : la confrontation est un raisonnement d'audit, pas un état)."""
+    EXG-MET-P8-CON_1 : la confrontation est un raisonnement d'audit, pas un état)."""
     return abox_graph_mermaid(mode)
 
 @router.get("/frugality")

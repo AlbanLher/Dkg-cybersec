@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-MET-P8-demonstrateur_phase8_01
-revision: 3
+revision: 4
 titre: Spécification d'IHM et Démonstrateur Phase 8
 titre_court: demonstrateur_phase8
 description: Spécification d'intégration fonctionnelle, IHM et d'orchestration pour le démonstrateur Phase 8 (Ciblage réseau, tri-boîtes TTL, Green IT et validation HITL).
@@ -105,7 +105,7 @@ exigences:
     core: true
     phase: P8
     titre: Confrontation Locale Exacte
-    critere: Les findings ne proviennent QUE de la confrontation scan×CTI (l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté.
+    critere: Les findings ne proviennent QUE de la confrontation scan×ABox Externe (CTI, EOL, registres de conformité — l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté.
     test: Pytest (test_phase8_confrontation.py)
     recette: auto
   - id: EXG-MET-P8-CON_2
@@ -117,8 +117,8 @@ exigences:
     critere: purge_findings restaure l'inventaire pur (findings et fonds retirés) ; rejouer CONFRONTATION_1 ne duplique aucun finding.
     test: Pytest (test_phase8_confrontation.py)
     recette: auto
-mise_a_niveau: "2026-11-23 — S1 : suppression des 6 re-déclarations malformées (titres cassés) ; les déclarations mères vivent dans leurs spec d'origine. 2026-12-18 — rév. 3 : chemins TLP_CLEAR_Instances_ABox → TLP_CLEAR_Instances_ABox (renommage canonique ABox Externe, arbitrage 18/12) ; aucune EXG modifiée"
-renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
+mise_a_niveau: "2026-11-23 — S1 : suppression des 6 re-déclarations malformées (titres cassés) ; les déclarations mères vivent dans leurs spec d'origine. 2026-12-18 — rév. 3 : chemins `TLP_CLEAR_CTI_External → TLP_CLEAR_Instances_ABox` (renommage canonique ABox Externe, arbitrage 18/12) ; aucune EXG modifiée. 2026-12-18 — rév. 4 : amendement de EXG-MET-P8-CON_1 (généralisation CTI → ABox Externe, à parité du renommage canonique du 18/12) ; ré-alignement des 11 citations code du fossile « EXG-CONF_1 » vers les EXG existantes de la famille CON (arbitrage 18/12) — aucune EXG nouvelle n'est créée."
+renvois:
   - EXG-FWK-P8-AGE_1
   - EXG-FWK-P8-AGE_2
   - EXG-FWK-P1-GOU_11
@@ -126,6 +126,7 @@ renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-FWK-P1-GOU_22
   - EXG-FWK-P1-GOU_5
 ---
+
 # 📜 Spécification d'IHM et Démonstrateur Phase 8
 ## 📖 1. Résumé Exécutif & Glossaire
 	
@@ -254,7 +255,7 @@ Cette section regroupe l'ensemble des exigences vérifiées lors de la recette d
 | `EXG-MET-P8-DEM_5` | OR | ✅ | Audit trail HITL journalisé | Chaque décision HITL (APPROVE / REJECT / NOOP) est journalisée avec horodatage dans hitl_validation_audit.log (workset) ; le journal atteste l'absence d'écriture automatique (DEM_3). | Pytest / lecture du log | auto |
 | `EXG-MET-P8-DEM_6` | SE | ✅ | Passerelle HITL unique (CLI + API) | La décision de fusion vit dans UN SEUL endroit : core/hitm_gateway.py (approve_and_merge) ; les routes /tbox/merge et /tbox/reject sont des adaptateurs purs ; statut REJECTED uniforme 422 (delta vide OU non parsable) — le refus n'est jamais décidé côté route. | Pytest / mock de la passerelle | auto |
 | `EXG-MET-P8-DEM_7` | TEC | ✅ | Découpage v2 : adaptateurs purs | routes_phase8.py ne porte aucune logique métier : l'audit vit dans core/audit_engine.py, la confrontation dans core/confrontation.py, les vues Mermaid dans core/mermaid_views.py, les métriques de frugalité dans core/frugality_metrics.py — chaque module porte l'UID de son exigence en tête. | Audit code / revue NonReg | inspection |
-| `EXG-MET-P8-CON_1` | MET | ✅ | Confrontation Locale Exacte | Les findings ne proviennent QUE de la confrontation scan×CTI (l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté. | Pytest (test_phase8_confrontation.py) | auto |
+| `EXG-MET-P8-CON_1` | MET | ✅ | Confrontation Locale Exacte | Les findings ne proviennent QUE de la confrontation scan×ABox Externe (CTI, EOL, registres de conformité — l'inventaire local ne porte aucune vulnérabilité) ; le matching par version exacte ne produit aucun finding sur un composant non affecté. | Pytest (test_phase8_confrontation.py) | auto |
 | `EXG-MET-P8-CON_2` | MET | ✅ | Réversibilité & Idempotence de la Confrontation | purge_findings restaure l'inventaire pur (findings et fonds retirés) ; rejouer CONFRONTATION_1 ne duplique aucun finding. | Pytest (test_phase8_confrontation.py) | auto |
 <!-- /GENERATED:TABLE_EXG -->
 

@@ -7,7 +7,7 @@ Extrait de api/routes_phase8.py lors du découpage v2 (logique inchangée).
 Greffon EOL V4-P9-BQ2-Seq6 (RECETTE_BACKEND, étape 4 du V) : terrain `so2`
 (SEED_ABOX_SO2_PATH, doctrine TO_seeds 02-Donnees/Input_Phases/Phase9_Briques_Coeur/seed/)
 — EXG-FWK-P9-EOL_3 (richesse EOL du finding via greffon câblé Seq7) ;
-traitement CTI identique aux terrains simulés (EXG-CONF_1).
+traitement CTI identique aux terrains simulés (EXG-MET-P8-CON_1).
 """
 import json
 import re
@@ -41,7 +41,7 @@ def _load_abox_by_mode(mode: str) -> str:
     mode='so2' : terrain de recette V4-P9-BQ2-Seq6 — seed dédié (TLP:RED,
     PC individuel + SoftwareComponent Windows 7 + Vuln CVE-2017-0144),
     même traitement que les terrains simulés ci-dessous.
-    EXG-CONF_1 + FRUGALITÉ : si le volume CTI LOCAL contient des données
+    EXG-MET-P8-CON_1 + FRUGALITÉ : si le volume CTI LOCAL contient des données
     chargées, CONFRONTATION_1 s'exécute sur le graphe EN MÉMOIRE contre ce
     buffer (seeds intacts, jamais le réseau) : les findings naissent du
     raisonnement sur le capital local accumulé, reliés par skos:exactMatch.
@@ -76,7 +76,7 @@ def _load_abox_by_mode(mode: str) -> str:
         return g.serialize(format="turtle")
     except FileNotFoundError:
         # Fonds CTI non posé : on rend l'inventaire pur + un marqueur visible
-        return (abox_ttl + "\n# ⚠️ EXG-CONF_1 : fonds CTI (TLP:CLEAR) introuvable — "
+        return (abox_ttl + "\n# ⚠️ EXG-MET-P8-CON_1 : fonds CTI (TLP:CLEAR) introuvable — "
                 "confrontation impossible, inventaire pur restitué.\n")
     except Exception:
         # ABox non parsable : contenu brut restitué (le bilan signalera l'erreur)
