@@ -1,0 +1,72 @@
+# =============================================================================
+# DKG_TBox_Exposition.ttl — TLP:AMBER (EXG-FWK-P10-TBX_1, EXG-FWK-P10-TBX_2)
+# TBox exposition P10 (OPT-1, REVUE_ARCHI-P10-Exposition 18/12, spec rév. 2) :
+# Service première classe + règles de filtrage + postures de durcissement.
+# Le littéral dkg:exposesService survit : plancher de jointure toléré,
+# dépréciation progressive — le formel prime après approbation.
+# Une dkg:FilteringRule EXISTE = elle FILTRE (bloque) le service ciblé,
+# depuis la zone inZone, dans la direction donnée — sémantique close-world,
+# déterministe pour le pass d'atteignabilité (brique 3, REQ_1).
+# =============================================================================
+@prefix dkg: <http://dkg.cybersec.org/tbox#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dkg:TBox_Exposition a owl:Ontology ;
+    rdfs:label "DKG TBox Exposition P10 (filtrage, postures)"@fr .
+
+# --- Classes ------------------------------------------------------------------
+dkg:Service a owl:Class ;
+    rdfs:label "Service"@fr ;
+    skos:definition "Service réseau exposé par un actif (entité première classe, OPT-1)."@fr ;
+    skos:prefLabel "Service"@fr, "Service"@en .
+dkg:FilteringRule a owl:Class ;
+    rdfs:label "FilteringRule"@fr ;
+    skos:definition "Règle de filtrage du parc (donnée M1) : son existence BLOQUE le service ciblé depuis inZone dans la direction donnée."@fr ;
+    skos:prefLabel "Regle de Filtrage"@fr, "Filtering Rule"@en .
+dkg:HardeningPosture a owl:Class ;
+    rdfs:label "HardeningPosture"@fr ;
+    skos:definition "Posture de durcissement d'un actif : profil + sous-ensemble frugal de contrôles actifs (donnée M1)."@fr ;
+    skos:prefLabel "Posture de Durcissement"@fr, "Hardening Posture"@en .
+
+# --- Propriétés d'objet -------------------------------------------------------
+dkg:exposes a owl:ObjectProperty ;
+    rdfs:domain dkg:Asset ; rdfs:range dkg:Service ;
+    skos:prefLabel "expose"@fr, "exposes"@en ;
+    skos:definition "Raccord formel actif-service (OPT-1) ; coexiste avec le littéral exposesService (plancher de jointure)."@fr .
+dkg:providedBy a owl:ObjectProperty ;
+    rdfs:domain dkg:Service ; rdfs:range dkg:SoftwareComponent ;
+    owl:inverseOf dkg:runsOn ;
+    skos:prefLabel "fourni par"@fr, "provided by"@en .
+dkg:runsOn a owl:ObjectProperty ;
+    rdfs:domain dkg:SoftwareComponent ; rdfs:range dkg:Service ;
+    owl:inverseOf dkg:providedBy ;
+    skos:prefLabel "tourne sur (service)"@fr, "runs on (service)"@en .
+dkg:filters a owl:ObjectProperty ;
+    rdfs:domain dkg:FilteringRule ; rdfs:range dkg:Service ;
+    skos:prefLabel "filtre"@fr, "filters"@en .
+dkg:hasHardeningPosture a owl:ObjectProperty ;
+    rdfs:domain dkg:Asset ; rdfs:range dkg:HardeningPosture ;
+    skos:prefLabel "a pour posture"@fr, "has hardening posture"@en .
+
+# --- Propriétés de données (vocabulaires fermés bornés par SHACL) -------------
+dkg:servicePort a owl:DatatypeProperty ;
+    rdfs:domain dkg:Service ; rdfs:range xsd:integer ;
+    skos:prefLabel "port du service"@fr, "service port"@en .
+dkg:inZone a owl:DatatypeProperty ;
+    rdfs:domain dkg:FilteringRule ; rdfs:range xsd:string ;
+    skos:definition "Zone depuis laquelle la règle s'applique (LAN, WAN, DMZ — vocabulaire fermé SHACL)."@fr ;
+    skos:prefLabel "zone d'application"@fr, "applies from zone"@en .
+dkg:direction a owl:DatatypeProperty ;
+    rdfs:domain dkg:FilteringRule ; rdfs:range xsd:string ;
+    skos:definition "Sens du trafic filtré (entrant, sortant — vocabulaire fermé SHACL)."@fr ;
+    skos:prefLabel "direction"@fr, "direction"@en .
+dkg:postureProfile a owl:DatatypeProperty ;
+    rdfs:domain dkg:HardeningPosture ; rdfs:range xsd:string ;
+    skos:prefLabel "profil de posture"@fr, "posture profile"@en .
+dkg:control a owl:DatatypeProperty ;
+    rdfs:domain dkg:HardeningPosture ; rdfs:range xsd:string ;
+    skos:definition "Controle benchmark ACTIF (sous-ensemble frugal, vocabulaire ferme SHACL ; un controle absent = facteur 1.0 — ce qui ne joint pas ne reste pas)."@fr ;
+    skos:prefLabel "controle actif"@fr, "active control"@en .

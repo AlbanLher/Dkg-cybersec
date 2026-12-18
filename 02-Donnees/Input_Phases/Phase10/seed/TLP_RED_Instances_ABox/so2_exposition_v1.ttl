@@ -1,0 +1,44 @@
+# =============================================================================
+# so2_exposition_v1.ttl — TLP:RED (EXG-FWK-P10-TBX_1, EXG-FWK-P10-TBX_2)
+# Terrain so2 (SCENARIO §4) enrichi de son exposition P10 (OPT-1) :
+# service SMBv1 premiere classe, regle de filtrage WAN, posture Windows 7.
+# Donnees synthetiques de recette, saisie M1 simulee (provenance + timestamp).
+# Le terrain P9 (so2_terrain_v0.ttl) reste INTACT — rejeu BQ2 garanti.
+# Recette : V4-P10-B1-Seq1 (DEV_DATA) — SHACL vert + lectures SPARQL.
+# =============================================================================
+@prefix dkg: <http://dkg.cybersec.org/tbox#> .
+@prefix dkg-data: <http://dkg.cybersec.org/data#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dkg-data:ABox_so2_exposition_v1 a owl:Ontology ;
+    rdfs:label "DKG ABox exposition terrain so2 - v1 (P10)"@fr ;
+    dkg:hasTLPMarking dkg-data:TLP-RED .
+
+# --- Service premiere classe (raccord OPT-1 au composant P9) ------------------
+dkg-data:SVC-SMBv1-so2 a dkg:Service ;
+    rdfs:label "Service SMBv1 (so2, port 445)"@fr ;
+    dkg:servicePort 445 ;
+    dkg:providedBy dkg-data:Comp-Win7-so2 ;
+    dkg:hasTLPMarking dkg-data:TLP-RED .
+
+dkg-data:Asset-PC-Individuel-so2 dkg:exposes dkg-data:SVC-SMBv1-so2 .
+
+# --- Regle de filtrage du parc (donnee M1) -------------------------------------
+dkg-data:R1-SMBv1-WAN-so2 a dkg:FilteringRule ;
+    rdfs:label "Regle R1 : SMBv1 isole du WAN (so2)"@fr ;
+    dkg:filters dkg-data:SVC-SMBv1-so2 ;
+    dkg:inZone "WAN" ;
+    dkg:direction "entrant" ;
+    dkg:hasTLPMarking dkg-data:TLP-RED .
+
+# --- Posture de durcissement (donnee M1, sous-ensemble frugal) ---------------
+dkg-data:Posture-PC-so2 a dkg:HardeningPosture ;
+    rdfs:label "Posture PC individuel so2 (profil foyer-frugal)"@fr ;
+    dkg:postureProfile "foyer-frugal" ;
+    dkg:control "compte-invite-desactive" ;
+    dkg:hasTLPMarking dkg-data:TLP-RED .
+
+dkg-data:Asset-PC-Individuel-so2 dkg:hasHardeningPosture dkg-data:Posture-PC-so2 .

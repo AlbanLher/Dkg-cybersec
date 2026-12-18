@@ -100,6 +100,16 @@ class DKGConfig(BaseSettings):
         # Seq6 : entrées P9 Briques_Coeur (doctrine TO_seeds)
         return self.dir_data / "Input_Phases" / "Phase9_Briques_Coeur"
 
+    @property
+    def dir_inputs_p10(self) -> Path:
+        # Seq1 : entrées P10 Exposition (doctrine TO_seeds, OPT-1)
+        return self.dir_data / "Input_Phases" / "Phase10"
+
+
+
+
+
+
     # ==========================================================================
     # 1.bis DÉMONSTRATEUR P8 — SEED (TLP-segmenté, EXG-MET-P8-RES_1, §31)
     # ==========================================================================
@@ -164,6 +174,39 @@ class DKGConfig(BaseSettings):
     def dir_workset_cti_clear(self) -> Path:
         return self.dir_workset_p8 / "TLP_CLEAR_Instances_ABox"
 
+
+    # ==========================================================================
+    # 1.quater SEED P10 — EXPOSITION (TLP-segmenté, EXG-FWK-P10-TBX_1/TBX_2, TO_seeds)
+    # ==========================================================================
+
+    @property
+    def dir_seed_p10(self) -> Path:
+        return self.dir_inputs_p10 / "seed"
+
+    @property
+    def dir_seed_tbox_p10_amber(self) -> Path:
+        return self.dir_seed_p10 / "TLP_AMBER_Socle_TBox"
+
+    @property
+    def dir_seed_abox_p10_red(self) -> Path:
+        return self.dir_seed_p10 / "TLP_RED_Instances_ABox"
+
+    @property
+    def seed_tbox_exposition_path(self) -> Path:
+        # OPT-1 (REVUE_ARCHI 18/12) : axiomes exposition
+        return self.dir_seed_tbox_p10_amber / "DKG_TBox_Exposition.ttl"
+
+    @property
+    def seed_shacl_exposition_path(self) -> Path:
+        # Shapes CWA de la TBox exposition (validation M1)
+        return self.dir_seed_tbox_p10_amber / "DKG_SHACL_Exposition.ttl"
+
+    @property
+    def seed_so2_exposition_path(self) -> Path:
+        # Terrain so2 enrichi exposition v1 (le terrain P9 v0 reste intact)
+        return self.dir_seed_abox_p10_red / "so2_exposition_v1.ttl"
+
+
     # ==========================================================================
     # 2. SEUILS & PARAMETRES IA
     # ==========================================================================
@@ -208,6 +251,8 @@ class DKGConfig(BaseSettings):
             self.dir_registres,
             self.dir_inputs_p8,
             self.dir_inputs_p9,
+            self.dir_inputs_p10,
+            self.dir_seed_tbox_p10_amber, self.dir_seed_abox_p10_red,
             # Démonstrateur : seed (lecture seule) + workset (écriture démo)
             self.dir_seed_tbox_amber, self.dir_seed_abox_red,
             self.dir_seed_cti_clear,
@@ -268,6 +313,11 @@ DIR_REGISTRES = _settings.dir_registres
 DIR_PRIVATE_RED = _settings.dir_private_red
 DIR_INPUTS_P8 = _settings.dir_inputs_p8
 DIR_INPUTS_P9 = _settings.dir_inputs_p9
+DIR_INPUTS_P10 = _settings.dir_inputs_p10
+DIR_SEED_P10 = _settings.dir_seed_p10
+DIR_SEED_TBOX_P10_AMBER = _settings.dir_seed_tbox_p10_amber
+DIR_SEED_ABOX_P10_RED = _settings.dir_seed_abox_p10_red
+
 # Brique C2 (EOL_1/2/3) : volume EOL de l ABox Externe + fonds de recette sandbox
 ABOX_EXTERNE_EOL_PATH = DIR_ABOX_EXTERNE / "DKG_EOL_Source.ttl"
 EOL_SOURCE_ID = "eol_source"
@@ -283,11 +333,17 @@ SIMULATION_OUTPUT_DIR = DIR_WORKSET_P8 / "simulation"
 
 SEED_TBOX_DEMO_PATH = _settings.seed_tbox_demo_path
 SEED_RULES_DEMO_PATH = _settings.seed_rules_demo_path
+SEED_SHACL_DEMO_PATH = _settings.dir_seed_tbox_amber / "DKG_SHACL_DemoRef.ttl"
 SEED_ABOX_FOYER_PATH = _settings.seed_abox_foyer_path
 SEED_ABOX_HOTE_PATH = _settings.seed_abox_hote_path
 # Seq6 : terrain de recette EOL (V4-P9-BQ2, TO_seeds)
 SEED_ABOX_SO2_PATH = _settings.seed_abox_so2_path
 SEED_CTI_CLEAR_PATH = _settings.seed_cti_clear_path
+
+# P10 Exposition (OPT-1) : TBox + shapes AMBER, terrain so2 enrichi (RED)
+SEED_TBOX_EXPOSITION_PATH = _settings.seed_tbox_exposition_path
+SEED_SHACL_EXPOSITION_PATH = _settings.seed_shacl_exposition_path
+SEED_SO2_EXPOSITION_PATH = _settings.seed_so2_exposition_path
 
 WORKSET_TBOX_PATH = DIR_WORKSET_TBOX_AMBER / "DKG_TBox_Working.ttl"
 WORKSET_RULES_PATH = DIR_WORKSET_TBOX_AMBER / "DKG_Rules_Working.ttl"

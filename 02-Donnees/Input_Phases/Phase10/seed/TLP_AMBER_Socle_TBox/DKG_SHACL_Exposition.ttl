@@ -1,0 +1,94 @@
+
+# =============================================================================
+# DKG_SHACL_Exposition.ttl — TLP:AMBER (EXG-FWK-P10-TBX_1, EXG-FWK-P10-TBX_2)
+# Shapes CWA de la TBox exposition P10 (validation M1 via hitm_gateway, OPT-1).
+# =============================================================================
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dkg: <http://dkg.cybersec.org/tbox#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://dkg.cybersec.org/shacl#SHACL_Exposition_P10> a owl:Ontology ;
+    rdfs:label "Shapes SHACL Exposition P10"@fr .
+
+<http://dkg.cybersec.org/shacl#ServiceShape> a sh:NodeShape ;
+    sh:targetClass dkg:Service ;
+    sh:property [
+        sh:path dkg:servicePort ;
+        sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:name "port du service obligatoire" ;
+        sh:message "Service sans port (dkg:servicePort)." ;
+    ] ;
+    sh:property [
+        sh:path dkg:providedBy ;
+        sh:class dkg:SoftwareComponent ; sh:minCount 1 ;
+        sh:name "fourni par au moins un composant (OPT-1)" ;
+        sh:message "Service sans providedBy — un service tourne sur au moins un composant." ;
+    ] ;
+    sh:property [
+        sh:path dkg:hasTLPMarking ;
+        sh:class dkg:TLPMarking ; sh:minCount 1 ;
+        sh:message "Tout service du parc porte son marquage TLP (EXG-FWK-P1-GOU_11)." ;
+    ] .
+
+<http://dkg.cybersec.org/shacl#FilteringRuleShape> a sh:NodeShape ;
+    sh:targetClass dkg:FilteringRule ;
+    sh:property [
+        sh:path dkg:filters ;
+        sh:class dkg:Service ; sh:minCount 1 ;
+        sh:name "cible au moins un service" ;
+        sh:message "FilteringRule sans service cible (dkg:filters)." ;
+    ] ;
+    sh:property [
+        sh:path dkg:inZone ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("LAN" "WAN" "DMZ") ;
+        sh:message "inZone dans le vocabulaire ferme (LAN, WAN, DMZ)." ;
+    ] ;
+    sh:property [
+        sh:path dkg:direction ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:in ("entrant" "sortant") ;
+        sh:message "direction dans le vocabulaire ferme (entrant, sortant)." ;
+    ] ;
+    sh:property [
+        sh:path dkg:hasTLPMarking ;
+        sh:class dkg:TLPMarking ; sh:minCount 1 ;
+        sh:message "Toute regle du parc porte son marquage TLP (EXG-FWK-P1-GOU_11)." ;
+    ] .
+
+<http://dkg.cybersec.org/shacl#HardeningPostureShape> a sh:NodeShape ;
+    sh:targetClass dkg:HardeningPosture ;
+    sh:property [
+        sh:path dkg:postureProfile ;
+        sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:name "profil de posture obligatoire" ;
+        sh:message "HardeningPosture sans profil (dkg:postureProfile)." ;
+    ] ;
+    sh:property [
+        sh:path dkg:control ;
+        sh:datatype xsd:string ;
+        sh:in ("desactivation-smbv1" "filtrage-port-445" "compte-invite-desactive"
+              "mises-a-jour-automatiques" "pare-feu-local") ;
+        sh:message "Controle hors vocabulaire ferme du sous-ensemble frugal (TBX_2 : granularite arbitree 18/12)." ;
+    ] ;
+    sh:property [
+        sh:path dkg:hasTLPMarking ;
+        sh:class dkg:TLPMarking ; sh:minCount 1 ;
+        sh:message "Toute posture du parc porte son marquage TLP (EXG-FWK-P1-GOU_11)." ;
+    ] .
+
+<http://dkg.cybersec.org/shacl#AssetExpositionShape> a sh:NodeShape ;
+    sh:targetClass dkg:Asset ;
+    sh:property [
+        sh:path dkg:exposes ;
+        sh:class dkg:Service ;
+        sh:name "raccord formel actif-service (OPT-1)" ;
+    ] ;
+    sh:property [
+        sh:path dkg:hasHardeningPosture ;
+        sh:class dkg:HardeningPosture ; sh:maxCount 1 ;
+        sh:name "au plus une posture par actif (TBX_2)" ;
+        sh:message "Un actif porte au plus une posture de durcissement." ;
+    ] .
