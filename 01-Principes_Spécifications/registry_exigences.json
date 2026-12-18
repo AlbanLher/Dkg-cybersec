@@ -1,7 +1,7 @@
 {
-  "version": "2.31",
+  "version": "2.32",
   "generated": "build_registry.py",
-  "arbitrations_applied": 11,
+  "arbitrations_applied": 12,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -482,9 +482,8 @@
       "core": true,
       "phase": "P10",
       "titre": "Métrique d'exploitabilité conventionnelle",
-      "critere": "Exploitabilité(finding, contexte) = atteignable ? × (sévérité × facteurs de contrôle) : calculable dans le graphe par convention de pondération figée par arbitrage ; comparable entre contextes (CTXT1/CTXT2/CTXT3), reproductible par recette, sensible aux mitigations ; jamais de score probabiliste invérifiable ; la surface d'un contexte s'agrège en findings exploitables pondérés.",
-      "test": "Recette : même CVE sur CTXT1/2/3 → priorités différenciées conformes à la table SCENARIO §6 (CTXT1 en tête) ; what-if (bascule CTXT1→CTXT2) → métrique change de façon visible et explicable.",
-      "recette": "auto",
+      "critere": "Le DKG calcule, en lecture pure, l'exploitabilité de chaque service exposé : `exploitabilité(service) = sévérité_effective × facteur_contrôle`, où sévérité_effective = max(CVSS/10, KEV=1.0, EOL=0.7) sur les composants fournis (`dkg:providedBy`) et facteur_contrôle = min des facteurs {1.0/0.5/0.1, plancher 0.1} des contrôles actifs de la posture de l'actif exposant qui couvrent le vecteur du service, la couverture étant portée par la TBox (`dkg:ControlCoverage`, jointure `dkg:controlId`, arbitrage A2 du 18/12). Score borné [0,1] ; aucune persistance en BQ5 (arbitrage A3 : lecture pure, what-if par recompute en mémoire ; l'atteignabilité `FilteringRule` reste hors périmètre, portée par REQ_1).",
+      "recette": "test_phase10_exploitability.py",
       "spec_source": "SPC-FWK-P10-Exposition_01"
     },
     {

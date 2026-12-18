@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-FWK-P10-Exposition_01
-revision: 2
+revision: 3
 titre: Modélisation Exposition & Métrique d'Exploitabilité (TBox · Métrique · Atteignabilité · Moulage)
 titre_court: exposition_exploitabilite
 description: "Cadrage P10 rév. 1 (18/12) : phase brique — TBox de l'exposition (filtrage AB7, postures AB8), métrique d'exploitabilité conventionnelle, requêtes d'atteignabilité (what-if AB3), chaîne de formalisation des implicites moteur (généralisation AA2), moulage LLM_1 « (b) bornée » (amendement P9 rév. 5 exécuté). Aucune intégration applicative (loi de séparation). 7 EXG nouvelles + 3 vague EOL = 10 EXG en P10, GOU_4 tenu."
@@ -17,6 +17,7 @@ fichier_source: "ARCHITECTURE.md (§ Conventions de calcul P10, § 3 Vocabulaire
 mise_a_niveau:
   - "2026-12-18 — rév. 1 : cadrage. Étape 0 close (gatekeeper vert : P9 PASSED, plancher 146, registre v2.30 ; QO n°1 close en trois couches ; QO n°2 close : moulage « (b) bornée » ; garde-fou croissance §4.bis du Phase_Content). Périmètre complet en une phase (arbitrage opérateur 18/12), 10 EXG P10, GOU_4 tenu."
   - "2026-12-18 — rév. 2 : figage REVUE_ARCHI-P10 (OPT-1) : domaines/ranges/cardinalités de la modélisation exposition (table §4 de la revue), porte d'entrée M1 via hitm_gateway, convention de pondération figée (sévérité = max(CVSS/10, KEV 1.0, EOL 0.7) ; facteurs de contrôle {1.0/0.5/0.1}, plancher 0.1) ; littéral exposesService en dépréciation progressive (plancher de jointure) ; aucune EXG modifiée."
+  - "2026-12-18 — rév. 3 : Revue critère de l'exigence EXG-FWK-P10-MET_1."
 exigences:
   - id: EXG-FWK-P10-LKG_1
     domaine: QU
@@ -60,9 +61,8 @@ exigences:
     core: true
     phase: P10
     titre: Métrique d'exploitabilité conventionnelle
-    critere: "Exploitabilité(finding, contexte) = atteignable ? × (sévérité × facteurs de contrôle) : calculable dans le graphe par convention de pondération figée par arbitrage ; comparable entre contextes (CTXT1/CTXT2/CTXT3), reproductible par recette, sensible aux mitigations ; jamais de score probabiliste invérifiable ; la surface d'un contexte s'agrège en findings exploitables pondérés."
-    test: "Recette : même CVE sur CTXT1/2/3 → priorités différenciées conformes à la table SCENARIO §6 (CTXT1 en tête) ; what-if (bascule CTXT1→CTXT2) → métrique change de façon visible et explicable."
-    recette: auto
+    critere: "Le DKG calcule, en lecture pure, l'exploitabilité de chaque service exposé : `exploitabilité(service) = sévérité_effective × facteur_contrôle`, où sévérité_effective = max(CVSS/10, KEV=1.0, EOL=0.7) sur les composants fournis (`dkg:providedBy`) et facteur_contrôle = min des facteurs {1.0/0.5/0.1, plancher 0.1} des contrôles actifs de la posture de l'actif exposant qui couvrent le vecteur du service, la couverture étant portée par la TBox (`dkg:ControlCoverage`, jointure `dkg:controlId`, arbitrage A2 du 18/12). Score borné [0,1] ; aucune persistance en BQ5 (arbitrage A3 : lecture pure, what-if par recompute en mémoire ; l'atteignabilité `FilteringRule` reste hors périmètre, portée par REQ_1)."
+    recette: test_phase10_exploitability.py
   - id: EXG-FWK-P10-REQ_1
     domaine: TEC
     domaine_nom: Sobriété & Local-First
