@@ -15,6 +15,7 @@ Source : docstrings d'en-tête de `03-Application/core/` (règle de nommage).
 | `audit_engine.py` | MOTEUR | audit SOC : bilan NL par SPARQL sur l'ABox (Local-First) et détection Gardien du vocabulaire non déclaré | EXG-FWK-P1-GOU_18<br>EXG-FWK-P1-GOU_22<br>EXG-FWK-P9-EOL_2<br>EXG-FWK-P9-EOL_3<br>EXG-FWK-P9-FRG_1<br>EXG-MET-P8-DEM_1<br>EXG-MET-P8-DEM_7 |
 | `confrontation.py` | MOTEUR | la seule porte d'entrée des vulnérabilités dans le graphe local (standard P9 : le scan/seed ne produit que de l'inventaire) | EXG-FWK-P8-AGE_1<br>EXG-MET-P8-RES_1 |
 | `eol_engine.py` | MOTEUR | intégration EOL (source) | EXG-FWK-P9-EOL_1<br>EXG-FWK-P9-EOL_2<br>EXG-FWK-P9-EOL_3<br>EXG-FWK-P9-GTW_2 |
+| `exploitability.py` | MOTEUR | métrique d exploitabilité conventionnelle (brique BQ5, OPT-1) | EXG-FWK-P10-MET_1 |
 | `frugal_engine.py` | MOTEUR | filtrage frugal amont & sobriété numérique (Green-by-Design), périmètre SOC_1 : Menaces & Vulnérabilités | — |
 | `frugality_metrics.py` | MOTEUR | ratios de frugalité & TOP entités par SPARQL, lecture pure | EXG-FWK-P8-AGE_2<br>EXG-MET-P8-DEM_4C<br>EXG-TEC-P08-GR_1 |
 | `llm_bridge.py` | MOTEUR | propositionneur moulé lecture seule (brique BQ3, socle P9, arbitrage OPT-2 du 16/12) | EXG-FWK-P9-GTW_2<br>EXG-FWK-P9-LLM_1<br>EXG-FWK-P9-LLM_2<br>EXG-FWK-P9-LLM_3 |

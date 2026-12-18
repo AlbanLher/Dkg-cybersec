@@ -15,7 +15,7 @@ generated: true
 | **DAT** | 1 | 1 | 0 | PP10 |
 | **Hardware & Infrastructures** | 3 | 3 | 0 | PP5, PP9 |
 | **Inférence & Graph Analytics** | 7 | 4 | 3 | PP3, PP5, PP9 |
-| **Pertinence métier SOC_1** | 13 | 8 | 1 | PP10, PP5, PP7, PP8, PP9 |
+| **Pertinence métier SOC_1** | 13 | 9 | 1 | PP10, PP5, PP7, PP8, PP9 |
 | **OR** | 25 | 6 | 12 | PP1, PP8 |
 | **Qualité & Conformité** | 13 | 5 | 8 | PP1, PP10, PP12, PP2, PP5, PP8 |
 | **Sécurité & Isolation** | 23 | 17 | 4 | PP1, PP10, PP2, PP3, PP5, PP6, PP8, PP9 |
@@ -37,7 +37,7 @@ flowchart LR
   DIN --> XEXG_FWK_P5_RUL_1
   DIN --> XEXG_FWK_P5_RUL_2
   DIN --> XEXG_MET_P3_SIL_1
-  DMET["Pertinence métier SOC_1<br/>13 EXG · 8 ancrées"]
+  DMET["Pertinence métier SOC_1<br/>13 EXG · 9 ancrées"]
   DMET --> XEXG_MET_P8_DEM_4A
   DOR["OR<br/>25 EXG · 6 ancrées"]
   DOR --> XEXG_FWK_P1_GOU_27

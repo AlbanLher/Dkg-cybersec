@@ -50,6 +50,7 @@ FILE_DOMAIN_MAPPING = {
     "test_dkg_pipeline.py": "TEC",           # Technique & Core Framework
     "test_mcp_server.py": "TEC",             # Technique & Core Framework
     "test_phase10_exposition.py": "SH",      # TBox exposition P10 (TBX_1/2) — recettes SHACL + SPARQL
+    "test_phase10_exploitability.py": "TEC", # Moteur exploitabilité P10 (MET_1, BQ5)
 }
 
 def pytest_collection_modifyitems(config, items):

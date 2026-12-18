@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-18T16:38:50+00:00",
+  "generated_utc": "2026-12-18T19:28:29+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -85,6 +85,16 @@
         "EXG-FWK-P9-GTW_2"
       ],
       "loc": 165,
+      "has_docstring": true
+    },
+    {
+      "file": "exploitability.py",
+      "nature": "MOTEUR",
+      "role": "métrique d exploitabilité conventionnelle (brique BQ5, OPT-1)",
+      "exgs": [
+        "EXG-FWK-P10-MET_1"
+      ],
+      "loc": 77,
       "has_docstring": true
     },
     {

@@ -2,9 +2,9 @@
   "version": "auto",
   "registre_exigences_ref": "2.32",
   "stats": {
-    "tests": 150,
-    "ancres": 153,
-    "exg_ancrees": 72,
+    "tests": 154,
+    "ancres": 157,
+    "exg_ancrees": 73,
     "exg_registre": 125,
     "exg_sans_test_recette_auto": 37
   },
@@ -55,6 +55,12 @@
     ],
     "EXG-FWK-P10-FOND_1": [
       "test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete"
+    ],
+    "EXG-FWK-P10-MET_1": [
+      "test_phase10_exploitability.py::test_exg_met1_couverture_controles",
+      "test_phase10_exploitability.py::test_exg_met1_exploitabilite_au_cadrage",
+      "test_phase10_exploitability.py::test_exg_met1_severite_effective",
+      "test_phase10_exploitability.py::test_exg_met1_whatif_et_plancher"
     ],
     "EXG-FWK-P10-TBX_1": [
       "test_phase10_exposition.py::test_exg_tbx1_budget_frugalite",
@@ -738,6 +744,50 @@
         "EXG-TEC-P8-SOC_3"
       ],
       "docstring": "Exigence: EXG-TEC-P8-SOC_3"
+    },
+    {
+      "id": "test_phase10_exploitability.py::test_exg_met1_couverture_controles",
+      "fichier": "test_phase10_exploitability.py",
+      "test": "test_exg_met1_couverture_controles",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-MET_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-MET_1"
+    },
+    {
+      "id": "test_phase10_exploitability.py::test_exg_met1_exploitabilite_au_cadrage",
+      "fichier": "test_phase10_exploitability.py",
+      "test": "test_exg_met1_exploitabilite_au_cadrage",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-MET_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-MET_1"
+    },
+    {
+      "id": "test_phase10_exploitability.py::test_exg_met1_severite_effective",
+      "fichier": "test_phase10_exploitability.py",
+      "test": "test_exg_met1_severite_effective",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-MET_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-MET_1"
+    },
+    {
+      "id": "test_phase10_exploitability.py::test_exg_met1_whatif_et_plancher",
+      "fichier": "test_phase10_exploitability.py",
+      "test": "test_exg_met1_whatif_et_plancher",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-MET_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-MET_1"
     },
     {
       "id": "test_phase10_exposition.py::test_exg_tbx1_budget_frugalite",
