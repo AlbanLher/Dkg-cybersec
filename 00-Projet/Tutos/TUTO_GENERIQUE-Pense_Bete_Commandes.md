@@ -107,7 +107,7 @@ grep -rn "exposesService" 01-Principes_Spécifications/ 02-Donnees/Master_Transv
 git status --porcelain 02-Donnees/Master_Transversal/
 
 # 1) Snapshot AVANT, 2) rejeu PAR LA PORTE D'ENTRÉE CANONIQUE (le générateur de fait)
-cp 02-Donnees/Master_Transversal/TLP_CLEAR_CTI_External/DKG_EOL_Source.ttl /tmp/avant.ttl
+cp 02-Donnees/Master_Transversal/TLP_CLEAR_Instances_ABox/DKG_EOL_Source.ttl /tmp/avant.ttl
 curl -s -X POST http://127.0.0.1:8000/api/phase8/eol/ingest \
   -H 'Content-Type: application/json' -d '{"source": "eol_source"}'
 

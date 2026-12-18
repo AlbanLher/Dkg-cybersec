@@ -69,7 +69,7 @@ Règle structurante (décision A2) : **aucune logique de gouvernance ne vit dans
 │   │   ├─ TLP_RED_Instances_ABox/          # ABox Interne : actifs du parc, composants, topologie (parc privé)
 │   │   ├─ TLP_RED_Infered_Graph/           # Graphe déduit persisté (pipeline Phase 5), lu par la gateway TLP:RED
 │   │   │                                   #   — régime live vs persisté à arbitrer au cadrage V4
-│   │   ├─ TLP_CLEAR_CTI_External/          # ABox Externe : apports publics filtrés (CTI, EOL, registres)
+│   │   ├─ TLP_CLEAR_Instances_ABox/          # ABox Externe : apports publics filtrés (CTI, EOL, registres)
 │   │   └─ TLP_GREEN_API_Gateway/           # Zone applicative : journal d'audit HAB_3, résultats d'exécution
 │   ├─ Raw_Data_Interne/                    # Fichiers bruts, logs et rapports à vectoriser/trancher
 │   └─ Input_Phases/                        # Fonds de recette et seeds — le rejeu didactique
@@ -292,7 +292,7 @@ Deux règles d'entretien associées : (1) **docstring d'en-tête obligatoire** p
 - **`Raw Data Interne`** : fichiers bruts, logs et rapports à vectoriser/trancher.
 - **`Snapshots_Phases/`** : **ABROGÉ** (reprise 2026-11-25, a015a37 → `06-Archives/Snapshots_Phases_Historique` ; constantes SSOT abrogées le 2026-12-16, chantier 5 G1-bis/G1-ter). La consolidation se fait désormais en **delta Master direct** ; le rejeu des phases se fait par **tags git** (`phaseX-vN`), les seeds de terrain et fonds de recette vivent en `Input_Phases/PhaseX/seed/` (arbitrage `TO_seeds` rév. 2).
 
-> 📝 **Note de migration (à jour 2026-12-16)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents. Les renommages **physiques** (dossier `TLP_CLEAR_CTI_External`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique BQ2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud.
+> 📝 **Note de migration (à jour 2026-12-16)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents. Les renommages **physiques** (dossier `TLP_CLEAR_Instances_ABox`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique BQ2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud.
 
 ### Les Communs externes — sources publiques de référence (M2)
 

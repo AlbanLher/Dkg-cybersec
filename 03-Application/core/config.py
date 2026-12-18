@@ -52,8 +52,8 @@ class DKGConfig(BaseSettings):
         return self.dir_data / "Input_Phases" / "Phase3_CTI"
 
     @property
-    def dir_cti_abox(self) -> Path:
-        return self.dir_data / "Master_Transversal" / "TLP_CLEAR_CTI_External"
+    def dir_abox_externe(self) -> Path:
+        return self.dir_data / "Master_Transversal" / "TLP_CLEAR_Instances_ABox"
 
     @property
     def dir_infered_red(self) -> Path:
@@ -117,7 +117,7 @@ class DKGConfig(BaseSettings):
 
     @property
     def dir_seed_cti_clear(self) -> Path:
-        return self.dir_seed_p8 / "TLP_CLEAR_CTI_External"
+        return self.dir_seed_p8 / "TLP_CLEAR_Instances_ABox"
 
     @property
     def seed_tbox_demo_path(self) -> Path:
@@ -162,7 +162,7 @@ class DKGConfig(BaseSettings):
 
     @property
     def dir_workset_cti_clear(self) -> Path:
-        return self.dir_workset_p8 / "TLP_CLEAR_CTI_External"
+        return self.dir_workset_p8 / "TLP_CLEAR_Instances_ABox"
 
     # ==========================================================================
     # 2. SEUILS & PARAMETRES IA
@@ -198,7 +198,7 @@ class DKGConfig(BaseSettings):
     def ensure_directories_exist(self) -> None:
         """Garantit l'existence de tous les dossiers critiques au lancement."""
         target_dirs = [
-            self.dir_master_tbox, self.dir_master_abox, self.dir_cti_abox,
+            self.dir_master_tbox, self.dir_master_abox, self.dir_abox_externe,
             self.dir_inputs_p3, self.dir_inputs_p4,
             self.dir_infered_red, self.dir_models, self.dir_embedding_model,
             self.dir_ner_model,
@@ -258,7 +258,7 @@ DIR_MASTER_ABOX = _settings.dir_master_abox
 DIR_INPUTS_P3 = _settings.dir_inputs_p3
 DIR_TBOX_AMBER = _settings.dir_master_tbox
 # ABox Externe (TLP:CLEAR) — canonique 01.2 §1.quater : ex-alias DIR_CTI_CLEAR (vivant) et DIR_CTI_ABOX (mort) abrogés en P9-LotD
-DIR_ABOX_EXTERNE = _settings.dir_cti_abox
+DIR_ABOX_EXTERNE = _settings.dir_abox_externe
 DIR_INFERED_RED = _settings.dir_infered_red
 DIR_INPUTS_P4 = _settings.dir_inputs_p4
 DIR_EMBEDDING_MODEL = _settings.dir_embedding_model

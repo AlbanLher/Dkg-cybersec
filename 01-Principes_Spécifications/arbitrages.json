@@ -64,5 +64,13 @@
   "specs_impactees": ["SPC-FWK-P9-Briques_Coeur_01 (rév. 5 à l'étape 5 : LLM_1 recette auto→prevue avec motif daté ; § 7 étape 5 reformulée ; § 8 critère 5 reformulé)"],
   "registre": "v2.30 à l'étape 5, même fenêtre que la pose du socle (dry-run attendu : 0 nouvelles, 0 disparues, 1 modifiée — EXG-FWK-P9-LLM_1) ; GOU_4 intact (aucune EXG créée ni supprimée)",
   "revue": "REVUE_ARCHI-P9-BQ3 (16/12) — table critères × options, recommandation OPT-2"
+},
+{
+  "date": "2026-12-18",
+  "objet": "Renommage du répertoire zone ABox Externe (canon ARCHITECTURE §3)",
+  "decision": "Le répertoire 02-Donnees/Master_Transversal/TLP_CLEAR_CTI_External/ (et ses homologues seed P8 et workset P8) est renommé TLP_CLEAR_Instances_ABox/ ; la propriété SSOT config.py dir_cti_abox devient dir_abox_externe. Les fichiers de volumes DKG_ABox_CTI_External*.ttl, le namespace dkg-cti et les variables DIR_CTI_* restent arbitrés en vague P10 (note de migration ARCHITECTURE, 16/12).",
+  "motif": "Le nom du répertoire ne disait plus son contenu : la CTI n'est qu'un apport de l'ABox Externe (avec EOL et registres de conformité) — vocabulaire canonique ARCHITECTURE §3. Geste opérateur immédiat du 18/12 précisant l'arbitrage du 16/12 ; maintenance de nommage sans sémantique de données, NonReg exigé.",
+  "registre": "v2.30 inchangée — aucun critère d'EXG en frontmatter ne cite le chemin ; dry-run attendu 0/0/0",
+  "specs_impactees": ["SPC-MET-P8-demonstrateur_phase8_01 (rév. 3 : chemins en prose)", "SPC-FWK-P8_Agent_Gardien_RefExt_01 (rév. 3 : chemins en prose)"]
 }
 ]

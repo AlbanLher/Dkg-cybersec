@@ -50,7 +50,7 @@ Ligne d'ouverture de chaque vague : une fonction exposée sans ligne curl n'est 
 
 ## Signalements (échecs sonores)
 
-- **⚠️ `POST /api/phase8/eol/ingest` écrit dans la zone Master** (rejeu 2026-12-15 : 1 instance EOL ajoutée à `02-Donnees/Master_Transversal/TLP_CLEAR_CTI_External/DKG_EOL_Source.ttl`, restaurée depuis git après rejeu). Contrevient à la pyramide de données : rien ne remonte au Master sans validation explicite. Correction à la source (eol_engine → workset ou sas), pas dans la vue.
+- **⚠️ `POST /api/phase8/eol/ingest` écrit dans la zone Master** (rejeu 2026-12-15 : 1 instance EOL ajoutée à `02-Donnees/Master_Transversal/TLP_CLEAR_Instances_ABox/DKG_EOL_Source.ttl`, restaurée depuis git après rejeu). Contrevient à la pyramide de données : rien ne remonte au Master sans validation explicite. Correction à la source (eol_engine → workset ou sas), pas dans la vue.
 - **BQ3 (spec P9 §4)** : `GET .../recommend?finding=<id>` (llm_bridge, mode dégradé) — **aucune route `/recommend` exposée, aucun module llm_bridge dans le code**. Fonction specifiée non exposée : dette ou abrogation à arbitrer à la spec.
 - **BQ1 (spec P9 §4)** : forme specifiée `POST .../gateway/propositions/<id>/decision -d '{"decision":"approve"}'` ≠ route réelle `POST /api/phase8/tbox/merge -d '{"delta_ttl": …}'` (réponse réelle `{"status":"SUCCESS",…}`, non `{"status":"written","regime":"M1",…}`). Contrat présent, forme à réaligner à la spec.
 - **Stubs `mcp_server`** : `/api/v1/compliance/report` renvoie des valeurs figées ; `/api/v1/abox/reset` renvoie un succès sans logique de reset. Exposées mais sans brique derrière — à traiter (implémenter ou abroger).

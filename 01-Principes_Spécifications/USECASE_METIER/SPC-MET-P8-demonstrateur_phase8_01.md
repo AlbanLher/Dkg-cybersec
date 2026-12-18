@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-MET-P8-demonstrateur_phase8_01
-revision: 2
+revision: 3
 titre: Spécification d'IHM et Démonstrateur Phase 8
 titre_court: demonstrateur_phase8
 description: Spécification d'intégration fonctionnelle, IHM et d'orchestration pour le démonstrateur Phase 8 (Ciblage réseau, tri-boîtes TTL, Green IT et validation HITL).
@@ -117,7 +117,7 @@ exigences:
     critere: purge_findings restaure l'inventaire pur (findings et fonds retirés) ; rejouer CONFRONTATION_1 ne duplique aucun finding.
     test: Pytest (test_phase8_confrontation.py)
     recette: auto
-mise_a_niveau: "2026-11-23 — S1 : suppression des 6 re-déclarations malformées (titres cassés) ; les déclarations mères vivent dans leurs spec d'origine"
+mise_a_niveau: "2026-11-23 — S1 : suppression des 6 re-déclarations malformées (titres cassés) ; les déclarations mères vivent dans leurs spec d'origine. 2026-12-18 — rév. 3 : chemins TLP_CLEAR_Instances_ABox → TLP_CLEAR_Instances_ABox (renommage canonique ABox Externe, arbitrage 18/12) ; aucune EXG modifiée"
 renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-FWK-P8-AGE_1
   - EXG-FWK-P8-AGE_2
@@ -185,7 +185,7 @@ Cette spécification définit l'architecture d'intégration et l'IHM du **démon
 	
 	- Boîte 1 (Gauche) — TBox (Ontologie Master) : Vocabulaire dkg: décrivant les classes et propriétés.
 	- Boîte 2 (Centre) — ABox (Instances) : Équipements instanciés selon le mode choisi (Toggle : Snapshot Foyer ou Scan Local 127.0.0.1).
-	- Boîte 3 (Droite) — Données Externes TLP CLEAR : Fonds documentaire CTI/EOL local chargé à partir de TLP_CLEAR_CTI_External/*.ttl.
+	- Boîte 3 (Droite) — Données Externes TLP CLEAR : Fonds documentaire CTI/EOL local chargé à partir de `TLP_CLEAR_Instances_ABox/*.ttl`.
 	
 2. Découplage Stricte Réseau vs Raisonnement Local (Air-Gapped First)
 	
@@ -230,7 +230,7 @@ L'onglet **« Audit & Raisonnement »** s'articule en 3 colonnes principales et 
 
 ### 3.2 Directives d'Implémentation Code & Scripts
 	
-- Centralisation des Chemins (config.py) : Utilisation des variables SSOT pour accéder au catalogue external_sources.json et au répertoire TLP_CLEAR_CTI_External/.
+- Centralisation des Chemins (config.py) : Utilisation des variables SSOT pour accéder au catalogue external_sources.json et au répertoire TLP_CLEAR_Instances_ABox/.
 - Projections ABox Conformes : Les objets ABox générés par le scan local 127.0.0.1 ou le JSON Foyer doivent strictement respecter la structure dkg: déclarée dans la TBox Master (EXG-FWK-P1-GOU_22).
 
 
@@ -264,7 +264,7 @@ Ces exigences proviennent des spécifications transversales (`SPC-FWK-*`, `SPC-T
 
 | UID               | **Spec Source**      | **Domaine** | **Intitulé Hérité**               | **Condition de Succès dans le Démonstrateur**                                                                                             | **Type de Test**            |
 | :---------------- | :------------------- | :---------- | :-------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------- |
-| EXG-FWK-P8-AGE_1  | `SPC-FWK-P8_AGE_1`   | `SE`        | Ingestion Frugale & Base Locale   | L'agent raisonne sur les fichiers `.ttl` locaux existants (`TLP_CLEAR_CTI_External/*.ttl`) sans perte de données.                         | Integration Pytest / SPARQL |
+| EXG-FWK-P8-AGE_1  | `SPC-FWK-P8_AGE_1`   | `SE`        | Ingestion Frugale & Base Locale   | L'agent raisonne sur les fichiers `.ttl` locaux existants (`TLP_CLEAR_Instances_ABox/*.ttl`) sans perte de données.                         | Integration Pytest / SPARQL |
 | EXG-FWK-P8-AGE_2  | `SPC-FWK-P8_AGE_2`   | `TEC`       | Sobriété & Performance (Green IT) | Extraction du sous-graphe minimal ($\text{ABox} \cap \text{CTI}_{\text{locale}}$) et calcul du bilan NL en **< 1 seconde** sur RAM 16 Go. | Benchmark / Performance     |
 | EXG-FWK-P1-GOU_11 | `SPC-FWK-P1-GOUV_01` | `SE`        | Marquage TLP Obligatoire          | Ingestion et affichage isolés des flux CTI étiquetés strictement en **`TLP:CLEAR`**.                                                      | Pytest RDFlib / SHACL       |
 | EXG-FWK-P1-GOU_13 | `SPC-FWK-P1-GOUV_01` | `SE`        | Air-Gapped & Modèles Locaux       | Le démonstrateur fonctionne de manière 100 % autonome sans accès Web lorsque le réseau est coupé.                                         | Isolation Test (Offline)    |
@@ -275,7 +275,7 @@ Ces exigences proviennent des spécifications transversales (`SPC-FWK-*`, `SPC-T
 - Scripts de Génération / Exécution :
 		- API & Routes IHM : 03-Application/api/routes_phase8.py
 		- Catalogue Maître JSON : 02-Donnees/Input_Phases/Phase8_Compliance/external_sources.json
-		- Vivier CTI Local : 02-Donnees/Master_Transversal/TLP_CLEAR_CTI_External/*.ttl
+		- Vivier CTI Local : 02-Donnees/Master_Transversal/TLP_CLEAR_Instances_ABox/*.ttl
 - Suites de Tests Associées :
 		- 03-Application/Test/test_phase8_demonstrator.py
 		- 03-Application/Test/test_phase8_compliance.py
@@ -359,7 +359,7 @@ sequenceDiagram
     GW->>AG: consigne d'ingestion ciblée
     AG->>NET: rafraîchit UNIQUEMENT les sources cochées
     NET-->>AG: bulletin CTI brut
-    AG->>FS: enrichit TLP_CLEAR_CTI_External/*.ttl + buffer sélection
+    AG->>FS: enrichit TLP_CLEAR_Instances_ABox/*.ttl + buffer sélection
     AG-->>UI: bulletin ingéré (carte « Bulletin Brut »)
     UI-->>L: Panneau DROIT encadré VERT (TLP:CLEAR) + météo frugalité
 

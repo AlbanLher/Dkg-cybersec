@@ -1,13 +1,14 @@
 ---
 type: spec
 reference: SPC-FWK-P8-agent_gardien_references_externes_01
-revision: 2
+revision: 3
 titre: Agent gardien des references externes (filtrage frugal)
 titre_court: agent_gardien_references_externes
 description: "Supervision, filtrage frugal et validation sémantique des référentiels et flux publics externes (ex: RGPD, DPV)."
 phase_code: P8
 phase_nom: Orchestration MCP & Moteurs d'Agents Souverains
 statut: 🟢 PASSED
+mise_a_niveau: "2026-12-18 — rév. 3 : chemins TLP_CLEAR_CTI_External → TLP_CLEAR_Instances_ABox (renommage canonique ABox Externe, arbitrage 18/12) ; aucune EXG modifiée"
 portee: TRANSVERSAL
 public_vise:
   - Architectes Ontologues
@@ -63,7 +64,7 @@ graph TD
     IHM["IHM / Cases à Cocher<br>(Consigne Réseau)"]:::process
     WebExt["Sources Distantes<br>(endoflife.date, CISA, etc.)"]:::web
     Steward["ExternalReferenceStewardAgent<br>(Agent Gardien)"]:::process
-    LocalTTL["TLP_CLEAR_CTI_External/*.ttl<br>(Fonds Documentaire Local)"]:::clear
+    LocalTTL["`TLP_CLEAR_Instances_ABox/*.ttl`<br>(Fonds Documentaire Local)"]:::clear
     RAMSubset["Sous-graphe Minimal en RAM<br>(ABox ∩ CTI_Locale)"]:::clear
 
     Catalog -->|Lecture Métadonnées & Tooltips| IHM
@@ -84,7 +85,7 @@ graph TD
 ### 3.1 Axiomes, Structures RDF ou Scénario Métier
 
 - **Découplage Consigne Réseau vs Raisonnement Local (Air-Gapped Native) :**
-  - **IHM / Cases à cocher (Consigne Réseau) :** Elles servent exclusivement d'instruction d'interrogation distante pour l'Agent Gardien (rafraîchissement ou enrichissement des fichiers `.ttl` locaux dans `TLP_CLEAR_CTI_External/`).
+  - **IHM / Cases à cocher (Consigne Réseau) :** Elles servent exclusivement d'instruction d'interrogation distante pour l'Agent Gardien (rafraîchissement ou enrichissement des fichiers `.ttl` locaux dans `TLP_CLEAR_Instances_ABox/`).
   - **Fonctionnement Air-Gapped (0 source cochée / Offline) :** Si aucune source n'est cochée (ou en l'absence de réseau), **0 requête web n'est émise**. L'Agent s'appuie intégralement sur les triplets déjà présents dans les fichiers `.ttl` locaux sur disque.
   
 - **Principe du Subset Minimal (RAM Frugale) :** Interdiction stricte de charger l'intégralité d'une ontologie ou base CTI/EOL externe lourde en mémoire. L'agent extrait uniquement le sous-graphe sémantique minimal issu du croisement entre l'ABox et le fonds `.ttl` local ($\text{ABox} \cap \text{CTI}_{\text{locale}}$).
@@ -120,7 +121,7 @@ graph TD
 
 - **Catalogue maître :** `02-Donnees/Input_Phases/Phase8_Compliance/external_sources.json`
     
-- **Répertoire TTL Local :** `02-Donnees/Master_Transversal/TLP_CLEAR_CTI_External/`
+- **Répertoire TTL Local :** `02-Donnees/Master_Transversal/TLP_CLEAR_Instances_ABox/`
     
 - **Route / Agent API :** `03-Application/api/routes_phase8.py`
 

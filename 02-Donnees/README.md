@@ -13,7 +13,7 @@ structure tout : le rejeu doit être possible, le Master ne se contamine pas.
 
 - `Master_Transversal/` — **l'étalon**, cinq zones à l'axe provenance+TLP :
 	-  `TLP_AMBER_Socle_TBox` (le socle terminologique — **unique et partagé entre scénarios**), 
-	- `TLP_CLEAR_CTI_External` (l'externe sourcé, deltas frugaux), 
+	- `TLP_CLEAR_Instances_ABox` (l'externe sourcé, deltas frugaux), 
 	- `TLP_RED_Instances_ABox` (le parc), 
 	- `TLP_RED_Infered_Graph` (l'inféré du raisonneur P5 : régénéré en delta direct au rejeu ; un`.ttl` vide n'est pas une anomalie — 0 fait déduit au jour J = résultat vrai), 
 - `TLP_GREEN_API_Gateway` (les contrats exposés) ; - `Registres/` — **les registres transversaux curés**, non-graphe :   présélection des sources externes publiques (SOC MITRE, EOL, flux CTI) —   le filtrage frugal avant ingestion ;
