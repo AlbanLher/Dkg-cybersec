@@ -89,5 +89,21 @@
   "registre": "dry-run attendu selon l'option : OPT-1 → 0 nouvelle / 0 disparue / 0-2 modifiées (mise_a_niveau et figage des conventions suffisent si les critères EXG tiennent) ; GOU_4 : 10 EXG P10 inchangées",
   "specs_impactees": ["SPC-FWK-P10-Exposition_01 (rév. 2 : domaines/ranges/cardinalités + convention de pondération figée)"],
   "revue": "REVUE_ARCHI-P10-Exposition (table critères × options, recommandation OPT-1)"
-}    
+},
+{
+    "uid": "EXG-FWK-P10-ABL_1",
+    "champ": "recette",
+    "valeur_spec": "prevue",
+    "valeur_registre": "absorbee_par_BQ4",
+    "date": "2026-12-19",
+    "motif": "Absorbee par la TBox exposition BQ4 : exposes/providedBy/runsOn poses et recettes (TBX_1/TBX_2) ; reliquat (emission des liens par l agent residentel, terrain reel) porte par la vague LKG."
+},
+{
+    "uid": "EXG-FWK-P10-EOL_4",
+    "champ": "recette",
+    "valeur_spec": "prevue",
+    "valeur_registre": "reportee_P11",
+    "date": "2026-12-19",
+    "motif": "Reportee a P11/INTEGRATION (style EXG-MET-P12-COM_1) : besoin reel mais hors phase brique P10 (loi de separation, aucune IHM) ; le contrat findings BQ2 est fige et l attendra."
+}  
 ]

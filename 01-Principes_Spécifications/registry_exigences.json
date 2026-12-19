@@ -1,7 +1,7 @@
 {
-  "version": "2.33",
+  "version": "2.34",
   "generated": "build_registry.py",
-  "arbitrations_applied": 12,
+  "arbitrations_applied": 14,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -410,10 +410,10 @@
       "id": "EXG-FWK-P10-ABL_1",
       "domaine": "TEC",
       "core": false,
-      "titre": "Imbrication Composants/Actifs (ABox locale)",
-      "critere": "L'agent local ABox relie chaque composant logiciel servi/détecté à son actif hôte (relation dédiée de la TBox, pas de greffe manuelle ad hoc), pour qu'un record EOL protocole ou logiciel se rattache au périmètre d'exposition de l'actif.",
-      "test": "Pytest agent_local_host_abox + validation SHACL de l'ABox résidentielle.",
-      "recette": "prevue",
+      "titre": "Imbrication Composants/Actifs (absorbée par BQ4)",
+      "critere": "Absorbée par la TBox exposition BQ4 (arbitrage 19/12) : les relations formelles dkg:exposes / dkg:providedBy / dkg:runsOn sont posées et recettées (EXG-FWK-P10-TBX_1/TBX_2). Le reliquat — l émission de ces liens par l agent ABox résidentiel lors de la matérialisation du scan réel — est porté par la vague LKG sur le terrain réel. Règle inchangée : aucune greffe manuelle ad hoc dans les .ttl, toute ABox validée SHACL.",
+      "test": "Couvert par test_phase10_exposition.py (BQ4) ; le reliquat agent sera recetté avec la vague LKG.",
+      "recette": "absorbee_par_BQ4",
       "phase": "P10",
       "spec_source": "SPC-FWK-P10-EOL_01"
     },
@@ -421,10 +421,10 @@
       "id": "EXG-FWK-P10-EOL_4",
       "domaine": "UI",
       "core": false,
-      "titre": "Adaptateur Front EOL Pur",
-      "critere": "Le front expose une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion dans les findings, strictement depuis le contrat findings figé de la brique BQ2. Zéro logique métier dans le front, zéro réinterprétation, échec sonore en cas de champ manquant.",
-      "test": "Recette front + NonReg (le front ne casse jamais le plancher).",
-      "recette": "prevue",
+      "titre": "Adaptateur Front EOL Pur (reporté P11)",
+      "critere": "Reporté à P11/INTÉGRATION (arbitrage 19/12, style EXG-MET-P12-COM_1) : le besoin est réel — le front exposera une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion depuis le contrat findings figé de la brique BQ2, zéro logique métier front, échec sonore sur champ manquant — mais il est hors phase brique P10 (loi de séparation : aucune route, aucun IHM). Le contrat findings BQ2 est figé et l attendra.",
+      "test": "Recette front (P11/INTÉGRATION).",
+      "recette": "reportee_P11",
       "phase": "P10",
       "spec_source": "SPC-FWK-P10-EOL_01"
     },
@@ -432,9 +432,9 @@
       "id": "EXG-FWK-P10-FOND_1",
       "domaine": "DAT",
       "core": false,
-      "titre": "Record EOL SMBv1 Structuré (Fonds)",
-      "critere": "Le fonds EOL de recette (TLP:CLEAR, faits publics uniquement) porte un record protocole SMBv1 au format canonique dkg-eol:EndOfLife complet (productName, componentVersion, supportStatus, eolDate, successorVersion, sourceNote, hasTLPMarking, providedBy). La date est sourcée et sa source est tracée dans sourceNote (convention EXG-FWK-P9-EOL_3).",
-      "test": "Pytest EOL (rejeu moteur eol_engine depuis le fonds) + inspection du fonds.",
+      "titre": "Contrat de contenu du jeu de données EOL (record SMBv1)",
+      "critere": "Le jeu de données EOL de recette (TLP:CLEAR, faits publics uniquement) porte les records EndOfLife requis par les recettes en vigueur, dont le record protocole SMBv1 issu du scénario EternalBlue, au format canonique dkg-eol:EndOfLife complet (productName, componentVersion, supportStatus, eolDate, successorVersion, sourceNote, hasTLPMarking, providedBy), dates sourcées et sources tracées dans sourceNote (convention EXG-FWK-P9-EOL_3). CLAUSE DE SÉPARATION : le record EOL est un fait de cycle de vie, il ne porte jamais d instance de vulnérabilité ; toute donnée de menace collectée auprès d une source EOL entre exclusivement par la porte confrontation (EXG-FWK-P8-AGE_1) et enrichit l ABox des vulnérabilités ; les références CVE/KEV dans sourceNote sont de la provenance, pas des données de menace.",
+      "test": "Pytest EOL (rejeu moteur eol_engine idempotent sur le jeu enrichi) + SHACL du jeu de données.",
       "recette": "prevue",
       "phase": "P10",
       "spec_source": "SPC-FWK-P10-EOL_01"
