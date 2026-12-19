@@ -2,9 +2,9 @@
   "version": "auto",
   "registre_exigences_ref": "2.33",
   "stats": {
-    "tests": 154,
-    "ancres": 157,
-    "exg_ancrees": 73,
+    "tests": 158,
+    "ancres": 161,
+    "exg_ancrees": 74,
     "exg_registre": 125,
     "exg_sans_test_recette_auto": 36
   },
@@ -61,6 +61,12 @@
       "test_phase10_exploitability.py::test_exg_met1_exploitabilite_au_cadrage",
       "test_phase10_exploitability.py::test_exg_met1_severite_effective",
       "test_phase10_exploitability.py::test_exg_met1_whatif_et_plancher"
+    ],
+    "EXG-FWK-P10-REQ_1": [
+      "test_phase10_reachability.py::test_exg_req1_booleen_deterministe",
+      "test_phase10_reachability.py::test_exg_req1_chemin_deux_lectures",
+      "test_phase10_reachability.py::test_exg_req1_composite_contextuel",
+      "test_phase10_reachability.py::test_exg_req1_whatif_et_lecture_pure"
     ],
     "EXG-FWK-P10-TBX_1": [
       "test_phase10_exposition.py::test_exg_tbx1_budget_frugalite",
@@ -831,6 +837,50 @@
         "EXG-FWK-P10-TBX_2"
       ],
       "docstring": "Recette : EXG-FWK-P10-TBX_2"
+    },
+    {
+      "id": "test_phase10_reachability.py::test_exg_req1_booleen_deterministe",
+      "fichier": "test_phase10_reachability.py",
+      "test": "test_exg_req1_booleen_deterministe",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-REQ_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-REQ_1"
+    },
+    {
+      "id": "test_phase10_reachability.py::test_exg_req1_chemin_deux_lectures",
+      "fichier": "test_phase10_reachability.py",
+      "test": "test_exg_req1_chemin_deux_lectures",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-REQ_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-REQ_1"
+    },
+    {
+      "id": "test_phase10_reachability.py::test_exg_req1_composite_contextuel",
+      "fichier": "test_phase10_reachability.py",
+      "test": "test_exg_req1_composite_contextuel",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-REQ_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-REQ_1"
+    },
+    {
+      "id": "test_phase10_reachability.py::test_exg_req1_whatif_et_lecture_pure",
+      "fichier": "test_phase10_reachability.py",
+      "test": "test_exg_req1_whatif_et_lecture_pure",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-REQ_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-REQ_1"
     },
     {
       "id": "test_phase1_quality.py::test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout",

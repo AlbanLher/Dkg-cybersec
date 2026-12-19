@@ -54,7 +54,6 @@ FILE_DOMAIN_MAPPING = {
     "test_phase10_reachability.py": "TEC",      # Moteur atteignabilité P10 (REQ_1, BQ6)    
     "test_phase10_exposition.py": "SH",      # TBox exposition P10 (TBX_1/2) — recettes SHACL + SPARQL
     "test_phase10_exploitability.py": "TEC", # Moteur exploitabilité P10 (MET_1, BQ5)
-    "test_phase10_reachability.py": "TEC"    # reachability
 }
 
 def pytest_collection_modifyitems(config, items):

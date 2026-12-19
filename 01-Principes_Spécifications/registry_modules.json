@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-18T19:28:29+00:00",
+  "generated_utc": "2026-12-19T12:15:31+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -194,6 +194,16 @@
       "role": "alignement sémantique & interception : rapprochement par embeddings (SentenceTransformer, seuil MITM_SIMILARITY_THRESHOLD)",
       "exgs": [],
       "loc": 81,
+      "has_docstring": true
+    },
+    {
+      "file": "reachability.py",
+      "nature": "MOTEUR",
+      "role": "pass d atteignabilité lecture seule (brique BQ6, OPT-1)",
+      "exgs": [
+        "EXG-FWK-P10-REQ_1"
+      ],
+      "loc": 77,
       "has_docstring": true
     },
     {

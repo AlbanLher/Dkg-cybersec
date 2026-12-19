@@ -31,6 +31,7 @@ generated: true
 | `EXG-FWK-P1-T-R_7` | test_phase2_abox.py::test_exg_qual_02_03_shacl_validation |
 | `EXG-FWK-P10-FOND_1` | test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete |
 | `EXG-FWK-P10-MET_1` | test_phase10_exploitability.py::test_exg_met1_couverture_controles, test_phase10_exploitability.py::test_exg_met1_exploitabilite_au_cadrage, test_phase10_exploitability.py::test_exg_met1_severite_effective, test_phase10_exploitability.py::test_exg_met1_whatif_et_plancher |
+| `EXG-FWK-P10-REQ_1` | test_phase10_reachability.py::test_exg_req1_booleen_deterministe, test_phase10_reachability.py::test_exg_req1_chemin_deux_lectures, test_phase10_reachability.py::test_exg_req1_composite_contextuel, test_phase10_reachability.py::test_exg_req1_whatif_et_lecture_pure |
 | `EXG-FWK-P10-TBX_1` | test_phase10_exposition.py::test_exg_tbx1_budget_frugalite, test_phase10_exposition.py::test_exg_tbx1_raccord_formel_et_plancher, test_phase10_exposition.py::test_exg_tbx1_regles_filtrage_shacl_et_sparql |
 | `EXG-FWK-P10-TBX_2` | test_phase10_exposition.py::test_exg_tbx2_posture_durcissement |
 | `EXG-FWK-P2-ABO_1` | test_phase2_abox.py::test_exg_fwk_02_01_referential_integrity, test_phase2_abox.py::test_exg_org_02_phase2_figeage_par_tag_master_vivant |
