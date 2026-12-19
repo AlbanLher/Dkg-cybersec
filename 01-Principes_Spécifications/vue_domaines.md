@@ -11,8 +11,8 @@ generated: true
 
 | Domaine | EXG | Ancrées | Dette (auto sans test) | Phases |
 | :--- | :--: | :--: | :--: | :--- |
-| **Cyber Threat Intelligence** | 10 | 8 | 2 | PP2, PP3, PP5, PP9 |
-| **DAT** | 1 | 1 | 0 | PP10 |
+| **Cyber Threat Intelligence** | 4 | 3 | 1 | PP3, PP5 |
+| **Cyber Threat Intelligence** | 4 | 4 | 0 | PP10, PP9 |
 | **Hardware & Infrastructures** | 3 | 3 | 0 | PP5, PP9 |
 | **Inférence & Graph Analytics** | 7 | 4 | 3 | PP3, PP5, PP9 |
 | **Pertinence métier SOC_1** | 13 | 9 | 1 | PP10, PP5, PP7, PP8, PP9 |
@@ -21,17 +21,16 @@ generated: true
 | **Sécurité & Isolation** | 23 | 17 | 4 | PP1, PP10, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
 | **TBox & Ontologies Master** | 8 | 7 | 1 | PP1, PP2, PP5 |
-| **Sobriété & Local-First** | 20 | 13 | 5 | PP10, PP6, PP7, PP8 |
+| **Sobriété & Local-First** | 23 | 15 | 6 | PP10, PP2, PP6, PP7, PP8 |
 | **UI** | 1 | 0 | 0 | PP10 |
 
 ## Carte didactique : domaines → dettes de recette
 
 ```mermaid
 flowchart LR
-  DCT["Cyber Threat Intelligence<br/>10 EXG · 8 ancrées"]
-  DCT --> XEXG_TEC_P2_ABO_2
+  DCT["Cyber Threat Intelligence<br/>4 EXG · 3 ancrées"]
   DCT --> XEXG_TEC_P5_NER_1
-  DDAT["DAT<br/>1 EXG · 1 ancrées"]
+  DDAT["Cyber Threat Intelligence<br/>4 EXG · 4 ancrées"]
   DHW["Hardware & Infrastructures<br/>3 EXG · 3 ancrées"]
   DIN["Inférence & Graph Analytics<br/>7 EXG · 4 ancrées"]
   DIN --> XEXG_FWK_P5_RUL_1
@@ -69,11 +68,12 @@ flowchart LR
   DSH["SHACL Shapes<br/>1 EXG · 1 ancrées"]
   DTB["TBox & Ontologies Master<br/>8 EXG · 7 ancrées"]
   DTB --> XEXG_FWK_P1_T_R_5
-  DTEC["Sobriété & Local-First<br/>20 EXG · 13 ancrées"]
+  DTEC["Sobriété & Local-First<br/>23 EXG · 15 ancrées"]
   DTEC --> XEXG_FWK_P10_LLM_1M
   DTEC --> XEXG_TEC_P07_MI_3
   DTEC --> XEXG_TEC_P08_GR_1
   DTEC --> XEXG_TEC_P08_GR_2
+  DTEC --> XEXG_TEC_P2_ABO_2
   DTEC --> XEXG_TEC_P8_SIM_2
   DUI["UI<br/>1 EXG · 0 ancrées"]
 ```

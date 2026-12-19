@@ -153,9 +153,9 @@ dkg-data:CWE-22 a dkg:Weakness ;
 <!-- GENERATED:TABLE_EXG ne pas éditer -->
 | EXG | Domaine | Core | Titre | Critère | Test | Recette |
 | :--- | :--: | :--: | :--- | :--- | :--- | :--: |
-| `EXG-TEC-P2-ABO_1` | CT | ✅ | Namespace Instance Dedicated | Utilisation exclusive de http://dkg.cybersec.org/data/. | Parsing RDF / Code | auto |
-| `EXG-TEC-P2-ABO_2` | CT | ✅ | Identifiants URIs Déterministes | Format de nommage normé pour Actifs, CVE, CWE, CAPEC. | Linter / Regex | auto |
-| `EXG-TEC-P2-ABO_3` | CT | ✅ | Instanciation Graphe Complète | Population de la chaîne complète Asset -> CVE -> CWE -> CAPEC. | Requête SPARQL | auto |
+| `EXG-TEC-P2-ABO_1` | TEC | ✅ | Namespace Instance Dedicated | Utilisation exclusive de http://dkg.cybersec.org/data/. | Parsing RDF / Code | auto |
+| `EXG-TEC-P2-ABO_2` | TEC | ✅ | Identifiants URIs Déterministes | Format de nommage normé pour Actifs, CVE, CWE, CAPEC. | Linter / Regex | auto |
+| `EXG-TEC-P2-ABO_3` | TEC | ✅ | Instanciation Graphe Complète | Population de la chaîne complète Asset -> CVE -> CWE -> CAPEC. | Requête SPARQL | auto |
 | `EXG-TEC-P2-ABO_4` | QU | ✅ | Typage & Plages CVSS | Strict respect du format CVSS decimal [0.0, 10.0] sous CWA. | pySHACL CWA | auto |
 | `EXG-TEC-P2-ABO_5` | QU | ✅ | Sanity Check ABox Zero Error | 0 erreur de validation sous CWA lors du contrôle Pytest. | Pytest / SHACL | auto |
 <!-- /GENERATED:TABLE_EXG -->
