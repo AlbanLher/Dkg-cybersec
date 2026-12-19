@@ -1,5 +1,5 @@
 {
-  "version": "2.32",
+  "version": "2.33",
   "generated": "build_registry.py",
   "arbitrations_applied": 12,
   "exigences": [
@@ -493,9 +493,9 @@
       "core": true,
       "phase": "P10",
       "titre": "Requêtes d'atteignabilité (what-if, AB3)",
-      "critere": "Pass SPARQL lecture seule : existence d'un chemin (zone × règle de filtrage × service exposé) vers le composant vulnérable — booléen déterministe, langue-neutre, exploitable en what-if sans aucune écriture graphe.",
+      "critere": "Le DKG fournit un pass SPARQL lecture seule d'atteignabilité : `atteignable(service, zone, direction)` est un booléen déterministe (une `FilteringRule` existante filtrant le service depuis `inZone` dans `direction` bloque la voie ; service inconnu du graphe = False observable) ; le chemin `zone × règle × service exposé × composant × vulnérabilité` est lisible en SPARQL pur dans ses deux lectures (voies bloquées, voies ouvertes) ; le composite contextuel `exploitabilite_contextuelle = atteignable ? × (sévérité × facteurs de contrôle)` (formule canonique du carnet) vaut 0.0 sur voie bloquée. Aucune écriture graphe ; exploitable en what-if par recompute en mémoire.",
       "test": "Recette : terrain so2 — SMBv1 filtré → atteignable = false ; SMBv1 exposé WAN → atteignable = true ; zéro écriture (grep preuve lecture seule).",
-      "recette": "auto",
+      "recette": "test_phase10_reachability.py",
       "spec_source": "SPC-FWK-P10-Exposition_01"
     },
     {

@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-FWK-P10-Exposition_01
-revision: 3
+revision: 4
 titre: Modélisation Exposition & Métrique d'Exploitabilité (TBox · Métrique · Atteignabilité · Moulage)
 titre_court: exposition_exploitabilite
 description: "Cadrage P10 rév. 1 (18/12) : phase brique — TBox de l'exposition (filtrage AB7, postures AB8), métrique d'exploitabilité conventionnelle, requêtes d'atteignabilité (what-if AB3), chaîne de formalisation des implicites moteur (généralisation AA2), moulage LLM_1 « (b) bornée » (amendement P9 rév. 5 exécuté). Aucune intégration applicative (loi de séparation). 7 EXG nouvelles + 3 vague EOL = 10 EXG en P10, GOU_4 tenu."
@@ -18,6 +18,7 @@ mise_a_niveau:
   - "2026-12-18 — rév. 1 : cadrage. Étape 0 close (gatekeeper vert : P9 PASSED, plancher 146, registre v2.30 ; QO n°1 close en trois couches ; QO n°2 close : moulage « (b) bornée » ; garde-fou croissance §4.bis du Phase_Content). Périmètre complet en une phase (arbitrage opérateur 18/12), 10 EXG P10, GOU_4 tenu."
   - "2026-12-18 — rév. 2 : figage REVUE_ARCHI-P10 (OPT-1) : domaines/ranges/cardinalités de la modélisation exposition (table §4 de la revue), porte d'entrée M1 via hitm_gateway, convention de pondération figée (sévérité = max(CVSS/10, KEV 1.0, EOL 0.7) ; facteurs de contrôle {1.0/0.5/0.1}, plancher 0.1) ; littéral exposesService en dépréciation progressive (plancher de jointure) ; aucune EXG modifiée."
   - "2026-12-18 — rév. 3 : Revue critère de l'exigence EXG-FWK-P10-MET_1."
+  - "2026-12-19 — rév. 4 : REQ_1 précisé — pass atteignabilité, composite contextuel (arbitrages A1/A2 du 19/12)"
 exigences:
   - id: EXG-FWK-P10-LKG_1
     domaine: QU
@@ -69,9 +70,9 @@ exigences:
     core: true
     phase: P10
     titre: Requêtes d'atteignabilité (what-if, AB3)
-    critere: "Pass SPARQL lecture seule : existence d'un chemin (zone × règle de filtrage × service exposé) vers le composant vulnérable — booléen déterministe, langue-neutre, exploitable en what-if sans aucune écriture graphe."
+    critere: "Le DKG fournit un pass SPARQL lecture seule d'atteignabilité : `atteignable(service, zone, direction)` est un booléen déterministe (une `FilteringRule` existante filtrant le service depuis `inZone` dans `direction` bloque la voie ; service inconnu du graphe = False observable) ; le chemin `zone × règle × service exposé × composant × vulnérabilité` est lisible en SPARQL pur dans ses deux lectures (voies bloquées, voies ouvertes) ; le composite contextuel `exploitabilite_contextuelle = atteignable ? × (sévérité × facteurs de contrôle)` (formule canonique du carnet) vaut 0.0 sur voie bloquée. Aucune écriture graphe ; exploitable en what-if par recompute en mémoire."
     test: "Recette : terrain so2 — SMBv1 filtré → atteignable = false ; SMBv1 exposé WAN → atteignable = true ; zéro écriture (grep preuve lecture seule)."
-    recette: auto
+    recette: test_phase10_reachability.py
   - id: EXG-FWK-P10-LLM_1M
     domaine: TEC
     domaine_nom: Sobriété & Local-First
