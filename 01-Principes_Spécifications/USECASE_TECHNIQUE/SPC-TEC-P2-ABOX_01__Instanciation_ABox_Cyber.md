@@ -14,8 +14,8 @@ public_vise:
   - Développeurs DevSecOps
 exigences:
   - id: EXG-TEC-P2-ABO_1
-    domaine: CT
-    domaine_nom: Cyber Threat Intelligence
+    domaine: TEC
+    domaine_nom: Technique & Core Framework
     core: true
     phase: P2
     titre: Namespace Instance Dedicated
@@ -23,8 +23,8 @@ exigences:
     test: Parsing RDF / Code
     recette: auto
   - id: EXG-TEC-P2-ABO_2
-    domaine: CT
-    domaine_nom: Cyber Threat Intelligence
+    domaine: TEC
+    domaine_nom: Technique & Core Framework
     core: true
     phase: P2
     titre: Identifiants URIs Déterministes
@@ -32,8 +32,8 @@ exigences:
     test: Linter / Regex
     recette: auto
   - id: EXG-TEC-P2-ABO_3
-    domaine: CT
-    domaine_nom: Cyber Threat Intelligence
+    domaine: TEC
+    domaine_nom: Technique & Core Framework
     core: true
     phase: P2
     titre: Instanciation Graphe Complète

@@ -38,7 +38,7 @@ exigences:
     recette: auto
 
   - id: EXG-FWK-P9-EOL_1
-    domaine: CT
+    domaine: DAT
     domaine_nom: Cyber Threat Intelligence
     core: true
     phase: P9
@@ -46,10 +46,8 @@ exigences:
     critere: "Un moteur core (suffixe _engine) ingère la source EOL selon la mécanique des sources CTI : templates de stand-by réactivés, ingestion par delta, tests NonReg dédiés, source tracée."
     test: "Ingestion d'un delta EOL de recette + NonReg EOL"
     recette: auto
-
-
   - id: EXG-FWK-P9-EOL_2
-    domaine: CT
+    domaine: DAT
     domaine_nom: Cyber Threat Intelligence
     core: true
     phase: P9
@@ -58,7 +56,7 @@ exigences:
     test: "Sélection SPARQL du namespace dkg-eol (jamais regex .ttl)"
     recette: auto
   - id: EXG-FWK-P9-EOL_3
-    domaine: CT
+    domaine: DAT
     domaine_nom: Cyber Threat Intelligence
     core: true
     phase: P9

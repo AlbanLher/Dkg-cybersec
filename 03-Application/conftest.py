@@ -42,9 +42,9 @@ FILE_DOMAIN_MAPPING = {
     "test_phase7_residential.py": "HW",      # Hardware & Infrastructures
     "test_phase8_demonstrateur.py": "MET",   # Démonstrateur P8 (EXG-MET-P8-DEM_*) — domaine officialisé
     "test_phase8_confrontation.py": "MET",   # pipeline confrontation (DEM_2, RES_1)
-    "test_phase8_local_volumes.py": "CT",    # SSOT volumes (ex test_local_volumes.py)
+    "test_phase8_local_volumes.py": "TEC",    # SSOT volumes (ex test_local_volumes.py)
     "test_architecture_separation.py": "AR", # Loi de séparation brique/app (inc_1)
-    "test_agent_local_host_abox.py": "CT",   # ABox scan réel (ABO_1/ABO_3/mi_1)
+    "test_agent_local_host_abox.py": "HW",   # ABox scan réel (ABO_1/ABO_3/mi_1)
     "test_routes_phase8.py": "SE",           # Routes démonstrateur P8 (cio DEM_1-7)
     "test_dkg_pipeline.py": "TEC",           # Technique & Core Framework
     "test_mcp_server.py": "TEC",             # Technique & Core Framework

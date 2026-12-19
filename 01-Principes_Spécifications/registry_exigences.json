@@ -1,5 +1,5 @@
 {
-  "version": "2.34",
+  "version": "2.35",
   "generated": "build_registry.py",
   "arbitrations_applied": 14,
   "exigences": [
@@ -692,7 +692,7 @@
     },
     {
       "id": "EXG-FWK-P9-EOL_1",
-      "domaine": "CT",
+      "domaine": "DAT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
       "phase": "P9",
@@ -704,7 +704,7 @@
     },
     {
       "id": "EXG-FWK-P9-EOL_2",
-      "domaine": "CT",
+      "domaine": "DAT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
       "phase": "P9",
@@ -716,7 +716,7 @@
     },
     {
       "id": "EXG-FWK-P9-EOL_3",
-      "domaine": "CT",
+      "domaine": "DAT",
       "domaine_nom": "Cyber Threat Intelligence",
       "core": true,
       "phase": "P9",
@@ -1169,8 +1169,8 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_1",
-      "domaine": "CT",
-      "domaine_nom": "Cyber Threat Intelligence",
+      "domaine": "TEC",
+      "domaine_nom": "Technique & Core Framework",
       "core": true,
       "phase": "P2",
       "titre": "Namespace Instance Dedicated",
@@ -1181,8 +1181,8 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_2",
-      "domaine": "CT",
-      "domaine_nom": "Cyber Threat Intelligence",
+      "domaine": "TEC",
+      "domaine_nom": "Technique & Core Framework",
       "core": true,
       "phase": "P2",
       "titre": "Identifiants URIs Déterministes",
@@ -1193,8 +1193,8 @@
     },
     {
       "id": "EXG-TEC-P2-ABO_3",
-      "domaine": "CT",
-      "domaine_nom": "Cyber Threat Intelligence",
+      "domaine": "TEC",
+      "domaine_nom": "Technique & Core Framework",
       "core": true,
       "phase": "P2",
       "titre": "Instanciation Graphe Complète",
