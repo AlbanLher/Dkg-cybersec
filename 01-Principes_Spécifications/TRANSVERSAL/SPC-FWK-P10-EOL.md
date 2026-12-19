@@ -65,3 +65,7 @@ flowchart LR
     S --> M
     M --> P["Composite BQ6 : priorité de mitigation"]
     S --> P2["successorVersion : action de mitigation"]
+
+
+## 📊 3. Matrice des Exigences & Critères d'Acceptation (EXG-)
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
