@@ -1,12 +1,12 @@
 {
   "version": "auto",
-  "registre_exigences_ref": "2.32",
+  "registre_exigences_ref": "2.33",
   "stats": {
     "tests": 154,
     "ancres": 157,
     "exg_ancrees": 73,
     "exg_registre": 125,
-    "exg_sans_test_recette_auto": 37
+    "exg_sans_test_recette_auto": 36
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -331,7 +331,6 @@
     "EXG-FWK-P10-LKG_1",
     "EXG-FWK-P10-LKG_2",
     "EXG-FWK-P10-LLM_1M",
-    "EXG-FWK-P10-REQ_1",
     "EXG-FWK-P5-RUL_1",
     "EXG-FWK-P5-RUL_2",
     "EXG-MET-P12-COM_1",
