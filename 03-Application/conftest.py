@@ -57,6 +57,7 @@ FILE_DOMAIN_MAPPING = {
     "test_phase10_exploitability.py": "TEC",    # Moteur exploitabilité P10 (MET_1, BQ5)
     "test_phase10_linkage.py": "QU",            # Chaîne formalisation P10 (LKG_1) — Qualité & Explicabilité
     "test_phase10_formalisation.py": "QU",      # Formalisation des implicites P10 (LKG_2) — Qualité & Explicabilité
+    "test_phase10_moulage.py": "TEC",            # Moulage du propositionneur P10 (LLM_1M) — Sobriété & Local-First
 }
 
 def pytest_collection_modifyitems(config, items):
