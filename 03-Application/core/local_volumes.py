@@ -39,8 +39,9 @@ def _load_abox_by_mode(mode: str) -> str:
     d'observation durable. Absente => marqueur visible (démo continue sur
     le message, le bilan signalera l'ABox non chargée).
     mode='so2' : terrain de recette V4-P9-BQ2-Seq6 — seed dédié (TLP:RED,
-    PC individuel + SoftwareComponent Windows 7 + Vuln CVE-2017-0144),
+    PC individuel + SoftwareComponent Windows 7 + Vuln CVE-2017-0144), 
     même traitement que les terrains simulés ci-dessous.
+    LKG_1 (chaîne P10) : so2 = UNION en mémoire terrain P9 v0 + exposition P10.
     EXG-MET-P8-CON_1 + FRUGALITÉ : si le volume CTI LOCAL contient des données
     chargées, CONFRONTATION_1 s'exécute sur le graphe EN MÉMOIRE contre ce
     buffer (seeds intacts, jamais le réseau) : les findings naissent du
@@ -61,13 +62,24 @@ def _load_abox_by_mode(mode: str) -> str:
     else:
         path = settings.SEED_ABOX_HOTE_PATH
     abox_ttl = _read(path)
+    # LKG_1 (chaîne P10) : le mode so2 charge l'UNION en mémoire du terrain
+    # P9 v0 (INTACT sur disque) et du seed exposition P10 (OPT-1) — le chemin
+    # formel exposes/providedBy existe alors pour la sortie audit. Les autres
+    # terrains (foyer/hote/scan) ne changent pas (aucune régression possible).
+    exposition_ttl = ""
+    if mode == "so2":
+        exposition = _read(settings.SEED_SO2_EXPOSITION_PATH)
+        if not exposition.startswith("# File not found"):
+            exposition_ttl = exposition
     cti = _local_cti_active()
-    if cti is None:
+    if cti is None and not exposition_ttl:
         return abox_ttl
     from rdflib import Graph
     try:
         g = Graph()
         g.parse(data=abox_ttl, format="turtle")
+        if exposition_ttl:
+            g.parse(data=exposition_ttl, format="turtle")   # LKG_1 : union so2 P9+P10
         # règle RBox contre le VOLUME LOCAL (buffer cumulatif) — jamais
         # d'écriture des seeds ; décocher une source ne purge rien (R3 :
         # seul /reset vide le buffer).

@@ -26,6 +26,9 @@
 """
 MOTEUR — la seule porte d'entrée des vulnérabilités dans le graphe local (standard P9 : le scan/seed ne produit que de l'inventaire) — recette/EXG tracées :
   EXG-FWK-P8-AGE_1, EXG-MET-P8-RES_1
+  LKG_1 (EXG-FWK-P10-LKG_1) : les findings de confrontation pure ne portent
+  PAS de champ linkage (non enrichis) ; le vocabulaire fermé (chemin_graphe |
+  implicite_litteral) vit dans la sortie audit (audit_engine).
 """
 
 
@@ -229,7 +232,6 @@ def find_findings(g: Graph) -> List[Dict[str, Any]]:
             "severity": "RED" if float(row.score) >= 9.0 else "AMBER",
             "action": (f"Mettre à jour {row.compName} (CVE {row.cveId}, "
                        f"CVSS {float(row.score)} — voir fonds CTI {row.cti})"),
-            "linkage": "formel",
         })
     return items
 

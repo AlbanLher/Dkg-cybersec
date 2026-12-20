@@ -14,6 +14,14 @@ GREFFON EOL_3 (Brique C2 V4, EXG-FWK-P9-EOL_3) : les findings
 sont enrichis par jointure SPARQL composant ABox - instance dkg-eol du
 volume EOL de l ABox Externe (TLP:CLEAR), jamais par regex sur le .ttl ;
 les findings sans correspondance EOL restent strictement inchangés.
+LKG_1 (chaîne P10, EXG-FWK-P10-LKG_1) : vocabulaire FERMÉ du champ
+linkage — LINKAGE_CHEMIN_GRAPHE (raccord formel OPT-1 exposes/providedBy,
+le formel prime) | LINKAGE_IMPLICITE_LITTERAL (jointure par littéral :
+mot-clé exposesService OU correspondance label/version du greffon EOL) ;
+un finding NON enrichi ne porte AUCUN champ linkage (témoin foyer), les
+notices non plus ; les findings enrichis eol_* portent le mode de leur
+jointure jusqu'à la sortie audit (amendement du contrat findings figé P9,
+tracé SPC-FWK-P9 rév. 6).
 """
 import re
 from typing import Optional, Tuple, List, Dict, Any
@@ -82,6 +90,23 @@ SELECT ?comp ?clabel ?cv ?pv ?sv ?asset ?alabel ?ed ?sn ?st WHERE {
 }
 """
 
+# --- LKG_1 (chaîne P10) : vocabulaire FERME du champ linkage -----------------
+# chemin_graphe  : le composant du finding est raccordé par le chemin formel
+#                  OPT-1 (Asset --exposes--> Service --providedBy--> Component).
+# implicite_litteral : finding joint par littéral — mot-clé exposesService ou
+#                  correspondance label/version du greffon EOL (LCASE(STR)=).
+# Aucune autre valeur ne doit apparaitre dans les findings de la sortie audit.
+LINKAGE_CHEMIN_GRAPHE = "chemin_graphe"
+LINKAGE_IMPLICITE_LITTERAL = "implicite_litteral"
+
+# LKG_1 : composants raccordés par le chemin formel OPT-1 (le formel prime).
+_Q_CHEMIN_FORMEL = """
+PREFIX dkg: <http://dkg.cybersec.org/tbox#>
+SELECT DISTINCT ?comp WHERE {
+    ?asset dkg:exposes ?svc .
+    ?svc dkg:providedBy ?comp .
+}
+"""
 
 def _localname(uri) -> str:
     s = str(uri)
@@ -188,9 +213,9 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
         g = Graph()
         g.parse(data=abox, format="turtle")
     except Exception as parse_err:
+        Python
         bilan.append({
             "equipment": "ABox locale", "component": "-",
-            "linkage": "formel",
             "status": f"⚠️ ABox non parsable (rdflib) : {str(parse_err)[:120]} — bilan impossible",
             "severity": "AMBER", "action": "Corriger le .ttl (préfixe manquant ?)"
         })
@@ -237,6 +262,10 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
                 eol_notice = (f"⚠️ Volume EOL non parsable (rdflib) : "
                               f"{str(parse_err)[:120]} — enrichissement EOL ignoré")
         comp_covered: set = set()
+        # LKG_1 : composants raccordés par le chemin formel OPT-1 (lecture
+        # SPARQL pure ; graphe sans exposition => ensemble vide, aucune
+        # regression possible sur les terrains P9/P8).
+        chemin_comps = {str(r.comp) for r in g.query(_Q_CHEMIN_FORMEL)}
 
         q = """
         PREFIX dkg: <http://dkg.cybersec.org/tbox#>
@@ -286,7 +315,6 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
             finding = {
                 "equipment": alabel,
                 "component": f"{clabel} — {vlabel} ({vid})",
-                "linkage": "formel",                     # DEM_4 : graphe formel
                 "status": status, "severity": severity, "action": action
             }
             # GREFFON EOL_3 (Brique C2) : composant du finding en fin de
@@ -309,8 +337,17 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
                 finding["eol_source_note"] = hit["source_note"]
                 finding["eol_version_installed"] = hit["version_installed"]
                 finding["eol_successor_version"] = hit["successor_version"]
+            # LKG_1 : le finding enrichi porte son mode de jointure — le
+            # formel prime (chemin OPT-1), sinon jointure littérale (EOL) ;
+            # le finding non enrichi ne porte AUCUN champ linkage.
+            if hit is not None:
+                finding["linkage"] = (LINKAGE_CHEMIN_GRAPHE
+                                      if str(row.comp) in chemin_comps
+                                      else LINKAGE_IMPLICITE_LITTERAL)
+            elif str(row.comp) in chemin_comps:
+                finding["linkage"] = LINKAGE_CHEMIN_GRAPHE
             bilan.append(finding)
-
+ 
         if any(k in cti_lower for k in ("smbv1", "smb v1", "end-of-life", "eol")):
             q_eol = """
             PREFIX dkg: <http://dkg.cybersec.org/tbox#>
@@ -326,7 +363,7 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
                 bilan.append({
                     "equipment": alabel,
                     "component": f"{str(row.svc)} — Service SMBv1 / Port 445",
-                    "linkage": "implicite",               # DEM_4 : liaison par mot-clé
+                    "linkage": LINKAGE_IMPLICITE_LITTERAL,  # LKG_1 : jointure par littéral exposesService — matière de LKG_2
                     "status": "EOL / Critique (CVE-2017-0144, confirmé CTI locale)",
                     "severity": "RED",
                     "action": "Désactivation immédiate conseillée"
@@ -345,7 +382,8 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
                               if hit["version_installed"] == "inconnue"
                               else f"{hit['label']} "
                                    f"(version installée : {hit['version_installed']})"),
-                "linkage": "formel",
+                "linkage": (LINKAGE_CHEMIN_GRAPHE if cu in chemin_comps
+                            else LINKAGE_IMPLICITE_LITTERAL),  # LKG_1
                 "status": (f"Fin de support confirmée (EOL) : {hit['eol_date']} "
                            f"({hit['support_status']}) ; successeur supporté : "
                            f"{hit['successor_version']} — source : "

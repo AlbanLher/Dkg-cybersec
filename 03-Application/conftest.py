@@ -30,30 +30,32 @@ def shacl_graph():
 # --- Extension : Ségrégation automatique par Domaine (Cycle en V / Spec-Driven) ---
 
 FILE_DOMAIN_MAPPING = {
-    "test_dette_gouvernance.py": "QU",       # Dette & gouvernance — arbitrage à confirmer
-    "test_phase1_quality.py": "QU",          # Qualité & Conformité
-    "test_phase2_abox.py": "SH",             # SHACL Shapes
-    "test_phase3_cti_validation.py": "CT",   # Cyber Threat Intelligence
-    "test_phase3_shacl_conformance.py": "SH",# SHACL (ex test_shacl_conformance.py)
-    "test_phase4_ner_validation.py": "TEC",  # Technique & Core Framework
-    "test_phase5_inference.py": "IN",        # Inférence & Graph Analytics
-    "test_phase5_mitm.py": "SE",             # Sécurité & Isolation
-    "test_phase6_gateway.py": "TEC",         # Technique & Core Framework
-    "test_phase7_residential.py": "HW",      # Hardware & Infrastructures
-    "test_phase8_demonstrateur.py": "MET",   # Démonstrateur P8 (EXG-MET-P8-DEM_*) — domaine officialisé
-    "test_phase8_confrontation.py": "MET",   # pipeline confrontation (DEM_2, RES_1)
-    "test_phase8_local_volumes.py": "TEC",    # SSOT volumes (ex test_local_volumes.py)
-    "test_architecture_separation.py": "AR", # Loi de séparation brique/app (inc_1)
-    "test_agent_local_host_abox.py": "HW",   # ABox scan réel (ABO_1/ABO_3/mi_1)
-    "test_routes_phase8.py": "SE",           # Routes démonstrateur P8 (cio DEM_1-7)
-    "test_dkg_pipeline.py": "TEC",           # Technique & Core Framework
-    "test_mcp_server.py": "TEC",             # Technique & Core Framework
+    "test_dette_gouvernance.py": "QU",          # Dette & gouvernance — arbitrage à confirmer
+    "test_phase1_quality.py": "QU",             # Qualité & Conformité
+    "test_phase2_abox.py": "SH",                # SHACL Shapes
+    "test_phase3_cti_validation.py": "CT",      # Cyber Threat Intelligence
+    "test_phase3_shacl_conformance.py": "SH",   # SHACL (ex test_shacl_conformance.py)
+    "test_phase4_ner_validation.py": "TEC",     # Technique & Core Framework
+    "test_phase5_inference.py": "IN",           # Inférence & Graph Analytics
+    "test_phase5_mitm.py": "SE",                # Sécurité & Isolation
+    "test_phase6_gateway.py": "TEC",            # Technique & Core Framework
+    "test_phase7_residential.py": "HW",         # Hardware & Infrastructures
+    "test_phase8_demonstrateur.py": "MET",      # Démonstrateur P8 (EXG-MET-P8-DEM_*) — domaine officialisé
+    "test_phase8_confrontation.py": "MET",      # pipeline confrontation (DEM_2, RES_1)
+    "test_phase8_local_volumes.py": "TEC",      # SSOT volumes (ex test_local_volumes.py)
+    "test_architecture_separation.py": "AR",    # Loi de séparation brique/app (inc_1)
+    "test_agent_local_host_abox.py": "HW",      # ABox scan réel (ABO_1/ABO_3/mi_1)
+    "test_routes_phase8.py": "SE",              # Routes démonstrateur P8 (cio DEM_1-7)
+    "test_dkg_pipeline.py": "TEC",              # Technique & Core Framework
+    "test_mcp_server.py": "TEC",                # Technique & Core Framework
     "test_phase9_hitm_gateway.py": "SE",        # Passerelle HITL (ex test_hitm_gateway.py)
     "test_phase9_llm_bridge.py": "TEC",         # LLM bridge (ex test_llm_bridge.py)
     "test_phase9_eol_engine.py": "TEC",         # Moteur EOL (ex test_eol_engine.py)
     "test_phase10_reachability.py": "TEC",      # Moteur atteignabilité P10 (REQ_1, BQ6)    
-    "test_phase10_exposition.py": "SH",      # TBox exposition P10 (TBX_1/2) — recettes SHACL + SPARQL
-    "test_phase10_exploitability.py": "TEC", # Moteur exploitabilité P10 (MET_1, BQ5)
+    "test_phase10_exposition.py": "SH",         # TBox exposition P10 (TBX_1/2) — recettes SHACL + SPARQL
+    "test_phase10_exploitability.py": "TEC",    # Moteur exploitabilité P10 (MET_1, BQ5)
+    "test_phase10_exploitability.py": "TEC",    # Moteur exploitabilité P10 (MET_1, BQ5)
+    "test_phase10_linkage.py": "QU",            # Chaîne formalisation P10 (LKG_1) — Qualité & Explicabilité
 }
 
 def pytest_collection_modifyitems(config, items):
