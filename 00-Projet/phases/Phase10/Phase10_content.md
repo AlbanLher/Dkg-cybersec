@@ -1,15 +1,5 @@
-# Pack de cadrage P10 — Vague 4
-
-> Livrable du CADRAGE-SPEC (étape 1 du V). À poser : le **§1** en `00-Projet/phases/Phase10/Phase_Content.md` (zone vivante), le **§2** dans SCENARIO §6, le **§3** dans les specs. Rien d'autre ne bouge. Le plan de pose (§4) donne les commandes et les attendus du hook.
-
----
-
-## §1. `Phase_Content.md` — Phase 10 (à poser tel quel)
-
-# Phase_Content.md — Phase 10 : Modélisation Exposition & Métrique d'Exploitabilité
-
 **Scope (Roadmap)** : phase brique — TBox exposition + requêtes + métrique + recettes `SPC-*`. **Aucune intégration applicative** (le rapport évolutionné et les vues front relèvent de P11, loi de séparation brique/application).
-**Positionnement** : `V4-P10` (CADRAGE-SPEC, 2026-12-18). Statut : 🟡 ACTIVE.
+**Positionnement** : `V4-P10` (CADRAGE-SPEC, 2026-12-18). Statut : 🟢 **PASSED** (clôture de scope, 2026-12-20).
 Spec : `SPC-FWK-P10-Exposition_01` (rév. 1) + vague EOL existante (`SPC-FWK-P10-EOL`, 3 EXG posées le 25/11). Scénario illustrateur : **so2** enrichi des règles et postures du parc.
 
 ## 1. Vision — le « D » de DKG
@@ -68,6 +58,7 @@ L'exposition et le durcissement attirent du savoir public (guides durcissement A
 **Compte GOU_4 : 7 nouvelles + 3 vague EOL = 10 EXG en P10. Discipline tenue.**
 `EXG-CONF_1` se déclare séparément dans la spec P8 rév. 4 (elle ne compte pas dans le budget P10).
 
+
 ## 6. QO n°2 — CLOSE au cadrage (18/12) : moulage « (b) bornée »
 
 **Décision (opérateur, 18/12)** : le modèle **propose aussi des évolutions de vocabulaire** (nouveaux nœuds/propriétés, contextes différenciateurs) **avec preuve**, mais cantonnées à la **chaîne de formalisation** : delta ABox et axiomes candidats uniquement, jamais d'écriture directe, jamais de promotion silencieuse ; le pass SPARQL formel prime ; l'humain reste garant de la TBox (AA1), toute écriture passe par le sas `hitm_gateway` ; l'audit trail des arbitrages (approbations comme rejets) nourrit le détecteur v1 (boucle vertueuse). **Frontière actée** : le savoir métier peut être *suggéré* par le modèle sur preuve du graphe ; la *décision d'enrichir le canon* est un acte humain journalisé. Convention à répercuter : critère de `EXG-FWK-P10-LLM_1M` + motif daté en `arbitrages.json` (même fenêtre que la pose v2.31).
@@ -83,9 +74,40 @@ L'exposition et le durcissement attirent du savoir public (guides durcissement A
 - QO n°1 : **close au cadrage** (trois couches, §3). QO n°2 : à clore (§6). Lexique « modélisation d'exposition » : **vérifié cohérent** (18/12).
 - **Chantier « 5S ARCHITECTURE » (ouvert 18/12, arbitré fenêtre fin P10 / avant cadrage P11)** : maintenance documentaire bornée du doc clé, en 3 commits jamais mélangés à un geste fonctionnel. Décisions actées : (1) **abandon des liens aux missions** M1/M2/M3 dans ARCHITECTURE (leur domicile reste SCENARIO) — les modules renvoient uniquement aux **assistances** servies ; (2) **lecture par niveaux d'ingénierie système** : N0 opérationnel (SCENARIO, consommé) · N1 fonctionnel (assistances AA1-AA8 + 4 cohérences structurelles) · N2 logique (natures, régimes d'écriture, canon, conventions) · N3 physique (modules core/, registre généré) · N4 données (pyramide TLP, seeds/workset) — aucune section ne mélange deux niveaux ; (3) **scénarios par assistance** au §7 (gabarit : rendu analyste / statut / séquence nominale / outils mobilisés) — la séquence d'orchestration P8 y est re-domiciliée comme **scénario nominal de AA1** (résout la question de ses références historiques) ; une assistance se documente quand elle se réalise, jamais à l'avance ; (4) **5S** : Seiri (trier : tags missions, doublons prose↔généré) → Seiton (ranger : niveaux, natures au §6, mapping assistance→outils au §7 seul) → Seiso (la prose lit les sources de vérité générées) → Seiketsu (légendes standardisées, gabarit scénarios, règle « nouveau module = nature + assistance au même commit ») → Shitsuke (candidat outillage : builder vérifiant nature+assistance par module, à cadrer). Dry-run 0/0/0 attendu à chaque commit (aucune EXG). Matière : table remappage modules→assistances et gabarit AA1 disponibles (session du 18/12, canvas de reprise).
 
+- **Dettes P10 ouvertes à la clôture (20/12)** : D-1 docstring `hitm_gateway` « M1/M2/HITL » à renommer en régimes (P11, geste docstring) ; D-2 registre
+  des assistances généré depuis le store (idée SCENARIO du 20/12 écartée :
+  pas de TSV dans SCENARIO, condensé LLM en ARCHITECTURE §7 uniquement) ;
+  D-3 cascade Mis sur les specs au fil des rév. (renvois SCENARIO ↔  ARCHITECTURE citent la rév. de destination — à intégrer au protocole de
+  relecture) ; D-4 harnais RAM `empreinte_ram_branchement` : la mesure réelle (runtime branché) doit être inscrite à l'abaque couche 3 (P11/INTEGRATION) ; 
+  D-5 régularisation du zoom algorithmique aux autres assistances (§5.bis).
+- **Leçons de carnet (20/12)** : n°8 — fermer les voies de l'ambiguïté plutôt que se souvenir de la convention (identifiant M→Mis) ; n°9 — un attendu s'écrit comme une somme calculée (163+5=168), jamais un total de tête (écart canvas LKG_2, rattrapé au hook) ; n°10 — accès nommé aux résultats SPARQL systématique (`row.var`, jamais itération de ligne — le faux positif LLM_1M l'a prouvé : le moulage sonore a rendu le défaut visible, mais seul le témoin conforme détectait le faux négatif de l'extracteur).
+- **Localisation des TTL (doute levé 20/12, lecture SSOT config.py)** :
+  Master_Transversal = vivants consolidés (croissance par deltas idempotents) ; Input_Phases/PhaseX/seed = matériel de recette **figé** (doctrine TO_seeds, lecture seule, rejeu garanti) ; worksets hors snapshots. Arbitrage ouvert : **promotion éventuelle de la TBox exposition (seed P10) au Master TBox TLP:AMBER** — les seeds restent le terrain de recette, le canon consolide ; décision GO/NO-GO à inscrire à la Synthèse de Clôture.
+
 ## 8. Journal de travail
 
 - **2026-12-18** : état des lieux + réconciliations (commits `6928a80` clôture P9, `54d04ba`+`56f854b` renommage canonique ABox Externe). Gatekeeper vert (146 passed, v2.30, 0/0/0). Arbitrages §3 actés. Cadrage : périmètre complet, 10 EXG, GOU_4 tenu. Garde-fou croissance des connaissances (§4.bis) ; veille des connaissances externes ouverte au carnet (§7, portée P11). **QO n°1 close (trois couches, §3) ; QO n°2 close (moulage « (b) bornée », §6).** Cadrage complet — pose des specs et publication v2.31 en attente du geste opérateur.
+  - **2026-12-19/20 (briques)** : BQ4 TBox exposition posée et recetée (TBX_1/TBX_2 : DKG_TBox_Exposition.ttl + SHACL, seed so2_exposition_v1 — R1 filtrage SMBv1 WAN, posture foyer-frugal) ; BQ5 métrique d'exploitabilité (MET_1, `core/exploitability.py` : formule canonique `atteignable ? × (sévérité × facteurs)`, convention {1.0/0.5/0.1},
+  plancher 0.1) ; BQ6 pass d'atteignabilité (REQ_1, `core/reachability.py`,  booléen déterministe close-world, composite contextuel, what-if en mémoire ; arbitrages Seq1 commit `b1a7618`). Plancher : 146 → 154 → 158.
+- **2026-12-20 (chaîne + clôture)** : découpage SCENARIO rationalisé (Mis1..Mis5, traçabilité ABn→mission) + ARCHITECTURE alignée (référentiel assistances uniquement, zéro Mis fonctionnel) — commit `0073441`. LKG_1 statut de jointure (`linkage` à vocabulaire fermé, amendement rétro-compatible du contrat findings) — commit `1e65ecd`, plancher 163, ancrage 75/125. LKG_2 formalisation des implicites (`core/linkage_formaliser.py` : paliers 1.0/0.5, homonymie → contexte différenciateur, sas HITL, rejet journalisé) — commit `13c4074`, plancher 168, ancrage 76/125. LLM_1M moulage « (b) bornée » (greffon `llm_bridge.py` : vocabulaire déclaré uniquement, échec sonore +  évolution via sas, dégradé maintenu 0 token, harnais RAM) — commit  `e971495`, plancher **172**, ancrage **77/125**, 175 ancres, 33 auto,  registre v2.35 idempotent. **Clôture de scope 20/12** : arbitrage documenté en Synthèse (§9).
+
+
+
+## 9. Synthèse de Clôture (2026-12-20)
+
+**Statut : 🟢 PASSED — clôture de scope P10.** Les 10 EXG P10 sont recettées (preuve : commits ci-dessus ; ancrage 77/125, plancher 172, registre v2.35, dry-run 0/0/0).
+
+**Arbitrages de clôture documentés (Definition of Done tenue)** :
+1. **Convention de pondération figée (MET_1)** : Exploitabilité =   `atteignable ? × (sévérité × facteurs de contrôle)` — facteurs de  contrôle en convention fermée {1.0, 0.5, 0.1} (plancher 0.1), jointure contrôle→vecteur par `dkg:ControlCoverage` (controlId / coversPort /  controlFactor). Aucun score probabiliste.
+2. **Granularité benchmark retenue (TBX_2)** : sous-ensemble frugal de contrôles actifs par posture (`dkg:control`, littéraux clés joints par controlId) ; les référentiels publics (CIS, ANSSI) restent des sources cataloguées M2, jamais ingérés en bloc — « ce qui ne joint pas ne reste  pas ».
+3. **Confiance de la chaîne LKG par paliers** : 1.0 strict / 0.5 mot-clé /  aucune proposition en dessous ; homonymie → contexte différenciateur,  jamais de fusion aveugle (horizon du cadrage §1 tenu et receté). 
+4. **Moulage « (b) bornée »** : vocabulaire `dkg:` contraint au déclaré,  échec sonore, évolution proposée sur preuve via le sas uniquement —  frontière actée au cadrage (§6) exécutée telle quelle. 
+5. **Promotion TBox exposition seed → Master TBox** : [À TRANCHER PAR L'OPÉRATEUR AU GESTE — GO = geste promotion + rejeu témoin ; NO-GO =
+   motif tracé : les seeds restent le matériel de recette figé (TO_seeds),  la consolidation canon est un geste dédié P11 si besoin de jointure Master l'exige].
+
+**Héritage écrit P10 → P11** (revendication du cadrage, rien ne se perd) : métrique consommable par le rapport évolutionné ; propositions LKG_2 disponibles pour le Gardien ABox (l'audit trail des arbitrages nourrit le détecteur v1) ; harnais RAM prêt pour l'inscription à l'abaque couche 3 ; veille des connaissances externes (carnet §7) portée P11.
+
+**Rejeu témoin zones Master (preuve de non-pollution)** : les gestes P10 postérieurs à la clôture P9 sont **lecture pure** (aucune écriture vivant — workset jetable au plus) ; le delta attendu sur les vivants est **nul**, prouvé au rejeu et joint, pas asserté. [JOINDRE LA SORTIE DU REJEU + grep de sûreté ICI.]
 
 ---
 

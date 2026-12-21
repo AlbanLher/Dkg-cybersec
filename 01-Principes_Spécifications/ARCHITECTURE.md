@@ -379,7 +379,30 @@ sequenceDiagram
 
 ## 5. Zoom par Assistance
 À écrire — chaque zoom ne se rédige que lorsqu'une assistance apporte une partition différente de la partition canonique du § 2 (voir règle d'extension).
+Zoom documenté **quand l'assistance se réalise** (règle du chantier 5S ARCHITECTURE). P10 réalise la chaîne de formalisation : voici son algorithmique de similitude, telle que posée et recetée (session 20/12).
+### Zoom AA2 — cohérence ABox interne : la chaîne de formalisation des implicites (P10 ✔)
 
+**Pourquoi un zoom** : la partition canonique (superposition → pondération →
+bilan NL) ne dit rien du rapprochement entre un littéral du parc et un
+record des connaissances externes. Depuis la chaîne LKG (P10), AA2 joue une
+partition propre en quatre temps : **signaler → proposer → arbitrer →
+primauté du formel** — et y apporte une algorithmique de similitude
+explicite, là où le canon n'en a pas.
+
+**Design (articulation, lecture N2)** :
+1. **Statut de jointure visible** (LKG_1) : tout finding enrichi porte un champ `linkage` à vocabulaire fermé (`chemin_graphe` |   `implicite_litteral`), amendement rétro-compatible du contrat findings   P9 — l'implicite n'est jamais silencieux ;
+2. **Proposition** (LKG_2) : pour tout `implicite_litteral`, le moteur produit une proposition de delta formalisant l'implicite — littéral    source, record matché, TTL candidat (raccord OPT-1  `Asset --exposes--> Service --providedBy--> Composant`), confiance ;
+   lecture pure, finding jamais muté ;
+3. **Sas** : la proposition transite par `hitm_gateway` (régime HITL) — jamais d'écriture directe ; le rejet est journalisé et n'est pas une perte (proposition rejouable à l'identique) ;
+4. **Primauté du formel après approbation** : le finding reste    `implicite_litteral` par nature (le champ décrit la jointure qui l'a produit) ; la primauté se lit au re-audit sur le raccord approuvé.
+
+**Algorithmique (posée et recetée, session 20/12, `core/linkage_formaliser.py` + greffon `llm_bridge.py`)** :
+- **Confiance par paliers** (arbitrage 20/12) : `1.0` = égalité stricte littéral source / `productName` du record ; `0.5` = match par mot-clé (tokens alphanumériques ≥ 3 chars, insensible à la casse, tokens du record ⊆ tokens du littéral) ; **aucune proposition en dessous** — pas de score flottant invérifiable, même philosophie que la convention   d'exploitabilité du § 2 ;
+- **Homonymie contextuelle** : plusieurs composants candidats sur l'actif → `ambiguite: True`, le contexte différenciateur (actif, hostname, composants avec versions) est embarqué dans la proposition et le  `ttl_candidat` reste vide — jamais de fusion aveugle ;
+- **Moulage « (b) bornée » (LLM_1M)** : le candidat TTL est contraint au vocabulaire `dkg:` **déclaré** dans la TBox exposition (extraction SPARQL des `owl:Class` / propriétés ; built-ins W3C tolérés comme infrastructure) ; terme hors TBox → verdict `non_conforme` **sonore** + proposition d'évolution de vocabulaire sur preuve du graphe, journalisée au sas — jamais d'écriture directe, l'humain garant de la TBox (AA1) ;
+- **Déterminisme** : propositions rejouables bit-à-bit, échecs nommés (jamais de faux positif muet : le témoin conforme détecte le faux négatif de l'extracteur — leçon n°10 du carnet).
+
+**Régularisation** : les autres assistances de rapprochement (AA3 / `mitm_engine` cosinus → `skos:exactMatch` ; Gardien ABox modèle local v1, P11) ne sont pas zoomées à la clôture P10 — le gabarit ci-dessus s'appliquera à chacune quand sa brique passera PASSED (dette D-5, arbitrée P11).
 ## 6. État d'avancement et perspectives
 
 Développement AGILE : les fonctionnalités SOC sont décomposées et assignées à des briques de développement dans les phases du projet.
