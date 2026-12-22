@@ -75,6 +75,7 @@ Le tuto ne répète ni la présente doctrine ni le contrat (`VUE_EXIGENCES_LLM`)
 - **CADRAGE-SPEC** — déclarer : la spec au frontmatter canon, le registre monté à la main (`--version vN`, acte de publication) ;
 - **REVUE_ARCHI**  — arbitrer : 2-3 options d'évolution d'architecture comparées sur critères fixes, arbitrage humain tracé (`arbitrages.json` + ARCHITECTURE). Aucune écriture de code de brique nouvelle sans cette étape passée ;
 - **DEV BRIQUE** — développer le backend seul, test d'abord (TDD), docstring au canon, aucun front ni route ;
+  _Les BRIQUE_5S_ : une `BRIQUE_5S` est une étape bornée de phase dont le livrable est **documentaire** (remise en ordre du corpus : ROADMAP, CARTE, README, TSV), au même titre qu'une brique technique. Sa recette naturelle : dry-run témoin, grep de sûreté, relecture des renvois. Convention actée le 2026-12-23 : aucune convention implicite, le nom ne s'abrège pas en « vague »
 - **RECETTE_BACKEND**  — rendre visible : chaque brique PASSED obtient ses lignes curl dans `vue_recette_backend.md` ; une fonction exposée sans ligne curl n'est pas recettée ;
 - **INTÉGRATION** — consommer uniquement des briques PASSED (loi de séparation brique/application), mode dégradé documenté, front pur ;
 - **RETRO/5S** — assainir : fossiles abrogés avec bannières, noms qui portent le sens, index sans staleness, un chantier = un commit au message honnête.
@@ -85,7 +86,7 @@ La descente du V commence par le sens. Le **SCENARIO** raconte l'histoire humain
 
 **Les deux échelles du V.** Le cycle s'applique à deux échelles, et l'étendue d'une vague n'est pas celle d'une phase :
 
-- le **V de phase** (P9, P10…) : un périmètre technique précis — des **modules techniques** dont on descend par la spec (EXG, critères, `recette`) et dont on monte par les tests ancrés ; clôture = recettes actées au registre ;
+- le **P de phase** (P9, P10…) : un périmètre technique précis — des **modules techniques** dont on descend par la spec (EXG, critères, `recette`) et dont on monte par les tests ancrés ; clôture = recettes actées au registre ;
 - le **V de vague** (V1…V8) : un élargissement du périmètre métier — la montée est une **double intégration** : des blocs techniques de la vague, **et en cumulatif des vagues précédentes**. Le tout en cohérence avec le chapitre du SCENARIO, qui illustre les fonctionnalités grâce aux données et aux **seeds permettant le rejeu avec l'application** — c'est le besoin didactique qui structure la vague.
 
 Une vague n'est pas « un gros lot de phases » : les tests `integration` prouvent l'assemblage inter-phases, et la clôture exige le **rejeu de la saga** (chapitres 1..N vivants dans le démonstrateur) plus la gate d'arbitrage. Le cadrage de vague (transitoire, archivé à clôture) découpe la vague en phases et prépare les seeds.
@@ -115,8 +116,8 @@ exigences:
     test: "Test associé"
     recette: "auto"               # auto | inspection | prevue | visuelle
 ```
+Rappels de forme : ID au canon `EXG-<type-spec>-P<phase>-<ACRO>_<index>` (code en MAJUSCULES, `EXG-FWK-P1-GOU_9`) ; quotez toute valeur contenant un deux-points, jamais de tabulation — le builder est **fail-fast** : YAML invalide ou spec sans exigence interrompt le build (`EXG-FWK-P1-GOU_32`). Le contrat de `recette` : `auto` (**recette cible — le test reste à créer** ; le ⚠️ « auto sans test » du hook est l'état nominal d'une phase ouverte, il se referme à la clôture), `inspection` (relecture/grep), `prevue` (**exigence repoussée à une phase ultérieure** — rouge assumé et tracé, ex. EOL_4), `visuelle` (à l'œil). Convention actée le 2026-12-23 (aucune convention implicite).
 
-Rappels de forme : ID au canon `EXG-<type-spec>-P<phase>-<ACRO>_<index>` (code en MAJUSCULES, `EXG-FWK-P1-GOU_9`) ; quotez toute valeur contenant un deux-points, jamais de tabulation — le builder est **fail-fast** : YAML invalide ou spec sans exigence interrompt le build (`EXG-FWK-P1-GOU_32`). Le contrat de `recette` : `auto` (un pytest doit exister), `inspection` (relecture/grep), `prevue` (rouge assumé en phase en cours), `visuelle` (à l'œil).
 
 **Créer le registre** — les EXG déclarées n'existent pour la machine qu'une fois indexées dans `registry_exigences.json`, **généré** par le builder (jamais édité à la main, versionné à la main : l'acte de publication). Le geste complet :
 
@@ -231,5 +232,6 @@ Le triptyque du projet : **le LLM propose, le graphe garantit, l'humain arbitre.
 1. **Registres générés** : dry-run relu → pytest vert → `--output` → commit unique. Aucun ⚠️ ne sort sans être traité.
 2. **Cohérence marqueur↔déclaration** : une EXG `test_niveau: integration` est ancrée par un test `pytest.mark.integration` (vérifié par le registre des tests).
 3. **Capitalisation** : Framework = principes et contrats seulement ; promotion TEC→FWK par arbitrage explicite (`EXG-FWK-P1-GOU_27`).
+4. **TSV corpus LLM toujours vivant** : tout geste qui change la doctrine des données ou le référentiel des assistances met à jour le TSV corpus LLM (ARCHITECTURE §7) **dans le même commit** — le démarrage froid d'une session suivante ne doit jamais enseigner l'abrogé (la régénération est garantie par la règle, pas par un builder).
 
 Vérifier la couverture locale : ouvrir **ATELIER** (dashboard, arbitrages actifs, tests orphelins, règles de sobriété documentaire qui s'imposent à tout le corpus).
