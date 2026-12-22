@@ -150,4 +150,4 @@ graph TB
 1. **Une vague = un scope métier SOC.** V4 = SOC_1, V5 = SOC_2, V6 = SOC_3. Les briques techniques non disponibles dans les vagues précédentes se développent DANS les premières phases de la vague dont elles dépendent, en palier dédié.
 2. **Loi de séparation brique/application :** une phase produit soit une brique (bibliothèque + tests + recette curl), soit une intégration applicative (backend consommé, frontend développé) de briques déjà PASSED. Jamais les deux en même temps.
 3. **Budget de phase :** ~10 exigences nouvelles maximum et 3 sessions. Au-delà, split obligatoire au cadrage (nouveau critère du Gatekeeper inter-phases `GOU_4`), pas en cours de route.
-4. **Definition of Done :** critères d'entrée/sortie explicites dans la spec ; la recette fait partie du livrable ; clôture de scope = un arbitrage documenté (V4 : GO/NO-GO Neo4j), pas seulement « ça marche ».
+4. **Definition of Done :** critères d'entrée/sortie explicites dans la spec ; la recette fait partie du livrable ; clôture de scope = un arbitrage documenté (V4 : GO/NO-GO chiffré de P11), pas seulement « ça marche ».
