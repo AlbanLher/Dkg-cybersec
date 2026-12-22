@@ -105,5 +105,21 @@
     "valeur_registre": "reportee_P11",
     "date": "2026-12-19",
     "motif": "Reportee a P11/INTEGRATION (style EXG-MET-P12-COM_1) : besoin reel mais hors phase brique P10 (loi de separation, aucune IHM) ; le contrat findings BQ2 est fige et l attendra."
-}  
+},
+{
+  "date": "2026-12-22",
+  "objet": "Arbitrage n°5 — GO : approbation HITL du delta TBox exposition",
+  "decision": "APPROVE — delta TBox exposition validé (rdflib + SHACL) et fusionné dans le WORKING SET ; idempotence prouvée (NOOP already-merged, même delta_sha256) ; audit trail hitl_validation_audit.log (APPROVE 10:30:36, NOOP 10:30:59) ; plancher 172 passed après fusion.",
+  "motif": "Promotion du vocabulaire exposition côté démonstrateur (LKG_1/LKG_2/LLM_1M exigent la cible formelle, REVUE_ARCHI-P10-Exposition OPT-1 du 18/12).",
+  "portee": "workset + terrains uniquement ; la promotion vers le Master TBox est EXPLICITEMENT différée au cadrage P11 : cadence de promotion (par phase / par brique) non définie, avec la contrainte inverse documentée — les recettes des assistances AA exigent des TBox volontairement incomplètes que l'assistant complète (variantes photographies amputées).",
+  "registre": "dry-run attendu 0/0/0 — aucun critère EXG touché",
+  "preuve": "hitl_validation_audit.log ; pytest 172 passed"
+},
+{
+  "date": "2026-12-22",
+  "objet": "Rattrapage d'ancrage — arbitrages du 18/12 cités mais non enregistrés",
+  "decision": "Constat de dette d'ancrage : les arbitrages du 18/12 (champ linkage ajouté au contrat findings, rév. 6 SPC-FWK-P9/P10 ; moulage « (b) bornée » du propositionneur LLM_1M ; Zoom AA2 + historisation Phase_Content) étaient cités comme « motif daté arbitrages.json » sans entrée au registre. Présentes entrées de rattrapage ; règle actée : un arbitrage n'existe que s'il est écrit dans arbitrages.json, et le hook étendra sa garde aux citations d'arbitrages orphelines (même mécanique que l'anomalie EXG-CONF_1 soldée le 18/12).",
+  "motif": "Les preuves existaient (specs rév. 6, commit 9f4d829, audit trail) mais le registre ne les portait pas : l'arbitrage était « oral » aux yeux du repo. Contrôle mécanique au cadrage P11.",
+  "registre": "dry-run attendu 0/0/0"
+}
 ]

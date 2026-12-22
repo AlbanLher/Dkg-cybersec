@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-19T12:15:31+00:00",
+  "generated_utc": "2026-12-20T22:25:03+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -29,13 +29,14 @@
       "exgs": [
         "EXG-FWK-P1-GOU_18",
         "EXG-FWK-P1-GOU_22",
+        "EXG-FWK-P10-LKG_1",
         "EXG-FWK-P9-EOL_2",
         "EXG-FWK-P9-EOL_3",
         "EXG-FWK-P9-FRG_1",
         "EXG-MET-P8-DEM_1",
         "EXG-MET-P8-DEM_7"
       ],
-      "loc": 369,
+      "loc": 393,
       "has_docstring": true
     },
     {
@@ -56,10 +57,11 @@
       "nature": "MOTEUR",
       "role": "la seule porte d'entrée des vulnérabilités dans le graphe local (standard P9 : le scan/seed ne produit que de l'inventaire)",
       "exgs": [
+        "EXG-FWK-P10-LKG_1",
         "EXG-FWK-P8-AGE_1",
         "EXG-MET-P8-RES_1"
       ],
-      "loc": 176,
+      "loc": 178,
       "has_docstring": true
     },
     {
@@ -131,16 +133,28 @@
       "has_docstring": true
     },
     {
+      "file": "linkage_formaliser.py",
+      "nature": "MOTEUR",
+      "role": "formalisation des implicites, brique LKG_2 (chaîne P10)",
+      "exgs": [
+        "EXG-FWK-P10-LKG_2",
+        "EXG-MET-P8-RES_1"
+      ],
+      "loc": 207,
+      "has_docstring": true
+    },
+    {
       "file": "llm_bridge.py",
       "nature": "MOTEUR",
       "role": "propositionneur moulé lecture seule (brique BQ3, socle P9, arbitrage OPT-2 du 16/12)",
       "exgs": [
+        "EXG-FWK-P10-LLM_1M",
         "EXG-FWK-P9-GTW_2",
         "EXG-FWK-P9-LLM_1",
         "EXG-FWK-P9-LLM_2",
         "EXG-FWK-P9-LLM_3"
       ],
-      "loc": 82,
+      "loc": 170,
       "has_docstring": true
     },
     {
@@ -162,7 +176,7 @@
         "EXG-MET-P8-CON_1",
         "EXG-MET-P8-RES_1"
       ],
-      "loc": 107,
+      "loc": 115,
       "has_docstring": true
     },
     {

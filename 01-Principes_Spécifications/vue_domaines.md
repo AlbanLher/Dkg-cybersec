@@ -17,11 +17,11 @@ generated: true
 | **Inférence & Graph Analytics** | 7 | 4 | 3 | PP3, PP5, PP9 |
 | **Pertinence métier SOC_1** | 13 | 9 | 1 | PP10, PP5, PP7, PP8, PP9 |
 | **OR** | 25 | 6 | 12 | PP1, PP8 |
-| **Qualité & Conformité** | 13 | 5 | 8 | PP1, PP10, PP12, PP2, PP5, PP8 |
+| **Qualité & Conformité** | 13 | 7 | 6 | PP1, PP10, PP12, PP2, PP5, PP8 |
 | **Sécurité & Isolation** | 23 | 17 | 4 | PP1, PP10, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
 | **TBox & Ontologies Master** | 8 | 7 | 1 | PP1, PP2, PP5 |
-| **Sobriété & Local-First** | 23 | 15 | 6 | PP10, PP2, PP6, PP7, PP8 |
+| **Sobriété & Local-First** | 23 | 16 | 5 | PP10, PP2, PP6, PP7, PP8 |
 | **UI** | 1 | 0 | 0 | PP10 |
 
 ## Carte didactique : domaines → dettes de recette
@@ -51,10 +51,8 @@ flowchart LR
   DOR --> XEXG_FWK_P1_GOU_6
   DOR --> XEXG_FWK_P1_GOU_7
   DOR --> XEXG_FWK_P1_GOU_9
-  DQU["Qualité & Conformité<br/>13 EXG · 5 ancrées"]
+  DQU["Qualité & Conformité<br/>13 EXG · 7 ancrées"]
   DQU --> XEXG_FWK_P1_GOU_20
-  DQU --> XEXG_FWK_P10_LKG_1
-  DQU --> XEXG_FWK_P10_LKG_2
   DQU --> XEXG_MET_P12_COM_1
   DQU --> XEXG_MET_P8_INC_2
   DQU --> XEXG_TEC_P2_ABO_5
@@ -68,8 +66,7 @@ flowchart LR
   DSH["SHACL Shapes<br/>1 EXG · 1 ancrées"]
   DTB["TBox & Ontologies Master<br/>8 EXG · 7 ancrées"]
   DTB --> XEXG_FWK_P1_T_R_5
-  DTEC["Sobriété & Local-First<br/>23 EXG · 15 ancrées"]
-  DTEC --> XEXG_FWK_P10_LLM_1M
+  DTEC["Sobriété & Local-First<br/>23 EXG · 16 ancrées"]
   DTEC --> XEXG_TEC_P07_MI_3
   DTEC --> XEXG_TEC_P08_GR_1
   DTEC --> XEXG_TEC_P08_GR_2

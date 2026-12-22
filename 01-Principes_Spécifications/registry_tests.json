@@ -2,11 +2,11 @@
   "version": "auto",
   "registre_exigences_ref": "2.35",
   "stats": {
-    "tests": 158,
-    "ancres": 161,
-    "exg_ancrees": 74,
+    "tests": 172,
+    "ancres": 175,
+    "exg_ancrees": 77,
     "exg_registre": 125,
-    "exg_sans_test_recette_auto": 36
+    "exg_sans_test_recette_auto": 33
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -55,6 +55,26 @@
     ],
     "EXG-FWK-P10-FOND_1": [
       "test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete"
+    ],
+    "EXG-FWK-P10-LKG_1": [
+      "test_phase10_linkage.py::test_exg_lkg1_route_audit_mode_so2",
+      "test_phase10_linkage.py::test_exg_lkg1_so2_smbv1_implicite_litteral",
+      "test_phase10_linkage.py::test_exg_lkg1_so2_windows7_chemin_graphe",
+      "test_phase10_linkage.py::test_exg_lkg1_temoin_sans_jointure_sans_champ",
+      "test_phase10_linkage.py::test_exg_lkg1_vocabulaire_ferme_partout"
+    ],
+    "EXG-FWK-P10-LKG_2": [
+      "test_phase10_formalisation.py::test_exg_lkg2_approbation_formel_prime_au_reaudit",
+      "test_phase10_formalisation.py::test_exg_lkg2_homonymie_contexte_pas_de_fusion_aveugle",
+      "test_phase10_formalisation.py::test_exg_lkg2_palier_strict_confiance_1",
+      "test_phase10_formalisation.py::test_exg_lkg2_proposition_smbv1_soumise_au_sas",
+      "test_phase10_formalisation.py::test_exg_lkg2_rejet_journalise_finding_inchange"
+    ],
+    "EXG-FWK-P10-LLM_1M": [
+      "test_phase10_moulage.py::test_exg_llm1m_ram_branchement_rapport_structure",
+      "test_phase10_moulage.py::test_exg_llm1m_recommend_moule_candidat_conforme",
+      "test_phase10_moulage.py::test_exg_llm1m_runtime_absent_degrade_maintenu_deterministe",
+      "test_phase10_moulage.py::test_exg_llm1m_terme_hors_vocab_echec_sonore_evolution_via_sas"
     ],
     "EXG-FWK-P10-MET_1": [
       "test_phase10_exploitability.py::test_exg_met1_couverture_controles",
@@ -334,9 +354,6 @@
     "EXG-FWK-P1-GOU_7",
     "EXG-FWK-P1-GOU_9",
     "EXG-FWK-P1-T-R_5",
-    "EXG-FWK-P10-LKG_1",
-    "EXG-FWK-P10-LKG_2",
-    "EXG-FWK-P10-LLM_1M",
     "EXG-FWK-P5-RUL_1",
     "EXG-FWK-P5-RUL_2",
     "EXG-MET-P12-COM_1",
@@ -837,6 +854,160 @@
         "EXG-FWK-P10-TBX_2"
       ],
       "docstring": "Recette : EXG-FWK-P10-TBX_2"
+    },
+    {
+      "id": "test_phase10_formalisation.py::test_exg_lkg2_approbation_formel_prime_au_reaudit",
+      "fichier": "test_phase10_formalisation.py",
+      "test": "test_exg_lkg2_approbation_formel_prime_au_reaudit",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_2 (D4)"
+    },
+    {
+      "id": "test_phase10_formalisation.py::test_exg_lkg2_homonymie_contexte_pas_de_fusion_aveugle",
+      "fichier": "test_phase10_formalisation.py",
+      "test": "test_exg_lkg2_homonymie_contexte_pas_de_fusion_aveugle",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_2 (D3)"
+    },
+    {
+      "id": "test_phase10_formalisation.py::test_exg_lkg2_palier_strict_confiance_1",
+      "fichier": "test_phase10_formalisation.py",
+      "test": "test_exg_lkg2_palier_strict_confiance_1",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_2 (D3b)"
+    },
+    {
+      "id": "test_phase10_formalisation.py::test_exg_lkg2_proposition_smbv1_soumise_au_sas",
+      "fichier": "test_phase10_formalisation.py",
+      "test": "test_exg_lkg2_proposition_smbv1_soumise_au_sas",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_2 (D1)"
+    },
+    {
+      "id": "test_phase10_formalisation.py::test_exg_lkg2_rejet_journalise_finding_inchange",
+      "fichier": "test_phase10_formalisation.py",
+      "test": "test_exg_lkg2_rejet_journalise_finding_inchange",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_2"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_2 (D2)"
+    },
+    {
+      "id": "test_phase10_linkage.py::test_exg_lkg1_route_audit_mode_so2",
+      "fichier": "test_phase10_linkage.py",
+      "test": "test_exg_lkg1_route_audit_mode_so2",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_1 (D5)"
+    },
+    {
+      "id": "test_phase10_linkage.py::test_exg_lkg1_so2_smbv1_implicite_litteral",
+      "fichier": "test_phase10_linkage.py",
+      "test": "test_exg_lkg1_so2_smbv1_implicite_litteral",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_1 (D2)"
+    },
+    {
+      "id": "test_phase10_linkage.py::test_exg_lkg1_so2_windows7_chemin_graphe",
+      "fichier": "test_phase10_linkage.py",
+      "test": "test_exg_lkg1_so2_windows7_chemin_graphe",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_1 (D1)"
+    },
+    {
+      "id": "test_phase10_linkage.py::test_exg_lkg1_temoin_sans_jointure_sans_champ",
+      "fichier": "test_phase10_linkage.py",
+      "test": "test_exg_lkg1_temoin_sans_jointure_sans_champ",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_1 (D4)"
+    },
+    {
+      "id": "test_phase10_linkage.py::test_exg_lkg1_vocabulaire_ferme_partout",
+      "fichier": "test_phase10_linkage.py",
+      "test": "test_exg_lkg1_vocabulaire_ferme_partout",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LKG_1"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LKG_1 (D3)"
+    },
+    {
+      "id": "test_phase10_moulage.py::test_exg_llm1m_ram_branchement_rapport_structure",
+      "fichier": "test_phase10_moulage.py",
+      "test": "test_exg_llm1m_ram_branchement_rapport_structure",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LLM_1M"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LLM_1M (D4)"
+    },
+    {
+      "id": "test_phase10_moulage.py::test_exg_llm1m_recommend_moule_candidat_conforme",
+      "fichier": "test_phase10_moulage.py",
+      "test": "test_exg_llm1m_recommend_moule_candidat_conforme",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LLM_1M"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LLM_1M (D1)"
+    },
+    {
+      "id": "test_phase10_moulage.py::test_exg_llm1m_runtime_absent_degrade_maintenu_deterministe",
+      "fichier": "test_phase10_moulage.py",
+      "test": "test_exg_llm1m_runtime_absent_degrade_maintenu_deterministe",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LLM_1M"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LLM_1M (D3)"
+    },
+    {
+      "id": "test_phase10_moulage.py::test_exg_llm1m_terme_hors_vocab_echec_sonore_evolution_via_sas",
+      "fichier": "test_phase10_moulage.py",
+      "test": "test_exg_llm1m_terme_hors_vocab_echec_sonore_evolution_via_sas",
+      "domaine": "TEC",
+      "marqueurs": [],
+      "recettes": [
+        "EXG-FWK-P10-LLM_1M"
+      ],
+      "docstring": "Recette : EXG-FWK-P10-LLM_1M (D2)"
     },
     {
       "id": "test_phase10_reachability.py::test_exg_req1_booleen_deterministe",
