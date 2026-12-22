@@ -1,6 +1,6 @@
 ---
 type: spec
-reference: SPC-FWK-P11-Briques_Techniques_01
+reference: SPC-FWK-P11-GardABox
 revision: 2
 titre: SPC-FWK-P11 Briques Techniques 01 (Gardien ABox · Simulateur · Abaque · Benchmark · Arbitrage)
 titre_court: briques_techniques
@@ -24,49 +24,49 @@ exigences:
     domaine: SE
     core: true
     titre: Gardien ABox — détection hybride v0
-    critere: "Le détecteur mot-clé v0 (déterministe) reste le repli ; toute décision HITL (approbation comme rejet) est journalisée dans l'audit trail du workset avec sa preuve (littéral ABox, entité CTI, confiance)."
+    critere: Le détecteur mot-clé v0 (déterministe) reste le repli ; toute décision HITL (approbation comme rejet) est journalisée dans l'audit trail du workset avec sa preuve (littéral ABox, entité CTI, confiance).
     test: "Recette : test_phase11_gardien_abox.py (journalisation approbation/rejet, repli v0)"
     recette: auto
   - id: EXG-FWK-P11-GAR_2
     domaine: SE
     core: true
     titre: Gardien ABox — formalisation au sas
-    critere: "Toute proposition de delta ABox porte du vocabulaire TBox déclaré uniquement, passe par hitm_gateway (workset, jamais les fichiers du Coffre) avec validation HITL obligatoire ; après approbation, le pass SPARQL formel prime et le mot-clé ne s'applique qu'aux expositions sans composant rattaché ; jamais de double chemin de finding."
+    critere: Toute proposition de delta ABox porte du vocabulaire TBox déclaré uniquement, passe par hitm_gateway (workset, jamais les fichiers du Coffre) avec validation HITL obligatoire ; après approbation, le pass SPARQL formel prime et le mot-clé ne s'applique qu'aux expositions sans composant rattaché ; jamais de double chemin de finding.
     test: "Recette : test_phase11_gardien_abox.py (bascule implicite→formel, formel prime)"
     recette: auto
   - id: EXG-FWK-P11-GAR_3
     domaine: SE
     core: false
     titre: Gardien ABox — modèle local v1
-    critere: "Détecteur v1 local (Ollama/vLLM 1-8B, LoRA) entraîné sur l'audit trail accumulé (paires approbations ET rejets) ; propose-only sans jamais décider, preuve et confiance portées sur chaque proposition ; rejet en cascade du formel ; mode dégradé 0 token maintenu (EXG-FWK-P10-LLM_1M inchangé)."
+    critere: Détecteur v1 local (Ollama/vLLM 1-8B, LoRA) entraîné sur l'audit trail accumulé (paires approbations ET rejets) ; propose-only sans jamais décider, preuve et confiance portées sur chaque proposition ; rejet en cascade du formel ; mode dégradé 0 token maintenu (EXG-FWK-P10-LLM_1M inchangé).
     test: "Recette : test_phase11_gardien_v1.py (propose-only, dégradé, pas d'API distante)"
     recette: auto
   - id: EXG-TEC-P11-SIM_2
     domaine: TEC
     core: false
     titre: Simulateur ETI aligné SSOT
-    critere: "Personas DemoConfig (foyer→ETI) générés en volumes synthétiques (situation 5 de la doctrine 02-Donnees) ; sorties en workset/simulation jetables ; aucune écriture dans le Coffre ni les configurations de terrain."
+    critere: Personas DemoConfig (foyer→ETI) générés en volumes synthétiques (situation 5 de la doctrine 02-Donnees) ; sorties en workset/simulation jetables ; aucune écriture dans le Coffre ni les configurations de terrain.
     test: "Recette : test_phase11_simulateur.py (génération personas, isolement écritures)"
     recette: auto
   - id: EXG-TEC-P11-ABA_1
     domaine: HW
     core: true
     titre: Abaque 4 couches data
-    critere: "L'abaque chiffre les quatre couches (repos distants — volumétrie déclarée par descripteur, jamais téléchargés en Air-Gapped ; fichiers locaux ; RAM ; distribution par extrapolation) et étend GET /frugality ; chaque chiffre porte sa méthode de mesure."
+    critere: L'abaque chiffre les quatre couches (repos distants — volumétrie déclarée par descripteur, jamais téléchargés en Air-Gapped ; fichiers locaux ; RAM ; distribution par extrapolation) et étend GET /frugality ; chaque chiffre porte sa méthode de mesure.
     test: "Recette : test_phase11_abaque.py (cohérence des couches, exposition API)"
     recette: auto
   - id: EXG-TEC-P11-ABA_2
     domaine: HW
     core: false
     titre: Empreinte RAM réelle (D-4)
-    critere: "L'empreinte RAM de branchement est mesurée au runtime (RSS réel via le simulateur) et inscrite à la couche 3 de l'abaque, modèles IA locaux inclus (embeddings, NER, détecteur v1) ; l'estimé len(g)×Ko/triplet reste affiché comme ordre de grandeur distinct."
+    critere: L'empreinte RAM de branchement est mesurée au runtime (RSS réel via le simulateur) et inscrite à la couche 3 de l'abaque, modèles IA locaux inclus (embeddings, NER, détecteur v1) ; l'estimé len(g)×Ko/triplet reste affiché comme ordre de grandeur distinct.
     test: "Recette : test_phase11_abaque.py (mesure RSS inscrite, distincte de l'estimé)"
     recette: auto
   - id: EXG-TEC-P11-BEN_1
     domaine: HW
     core: true
     titre: Benchmark storage W3C pur vs Oxigraph
-    critere: "Un même protocole de charge (volumes du simulateur) est rejoué sur rdflib et Oxigraph ; résultats reproductibles par recette ; Neo4j figure en comparatif documentaire (pertes sémantiques formalisées) sans brique de traduction ; le protocole, pas les intuitions, fait foi."
+    critere: Un même protocole de charge (volumes du simulateur) est rejoué sur rdflib et Oxigraph ; résultats reproductibles par recette ; Neo4j figure en comparatif documentaire (pertes sémantiques formalisées) sans brique de traduction ; le protocole, pas les intuitions, fait foi.
     test: "Recette : test_phase11_benchmark.py (rejeu du protocole, export des mesures)"
     recette: auto
   - id: EXG-FWK-P11-AMO_1
@@ -138,6 +138,5 @@ Assistances servies : **AA2** (Gardien ABox — modèle local v1, pass formel pr
 - Le formel prime toujours sur le mot-clé ; jamais de double chemin de finding.
 - Frontmatter = unique déclaration (GOU_36) ; les tables de couverture sont générées par le hook.
 
-## 6. Couverture — table générée par le hook
-
-*(posée par `build_all.py` au commit opérateur, jamais éditée à la main.)*
+## 📊 6. Matrice des Exigences & Critères d'Acceptation (EXG-)
+<!-- GENERATED:TABLE_EXG ne pas éditer -->
