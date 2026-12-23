@@ -47,7 +47,7 @@ REMOTE_SOURCES = {
 def _funds_cves_by_source() -> Dict[str, List[str]]:
     """CVE publiques du fonds seed par source (pour les requêtes ciblées).
     Seuls ces identifiants PUBLICS quittent le poste — jamais l'inventaire."""
-    funds_path = settings.SEED_CTI_CLEAR_PATH
+    funds_path = settings.ABOX_EXT_CTI_PATH
     if not funds_path.exists():
         return {}
     from rdflib import Graph
@@ -132,7 +132,7 @@ def _append_source_cves(g, source_ids: List[str]) -> int:
     DÉCLARÉS (targetsDevice) : c'est le déclencheur du recallage TBox
     (GOU_22) — l'extraction est liée aux données internes, la TBox assure
     l'intégration cohérente."""
-    funds_path = settings.SEED_CTI_CLEAR_PATH
+    funds_path = settings.ABOX_EXT_CTI_PATH
     if not funds_path.exists() or not source_ids:
         return 0
     from rdflib import Graph, Namespace, RDF, URIRef
@@ -209,8 +209,8 @@ def build_cti_buffer(source_ids: List[str]) -> dict:
     # téléchargé (Green & discret : seuls des CVE PUBLIQUES sont demandées,
     # le filtrage « pertinent pour nous » reste LOCAL), sélection persistée
     # en local (fichier buffer) et tenue en RAM (graphe actif).
-    funds_bytes = (settings.SEED_CTI_CLEAR_PATH.stat().st_size
-                   if settings.SEED_CTI_CLEAR_PATH.exists() else 0)
+    funds_bytes = (settings.ABOX_EXT_CTI_PATH.stat().st_size
+                   if settings.ABOX_EXT_CTI_PATH.exists() else 0)
     local_bytes = len(ttl_bytes) if (ttl_bytes := body.encode("utf-8")) else 0
     ram_bytes = local_bytes          # représentation du graphe en mémoire
     remote_total = sum(p["remote_bytes"] for p in probes)

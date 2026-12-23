@@ -6,24 +6,24 @@
 # EXG-FWK-P9-EOL_1/2/3 + FRG_1 + GTW_2 : moteur core, domaine Core Framework).
 import pytest
 from rdflib import Graph
-from core.config import DIR_MASTER_TBOX, TBOX_MASTER_PATH, SHACL_MASTER_PATH
+from core.config import DIR_COFFRE_TBOX_AMBER, TBOX_REF_SOCLE_PATH, SHACL_REF_SOCLE_PATH
 
 @pytest.fixture(scope="session")
 def master_dir():
-    return DIR_MASTER_TBOX
+    return DIR_COFFRE_TBOX_AMBER
 
 @pytest.fixture(scope="session")
 def tbox_graph():
     g = Graph()
-    assert TBOX_MASTER_PATH.exists(), f"Fichier TBox introuvable : {TBOX_MASTER_PATH}"
-    g.parse(str(TBOX_MASTER_PATH), format="ttl")
+    assert TBOX_REF_SOCLE_PATH.exists(), f"Fichier TBox introuvable : {TBOX_REF_SOCLE_PATH}"
+    g.parse(str(TBOX_REF_SOCLE_PATH), format="ttl")
     return g
 
 @pytest.fixture(scope="session")
 def shacl_graph():
     g = Graph()
-    assert SHACL_MASTER_PATH.exists(), f"Fichier SHACL introuvable : {SHACL_MASTER_PATH}"
-    g.parse(str(SHACL_MASTER_PATH), format="ttl")
+    assert SHACL_REF_SOCLE_PATH.exists(), f"Fichier SHACL introuvable : {SHACL_REF_SOCLE_PATH}"
+    g.parse(str(SHACL_REF_SOCLE_PATH), format="ttl")
     return g
 
 

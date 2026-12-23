@@ -9,7 +9,7 @@ findings figé, SPC-FWK-P9 rév. 6). Le formel prime (chemin OPT-1) ; la
 jointure par littéral (mot-clé exposesService ou match label EOL) porte
 implicite_litteral. Un finding NON enrichi ne porte AUCUN champ (témoin).
 Terrain : seed P9 (so2_terrain_v0, INTACT) + seed P10 (so2_exposition_v1),
-fonds EOL de recette (EOL_FONDS_RECETTE_PATH, TLP:CLEAR). Lecture pure :
+fonds EOL de recette (ABOX_EXT_EOL_RECETTE_PATH, TLP:CLEAR). Lecture pure :
 aucun seed modifié, aucune écriture graphe.
 """
 from fastapi import FastAPI
@@ -61,12 +61,12 @@ _FERMÉ = {LINKAGE_CHEMIN_GRAPHE, LINKAGE_IMPLICITE_LITTERAL}
 
 def _terrain_so2() -> str:
     """Union P9 v0 + P10 exposition v1, textes SSOT concaténés (lecture pure)."""
-    return (_read(settings.SEED_ABOX_SO2_PATH) + "\n"
-            + _read(settings.SEED_SO2_EXPOSITION_PATH))
+    return (_read(settings.ABOX_INT_FONC_03_PATH) + "\n"
+            + _read(settings.ABOX_INT_FONC_03_EXPOSITION_PATH))
 
 
 def _fonds_eol() -> str:
-    return _read(settings.EOL_FONDS_RECETTE_PATH)
+    return _read(settings.ABOX_EXT_EOL_RECETTE_PATH)
 
 
 def _audit_so2():
@@ -112,7 +112,7 @@ def test_exg_lkg1_vocabulaire_ferme_partout():
     Aucune valeur hors vocabulaire fermé dans la sortie audit (les valeurs
     historiques 'formel'/'implicite' sont abrogées par l'amendement)."""
     for abox, cti, label in ((_terrain_so2(), _CTI_BULLETIN_SO2, "so2"),
-                             (_read(settings.SEED_ABOX_FOYER_PATH), "", "foyer")):
+                             (_read(settings.ABOX_INT_FONC_01_PATH), "", "foyer")):
         bilan, _ = _generate_risk_analysis(abox, cti, eol=_fonds_eol())
         for f in bilan:
             assert f.get("linkage") in _FERMÉ | {None}, (

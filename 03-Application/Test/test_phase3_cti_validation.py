@@ -18,10 +18,10 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from core.config import (
-    TBOX_MASTER_PATH,
-    SHACL_MASTER_PATH,
-    ABOX_RED_PATH,
-    ABOX_CTI_PATH,
+    TBOX_REF_SOCLE_PATH,
+    SHACL_REF_SOCLE_PATH,
+    ABOX_P2_CYBERCHAIN_PATH,
+    ABOX_EXT_CTI_PATH,
     DKG_TBOX,
     DKG_DATA,
     DKG_CTI
@@ -39,16 +39,16 @@ def combined_graph():
     g = Graph()
     
     # 1. Chargement TBox
-    assert TBOX_MASTER_PATH.exists(), f"Fichier TBox introuvable : {TBOX_MASTER_PATH}"
-    g.parse(str(TBOX_MASTER_PATH), format="turtle")
+    assert TBOX_REF_SOCLE_PATH.exists(), f"Fichier TBox introuvable : {TBOX_REF_SOCLE_PATH}"
+    g.parse(str(TBOX_REF_SOCLE_PATH), format="turtle")
     
     # 2. Chargement ABox RED (Cartographie interne)
-    assert ABOX_RED_PATH.exists(), f"Fichier ABox RED introuvable : {ABOX_RED_PATH}"
-    g.parse(str(ABOX_RED_PATH), format="turtle")
+    assert ABOX_P2_CYBERCHAIN_PATH.exists(), f"Fichier ABox RED introuvable : {ABOX_P2_CYBERCHAIN_PATH}"
+    g.parse(str(ABOX_P2_CYBERCHAIN_PATH), format="turtle")
     
     # 3. Chargement ABox CLEAR (CTI Externe)
-    assert ABOX_CTI_PATH.exists(), f"Fichier ABox CTI introuvable : {ABOX_CTI_PATH}"
-    g.parse(str(ABOX_CTI_PATH), format="turtle")
+    assert ABOX_EXT_CTI_PATH.exists(), f"Fichier ABox CTI introuvable : {ABOX_EXT_CTI_PATH}"
+    g.parse(str(ABOX_EXT_CTI_PATH), format="turtle")
     
     return g
 
@@ -118,8 +118,8 @@ def test_shacl_conformance_phase3(combined_graph):
     Exigence: EXG-FWK-P3-CTI_1
     Vérifie la conformité SHACL intégrale du graphe d'union vis-à-vis des contraintes SHACL Master.
     """
-    assert SHACL_MASTER_PATH.exists(), f"Fichier SHACL introuvable : {SHACL_MASTER_PATH}"
-    shacl_graph = Graph().parse(str(SHACL_MASTER_PATH), format="turtle")
+    assert SHACL_REF_SOCLE_PATH.exists(), f"Fichier SHACL introuvable : {SHACL_REF_SOCLE_PATH}"
+    shacl_graph = Graph().parse(str(SHACL_REF_SOCLE_PATH), format="turtle")
 
     conforms, results_graph, results_text = validate(
         data_graph=combined_graph,

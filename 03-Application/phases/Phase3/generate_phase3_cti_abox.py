@@ -23,8 +23,8 @@ from rdflib import Graph, Literal, RDF, RDFS, OWL, XSD
 from core.config import (
     DKG_TBOX,
     DKG_CTI,
-    DIR_ABOX_EXTERNE,
-    ABOX_CTI_PATH,
+    DIR_COFFRE_ABOX_EXT,
+    ABOX_EXT_CTI_PATH,
     INPUT_CTI_JSON_PATH
 )
 
@@ -93,9 +93,9 @@ def generate_phase3():
     g = build_cti_graph(cti_data)
 
     # Écriture DIRECTE dans le Master Transversal TLP:CLEAR (GOU_2 v2.3)
-    DIR_ABOX_EXTERNE.mkdir(parents=True, exist_ok=True)
-    g.serialize(destination=str(ABOX_CTI_PATH), format="turtle")
-    print(f"✅ ABox CTI Externe générée en direct (Master TLP:CLEAR) : {ABOX_CTI_PATH} ({len(g)} triplets)")
+    DIR_COFFRE_ABOX_EXT.mkdir(parents=True, exist_ok=True)
+    g.serialize(destination=str(ABOX_EXT_CTI_PATH), format="turtle")
+    print(f"✅ ABox CTI Externe générée en direct (Master TLP:CLEAR) : {ABOX_EXT_CTI_PATH} ({len(g)} triplets)")
 
 
 if __name__ == "__main__":

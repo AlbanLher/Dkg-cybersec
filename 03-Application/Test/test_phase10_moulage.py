@@ -38,18 +38,18 @@ dkg-data:SVC-Test-LKG a dkg:Microservice ;
 
 
 def _terrain_v0() -> str:
-    return _read(settings.SEED_ABOX_SO2_PATH)
+    return _read(settings.ABOX_INT_FONC_03_PATH)
 
 
 def _tbox_exposition() -> str:
-    return _read(settings.SEED_TBOX_EXPOSITION_PATH)
+    return _read(settings.TBOX_REF_EXPOSITION_PATH)
 
 
 def _proposition_smbv1():
     """Matière première : la proposition LKG_2 du littéral SMBv1 (terrain v0
     seul, l'implicite y est genu) + le finding correspondant."""
     terrain = _terrain_v0()
-    fonds = _read(settings.EOL_FONDS_RECETTE_PATH)
+    fonds = _read(settings.ABOX_EXT_EOL_RECETTE_PATH)
     bilan, _ = _generate_risk_analysis(terrain, _CTI_BULLETIN_SO2, eol=fonds)
     props = construire_propositions(bilan, terrain, fonds)
     smb = [f for f in bilan

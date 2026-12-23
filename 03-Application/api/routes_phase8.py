@@ -163,8 +163,8 @@ async def run_phase8_audit(payload: AuditRequest):
     # reçoit le volume EOL de l'ABox Externe (lecture SSOT pure, TLP:CLEAR).
     # Volume absent => chaîne vide : enrichissement vide, jamais de crash
     # (offline-first). Aucune logique métier ici : aiguillage pur.
-    eol_content = (_read(settings.ABOX_EXTERNE_EOL_PATH)
-                   if settings.ABOX_EXTERNE_EOL_PATH.exists() else "")
+    eol_content = (_read(settings.ABOX_EXT_EOL_PATH)
+                   if settings.ABOX_EXT_EOL_PATH.exists() else "")
     nl_bilan, delta_tbox = _generate_risk_analysis(abox_content, cti_content,
                                                    eol=eol_content)
     return AuditResponse(tbox_ttl=tbox_content, abox_ttl=abox_content,

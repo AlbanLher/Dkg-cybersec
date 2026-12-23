@@ -2,8 +2,8 @@
 # core/confrontation.py — TLP:AMBER (RBox applicative P8/P9)
 # CONFRONTATION_1 : la SEULE porte d'entrée des vulnérabilités dans le graphe
 # local (standard P9 : le scan/seed ne produit que de l'inventaire).
-# Calé sur le SSOT core.config : SEED_ABOX_HOTE_PATH / SEED_ABOX_FOYER_PATH /
-# SEED_CTI_CLEAR_PATH (fonds TLP:CLEAR = DKG_ABox_CTI_External.ttl),
+# Calé sur le SSOT core.config : ABOX_INT_FONC_02_PATH / ABOX_INT_FONC_01_PATH /
+# ABOX_EXT_CTI_PATH (fonds TLP:CLEAR = DKG_ABox_CTI_External.ttl),
 # WORKSET_ABOX_RED (écriture findings), namespaces DKG_DATA/DKG_CTI.
 #
 # Aucune écriture des seeds (RES_1). Les findings produits sont écrits dans
@@ -98,9 +98,9 @@ SELECT (COUNT(?v) AS ?n) WHERE {
 
 def load_inventory(mode: str = "foyer") -> Graph:
     """Charge l'ABox seed du mode demandé (lecture seule — RES_1).
-    mode='foyer' -> SEED_ABOX_FOYER_PATH ; 'hote' -> SEED_ABOX_HOTE_PATH."""
-    path = (config.SEED_ABOX_FOYER_PATH if mode == "foyer"
-            else config.SEED_ABOX_HOTE_PATH)
+    mode='foyer' -> ABOX_INT_FONC_01_PATH ; 'hote' -> ABOX_INT_FONC_02_PATH."""
+    path = (config.ABOX_INT_FONC_01_PATH if mode == "foyer"
+            else config.ABOX_INT_FONC_02_PATH)
     g = Graph()
     g.parse(str(path), format="turtle")
     return g
@@ -117,7 +117,7 @@ def run_confrontation(g: Graph,
                       funds_path: Optional[Path] = None,
                       sources: Optional[List[str]] = None) -> Dict[str, Any]:
     """CTI COCHÉ : exécution de CONFRONTATION_1 contre le fonds CLEAR
-    (SEED_CTI_CLEAR_PATH) — sans jamais polluer l'ABox locale.
+    (ABOX_EXT_CTI_PATH) — sans jamais polluer l'ABox locale.
 
     EXG-MET-P8-CON_1 : le fonds est parsé dans un graphe TEMPORAIRE ; la règle
     s'exécute sur l'union (inventaire + fonds) ; seuls les findings
@@ -129,11 +129,11 @@ def run_confrontation(g: Graph,
     CVE dont AU MOINS une provenance ∈ sources participent à la règle.
     sources=None/[] => tout le fonds (aucun filtre).
     Retourne les stats + findings pour l'IHM (compteurs avant/après)."""
-    path = Path(funds_path) if funds_path else config.SEED_CTI_CLEAR_PATH
+    path = Path(funds_path) if funds_path else config.ABOX_EXT_CTI_PATH
     if not path.exists():
         raise FileNotFoundError(
             f"Fonds CTI introuvable : {path} — déposer DKG_ABox_CTI_External.ttl "
-            f"dans {config.DIR_SEED_CTI_CLEAR} (seed TLP:CLEAR)."
+            f"dans {config.DIR_COFFRE_ABOX_EXT} (seed TLP:CLEAR)."
         )
     before = count_local_vulnerabilities(g)
 

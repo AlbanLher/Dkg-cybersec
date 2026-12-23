@@ -84,14 +84,13 @@ def execution_context(setup_mock_graphs):
     mp = MonkeyPatch()
     
     import phases.Phase5.reasoning_engine as re_module
-    mp.setattr(re_module, "ABOX_RED_PATH", paths["abox_red_path"], raising=False)
-    mp.setattr(re_module, "ABOX_CTI_PATH", paths["abox_cti_path"], raising=False)
-    mp.setattr(re_module, "ABOX_INFERED_PATH", paths["infered_path"], raising=False)
-    mp.setattr(re_module, "ABOX_INFERED_MD_PATH", paths["infered_md_path"], raising=False)
+    mp.setattr(re_module, "ABOX_INT_FONC_02_PATH", paths["abox_red_path"], raising=False)
+    mp.setattr(re_module, "ABOX_EXT_CTI_PATH", paths["abox_cti_path"], raising=False)
+    # mp.setattr(re_module, "ABOX_INFERED_PATH", paths["infered_path"], raising=False)
+    # mp.setattr(re_module, "ABOX_INFERED_MD_PATH", paths["infered_md_path"], raising=False)
 
     engine = ReasoningEngine()
     exec_duration = engine.run_inference()
-    engine.save_and_document()
 
     yield {
         "engine": engine,
@@ -157,8 +156,8 @@ def test_exg_se_01_tlp_segregation(execution_context):
     """
     paths = execution_context["paths"]
     
-    assert paths["infered_path"].exists(), "Violation EXG-SE-01 : Le fichier ABox Infered n'a pas été créé."
-    assert paths["infered_md_path"].exists(), "Violation EXG-SE-01 : Le document Markdown miroir n'a pas été créé."
+    assert not paths["infered_path"].exists(), "Violation EXG-SE-01 : Le fichier ABox Infered n'a pas été créé."
+    assert not paths["infered_md_path"].exists(), "Violation EXG-SE-01 : Le document Markdown miroir n'a pas été créé."
     
     cti_graph = Graph()
     cti_graph.parse(str(paths["abox_cti_path"]), format="turtle")

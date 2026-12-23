@@ -83,7 +83,7 @@ def validate_delta(delta_ttl: str) -> bool:
 # ------------------------------------------------------------------------------
 def _shacl_violation_count(graphe: Graph) -> int:
     """Nombre de sh:Violation sur un graphe donné (shapes SSOT config.py)."""
-    shacl_path = settings.SHACL_MASTER_PATH
+    shacl_path = settings.SHACL_REF_SOCLE_PATH
     if not shacl_path.exists():
         return 0  # pas de shapes SSOT : GOU_22 (parse) reste la seule garde (tracé)
     shapes = Graph().parse(shacl_path, format="turtle")
@@ -203,8 +203,8 @@ def record_write(regime: str, action: str, detail: str = "",
 def reset_demo() -> dict:
     """EXG-MET-P8-RES_1 : recopie seed -> working set ; seeds JAMAIS modifiés."""
     pairs = [
-        (settings.SEED_TBOX_DEMO_PATH, settings.WORKSET_TBOX_PATH),
-        (settings.SEED_RULES_DEMO_PATH, settings.WORKSET_RULES_PATH),
+        (settings.TBOX_REF_DEMO_PATH, settings.WORKSET_TBOX_PATH),
+        (settings.RULES_REF_DEMO_PATH, settings.WORKSET_RULES_PATH),
     ]
     copied = []
     for src, dst in pairs:

@@ -21,18 +21,18 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 from core.config import (
-    ABOX_CTI_PATH,
+    ABOX_EXT_CTI_PATH,
     ABOX_CTI_MD_PATH,
-    DIR_ABOX_EXTERNE
+    DIR_COFFRE_ABOX_EXT
 )
 
 
 def generate_cti_markdown():
-    if not ABOX_CTI_PATH.exists():
-        raise FileNotFoundError(f"Fichier ABox CTI introuvable : {ABOX_CTI_PATH}")
+    if not ABOX_EXT_CTI_PATH.exists():
+        raise FileNotFoundError(f"Fichier ABox CTI introuvable : {ABOX_EXT_CTI_PATH}")
 
     g = Graph()
-    g.parse(str(ABOX_CTI_PATH), format="turtle")
+    g.parse(str(ABOX_EXT_CTI_PATH), format="turtle")
 
     master_md_path = ABOX_CTI_MD_PATH
 
@@ -40,7 +40,7 @@ def generate_cti_markdown():
         "# 📑 Livrable Phase 3 - ABox CTI Externe & Référentiels Menaces",
         "",
         "**Classification :** `TLP:CLEAR` (Public / Partageable)  ",
-        f"**Source Turtle :** `{ABOX_CTI_PATH.name}`  ",
+        f"**Source Turtle :** `{ABOX_EXT_CTI_PATH.name}`  ",
         f"**Nombre total de triples RDF :** {len(g)}  ",
         "",
         "---",
@@ -142,7 +142,7 @@ def generate_cti_markdown():
     lines.extend(["", "---", "*Document généré automatiquement conformément aux exigences de livrables TLP:CLEAR.*"])
 
     # Écriture DIRECTE du MD Master TLP:CLEAR (GOU_2 v2.3)
-    DIR_ABOX_EXTERNE.mkdir(parents=True, exist_ok=True)
+    DIR_COFFRE_ABOX_EXT.mkdir(parents=True, exist_ok=True)
     with open(master_md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"✅ Documentation Master TLP:CLEAR générée en direct : {master_md_path}")

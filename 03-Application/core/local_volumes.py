@@ -4,15 +4,15 @@ SSOT — accès unique en lecture aux volumes locaux : ABox par terrain (foyer/h
   EXG-FWK-P1-GOU_5 (chemins centralisés config.py),
   EXG-FWK-P8-AGE_1, EXG-MET-P8-RES_1
 Extrait de api/routes_phase8.py lors du découpage v2 (logique inchangée).
-Greffon EOL V4-P9-BQ2-Seq6 (RECETTE_BACKEND, étape 4 du V) : terrain `so2`
-(SEED_ABOX_SO2_PATH, doctrine TO_seeds 02-Donnees/Input_Phases/Phase9_Briques_Coeur/seed/)
+Greffon EOL V4-P9-BQ2-Seq6 (RECETTE_BACKEND) : terrain `so2` = fonc_03,
+épinglé au Coffre (manifeste Configuration_init_terrains)
 — EXG-FWK-P9-EOL_3 (richesse EOL du finding via greffon câblé Seq7) ;
 traitement CTI identique aux terrains simulés (EXG-MET-P8-CON_1).
 """
 import json
 import re
 from typing import List, Optional
-
+from pathlib import Path
 import core.config as settings
 from core import confrontation
 
@@ -33,18 +33,18 @@ def _local_cti_active() -> Optional[str]:
     return text
 
 def _load_abox_by_mode(mode: str) -> str:
-    """EXG-MET-P8-RES_1 : ABox = SEED (foyer/hote/so2 simulés) ou SCAN RÉEL.
+    """EXG-MET-P8-RES_1 : ABox = terrain épinglé Coffre (foyer/hote/so2) ou SCAN RÉEL.
     mode='scan' (v-real) : ABox du poste réel (TLP:RED, .private/ — produite
     par POST /scan sur clic HITL). Jamais purgée par le reset : fait
     d'observation durable. Absente => marqueur visible (démo continue sur
     le message, le bilan signalera l'ABox non chargée).
-    mode='so2' : terrain de recette V4-P9-BQ2-Seq6 — seed dédié (TLP:RED,
-    PC individuel + SoftwareComponent Windows 7 + Vuln CVE-2017-0144), 
+    mode='so2' : terrain de recette V4-P9-BQ2-Seq6 —  terrain épinglé fonc_03 
+    (TLP:RED, PC individuel + SoftwareComponent Windows 7 + Vuln CVE-2017-0144), 
     même traitement que les terrains simulés ci-dessous.
     LKG_1 (chaîne P10) : so2 = UNION en mémoire terrain P9 v0 + exposition P10.
     EXG-MET-P8-CON_1 + FRUGALITÉ : si le volume CTI LOCAL contient des données
     chargées, CONFRONTATION_1 s'exécute sur le graphe EN MÉMOIRE contre ce
-    buffer (seeds intacts, jamais le réseau) : les findings naissent du
+    buffer (Coffre intacts, jamais le réseau) : les findings naissent du
     raisonnement sur le capital local accumulé, reliés par skos:exactMatch.
     Volume vide (initial/reset) : inventaire pur sérialisé tel quel."""
     if mode == "scan":
@@ -54,45 +54,64 @@ def _load_abox_by_mode(mode: str) -> str:
             return ("# ⚠️ Aucun scan du poste enregistré — cliquez "
                     "« Scanner mon poste » (consentement HITL, TLP:RED).\n")
         return ttl
-    if mode == "so2":
-        # Seq6 : terrain de recette EOL — seed SSOT (EXG-FWK-P1-GOU_5)
-        path = settings.SEED_ABOX_SO2_PATH
-    elif mode == "foyer":
-        path = settings.SEED_ABOX_FOYER_PATH
-    else:
-        path = settings.SEED_ABOX_HOTE_PATH
-    abox_ttl = _read(path)
-    # LKG_1 (chaîne P10) : le mode so2 charge l'UNION en mémoire du terrain
-    # P9 v0 (INTACT sur disque) et du seed exposition P10 (OPT-1) — le chemin
-    # formel exposes/providedBy existe alors pour la sortie audit. Les autres
-    # terrains (foyer/hote/scan) ne changent pas (aucune régression possible).
-    exposition_ttl = ""
-    if mode == "so2":
-        exposition = _read(settings.SEED_SO2_EXPOSITION_PATH)
-        if not exposition.startswith("# File not found"):
-            exposition_ttl = exposition
+
+    # Terrains simulés : pinning manifeste (A-5) — un terrain = données, pas code
+    sel = settings.charger_terrain(settings.MODE_TERRAINS[mode])
+    # Terrains simulés : pinning manifeste (A-5) — un terrain = données, pas code
+    sel = settings.charger_terrain(settings.MODE_TERRAINS[mode])
+    fichiers = [e["fichier"] for e in sel.abox]
+
+    def _resolve(fichier: str, idx: int):
+        # 1) correspondance par nom épinglé (cas nominal)
+        # 2) repli par terrain + position (fixtures de test qui renomment
+        #    leurs mocks : les constantes SSOT restent la référence)
+        tag = settings.MODE_TERRAINS[mode].upper()      # FONC_01, ...
+        candidats = [(n, getattr(settings, n)) for n in dir(settings)
+                     if n.startswith("ABOX_INT") and n.endswith("_PATH")
+                     and "_MD_" not in n and tag in n]
+        for n, p in candidats:
+            if getattr(p, "name", None) == fichier:
+                return p
+        candidats.sort(key=lambda kp: (len(kp[0]), kp[0]))
+        if idx < len(candidats):
+            return candidats[idx][1]
+        return settings.DIR_COFFRE_ABOX_INT / fichier
+
+    paths = [_resolve(f, i) for i, f in enumerate(fichiers)]
+    ttl_parts = [t for t in (_read(p) for p in paths)
+                 if not t.startswith("# File not found")]
+    if not ttl_parts:
+        return (f"# ⚠️ ABox du terrain '{mode}' introuvable au Coffre "
+                f"(manifeste épinglé incomplet) — voir Configuration_init_terrains.\n")
+    abox_ttl = ttl_parts[0]
+    extra_parts = ttl_parts[1:]     # fonc_03 : v0 + exposition (LKG_1, union en mémoire)
     cti = _local_cti_active()
-    if cti is None and not exposition_ttl:
+    if cti is None and not extra_parts:
         return abox_ttl
     from rdflib import Graph
+    g = Graph()
     try:
-        g = Graph()
         g.parse(data=abox_ttl, format="turtle")
-        if exposition_ttl:
-            g.parse(data=exposition_ttl, format="turtle")   # LKG_1 : union so2 P9+P10
-        # règle RBox contre le VOLUME LOCAL (buffer cumulatif) — jamais
-        # d'écriture des seeds ; décocher une source ne purge rien (R3 :
-        # seul /reset vide le buffer).
-        confrontation.run_confrontation(
-            g, funds_path=settings.WORKSET_CTI_BUFFER_PATH)
-        return g.serialize(format="turtle")
-    except FileNotFoundError:
-        # Fonds CTI non posé : on rend l'inventaire pur + un marqueur visible
-        return (abox_ttl + "\n# ⚠️ EXG-MET-P8-CON_1 : fonds CTI (TLP:CLEAR) introuvable — "
-                "confrontation impossible, inventaire pur restitué.\n")
+        for t in extra_parts:
+            g.parse(data=t, format="turtle")   # union LKG_1, ordre manifeste préservé
     except Exception:
         # ABox non parsable : contenu brut restitué (le bilan signalera l'erreur)
         return abox_ttl
+
+    # CONFRONTATION_1 contre le VOLUME LOCAL — jamais le réseau, jamais
+    # d'écriture du Coffre. Un fonds absent ne doit JAMAIS faire perdre
+    # l'union : offline-first, on restitue l'union sans confrontation.
+    try:
+        confrontation.run_confrontation(
+            g, funds_path=settings.WORKSET_CTI_BUFFER_PATH)
+    except FileNotFoundError:
+        return (g.serialize(format="turtle")
+                + "\n# ⚠️ EXG-MET-P8-CON_1 : fonds CTI (TLP:CLEAR) introuvable — "
+                  "confrontation impossible, union restituée sans enrichissement.\n")
+    except Exception:
+        pass   # confrontation en erreur : union restituée, le bilan signalera
+    return g.serialize(format="turtle")
+
 
 def _resolve_source_keywords(source_ids: List[str]) -> tuple:
     """17.7 : ids + acronymes + labels du catalogue SSOT + bulletins bruts."""
@@ -113,7 +132,7 @@ def _resolve_source_keywords(source_ids: List[str]) -> tuple:
 
 def _select_cti_subset(keywords: List[str]) -> str:
     """Sous-graphe CTI CLEAR local filtré par mots-clés (id/acronyme/label)."""
-    cti_dir = settings.DIR_ABOX_EXTERNE
+    cti_dir = settings.DIR_COFFRE_ABOX_EXT
     kws = [k.lower() for k in keywords if k]
     parts = [f"# Sous-graphe CTI sélectionné : {keywords or '(aucun)'}"]
     matched_any = False

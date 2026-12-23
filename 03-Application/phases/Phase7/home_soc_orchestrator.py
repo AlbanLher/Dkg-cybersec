@@ -5,9 +5,9 @@ import logging
 # Ajout du dossier parent (03-Application) au chemin Python pour importer config
 sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 from core.config import (
-    ABOX_RESIDENTIAL_PATH, 
+    ABOX_INT_FONC_01_PATH, 
     INPUT_RESIDENTIAL_JSON_PATH, 
-    SECURE_ABOX_RESIDENTIAL_PATH, 
+    SECURE_ABOX_INT_FONC_01_PATH, 
     SECURE_INPUT_RESIDENTIAL_PATH
 )
 
@@ -76,10 +76,10 @@ class HomeSOCOrchestrator:
         # Injection dynamique de la source dans l'agent d'inventaire
         if source == "family":
             self.inventory_agent.input_path = INPUT_RESIDENTIAL_JSON_PATH
-            self.inventory_agent.output_turtle_path = ABOX_RESIDENTIAL_PATH
+            self.inventory_agent.output_turtle_path = ABOX_INT_FONC_01_PATH
         else:
             self.inventory_agent.input_path = SECURE_INPUT_RESIDENTIAL_PATH
-            self.inventory_agent.output_turtle_path = SECURE_ABOX_RESIDENTIAL_PATH
+            self.inventory_agent.output_turtle_path = SECURE_ABOX_INT_FONC_01_PATH
 
         # 1. Chargement et validation de l'inventaire
         env = self.inventory_agent.load_and_validate_inventory()

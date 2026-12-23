@@ -52,15 +52,15 @@ dkg-data:Vuln-FF a dkg:Vulnerability ;
 def eol_env(tmp_path, monkeypatch):
     """Sandbox SSOT : volume EOL + fonds + journal sas redirigés vers tmp.
     Le fonds est copié depuis le SSOT du repo (lecture seule)."""
-    fonds_src = settings.EOL_FONDS_RECETTE_PATH
+    fonds_src = settings.ABOX_EXT_EOL_RECETTE_PATH
     assert fonds_src.exists(), f"Fonds EOL de recette introuvable : {fonds_src}"
     funds = tmp_path / "fonds"
     funds.mkdir()
     (funds / "eol_fonds_recette.ttl").write_text(
         fonds_src.read_text(encoding="utf-8"), encoding="utf-8")
-    monkeypatch.setattr(settings, "EOL_FONDS_RECETTE_PATH",
+    monkeypatch.setattr(settings, "ABOX_EXT_EOL_RECETTE_PATH",
                         funds / "eol_fonds_recette.ttl")
-    monkeypatch.setattr(settings, "ABOX_EXTERNE_EOL_PATH",
+    monkeypatch.setattr(settings, "ABOX_EXT_EOL_PATH",
                         tmp_path / "DKG_EOL_Source.ttl")
     monkeypatch.setattr(settings, "WORKSET_HITL_AUDIT_LOG_PATH",
                         tmp_path / "hitl_validation_audit.log")
@@ -75,7 +75,7 @@ def _ingest(eol_env):
 def test_eol1_ingestion_offline_ecrit_le_volume(eol_env):
     """Recette : EXG-FWK-P9-EOL_1 — Integration EOL (moteur)."""
     r = _ingest(eol_env)
-    vol = settings.ABOX_EXTERNE_EOL_PATH
+    vol = settings.ABOX_EXT_EOL_PATH
     assert vol.exists(), "le volume EOL doit etre ecrit dans l ABox Externe"
     assert r["eol_records_added"] == 6, "6 records attendus du fonds de recette"
     assert r["volume_triples"] >= 40
@@ -87,7 +87,7 @@ def test_eol2_namespace_et_marquage_tlp_par_sparql(eol_env):
     """Recette : EXG-FWK-P9-EOL_2 — Namespace dedie dkg-eol."""
     _ingest(eol_env)
     g = Graph()
-    g.parse(str(settings.ABOX_EXTERNE_EOL_PATH), format="turtle")
+    g.parse(str(settings.ABOX_EXT_EOL_PATH), format="turtle")
     q = """
     PREFIX dkg-eol: <http://dkg.cybersec.org/eol#>
     PREFIX dkg: <http://dkg.cybersec.org/tbox#>
@@ -107,7 +107,7 @@ def test_eol3_dates_sourcenote_et_successeur(eol_env):
     """Recette : EXG-FWK-P9-EOL_3 — Date EOL sourcee, propagate, successeur."""
     _ingest(eol_env)
     g = Graph()
-    g.parse(str(settings.ABOX_EXTERNE_EOL_PATH), format="turtle")
+    g.parse(str(settings.ABOX_EXT_EOL_PATH), format="turtle")
     q = """
     PREFIX dkg-eol: <http://dkg.cybersec.org/eol#>
     PREFIX dkg: <http://dkg.cybersec.org/tbox#>
@@ -151,7 +151,7 @@ def test_gtw2_sas_trace_m2_eol_ingest_unique(eol_env):
 def test_res1_fonds_et_seeds_intacts(eol_env):
     """Recette : EXG-MET-P8-RES_1 — Fonds et seeds intacts."""
     import hashlib
-    funds = settings.EOL_FONDS_RECETTE_PATH
+    funds = settings.ABOX_EXT_EOL_RECETTE_PATH
     before = hashlib.sha256(funds.read_bytes()).hexdigest()
     _ingest(eol_env)
     after = hashlib.sha256(funds.read_bytes()).hexdigest()
@@ -163,7 +163,7 @@ def test_greffon_v4_finding_enrichi_eol(eol_env):
     Recette : EXG-FWK-P9-EOL_3
     """
     _ingest(eol_env)
-    vol_ttl = settings.ABOX_EXTERNE_EOL_PATH.read_text(encoding="utf-8")
+    vol_ttl = settings.ABOX_EXT_EOL_PATH.read_text(encoding="utf-8")
     bilan, _ = _generate_risk_analysis(ABOX_TTL, "", eol=vol_ttl)
     hits = [f for f in bilan if f.get("eol_date")]
     assert hits, "le composant Ubuntu 16.04 doit produire un finding EOL"
@@ -180,7 +180,7 @@ def test_greffon_v4_findings_non_eol_inchanges(eol_env):
     Recette : EXG-FWK-P9-EOL_3
     """
     _ingest(eol_env)
-    vol_ttl = settings.ABOX_EXTERNE_EOL_PATH.read_text(encoding="utf-8")
+    vol_ttl = settings.ABOX_EXT_EOL_PATH.read_text(encoding="utf-8")
     base, delta_base = _generate_risk_analysis(ABOX_TTL, "", eol="# volume vide simulé")
     enrichi, delta_enrichi = _generate_risk_analysis(ABOX_TTL, "", eol=vol_ttl)
     fire = [f for f in enrichi if "Firefox" in f["component"]]
@@ -201,27 +201,27 @@ def test_v5_route_post_eol_ingest(eol_env):
     assert resp.status_code == 200
     body = resp.json()
     assert body["eol_records_added"] == 6
-    assert settings.ABOX_EXTERNE_EOL_PATH.exists()
+    assert settings.ABOX_EXT_EOL_PATH.exists()
 
 # --- Robustesse : intrants absents, jamais de crash ---------------------------
 def test_intrant_absent_pas_de_crash(eol_env, monkeypatch):
     """
     Recette : EXG-FWK-P9-EOL_1
     """
-    monkeypatch.setattr(settings, "EOL_FONDS_RECETTE_PATH",
+    monkeypatch.setattr(settings, "ABOX_EXT_EOL_RECETTE_PATH",
                         eol_env / "inexistant.ttl")
     r = _ingest(eol_env)
     assert r["eol_records_added"] == 0, "fonds absent : 0 ajout, pas de crash"
-    assert settings.ABOX_EXTERNE_EOL_PATH.exists()
+    assert settings.ABOX_EXT_EOL_PATH.exists()
 
 # --- Robustesse : fonds corrompu, marqueur visible, pas de crash -------------
 def test_fonds_corrompu_marqueur_visible_pas_de_crash(eol_env):
     """
     Recette : EXG-FWK-P9-EOL_1
     """
-    settings.EOL_FONDS_RECETTE_PATH.write_text(
+    settings.ABOX_EXT_EOL_RECETTE_PATH.write_text(
         "Ceci n est pas du Turtle du tout {{{{", encoding="utf-8")
     r = _ingest(eol_env)
     assert r["eol_records_added"] == 0, "fonds corrompu : ingestion ignoree"
-    vol = settings.ABOX_EXTERNE_EOL_PATH.read_text(encoding="utf-8")
+    vol = settings.ABOX_EXT_EOL_PATH.read_text(encoding="utf-8")
     assert "non parsable" in vol, "marqueur visible dans le volume EOL"

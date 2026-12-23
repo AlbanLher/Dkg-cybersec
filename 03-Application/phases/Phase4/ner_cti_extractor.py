@@ -26,10 +26,10 @@ if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
 from core.config import (
-    TBOX_MASTER_PATH,
-    DIR_INPUTS_P4,
-    DIR_ABOX_EXTERNE,
-    ABOX_CTI_U_PATH,
+    TBOX_REF_SOCLE_PATH,
+    DIR_GENE_CTI_TEXTUELLE,
+    DIR_COFFRE_ABOX_EXT,
+    ABOX_EXT_CTI_U_PATH,
     DKG_TBOX,
     DKG_CTI
 )
@@ -45,8 +45,8 @@ class CTIUnstructuredExtractor:
 
     def _load_tbox_semantics(self) -> None:
         """Charge la sémantique et les concepts définis dans le Socle TBox."""
-        if TBOX_MASTER_PATH.exists():
-            self.tbox.parse(str(TBOX_MASTER_PATH), format="turtle")
+        if TBOX_REF_SOCLE_PATH.exists():
+            self.tbox.parse(str(TBOX_REF_SOCLE_PATH), format="turtle")
 
     def _bind_namespaces(self, graph: Graph) -> None:
         """Déclaration explicite des préfixes RDF canoniques sur le graphe cible.
@@ -113,12 +113,12 @@ class CTIUnstructuredExtractor:
 
     def process_all_sources(self) -> None:
         """Scan et traitement des sources textuelles brutes."""
-        if not DIR_INPUTS_P4.exists():
-            print(f"⚠️ Répertoire source introuvable : {DIR_INPUTS_P4}")
+        if not DIR_GENE_CTI_TEXTUELLE.exists():
+            print(f"⚠️ Répertoire source introuvable : {DIR_GENE_CTI_TEXTUELLE}")
             return
 
-        txt_files = list(DIR_INPUTS_P4.glob("*.txt"))
-        print(f"🔍 [{len(txt_files)}] fichier(s) texte trouvé(s) dans {DIR_INPUTS_P4}")
+        txt_files = list(DIR_GENE_CTI_TEXTUELLE.glob("*.txt"))
+        print(f"🔍 [{len(txt_files)}] fichier(s) texte trouvé(s) dans {DIR_GENE_CTI_TEXTUELLE}")
 
         for file_path in txt_files:
             content = file_path.read_text(encoding="utf-8")
@@ -129,8 +129,8 @@ class CTIUnstructuredExtractor:
         output_graph = Graph()
 
         # Récupération de l'existant s'il existe
-        if ABOX_CTI_U_PATH.exists():
-            output_graph.parse(str(ABOX_CTI_U_PATH), format="turtle")
+        if ABOX_EXT_CTI_U_PATH.exists():
+            output_graph.parse(str(ABOX_EXT_CTI_U_PATH), format="turtle")
 
         # Bind canonique sur le graphe sérialisé, APRÈS le parse de l'existant
         # (replace=True purge les alias hérités des runs précédents)
@@ -142,8 +142,8 @@ class CTIUnstructuredExtractor:
         final_len = len(output_graph)
 
         # Sérialisation DIRECTE au Master Transversal TLP:CLEAR (une seule écriture)
-        DIR_ABOX_EXTERNE.mkdir(parents=True, exist_ok=True)
-        output_graph.serialize(destination=str(ABOX_CTI_U_PATH), format="turtle")
+        DIR_COFFRE_ABOX_EXT.mkdir(parents=True, exist_ok=True)
+        output_graph.serialize(destination=str(ABOX_EXT_CTI_U_PATH), format="turtle")
         print(f"✅ ABox CTI-U Master mise à jour en direct ({initial_len} -> {final_len} triplets, "
               f"+{final_len - initial_len} ajouts).")
 

@@ -29,11 +29,11 @@ from core.config import (
     DIR_EMBEDDING_MODEL,
     EMBEDDING_MODEL_NAME,
     MITM_SIMILARITY_THRESHOLD,
-    DIR_TBOX_AMBER,
     DKG_TBOX,
     DKG_DATA,
     DKG_CTI,
-    SH
+    SH,
+    MITM_ALIGNMENT_PATH
 )
 
 TB = "`" * 3  # Évite toute rupture de bloc Markdown
@@ -166,37 +166,23 @@ SELECT DISTINCT ?entity ?label WHERE {
         )
         return self._build_alignment_subgraph(result)
 
-    def save_and_document(self, alignment_graph: Graph, filename_base: str = "DKG_MITM_Alignment"):
-        """Écriture DIRECTE des artefacts TTL et MD dans la zone Master
-        TLP:AMBER (GOU_2 v2.3 — plus de relais snapshot ni copie miroir)."""
-        ttl_master = DIR_TBOX_AMBER / f"{filename_base}.ttl"
-        md_master = DIR_TBOX_AMBER / f"{filename_base}.md"
 
-        # 1. Écriture DIRECTE du Turtle Master
+    def save_and_document(self, alignment_graph: Graph) -> None:
+        """A-4 (D-6) : intermédiaire P5 — écrit au WORKSET (runtime gitignoré),
+        régénéré par le pipeline, consommé par skos_consolidator (R-MITM-01).
+        Jamais dans le stock versionné (doctrine v2)."""
         self.bind_mandatory_prefixes(alignment_graph)
-        alignment_graph.serialize(destination=str(ttl_master), format="ttl")
+        alignment_graph.serialize(destination=str(MITM_ALIGNMENT_PATH), format="ttl")
 
-        # 2. Écriture Documentation Markdown Miroir
-        md_content = f"""# 📑 Documentation Alignment Agent MITM - {filename_base}
+        md_content = f"""# Documentation Alignment Agent MITM
 
-**Classification :** `TLP:AMBER`  
-**Seuil de Similarité Cosinus :** `{self.threshold}`  
+**Classification :** `TLP:AMBER` (intermédiaire workset)
+**Seuil de similarité cosinus :** `{self.threshold}`
 **Nombre de triplets produits :** `{len(alignment_graph)}`
 
 ---
 
-## 📖 Glossaire & Table des Acronymes Métier
-
-| Acronyme | Définition Complète | Contextualisation DKG |
-| :--- | :--- | :--- |
-| **MITM** | Man-In-The-Middle | Agent d'interception et d'alignement sémantique IA. |
-| **NLP** | Natural Language Processing | Traitement automatique du langage via MiniLM. |
-| **SKOS** | Simple Knowledge Organization System | Thésaurus d'alignement d'entités (`skos:exactMatch`). |
-| **SSOT** | Single Source of Truth | Source unique de vérité (`config.py`). |
-
----
-
-## 🔄 Flux d'Interception & Vectorisation IA
+## Flux d'interception & vectorisation IA
 
 {TB}mermaid
 flowchart LR
@@ -206,12 +192,12 @@ flowchart LR
     COS -->|Score < {self.threshold}| INDEP[Entité Indépendante]
 {TB}
 
-*Document généré automatiquement post-alignement MITM.*
+*Document généré automatiquement post-alignement MITM (artefact runtime, régénéré au workset).*
 """
-        with open(md_master, "w", encoding="utf-8") as f:
+        md_path = MITM_ALIGNMENT_PATH.with_suffix(".md")
+        with open(md_path, "w", encoding="utf-8") as f:
             f.write(md_content)
-
-        logger.info(f"[✅] Artefacts MITM (Replay & Auto-Doc) écrits en direct dans {DIR_TBOX_AMBER}")
+        logger.info(f"[✅] Artefacts MITM écrits au workset (A-4) : {MITM_ALIGNMENT_PATH}")
 
 
 if __name__ == "__main__":
@@ -223,4 +209,4 @@ if __name__ == "__main__":
 
     agent.index_existing_knowledge(test_graph)
     subgraph = agent.process_interception(f"{DKG_DATA}candidate_99", "Serveur Contrôleur AD")
-    agent.save_and_document(subgraph, "DKG_MITM_Test_Alignment")
+    agent.save_and_document(subgraph )

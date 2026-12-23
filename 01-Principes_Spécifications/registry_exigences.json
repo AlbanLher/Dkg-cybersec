@@ -1,7 +1,7 @@
 {
-  "version": "2.35",
+  "version": "2.36",
   "generated": "build_registry.py",
-  "arbitrations_applied": 14,
+  "arbitrations_applied": 16,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -521,6 +521,72 @@
       "test": "Recette : posture Windows 7 saisie M1 → contrôles actifs/inactifs lisibles en SPARQL ; ratios frugalité mesurés au canon (triplets ajoutés, persisté/RAM).",
       "recette": "auto",
       "spec_source": "SPC-FWK-P10-Exposition_01"
+    },
+    {
+      "id": "EXG-FWK-P11-AMO_1",
+      "domaine": "QU",
+      "core": false,
+      "titre": "Amorçage sur clone vierge (situation 4)",
+      "critere": "La CI s'exécute sur un clone propre : workset gitignoré et .private absents ; tests tolérants aux absences ; l'amorçage (ensure_directories_exist) est testé comme chemin nominal, jamais une dépendance au poste.",
+      "test": "Recette : CI GitHub Actions + test amorçage tmp_path",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-FWK-P11-ARB_1",
+      "domaine": "OR",
+      "core": true,
+      "titre": "Arbitrage GO/NO-GO chiffré (clôture)",
+      "critere": "La Synthèse de Clôture documente la décision avec les chiffres de l'abaque et du benchmark : limites du standard pur, gains du store natif W3C, conditions de la rupture ; la vraie question Neo4j reste conditionnée par la phase dédiée (on ne s'engage qu'avec les chiffres).",
+      "test": "Inspection : Synthèse de Clôture Phase_Content.md P11 §9 + arbitrages.json",
+      "recette": "inspection",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-FWK-P11-GAR_1",
+      "domaine": "SE",
+      "core": true,
+      "titre": "Gardien ABox — détection hybride v0",
+      "critere": "Le détecteur mot-clé v0 (déterministe) reste le repli ; toute décision HITL (approbation comme rejet) est journalisée dans l'audit trail du workset avec sa preuve (littéral ABox, entité CTI, confiance).",
+      "test": "Recette : test_phase11_gardien_abox.py (journalisation approbation/rejet, repli v0)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-FWK-P11-GAR_2",
+      "domaine": "SE",
+      "core": true,
+      "titre": "Gardien ABox — formalisation au sas",
+      "critere": "Toute proposition de delta ABox porte du vocabulaire TBox déclaré uniquement, passe par hitm_gateway (workset, jamais les fichiers du Coffre) avec validation HITL obligatoire ; après approbation, le pass SPARQL formel prime et le mot-clé ne s'applique qu'aux expositions sans composant rattaché ; jamais de double chemin de finding.",
+      "test": "Recette : test_phase11_gardien_abox.py (bascule implicite→formel, formel prime)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-FWK-P11-GAR_3",
+      "domaine": "SE",
+      "core": false,
+      "titre": "Gardien ABox — modèle local v1",
+      "critere": "Détecteur v1 local (Ollama/vLLM 1-8B, LoRA) entraîné sur l'audit trail accumulé (paires approbations ET rejets) ; propose-only sans jamais décider, preuve et confiance portées sur chaque proposition ; rejet en cascade du formel ; mode dégradé 0 token maintenu (EXG-FWK-P10-LLM_1M inchangé).",
+      "test": "Recette : test_phase11_gardien_v1.py (propose-only, dégradé, pas d'API distante)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-FWK-P11-REF_1",
+      "domaine": "OR",
+      "core": true,
+      "titre": "Remise en sens des répertoires de données (D-6)",
+      "critere": "Structure cible posée via le SSOT config.py : Source_Gene_Graph (matière première des générateurs TTL), Coffre avec sous-répertoires Graph (TLP_AMBER_TBox, TLP_RED_ABox_Int, TLP_CLEAR_ABox_Ext) et Non_Graph (catalogues et registres), Configuration_init_terrains, Workset sans suffixe de phase ; .private inchangé à la racine ; inférences non persistées (constante héritée auditée, jamais une zone du Coffre) ; les configurations de terrain épinglent fichier et version (_vN) et le montage du terrain valide la conformité SHACL de la sélection (la TBox sélectionnée impose sa loi, échec sonore sinon) ; refactoring en un seul geste avec dry-run témoin : plancher de tests vert identique, registre idempotent, grep des anciens chemins vide.",
+      "test": "Recette : test_phase11_refacto.py (montage de terrain épinglé, passe SHACL d'init, rejeu des chemins SSOT) + grep de sûreté",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
     },
     {
       "id": "EXG-FWK-P2-ABO_1",
@@ -1166,6 +1232,50 @@
       "test": "Revue d'architecture & Dossier d'arbitrage (.md)",
       "recette": "inspection",
       "spec_source": "SPC-TEC-P08-green_development_framework_01"
+    },
+    {
+      "id": "EXG-TEC-P11-ABA_1",
+      "domaine": "HW",
+      "core": true,
+      "titre": "Abaque 4 couches data",
+      "critere": "L'abaque chiffre les quatre couches (repos distants — volumétrie déclarée par descripteur, jamais téléchargés en Air-Gapped ; fichiers locaux ; RAM ; distribution par extrapolation) et étend GET /frugality ; chaque chiffre porte sa méthode de mesure.",
+      "test": "Recette : test_phase11_abaque.py (cohérence des couches, exposition API)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-TEC-P11-ABA_2",
+      "domaine": "HW",
+      "core": false,
+      "titre": "Empreinte RAM réelle (D-4)",
+      "critere": "L'empreinte RAM de branchement est mesurée au runtime (RSS réel via le simulateur) et inscrite à la couche 3 de l'abaque, modèles IA locaux inclus (embeddings, NER, détecteur v1) ; l'estimé len(g)×Ko/triplet reste affiché comme ordre de grandeur distinct.",
+      "test": "Recette : test_phase11_abaque.py (mesure RSS inscrite, distincte de l'estimé)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-TEC-P11-BEN_1",
+      "domaine": "HW",
+      "core": true,
+      "titre": "Benchmark storage W3C pur vs Oxigraph",
+      "critere": "Un même protocole de charge (volumes du simulateur) est rejoué sur rdflib et Oxigraph ; résultats reproductibles par recette ; Neo4j figure en comparatif documentaire (pertes sémantiques formalisées) sans brique de traduction ; le protocole, pas les intuitions, fait foi.",
+      "test": "Recette : test_phase11_benchmark.py (rejeu du protocole, export des mesures)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+    },
+    {
+      "id": "EXG-TEC-P11-SIM_2",
+      "domaine": "TEC",
+      "core": false,
+      "titre": "Simulateur ETI aligné SSOT",
+      "critere": "Personas DemoConfig (foyer→ETI) générés en volumes synthétiques (situation 5 de la doctrine 02-Donnees) ; sorties en workset/simulation jetables ; aucune écriture dans le Coffre ni les configurations de terrain.",
+      "test": "Recette : test_phase11_simulateur.py (génération personas, isolement écritures)",
+      "recette": "auto",
+      "phase": "P11",
+      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
     },
     {
       "id": "EXG-TEC-P2-ABO_1",

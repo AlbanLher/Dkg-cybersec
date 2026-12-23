@@ -26,12 +26,13 @@ if str(APP_DIR) not in sys.path:
 
 from core.config import (
     DKGConfig,
-    TBOX_MASTER_PATH,
-    SHACL_MASTER_PATH,
-    ABOX_MASTER_PATH,
+    TBOX_REF_SOCLE_PATH,
+    SHACL_REF_SOCLE_PATH,
+    ABOX_P2_CYBERCHAIN_PATH,
     DKG_TBOX,
     DKG_DATA,
-    DIR_MASTER_ABOX,
+    DIR_COFFRE_ABOX_INT,
+    ABOX_EXT_EOL_RECETTE_PATH
 )
 
 
@@ -49,7 +50,7 @@ def test_exg_gou_5_ssot_config_contrat():
     assert cfg.dir_root == cfg.dir_app.parent
     assert cfg.dir_data == cfg.dir_root / "02-Donnees"
     # 2. les chemins module-level du SSOT sont cohérents avec l instance
-    assert TBOX_MASTER_PATH == cfg.dir_master_tbox / "DKG_TBox_Master.ttl"
+    assert TBOX_REF_SOCLE_PATH == cfg.dir_coffre_tbox_amber / "DKG_TBox_Ref_Socle.ttl"
     # 3. extra=ignore : une clé parasite ne fait pas échouer le SSOT
     #    (validé par instanciation directe, cf. model_config)
     assert DKGConfig.model_config.get("extra") == "ignore"
@@ -73,10 +74,10 @@ def test_exg_gou_5_ssot_env_override(monkeypatch):
 def full_graph() -> Graph:
     """Même fixture que test_phase2_abox (TBox + ABox Master)."""
     g = Graph()
-    assert TBOX_MASTER_PATH.exists(), f"Fichier TBox Master introuvable : {TBOX_MASTER_PATH}"
-    assert ABOX_MASTER_PATH.exists(), f"Fichier ABox Master introuvable : {ABOX_MASTER_PATH}"
-    g.parse(str(TBOX_MASTER_PATH), format="turtle")
-    g.parse(str(ABOX_MASTER_PATH), format="turtle")
+    assert TBOX_REF_SOCLE_PATH.exists(), f"Fichier TBox Master introuvable : {TBOX_REF_SOCLE_PATH}"
+    assert ABOX_P2_CYBERCHAIN_PATH.exists(), f"Fichier ABox Master introuvable : {ABOX_P2_CYBERCHAIN_PATH}"
+    g.parse(str(TBOX_REF_SOCLE_PATH), format="turtle")
+    g.parse(str(ABOX_P2_CYBERCHAIN_PATH), format="turtle")
     return g
 
 
@@ -106,8 +107,8 @@ def test_exg_abo_4_shape_cvss_bornee_declaree():
     """EXG-TEC-P2-ABO_4 (partie 2, preuve CWA) : la borne est DÉCLARÉE dans
     le SHACL Master (sh:in ou minInclusive/maxInclusive sur dkg:cvssScore) —
     c'est la shape qui fait la loi sous CWA, pas seulement le jeu de données."""
-    assert SHACL_MASTER_PATH.exists(), f"Fichier SHACL Master introuvable : {SHACL_MASTER_PATH}"
-    g = Graph().parse(str(SHACL_MASTER_PATH), format="turtle")
+    assert SHACL_REF_SOCLE_PATH.exists(), f"Fichier SHACL Master introuvable : {SHACL_REF_SOCLE_PATH}"
+    g = Graph().parse(str(SHACL_REF_SOCLE_PATH), format="turtle")
     q = """
     PREFIX sh: <http://www.w3.org/ns/shacl#>
     PREFIX dkg: <http://dkg.cybersec.org/tbox#>
@@ -133,10 +134,10 @@ def test_exg_abo_4_cvss_hors_plage_rejete_cwa():
     """EXG-TEC-P2-ABO_4 (partie 3, recette fonctionnelle) : une instance
     portant un score hors plage (10.5) est REJETÉE par la validation SHACL —
 la contrainte est active sous CWA, pas décorative."""
-    assert SHACL_MASTER_PATH.exists()
-    shacl_graph = Graph().parse(str(SHACL_MASTER_PATH), format="turtle")
+    assert SHACL_REF_SOCLE_PATH.exists()
+    shacl_graph = Graph().parse(str(SHACL_REF_SOCLE_PATH), format="turtle")
     g_hors_plage = Graph()
-    g_hors_plage.parse(str(TBOX_MASTER_PATH), format="turtle")
+    g_hors_plage.parse(str(TBOX_REF_SOCLE_PATH), format="turtle")
     g_hors_plage.add((
         DKG_DATA["Vuln-Hors-Plage-Recette-ABO4"],
         URIRef("http://www.w3.org/1999/02/22-rdf-syntax-ns#type"),
@@ -320,8 +321,7 @@ from rdflib import Graph, Namespace, RDF
 def test_exg_fond1_record_smbv1_structure_complete():
     """Recette : EXG-FWK-P10-FOND_1 — record EOL SMBv1 au format canonique
     complet dans le fonds de recette (TLP:CLEAR, fait public, aucune donnee du poste)."""
-    fonds = (Path(__file__).resolve().parents[2]
-             / "02-Donnees/Input_Phases/Phase8_Compliance/eol_fonds_recette.ttl")
+    fonds = ABOX_EXT_EOL_RECETTE_PATH
     assert fonds.exists(), "Fonds EOL de recette introuvable"
     g = Graph()
     g.parse(fonds, format="turtle")

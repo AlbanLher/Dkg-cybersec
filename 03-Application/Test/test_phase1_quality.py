@@ -9,14 +9,15 @@ if str(APP_DIR) not in sys.path:
 
 # Importation directe et exclusive des clés config.py (EXG-OR-05)
 from core.config import (
-    DIR_MASTER_TBOX,
-    TBOX_MASTER_PATH,
+    DIR_COFFRE_TBOX_AMBER,
+    TBOX_REF_SOCLE_PATH,
     DKG_TBOX,
     RDF,
     RDFS,
     OWL,
     SKOS,
-    SH
+    SH,
+    SHACL_REF_SOCLE_PATH
 )
 
 @pytest.mark.non_regression
@@ -81,7 +82,7 @@ def test_markdown_documentation_structure(master_dir):
     """
     exigence : EXG-FWK-P1-GOU_3
     Vérifie la présence du Glossaire, du schéma Mermaid et des tableaux dans le Markdown."""
-    md_file = master_dir / TBOX_MASTER_PATH.with_suffix(".md").name
+    md_file = master_dir / TBOX_REF_SOCLE_PATH.with_suffix(".md").name
     assert md_file.exists(), f"Fichier Markdown introuvable: {md_file}"
     content = md_file.read_text(encoding="utf-8")
     assert "Glossaire des Acronymes" in content, "Glossaire absent du Markdown."
@@ -101,14 +102,12 @@ def test_exg_fwk_p1_gou_2_figeage_par_tag_rejeu_par_checkout(master_dir):
     #    quel chemin interieur ; ancrage = repertoire Master, SSOT).
     tags = subprocess.run(["git", "tag", "-l", "phase1-v1"],
                            capture_output=True, text=True,
-                           cwd=str(DIR_MASTER_TBOX)).stdout.strip()
+                           cwd=str(DIR_COFFRE_TBOX_AMBER)).stdout.strip()
     assert tags == "phase1-v1", (f"Tag de figeage phase1-v1 absent (doctrine "
                                  f"GOU_2 v2.3) — sortie git : {tags!r}")
     # 2. Master complet et parsable : socle vivant, artefacts presents.
-    for ttl_artefact in (TBOX_MASTER_PATH,
-                         DIR_MASTER_TBOX / "DKG_SHACL_Master.ttl",
-                         DIR_MASTER_TBOX / "synthetic_qualification.ttl"):
+    for ttl_artefact in (TBOX_REF_SOCLE_PATH, SHACL_REF_SOCLE_PATH ):
         assert ttl_artefact.exists(), f"Artefact du socle absent du Master : {ttl_artefact}"
         Graph().parse(str(ttl_artefact), format="turtle")   # parse autonome
-    assert (DIR_MASTER_TBOX / TBOX_MASTER_PATH.with_suffix(".md").name).exists(), \
+    assert (DIR_COFFRE_TBOX_AMBER / TBOX_REF_SOCLE_PATH.with_suffix(".md").name).exists(), \
         "Documentation Markdown du socle absente du Master."

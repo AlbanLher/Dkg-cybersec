@@ -1,0 +1,13 @@
+{
+  "terrain": "fonc_03", "nature": "fonctionnel",
+  "tbox":  [{"fichier": "DKG_TBox_Ref_Demo_v1.ttl", "version": "v1"},
+            {"fichier": "DKG_TBox_Ref_Exposition_v1.ttl", "version": "v1"}],
+  "rules": [{"fichier": "DKG_Rules_Ref_Demo_v1.ttl", "version": "v1"}],
+  "shacl": [{"fichier": "DKG_SHACL_Ref_Demo_v1.ttl", "version": "v1"},
+            {"fichier": "DKG_SHACL_Ref_Exposition_v1.ttl", "version": "v1"}],
+  "abox":  [{"fichier": "DKG_ABox-Int_fonc_03_v0.ttl", "version": "v0"},
+            {"fichier": "DKG_ABox-Int_fonc_03_Exposition_v1.ttl", "version": "v1"}],
+  "contrat": "conformite_shacl_selection",
+  "description": "Ex-« so2 » : PC individuel Windows 7 + CVE-2017-0144 — recette EOL P9, exposition P10 ; terrain du récit SOC_1 pour P11B.",
+  "fonctions_assistance": ["enrichissement_eol", "exposition_formelle", "boucle_remediation"]
+}

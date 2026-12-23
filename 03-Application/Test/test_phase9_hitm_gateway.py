@@ -52,15 +52,15 @@ def sandbox(monkeypatch, tmp_path):
         "WORKSET_RULES_PATH": tmp_path / "DKG_RuleSet_Working.rq",
         "WORKSET_CTI_BUFFER_PATH": tmp_path / "cti_buffer.ttl",
         "WORKSET_HITL_AUDIT_LOG_PATH": tmp_path / "hitl_audit.log",
-        "SEED_TBOX_DEMO_PATH": tmp_path / "seed_tbox.ttl",
-        "SEED_RULES_DEMO_PATH": tmp_path / "seed_rules.rq",
-        "SHACL_MASTER_PATH": tmp_path / "DKG_SHACL_Master.ttl",
+        "TBOX_REF_DEMO_PATH": tmp_path / "seed_tbox.ttl",
+        "RULES_REF_DEMO_PATH": tmp_path / "seed_rules.rq",
+        "SHACL_REF_SOCLE_PATH": tmp_path / "DKG_SHACL_Master.ttl",
     }
     for name, path in paths.items():
         monkeypatch.setattr(settings, name, path)
-    paths["SEED_TBOX_DEMO_PATH"].write_text(SEED_TBOX, encoding="utf-8")
-    paths["SEED_RULES_DEMO_PATH"].write_text(SEED_RULES, encoding="utf-8")
-    paths["SHACL_MASTER_PATH"].write_text(SHACL_MASTER, encoding="utf-8")
+    paths["TBOX_REF_DEMO_PATH"].write_text(SEED_TBOX, encoding="utf-8")
+    paths["RULES_REF_DEMO_PATH"].write_text(SEED_RULES, encoding="utf-8")
+    paths["SHACL_REF_SOCLE_PATH"].write_text(SHACL_MASTER, encoding="utf-8")
     reset_demo()  # working set initialisé depuis les seeds du sandbox
     return paths
 
@@ -174,12 +174,12 @@ def test_exg_gtw_10_reset_seed_intact(sandbox):
     """
     Recette : EXG-MET-P8-RES_1
 RES_1 : le reset restaure le working set et ne JAMAIS toucher les seeds."""
-    sha_seed_avant = _sha(sandbox["SEED_TBOX_DEMO_PATH"])
+    sha_seed_avant = _sha(sandbox["TBOX_REF_DEMO_PATH"])
     with open(sandbox["WORKSET_TBOX_PATH"], "a", encoding="utf-8") as f:
         f.write("\ndkg:pollution a owl:Class .\n")
     r = reset_demo()
     assert r["status"] == "SUCCESS", r
-    assert _sha(sandbox["SEED_TBOX_DEMO_PATH"]) == sha_seed_avant
+    assert _sha(sandbox["TBOX_REF_DEMO_PATH"]) == sha_seed_avant
     assert "dkg:pollution" not in \
         sandbox["WORKSET_TBOX_PATH"].read_text(encoding="utf-8")
     assert "HITL_RESET" in _log(sandbox)

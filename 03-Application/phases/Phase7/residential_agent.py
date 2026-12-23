@@ -7,7 +7,7 @@ corrélation CTI, génération de l'ABox résidentielle et du rapport MD.
 Rév. 2026-11-25 (étape 3, vague 3) — v2.3 :
 - ÉCRITURE DIRECTE au Master RED (GOU_2 v2.3) : l'ABox résidentielle et son MD
   vivent désormais dans TLP_RED_Instances_ABox (relogement acté, ex-Snapshots_Phases/Phase7).
-- ABROGATION de la « promotion » par copie sur ABOX_MASTER_PATH (shutil.copy2) :
+- ABROGATION de la « promotion » par copie sur ABOX_INT_FONC_02_PATH (shutil.copy2) :
   l'ABox RED Master a UN SEUL écrivain (generate_phase2_abox, sas v2.3) et la
   spec SPC-MET-P7-UC_INDIVIDUEL_01 §5 désigne DKG_ABox_Residential.ttl comme
   artefact dédié — jamais une fusion dans le Master. Cette promotion n'était
@@ -29,7 +29,7 @@ from rdflib import Graph, Literal, RDF, BNode, URIRef
 
 from core.config import (
     INPUT_RESIDENTIAL_JSON_PATH,
-    ABOX_RESIDENTIAL_PATH,
+    ABOX_INT_FONC_01_PATH,
     ABOX_RESIDENTIAL_MD_PATH,
     DKG_DATA
 )
@@ -95,12 +95,12 @@ def run_residential_pipeline() -> tuple[Path, Path]:
     2. Charge la CTI externe (ExternalCTIAgent).
     3. Exécute l'analyse de corrélation (CorrelationAgent).
     4. Génère le RDF résidentiel TLP:RED incluant les risques.
-    5. Écriture DIRECTE au Master RED (ABOX_RESIDENTIAL_PATH, GOU_2 v2.3 —
-       jamais de promotion vers ABOX_MASTER_PATH, artefact dédié spec P7).
+    5. Écriture DIRECTE au Master RED (ABOX_INT_FONC_01_PATH, GOU_2 v2.3 —
+       jamais de promotion vers ABOX_INT_FONC_02_PATH, artefact dédié spec P7).
     6. Génère le rapport Markdown complet avec Mermaid (même toit TLP:RED).
     """
     input_path = INPUT_RESIDENTIAL_JSON_PATH
-    output_turtle = ABOX_RESIDENTIAL_PATH
+    output_turtle = ABOX_INT_FONC_01_PATH
     output_md = ABOX_RESIDENTIAL_MD_PATH
     
     if not input_path.exists():

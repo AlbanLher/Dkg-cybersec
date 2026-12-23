@@ -10,9 +10,9 @@ from rdflib import Graph, Literal, RDF, URIRef, Namespace
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from core.config import (
     INPUT_RESIDENTIAL_JSON_PATH, 
-    ABOX_RESIDENTIAL_PATH, 
+    ABOX_INT_FONC_01_PATH, 
     SECURE_INPUT_RESIDENTIAL_PATH, 
-    SECURE_ABOX_RESIDENTIAL_PATH,
+    SECURE_ABOX_INT_FONC_01_PATH,
     DKG_DATA, 
     DKG_TBOX
 )
@@ -42,7 +42,7 @@ class LocalInventoryAgent:
     def __init__(self):
         # Utilisation conditionnelle : pointe vers .private/ si présent, sinon fallback sur le chemin public
         self.input_path = SECURE_INPUT_RESIDENTIAL_PATH if SECURE_INPUT_RESIDENTIAL_PATH.exists() else INPUT_RESIDENTIAL_JSON_PATH
-        self.output_turtle_path = SECURE_ABOX_RESIDENTIAL_PATH if SECURE_INPUT_RESIDENTIAL_PATH.exists() else ABOX_RESIDENTIAL_PATH
+        self.output_turtle_path = SECURE_ABOX_INT_FONC_01_PATH if SECURE_INPUT_RESIDENTIAL_PATH.exists() else ABOX_INT_FONC_01_PATH
 
     def _safe_get(self, dictionary: dict, key: str, default=None):
         """Parser défensif pour contrer toute anomalie de clé manquante."""

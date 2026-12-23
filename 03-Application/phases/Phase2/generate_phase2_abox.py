@@ -27,8 +27,8 @@ from core.config import (
     DKG_TBOX,
     DKG_DATA,
     DIR_INPUT_P2,
-    DIR_MASTER_ABOX,
-    ABOX_MASTER_PATH,
+    DIR_COFFRE_ABOX_INT,
+    ABOX_INT_FONC_02_PATH,
 )
 from schemas import Phase2InventoryModel
 
@@ -130,10 +130,10 @@ def generate_abox():
 
     # Écriture DIRECTE dans le Master unique (GOU_2 v2.3 : le Master est la
     # référence vivante ; plus de relais snapshot, figeage = tag git)
-    DIR_MASTER_ABOX.mkdir(parents=True, exist_ok=True)
-    g.serialize(destination=str(ABOX_MASTER_PATH), format="turtle")
+    DIR_COFFRE_ABOX_INT.mkdir(parents=True, exist_ok=True)
+    g.serialize(destination=str(ABOX_INT_FONC_02_PATH), format="turtle")
     print(f"✅ ABox Master générée (direct, prédicat normé hasWeakness) : "
-          f"{ABOX_MASTER_PATH} ({len(g)} triplets)")
+          f"{ABOX_INT_FONC_02_PATH} ({len(g)} triplets)")
 
 
 if __name__ == "__main__":

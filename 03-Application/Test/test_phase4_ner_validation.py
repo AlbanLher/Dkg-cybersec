@@ -11,9 +11,9 @@ from rdflib import Graph, RDF
 import pyshacl
 
 from core.config import (
-    ABOX_CTI_U_PATH,
-    TBOX_MASTER_PATH,
-    SHACL_MASTER_PATH,
+    ABOX_EXT_CTI_U_PATH,
+    TBOX_REF_SOCLE_PATH,
+    SHACL_REF_SOCLE_PATH,
     DKG_TBOX,
     DKG_CTI
 )
@@ -22,9 +22,9 @@ from core.config import (
 @pytest.fixture
 def cti_u_graph() -> Graph:
     """Charge le graphe ABox CTI-U généré à partir de la source non structurée."""
-    assert ABOX_CTI_U_PATH.exists(), f"Fichier ABox CTI-U introuvable : {ABOX_CTI_U_PATH}"
+    assert ABOX_EXT_CTI_U_PATH.exists(), f"Fichier ABox CTI-U introuvable : {ABOX_EXT_CTI_U_PATH}"
     g = Graph()
-    g.parse(str(ABOX_CTI_U_PATH), format="turtle")
+    g.parse(str(ABOX_EXT_CTI_U_PATH), format="turtle")
     return g
 
 
@@ -61,10 +61,10 @@ def test_ner_shacl_conformance(cti_u_graph: Graph) -> None:
     data_union = Graph()
     data_union += cti_u_graph
 
-    if TBOX_MASTER_PATH.exists():
-        data_union.parse(str(TBOX_MASTER_PATH), format="turtle")
+    if TBOX_REF_SOCLE_PATH.exists():
+        data_union.parse(str(TBOX_REF_SOCLE_PATH), format="turtle")
 
-    shacl_graph = Graph().parse(str(SHACL_MASTER_PATH), format="turtle")
+    shacl_graph = Graph().parse(str(SHACL_REF_SOCLE_PATH), format="turtle")
 
     conforms, results_graph, results_text = pyshacl.validate(
         data_graph=data_union,

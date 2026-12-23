@@ -68,11 +68,11 @@ dkg-data:Comp-Z-LKG2 a dkg:SoftwareComponent ;
 
 def _terrain_v0() -> str:
     """Seed P9 so2 SEUL : le littéral exposesService y est un vrai implicite."""
-    return _read(settings.SEED_ABOX_SO2_PATH)
+    return _read(settings.ABOX_INT_FONC_03_PATH)
 
 
 def _fonds_eol() -> str:
-    return _read(settings.EOL_FONDS_RECETTE_PATH)
+    return _read(settings.ABOX_EXT_EOL_RECETTE_PATH)
 
 
 def _bilan(terrain: str):
@@ -179,7 +179,7 @@ def test_exg_lkg2_approbation_formel_prime_au_reaudit(monkeypatch, tmp_path):
                         tmp_path / "workset_tbox.ttl")
     monkeypatch.setattr(settings, "WORKSET_HITL_AUDIT_LOG_PATH",
                         tmp_path / "audit_hitl.log")
-    monkeypatch.setattr(settings, "SHACL_MASTER_PATH",
+    monkeypatch.setattr(settings, "SHACL_REF_SOCLE_PATH",
                         tmp_path / "absent_shacl.ttl")
     res = approve_and_merge(ttl)
     assert res["status"] == "SUCCESS", res["message"]

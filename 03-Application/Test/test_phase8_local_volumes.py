@@ -35,15 +35,15 @@ def _sha(path):
 @pytest.fixture()
 def sandbox(monkeypatch, tmp_path):
     paths = {
-        "SEED_ABOX_FOYER_PATH": tmp_path / "seed_abox_foyer.ttl",
-        "SEED_ABOX_HOTE_PATH": tmp_path / "seed_abox_hote.ttl",
+        "ABOX_INT_FONC_01_PATH": tmp_path / "seed_abox_foyer.ttl",
+        "ABOX_INT_FONC_02_PATH": tmp_path / "seed_abox_hote.ttl",
         "SECURE_ABOX_HOST_SCAN_PATH": tmp_path / "abox_scan.ttl",
         "WORKSET_CTI_BUFFER_PATH": tmp_path / "cti_buffer.ttl",
         "EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH": tmp_path / "registry.json",
     }
     for name, path in paths.items():
         monkeypatch.setattr(settings, name, path)
-    paths["SEED_ABOX_FOYER_PATH"].write_text(SEED_FOYER, encoding="utf-8")
+    paths["ABOX_INT_FONC_01_PATH"].write_text(SEED_FOYER, encoding="utf-8")
     return paths
 
 
@@ -55,9 +55,9 @@ D7 : lecture mode=foyer avec CTI ACTIF (confrontation en mémoire) —
     le seed ABox reste à l'octet près identique."""
     buf = sandbox["WORKSET_CTI_BUFFER_PATH"]
     buf.write_text(CTI_ACTIF, encoding="utf-8")
-    avant = _sha(sandbox["SEED_ABOX_FOYER_PATH"])
+    avant = _sha(sandbox["ABOX_INT_FONC_01_PATH"])
     lv._load_abox_by_mode("foyer")          # lecture (avec raisonnement mémoire)
-    assert _sha(sandbox["SEED_ABOX_FOYER_PATH"]) == avant, \
+    assert _sha(sandbox["ABOX_INT_FONC_01_PATH"]) == avant, \
         "le seed ABox a été modifié par une lecture (violation RES_1/GOU_12)"
 
 
@@ -65,9 +65,9 @@ def test_exg_res1_seed_foyer_jamais_modifie_lecture_inventaire_pur(sandbox):
     """
     Recette : EXG-MET-P8-RES_1
 D7 : lecture sans volume CTI actif (inventaire pur) → seed intact."""
-    avant = _sha(sandbox["SEED_ABOX_FOYER_PATH"])
+    avant = _sha(sandbox["ABOX_INT_FONC_01_PATH"])
     ttl = lv._load_abox_by_mode("foyer")
-    assert _sha(sandbox["SEED_ABOX_FOYER_PATH"]) == avant
+    assert _sha(sandbox["ABOX_INT_FONC_01_PATH"]) == avant
     assert "Box Internet Familiale" in ttl
 
 

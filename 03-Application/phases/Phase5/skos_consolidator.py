@@ -5,17 +5,17 @@
 Consolidateur Sémantique SKOS - Phase 5
 Script de consolidation R-MITM-01 (SPC-TEC-P5-CONSO_01 §3, EXG-TEC-P5-CON_2) :
 matérialise les alignements validés (skos:exactMatch / owl:sameAs) de l'agent
-MITM dans l'artefact dédié DKG_SKOS_Master.ttl (TLP:AMBER).
+MITM dans l'artefact dédié DKG_SKOS_Ref_Socle.ttl (TLP:AMBER).
 
 Rév. 2026-11-25 (étape 3, vague 3) — PROTECTION TBOX MASTER v2.3 :
-CE SCRIPT NE TOUCHE PLUS JAMAIS DKG_TBox_Master.ttl. L'ancienne version
-resérialisait la TBox Master ENTIÈRE (copie miroir depuis snapshot) alors
-que la TBox est un artefact M1 opérateur vivant (sas), jamais régénéré par
+CE SCRIPT NE TOUCHE PLUS JAMAIS l ontologie dde reference. L'ancienne version
+resérialisait l ontologie ENTIÈRE (copie miroir depuis snapshot) alors
+que l ontologie  est un artefact Miss1 opérateur vivant (sas), jamais régénéré par
 script, et que son main() était inert (chargeait puis resérialisait sans
 rien consolider — roulette de reformatage à chaque rejeu).
-Vérité v2.3 conformément à la spec : l'artefact produit = DKG_SKOS_Master.ttl
-(registre DÉRIVÉ des alignements consolidés, delta rejouable) — la TBox
-Master reste l'œuvre de l'opérateur via les sas prévus (Gardien HITL,
+Vérité v2.3 conformément à la spec : l'artefact produit = DKG_SKOS_Ref_Socle.ttl
+(registre DÉRIVÉ des alignements consolidés, delta rejouable) — l ontologie de
+reference  reste l'œuvre de l'opérateur via les sas prévus (Gardien HITL,
 jamais d'écriture automatique, DEM_3).
 """
 
@@ -30,10 +30,10 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 from core.config import (
-    DIR_TBOX_AMBER,
-    DKG_SKOS_MASTER_PATH,
-    DKG_SKOS_MASTER_MD_PATH,
-    MITM_ALIGNMENT_DEMO_PATH,
+    DIR_COFFRE_TBOX_AMBER,
+    SKOS_REF_SOCLE_PATH,
+    SKOS_REF_SOCLE_MD_PATH,
+    MITM_ALIGNMENT_PATH,
     DKG_TBOX,
     DKG_DATA,
     DKG_CTI
@@ -94,28 +94,28 @@ WHERE {{
         initial_count = len(self.consolidated_graph)
 
         # Le registre capitalise le delta d'alignement TEL QUEL + les
-        # déductions R-MITM-01 — jamais une copie de la TBox Master.
+        # déductions R-MITM-01 — jamais une copie de l'ontologie de référence.
         self.consolidated_graph += alignment_graph
         for triple in results:
             self.consolidated_graph.add(triple)
 
         added = len(self.consolidated_graph) - initial_count
-        logger.info(f"Consolidation SKOS terminée : {added} triplets ajoutés/matérialisés dans {DKG_SKOS_MASTER_PATH.name}.")
+        logger.info(f"Consolidation SKOS terminée : {added} triplets ajoutés/matérialisés dans {SKOS_REF_SOCLE_PATH.name}.")
         return added
 
     def save_and_document(self) -> None:
         """Écriture DIRECTE du registre consolidé (GOU_2 v2.3) :
-        DKG_SKOS_Master.ttl + documentation miroir, mêmes toit et geste.
-        La TBox Master n'est ni lue à des fins de copie, ni réécrite."""
-        DIR_TBOX_AMBER.mkdir(parents=True, exist_ok=True)
+        DKG_SKOS_Ref_Socle.ttl + documentation miroir, mêmes toit et geste.
+        L*ontologie de référence n'est ni lue à des fins de copie, ni réécrite."""
+        DIR_COFFRE_TBOX_AMBER.mkdir(parents=True, exist_ok=True)
 
         # 1. Écriture DIRECTE du registre Turtle (delta des alignements)
         self._bind_namespaces(self.consolidated_graph)
-        self.consolidated_graph.serialize(destination=str(DKG_SKOS_MASTER_PATH), format="turtle")
-        logger.info(f"[✅] Registre SKOS écrit en direct (TLP:AMBER) : {DKG_SKOS_MASTER_PATH}")
+        self.consolidated_graph.serialize(destination=str(SKOS_REF_SOCLE_PATH), format="turtle")
+        logger.info(f"[✅] Registre SKOS écrit en direct (TLP:AMBER) : {SKOS_REF_SOCLE_PATH}")
 
         # 2. Documentation Markdown miroir, même toit, même geste
-        md_content = f"""# 📑 Livrable Phase 5 - Registre de Consolidation SKOS (DKG_SKOS_Master)
+        md_content = f"""# 📑 Livrable Phase 5 - Registre de Consolidation SKOS (DKG_SKOS_Ref_Socle)
 
 **Classification :** `TLP:AMBER`  
 **Nombre de triplets dans le registre consolidé :** `{len(self.consolidated_graph)}`
@@ -139,30 +139,30 @@ WHERE {{
 flowchart TD
     ALIGN[SKOSConsolidator] --> CONSOL[Règle R-MITM-01<br/>score >= 0.85]
     MITM[Alignement Agent MITM<br/>DKG_MITM_*.ttl] --> CONSOL
-    CONSOL -->|skos:exactMatch / owl:sameAs| OUT[DKG_SKOS_Master.ttl<br/>registre consolidé TLP:AMBER]
+    CONSOL -->|skos:exactMatch / owl:sameAs| OUT[DKG_SKOS_Ref_Socle.ttl<br/>registre consolidé TLP:AMBER]
 {TB}
 
-*Document généré automatiquement post-consolidation SKOS. La TBox Master (sas opérateur) n'est jamais réécrite par ce script.*
+*Document généré automatiquement post-consolidation SKOS. La ontologie de reference (sas opérateur) n'est jamais réécrite par ce script.*
 """
-        with open(DKG_SKOS_MASTER_MD_PATH, "w", encoding="utf-8") as f:
+        with open(SKOS_REF_SOCLE_MD_PATH, "w", encoding="utf-8") as f:
             f.write(md_content)
-        logger.info(f"[✅] Documentation registre écrite en direct : {DKG_SKOS_MASTER_MD_PATH}")
+        logger.info(f"[✅] Documentation registre écrite en direct : {SKOS_REF_SOCLE_MD_PATH}")
 
 
 def main():
     consolidator = SKOSConsolidator()
 
     # Entrée : l'artefact d'alignement produit par l'agent MITM (démo/recette)
-    if not Path(MITM_ALIGNMENT_DEMO_PATH).exists():
+    if not Path(MITM_ALIGNMENT_PATH).exists():
         logger.error(
-            f"Artefact d'alignement MITM introuvable : {MITM_ALIGNMENT_DEMO_PATH} — "
+            f"Artefact d'alignement MITM introuvable : {MITM_ALIGNMENT_PATH} — "
             "rien à consolider. Lance d'abord l'agent MITM (aucune tolérance silencieuse)."
         )
         sys.exit(1)
 
     alignment_graph = Graph()
-    alignment_graph.parse(str(MITM_ALIGNMENT_DEMO_PATH), format="turtle")
-    logger.info(f"Alignement MITM chargé depuis : {MITM_ALIGNMENT_DEMO_PATH}")
+    alignment_graph.parse(str(MITM_ALIGNMENT_PATH), format="turtle")
+    logger.info(f"Alignement MITM chargé depuis : {MITM_ALIGNMENT_PATH}")
 
     consolidator.consolidate_alignment_graph(alignment_graph)
     consolidator.save_and_document()

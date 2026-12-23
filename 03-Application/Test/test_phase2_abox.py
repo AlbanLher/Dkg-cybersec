@@ -19,12 +19,12 @@ if str(APP_DIR) not in sys.path:
 
 # Import exclusif des constantes déclarées dans config.py
 from core.config import (
-    TBOX_MASTER_PATH,
-    SHACL_MASTER_PATH,
-    ABOX_MASTER_PATH,
+    TBOX_REF_SOCLE_PATH,
+    SHACL_REF_SOCLE_PATH,
+    ABOX_P2_CYBERCHAIN_PATH,
     DKG_TBOX,
     DKG_DATA,
-    DIR_MASTER_ABOX,
+    DIR_COFFRE_ABOX_INT,
 )
 
 
@@ -32,11 +32,11 @@ from core.config import (
 def full_graph() -> Graph:
     """Charge l'ensemble TBox + ABox dans un graphe RDF global pour les tests d'intégration."""
     g = Graph()
-    assert TBOX_MASTER_PATH.exists(), f"Fichier TBox Master introuvable : {TBOX_MASTER_PATH}"
-    assert ABOX_MASTER_PATH.exists(), f"Fichier ABox Master introuvable : {ABOX_MASTER_PATH}"
+    assert TBOX_REF_SOCLE_PATH.exists(), f"Fichier TBox Master introuvable : {TBOX_REF_SOCLE_PATH}"
+    assert ABOX_P2_CYBERCHAIN_PATH.exists(), f"Fichier ABox Master introuvable : {ABOX_P2_CYBERCHAIN_PATH}"
     
-    g.parse(str(TBOX_MASTER_PATH), format="turtle")
-    g.parse(str(ABOX_MASTER_PATH), format="turtle")
+    g.parse(str(TBOX_REF_SOCLE_PATH), format="turtle")
+    g.parse(str(ABOX_P2_CYBERCHAIN_PATH), format="turtle")
     return g
 
 
@@ -131,8 +131,8 @@ def test_exg_fwk_02_01_referential_integrity(full_graph: Graph):
 @pytest.mark.non_regression
 def test_exg_qual_02_03_shacl_validation(full_graph: Graph):
     """EXG-QUAL-02 / EXG-QUAL-03  /   EXG-FWK-P2-ABO_2 / EXG-FWK-P1-T-R_7    : Validation SHACL sous CWA (0 violation tolérée)."""
-    assert SHACL_MASTER_PATH.exists(), f"Fichier SHACL Master introuvable : {SHACL_MASTER_PATH}"
-    shacl_graph = Graph().parse(str(SHACL_MASTER_PATH), format="turtle")
+    assert SHACL_REF_SOCLE_PATH.exists(), f"Fichier SHACL Master introuvable : {SHACL_REF_SOCLE_PATH}"
+    shacl_graph = Graph().parse(str(SHACL_REF_SOCLE_PATH), format="turtle")
     
     conforms, report_graph, report_text = validate(
         data_graph=full_graph,
@@ -153,17 +153,17 @@ def test_exg_org_02_phase2_figeage_par_tag_master_vivant():
     ABox est la référence vivante, générée en direct par le générateur
     réconcilié (commit 8f53c75), et doit rester complet et parsable."""
     import subprocess
-    assert DIR_MASTER_ABOX.exists(), f"Répertoire Master ABox introuvable : {DIR_MASTER_ABOX}"
+    assert DIR_COFFRE_ABOX_INT.exists(), f"Répertoire Master ABox introuvable : {DIR_COFFRE_ABOX_INT}"
     # 1. figeage : le tag existe (git résout le repo depuis tout chemin intérieur)
     tags = subprocess.run(["git", "tag", "-l", "phase2-v1"],
                           capture_output=True, text=True,
-                          cwd=str(DIR_MASTER_ABOX)).stdout.strip()
+                          cwd=str(DIR_COFFRE_ABOX_INT)).stdout.strip()
     assert tags == "phase2-v1", (f"Tag de figeage phase2-v1 absent (doctrine "
                                  f"GOU_2 v2.3) — sortie git : {tags!r}")
     # 2. Master complet et parsable : référence vivante du terrain ABox.
-    assert ABOX_MASTER_PATH.exists(), f"ABox Master introuvable : {ABOX_MASTER_PATH}"
-    Graph().parse(str(ABOX_MASTER_PATH), format="turtle")   # parse autonome
-    md_path = ABOX_MASTER_PATH.with_suffix(".md")
+    assert ABOX_P2_CYBERCHAIN_PATH.exists(), f"ABox Master introuvable : {ABOX_P2_CYBERCHAIN_PATH}"
+    Graph().parse(str(ABOX_P2_CYBERCHAIN_PATH), format="turtle")   # parse autonome
+    md_path = ABOX_P2_CYBERCHAIN_PATH.with_suffix(".md")
     if md_path.exists():
         content = md_path.read_text(encoding="utf-8")
         assert "DKG CyberSec" in content, "Documentation MD de l ABox Master incohérente."

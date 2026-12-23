@@ -12,21 +12,21 @@ Lecture pure : aucun fichier modifie ; analyses par SPARQL, jamais regex sur .tt
 from rdflib import Graph
 
 from core.config import (  # SSOT — constantes de module (get_config() n'existe pas dans ce projet)
-    SEED_ABOX_FOYER_PATH,
-    SEED_ABOX_SO2_PATH,
-    SEED_SHACL_DEMO_PATH,
-    SEED_SHACL_EXPOSITION_PATH,
-    SEED_SO2_EXPOSITION_PATH,
-    SEED_TBOX_DEMO_PATH,
-    SEED_TBOX_EXPOSITION_PATH,
+    ABOX_INT_FONC_01_PATH,
+    ABOX_INT_FONC_03_PATH,
+    SHACL_REF_DEMO_PATH,
+    SHACL_REF_EXPOSITION_PATH,
+    ABOX_INT_FONC_03_EXPOSITION_PATH,
+    TBOX_REF_DEMO_PATH,
+    TBOX_REF_EXPOSITION_PATH,
 )
 
 
 def _graphe_exposition() -> Graph:
     """Terrain so2 complet : P9 (v0) + P10 (exposition v1), lecture pure."""
     g = Graph()
-    g.parse(SEED_ABOX_SO2_PATH, format="turtle")
-    g.parse(SEED_SO2_EXPOSITION_PATH, format="turtle")
+    g.parse(ABOX_INT_FONC_03_PATH, format="turtle")
+    g.parse(ABOX_INT_FONC_03_EXPOSITION_PATH, format="turtle")
     return g
 
 def _graphe_tbox_shacl() -> Graph:
@@ -34,9 +34,9 @@ def _graphe_tbox_shacl() -> Graph:
     SEULEMENT (les shapes DemoRef P8 sont calibrees pour le parc DemoRef, pas
     pour le terrain so2 P9, dont le supportStatus 'unknown' y est legal)."""
     g = Graph()
-    g.parse(SEED_TBOX_DEMO_PATH, format="turtle")
-    g.parse(SEED_TBOX_EXPOSITION_PATH, format="turtle")
-    g.parse(SEED_SHACL_EXPOSITION_PATH, format="turtle")
+    g.parse(TBOX_REF_DEMO_PATH, format="turtle")
+    g.parse(TBOX_REF_EXPOSITION_PATH, format="turtle")
+    g.parse(SHACL_REF_EXPOSITION_PATH, format="turtle")
     return g
 
 def test_exg_tbx1_regles_filtrage_shacl_et_sparql():
@@ -87,7 +87,7 @@ def test_exg_tbx1_raccord_formel_et_plancher():
 
     # Témoin plancher : ABox vide d'exposition -> zero jointure, temoin observable.
     g_plancher = Graph()
-    g_plancher.parse(SEED_ABOX_FOYER_PATH, format="turtle")
+    g_plancher.parse(ABOX_INT_FONC_01_PATH, format="turtle")
     n = len(list(g_plancher.query(q_chemin)))
     assert n == 0, f"plancher viole : {n} jointures sur un parc sans exposition"
 
@@ -126,8 +126,8 @@ def test_exg_tbx1_budget_frugalite():
     """Recette : EXG-FWK-P10-TBX_1 (§4.bis du Phase_Content : budget par brique)
     D4 : le cout d'exposition est borne et MESURE : triplets du seed P10 et
     du terrain P9, rapportes a la recette (jamais subis)."""
-    g_p9 = Graph(); g_p9.parse(SEED_ABOX_SO2_PATH, format="turtle")
-    g_p10 = Graph(); g_p10.parse(SEED_SO2_EXPOSITION_PATH, format="turtle")
+    g_p9 = Graph(); g_p9.parse(ABOX_INT_FONC_03_PATH, format="turtle")
+    g_p10 = Graph(); g_p10.parse(ABOX_INT_FONC_03_EXPOSITION_PATH, format="turtle")
     cout = len(g_p10)
     assert cout <= 25, f"exposition au-dela du budget OPT-1 annonce (~15-25 triplets) : {cout}"
     # Temoins pour le rapport de recette (§4.bis) :

@@ -40,21 +40,21 @@ def sandbox(monkeypatch, tmp_path):
         "WORKSET_RULES_PATH": tmp_path / "DKG_Rules_Working.ttl",
         "WORKSET_CTI_BUFFER_PATH": tmp_path / "cti_buffer.ttl",
         "WORKSET_HITL_AUDIT_LOG_PATH": tmp_path / "hitl_audit.log",
-        "SEED_TBOX_DEMO_PATH": tmp_path / "seed_tbox.ttl",
-        "SEED_RULES_DEMO_PATH": tmp_path / "seed_rules.rq",
-        "SHACL_MASTER_PATH": tmp_path / "DKG_SHACL_Master.ttl",
+        "TBOX_REF_DEMO_PATH": tmp_path / "seed_tbox.ttl",
+        "RULES_REF_DEMO_PATH": tmp_path / "seed_rules.rq",
+        "SHACL_REF_SOCLE_PATH": tmp_path / "DKG_SHACL_Master.ttl",
         "SECURE_ABOX_HOST_SCAN_PATH": tmp_path / "abox_scan.ttl",
-        "SEED_ABOX_FOYER_PATH": tmp_path / "seed_abox_foyer.ttl",
-        "SEED_ABOX_HOTE_PATH": tmp_path / "seed_abox_hote.ttl",
-        "SEED_CTI_CLEAR_PATH": tmp_path / "seed_cti_clear.ttl",
+        "ABOX_INT_FONC_01_PATH": tmp_path / "seed_abox_foyer.ttl",
+        "ABOX_INT_FONC_02_PATH": tmp_path / "seed_abox_hote.ttl",
+        "ABOX_EXT_CTI_PATH": tmp_path / "seed_cti_clear.ttl",
         "EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH": tmp_path / "registry.json",
         "EXTERNAL_SOURCES_CATALOG_PATH": tmp_path / "catalog.json",
     }
     for name, path in paths.items():
         monkeypatch.setattr(settings, name, path)
-    paths["SEED_TBOX_DEMO_PATH"].write_text(SEED_TBOX, encoding="utf-8")
-    paths["SEED_RULES_DEMO_PATH"].write_text(SEED_RULES, encoding="utf-8")
-    paths["SHACL_MASTER_PATH"].write_text("# shapes sandbox vides\n", encoding="utf-8")
+    paths["TBOX_REF_DEMO_PATH"].write_text(SEED_TBOX, encoding="utf-8")
+    paths["RULES_REF_DEMO_PATH"].write_text(SEED_RULES, encoding="utf-8")
+    paths["SHACL_REF_SOCLE_PATH"].write_text("# shapes sandbox vides\n", encoding="utf-8")
     return paths
 
 
@@ -98,7 +98,7 @@ def test_exg_dem2_audit_foyer_bilan_nl(client, sandbox):
     """
     Recette : EXG-MET-P8-DEM_2
 DEM_2 : audit sans source réseau → bilan NL (liste) servie."""
-    sandbox["SEED_ABOX_FOYER_PATH"].write_text(SEED_TBOX, encoding="utf-8")
+    sandbox["ABOX_INT_FONC_01_PATH"].write_text(SEED_TBOX, encoding="utf-8")
     r = client.post("/api/phase8/audit", json={"mode": "foyer",
                                                "enabled_network_sources": []})
     assert r.status_code == 200
@@ -132,7 +132,7 @@ def test_exg_age2_frugalite(client, sandbox):
     """
     Recette : EXG-FWK-P8-AGE_2
 AGE_2 : abaque frugalité servie (lecture pure)."""
-    sandbox["SEED_ABOX_FOYER_PATH"].write_text(SEED_TBOX, encoding="utf-8")
+    sandbox["ABOX_INT_FONC_01_PATH"].write_text(SEED_TBOX, encoding="utf-8")
     r = client.get("/api/phase8/frugality", params={"mode": "foyer"})
     assert r.status_code == 200
 

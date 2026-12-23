@@ -1,0 +1,10 @@
+{
+  "terrain": "fonc_02", "nature": "fonctionnel",
+  "tbox":  [{"fichier": "DKG_TBox_Ref_Demo_v1.ttl", "version": "v1"}],
+  "rules": [{"fichier": "DKG_Rules_Ref_Demo_v1.ttl", "version": "v1"}],
+  "shacl": [{"fichier": "DKG_SHACL_Ref_Demo_v1.ttl", "version": "v1"}],
+  "abox":  [{"fichier": "DKG_ABox-Int_fonc_02_Hote_v1.ttl", "version": "v1"}],
+  "contrat": "conformite_shacl_selection",
+  "description": "Hôte simulé (poste individuel) — démontre la différence entre lien implicite (rapprochement sémantique) et lien formel (formalisé LKG) dans l'analyse.",
+  "fonctions_assistance": ["rapprochement_implicite", "formalisation_lkg"]
+}

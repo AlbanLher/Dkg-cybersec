@@ -82,7 +82,7 @@ def _ingest_fonds(g) -> int:
     et les AJOUTE au volume g. Sélection SPARQL, jamais de regex sur .ttl.
     Idempotent (RDF set : jamais de doublon). Retourne le nb d instances
     ajoutées cette fois."""
-    funds_path = settings.EOL_FONDS_RECETTE_PATH
+    funds_path = settings.ABOX_EXT_EOL_RECETTE_PATH
     if not funds_path.exists():
         return 0
     from rdflib import Graph
@@ -109,7 +109,7 @@ def ingest_eol_source() -> dict:
     """Corps de POST /eol/ingest : enrichit le volume EOL de l ABox
     Externe (TLP:CLEAR) et renvoie le volume TTL + ratios v-live
     (distant sondé / téléchargé / local / RAM — mêmes champs que CTI)."""
-    vol = settings.ABOX_EXTERNE_EOL_PATH
+    vol = settings.ABOX_EXT_EOL_PATH
     vol.parent.mkdir(parents=True, exist_ok=True)
     loaded = _loaded_volume_sources(vol)               # cumul déjà présent
     new_sources = ([settings.EOL_SOURCE_ID]
@@ -138,8 +138,8 @@ def ingest_eol_source() -> dict:
         fonds_notice = ("# ⚠️ Fonds EOL de recette non parsable (rdflib) — "
                         "ingestion ignorée, cumul local conservé\n")
     body = g.serialize(format="turtle")
-    funds_bytes = (settings.EOL_FONDS_RECETTE_PATH.stat().st_size
-                   if settings.EOL_FONDS_RECETTE_PATH.exists() else 0)
+    funds_bytes = (settings.ABOX_EXT_EOL_RECETTE_PATH.stat().st_size
+                   if settings.ABOX_EXT_EOL_RECETTE_PATH.exists() else 0)
     local_bytes = len((ttl_bytes := body.encode("utf-8")))
     ram_bytes = local_bytes
     remote_total = probe.get("remote_bytes", 0)

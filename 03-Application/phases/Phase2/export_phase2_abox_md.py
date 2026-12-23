@@ -22,30 +22,30 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 import core.config as settings
-from core.config import DIR_MASTER_ABOX, ABOX_MASTER_PATH
+from core.config import DIR_COFFRE_ABOX_INT, ABOX_INT_FONC_02_PATH
 
 # -----------------------------------------------------------------------
 # SSOT (EXG-OR-05) : chemin du MD, avec replis explicites — jamais de crash
 # -----------------------------------------------------------------------
 ABOX_MASTER_MD_PATH = (getattr(settings, "ABOX_MASTER_MD_PATH", None)
                        or getattr(settings, "ABOX_MD_PATH", None)
-                       or ABOX_MASTER_PATH.with_suffix(".md"))
+                       or ABOX_INT_FONC_02_PATH.with_suffix(".md"))
 
 def generate_abox_markdown():
-    if not ABOX_MASTER_PATH.exists():
-        raise FileNotFoundError(f"Fichier Master TTL introuvable : {ABOX_MASTER_PATH}")
+    if not ABOX_INT_FONC_02_PATH.exists():
+        raise FileNotFoundError(f"Fichier Master TTL introuvable : {ABOX_INT_FONC_02_PATH}")
 
     g = Graph()
-    g.parse(str(ABOX_MASTER_PATH), format="turtle")
+    g.parse(str(ABOX_INT_FONC_02_PATH), format="turtle")
 
     # Cible DIRECTE : le Master (GOU_2 v2.3 — référence vivante, figeage par tag)
-    master_md_path = DIR_MASTER_ABOX / Path(ABOX_MASTER_MD_PATH).name
+    master_md_path = DIR_COFFRE_ABOX_INT / Path(ABOX_MASTER_MD_PATH).name
 
     lines = [
         "# 📑 Livrable ABox Master - DKG CyberSec",
         "",
         "**Classification :** `TLP:RED` (Confidentiel)  ",
-        f"**Source Turtle :** `{ABOX_MASTER_PATH.name}`  ",
+        f"**Source Turtle :** `{ABOX_INT_FONC_02_PATH.name}`  ",
         f"**Nombre total de triples RDF :** {len(g)}  ",
         "",
         "---",
@@ -140,7 +140,7 @@ def generate_abox_markdown():
     lines.extend(["", "---", "*Document généré automatiquement conformément aux exigences de livrables TLP:RED.*"])
 
     # Écriture DIRECTE dans le Master (GOU_2 v2.3)
-    DIR_MASTER_ABOX.mkdir(parents=True, exist_ok=True)
+    DIR_COFFRE_ABOX_INT.mkdir(parents=True, exist_ok=True)
     with open(master_md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"✅ Documentation Master générée (direct, prédicat normé hasWeakness) : {master_md_path}")

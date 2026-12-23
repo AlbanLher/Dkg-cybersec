@@ -121,5 +121,51 @@
   "decision": "Constat de dette d'ancrage : les arbitrages du 18/12 (champ linkage ajouté au contrat findings, rév. 6 SPC-FWK-P9/P10 ; moulage « (b) bornée » du propositionneur LLM_1M ; Zoom AA2 + historisation Phase_Content) étaient cités comme « motif daté arbitrages.json » sans entrée au registre. Présentes entrées de rattrapage ; règle actée : un arbitrage n'existe que s'il est écrit dans arbitrages.json, et le hook étendra sa garde aux citations d'arbitrages orphelines (même mécanique que l'anomalie EXG-CONF_1 soldée le 18/12).",
   "motif": "Les preuves existaient (specs rév. 6, commit 9f4d829, audit trail) mais le registre ne les portait pas : l'arbitrage était « oral » aux yeux du repo. Contrôle mécanique au cadrage P11.",
   "registre": "dry-run attendu 0/0/0"
+},
+{
+"date": "2026-12-22",
+"objet": "Archivage external_sources_compliance_registry.json ",
+"decision": "registre sources v1 (2.0.0, filter_rules) jamais consommé, orphelin vérifié par grep — archivé, doctrine v2 : registre vivant au Coffre/Non_Graph."
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 / A-1 — inférences non persistées",
+  "decision": "DKG_ABox_Infered.ttl (fossile 1 octet) archivé 06-Archives ; reasoning_engine passe en mémoire (save_and_document supprimé) ; ABOX_INFERED_PATH retiré de TLP_RED_READ_GRAPH.",
+  "motif": "Doctrit v2 : le delta déduit vit en mémoire, consommé à la requête ; persister dupliquerait le graphe de lecture (FRG).",
+  "preuve": "greps 23/12 ; test_phase5_inference réécrit (assertion aucun fichier créé)"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 / A-2 — zone GREEN Com_Interne",
+  "decision": "4e zone Coffre/Graph/TLP_GREEN_Com_Interne/ pour les produits runtime passerelle (api_gateway_audit.log, execution_results.json), versionnés comme aujourd'hui.",
+  "motif": "Sorties passerelle = produits runtime, pas du Coffre de référence ; gitignorage en suspens, défaut = versionnés.",
+  "preuve": "tree 02-Donnees post-migration"
+},
+{ "date": "2026-12-23",
+  "objet": "D-6 / A-3 — DemoRef et Exposition promues références épinglées",
+  "decision": "DKG_{TBox,Rules,SHACL}_Ref_Demo_v1.ttl et DKG_{TBox,SHACL}_Ref_Exposition_v1.ttl au Coffre AMBER ; comportement DemoRef strictement préservé (hitm_gateway).",
+  "motif": "DemoRef divergeait du Master (ontologie propre, vérifié par diff) : référence à part entière ; resynchronisation = promotion à part (candidate P11B).",
+  "preuve": "diff DemoRef/Master du 22/12 ; manifestes fonc_0*.json"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 / A-4 — DKG_MITM_Test_Alignment quitte le stock versionné",
+  "decision": "Intermédiaire P5 régénéré au workset (MITM_ALIGNMENT_PATH) ; mitm_agent écrit au workset, skos_consolidator le relit (fail-fast) et promeut le consolidat au Coffre (SKOS_REF_SOCLE_PATH).",
+  "motif": "Artefact intermédiaire du pipeline, relu par skos_consolidator, aucun test ne le référençait ; le seuil mitm_similarity_threshold reste en conf.",
+  "preuve": "greps consommateurs 23/12 ; pipeline_Phase5.py archivé (fossile)"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 / A-5 — manifestes de terrain déclaratifs",
+  "decision": "TerrainSelection (Pydantic) + charger_terrain + MODE_TERRAINS ; trois manifestes fonc_01/02/03.json dans Configuration_init_terrains/ (description + fonctions_assistance).",
+  "motif": "GO manifeste déclaratif : un terrain s'ajoute en données sans code ; fail-fast si manifeste absent ou incohérent.",
+  "preuve": "import core.config vert ; local_volumes recâblé sur charger_terrain"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 / A-6 — fonds EOL recette épinglé, synthetic_qualification abrogé",
+  "decision": "eol_fonds_recette.ttl -> DKG_ABox-Ext_EOL_Recette_v1.ttl (Coffre CLEAR) ; synthetic_qualification.ttl supprimé (git rm), retiré de la liste d'artefacts de GOU_2.",
+  "motif": "Seul usage de synthetic_qualification = existence/parsabilité dans test GOU_2 ; rôle qualifiant mort. Le fonds EOL devient une référence épinglée.",
+  "preuve": "greps 23/12 ; test_dette_gouvernance l.324 -> ABOX_EXT_EOL_RECETTE_PATH"
 }
 ]

@@ -36,8 +36,10 @@ def _generate_frugality_metrics(abox: str, cti: str) -> dict:
     _file_attrs = (                                                  # AGE_1
         "WORKSET_TBOX_PATH", "WORKSET_RULES_PATH",
         "WORKSET_CTI_BUFFER_PATH",
-        "SEED_TBOX_PATH", "SEED_RULES_PATH",
-        "SEED_ABOX_FOYER_PATH", "SEED_ABOX_HOTE_PATH",
+        "TBOX_REF_DEMO_PATH", "RULES_REF_DEMO_PATH",   # Coffre AMBER (voisins .ttl inclus)
+        "TBOX_REF_SOCLE_PATH",
+        "ABOX_INT_FONC_01_PATH", "ABOX_INT_FONC_02_PATH",  # Coffre RED Int
+        "ABOX_EXT_CTI_PATH",                              # Coffre CLEAR Ext
     )
     seen, ttl_files = set(), []
     for attr in _file_attrs:

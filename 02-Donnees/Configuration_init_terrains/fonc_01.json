@@ -1,0 +1,10 @@
+{
+  "terrain": "fonc_01", "nature": "fonctionnel",
+  "tbox":  [{"fichier": "DKG_TBox_Ref_Demo_v1.ttl", "version": "v1"}],
+  "rules": [{"fichier": "DKG_Rules_Ref_Demo_v1.ttl", "version": "v1"}],
+  "shacl": [{"fichier": "DKG_SHACL_Ref_Demo_v1.ttl", "version": "v1"}],
+  "abox":  [{"fichier": "DKG_ABox-Int_fonc_01_Foyer_v1.ttl", "version": "v1"}],
+  "contrat": "conformite_shacl_selection",
+  "description": "Terrain résidentiel simulé (foyer familial) — recette SOC de la P7/P8.",
+  "fonctions_assistance": ["confrontation_cti", "audit_bilan_familial"]
+}

@@ -62,7 +62,7 @@ def workset(tmp_path, monkeypatch):
     seed_rules = seed_dir / "DKG_Rules_DemoRef.ttl"
     seed_tbox.write_text("# seed TBox (RES_1)\n", encoding="utf-8")
     seed_rules.write_text("# seed RBox (RES_1)\n", encoding="utf-8")
-    for src in (settings.SEED_TBOX_DEMO_PATH, settings.SEED_RULES_DEMO_PATH):
+    for src in (settings.TBOX_REF_DEMO_PATH, settings.RULES_REF_DEMO_PATH):
         if src.exists():
             target = seed_tbox if "TBox" in src.name else seed_rules
             target.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
@@ -72,8 +72,8 @@ def workset(tmp_path, monkeypatch):
         "cti": work_dir / "cti_buffer.ttl",
         "log": work_dir / "hitl_validation_audit.log",
     }
-    monkeypatch.setattr(settings, "SEED_TBOX_DEMO_PATH", seed_tbox)      # RES_1
-    monkeypatch.setattr(settings, "SEED_RULES_DEMO_PATH", seed_rules)     # RES_1
+    monkeypatch.setattr(settings, "TBOX_REF_DEMO_PATH", seed_tbox)      # RES_1
+    monkeypatch.setattr(settings, "RULES_REF_DEMO_PATH", seed_rules)     # RES_1
     monkeypatch.setattr(settings, "WORKSET_TBOX_PATH", paths["tbox"])     # RES_1
     monkeypatch.setattr(settings, "WORKSET_RULES_PATH", paths["rules"])  # RES_1
     monkeypatch.setattr(settings, "WORKSET_CTI_BUFFER_PATH", paths["cti"])      # AGE_1
@@ -259,7 +259,7 @@ def test_reset_restores_workset_seeds_intact_exg_met_p8_res_1(workset):
     """Exigence: EXG-MET-P8-RES_1
     POST /reset : workset recopié depuis les seeds, buffer CTI purgé,
     seeds inchangés (byte-identical avant/après)."""
-    seed_before = settings.SEED_TBOX_DEMO_PATH.read_text(encoding="utf-8")
+    seed_before = settings.TBOX_REF_DEMO_PATH.read_text(encoding="utf-8")
     workset["tbox"].write_text("# workset corrompu par la démo",       # RES_1
                                encoding="utf-8")
     workset["cti"].write_text("# buffer CTI résiduel", encoding="utf-8")
@@ -267,7 +267,7 @@ def test_reset_restores_workset_seeds_intact_exg_met_p8_res_1(workset):
     assert r.status_code == 200 and r.json()["status"] == "SUCCESS"    # RES_1
     assert workset["tbox"].read_text(encoding="utf-8") == seed_before  # RES_1
     assert "résiduel" not in workset["cti"].read_text(encoding="utf-8")
-    seed_after = settings.SEED_TBOX_DEMO_PATH.read_text(encoding="utf-8")
+    seed_after = settings.TBOX_REF_DEMO_PATH.read_text(encoding="utf-8")
     assert seed_after == seed_before  # seed JAMAIS modifié            # RES_1
 
 
@@ -311,7 +311,7 @@ def test_superposition_graph_vertical_tlp_colors_exg_met_p8_dem_4b():
     GET /superposition/graph : flowchart TD VERTICAL, nœuds internes
     TLP:RED (classe intern) et externes TLP:CLEAR (classe extern) ; lecture
     pure (aucune écriture)."""
-    if not settings.SEED_ABOX_HOTE_PATH.exists():                     # DEM_4b
+    if not settings.ABOX_INT_FONC_02_PATH.exists():                     # DEM_4b
         pytest.skip("Seeds §29 non posés sur cette machine (DEM_4b)")
     r = client.get("/api/phase8/superposition/graph",                  # DEM_4b
                    params={"mode": "hote",
@@ -329,7 +329,7 @@ def test_superposition_flags_undeclared_cti_vocab_exg_fwk_p1_gou_22(workset):
     Lien exploitsWeakness du CTI non déclaré en TBox de référence =>
     marqué ⚠️ (GOU_22, rupture de raisonnement visible) ; après merge HITL
     déclarant la propriété dans le workset, le ⚠️ disparaît (boucle bouclée)."""
-    if not settings.SEED_ABOX_HOTE_PATH.exists():                     # GOU_22
+    if not settings.ABOX_INT_FONC_02_PATH.exists():                     # GOU_22
         pytest.skip("Seeds §29 non posés sur cette machine (GOU_22)")
     # CORRECTIF v3.1 (12/10) : déclencher l'auto-init RES_1 AVANT d'écrire le
     # buffer — sinon ensure_workset_initialized() => reset_demo() purge le
@@ -381,7 +381,7 @@ def test_frugality_abaque_green_dev_exg_fwk_p8_age_2():
     """Exigence: EXG-FWK-P8-AGE_2
     GET /frugality : ratio chargé/disponible cohérent (<= 100), TOP
     entités non vide et trié décroissant, .private/ exclu (TLP:RED)."""
-    if not settings.SEED_ABOX_HOTE_PATH.exists():                     # AGE_2
+    if not settings.ABOX_INT_FONC_02_PATH.exists():                     # AGE_2
         pytest.skip("Seeds §29 non posés sur cette machine (AGE_2)")
     r = client.get("/api/phase8/frugality", params={"mode": "hote"})   # AGE_2
     assert r.status_code == 200
@@ -403,9 +403,9 @@ def test_abox_tbox_vocabulary_coherence_exg_fwk_p1_gou_22():
     TBox de référence (workset). Base saine §25 : exposesService,
     hasThreatPattern, etc. y sont déclarées => 0 proposition HITL au
     premier audit ; exploitsWeakness/isCisaKev restent hors ABox."""
-    abox_path = settings.SEED_ABOX_FOYER_PATH                         # GOU_22
+    abox_path = settings.ABOX_INT_FONC_01_PATH                         # GOU_22
     tbox_path = settings.WORKSET_TBOX_PATH                            # GOU_22
-    if not (hasattr(settings, "SEED_ABOX_FOYER_PATH")
+    if not (hasattr(settings, "ABOX_INT_FONC_01_PATH")
             and abox_path.exists() and tbox_path.exists()):
         pytest.skip("Seeds §29 / workset non posés sur cette machine (GOU_22)")
     abox = abox_path.read_text(encoding="utf-8")                      # GOU_22

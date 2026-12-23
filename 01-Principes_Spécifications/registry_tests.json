@@ -1,12 +1,12 @@
 {
   "version": "auto",
-  "registre_exigences_ref": "2.35",
+  "registre_exigences_ref": "2.36",
   "stats": {
     "tests": 172,
     "ancres": 175,
     "exg_ancrees": 77,
-    "exg_registre": 125,
-    "exg_sans_test_recette_auto": 33
+    "exg_registre": 135,
+    "exg_sans_test_recette_auto": 42
   },
   "exg_vers_tests": {
     "EXG-FWK-P1-GOU_11": [
@@ -354,6 +354,11 @@
     "EXG-FWK-P1-GOU_7",
     "EXG-FWK-P1-GOU_9",
     "EXG-FWK-P1-T-R_5",
+    "EXG-FWK-P11-AMO_1",
+    "EXG-FWK-P11-GAR_1",
+    "EXG-FWK-P11-GAR_2",
+    "EXG-FWK-P11-GAR_3",
+    "EXG-FWK-P11-REF_1",
     "EXG-FWK-P5-RUL_1",
     "EXG-FWK-P5-RUL_2",
     "EXG-MET-P12-COM_1",
@@ -367,6 +372,10 @@
     "EXG-TEC-P07-MI_3",
     "EXG-TEC-P08-GR_1",
     "EXG-TEC-P08-GR_2",
+    "EXG-TEC-P11-ABA_1",
+    "EXG-TEC-P11-ABA_2",
+    "EXG-TEC-P11-BEN_1",
+    "EXG-TEC-P11-SIM_2",
     "EXG-TEC-P2-ABO_2",
     "EXG-TEC-P2-ABO_5",
     "EXG-TEC-P5-DAT_3",

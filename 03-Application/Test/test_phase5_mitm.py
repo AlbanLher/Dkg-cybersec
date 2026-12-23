@@ -5,17 +5,17 @@ Suite de tests automatisés Pytest pour l'Agent MITM & la Consolidation SKOS (Ph
 Valide la conformité aux exigences SPC-TEC-P5-CONSO_01 :
 - EXG-MITM-01 : Interception & Calcul de Similitude (SentenceTransformers MiniLM)
 - EXG-MITM-02 : Réconciliation Seuil 0.85 (skos:exactMatch / owl:sameAs)
-- EXG-SKOS-01 : Alignement Taxonomique SKOS & Consolidation dans le registre DKG_SKOS_Master
+- EXG-SKOS-01 : Alignement Taxonomique SKOS & Consolidation dans le registre DKG_SKOS_Ref_Socle
 - EXG-SKOS-02 : Ségrégation TLP en Ingestion Interceptée (Non-pollution de la ABox CTI CLEAR)
 - EXG-HW-01  : Temps de réponse local économe (< 100 ms par évaluation d'entité)
 
 Rév. 2026-11-25 (étape 3, vague 3) — v2.3 : la consolidation capitalise dans
-DKG_SKOS_Master.ttl (registre TLP:AMBER, spec SPC-TEC-P5-CONSO_01 §5) et ne
+DKG_SKOS_Ref_Socle.ttl (registre TLP:AMBER, spec SPC-TEC-P5-CONSO_01 §5) et ne
 touche PLUS JAMAIS DKG_TBox_Master.ttl (sas opérateur, jamais régénéré par
 script). Fixture réorientée en conséquence : monkeypatch des constantes du
 registre SKOS vers des chemins temporaires, suppression de load_base_tbox
 (abrogé), assertions sur consolidator.consolidated_graph et les artefacts
-DKG_SKOS_Master.ttl/.md matérialisés en zone de test isolée.
+DKG_SKOS_Ref_Socle.ttl/.md matérialisés en zone de test isolée.
 """
 
 import sys
@@ -33,7 +33,7 @@ if str(APP_DIR) not in sys.path:
 from core.config import (
     DKG_TBOX,
     DKG_DATA,
-    ABOX_CTI_PATH,
+    ABOX_EXT_CTI_PATH,
     MITM_SIMILARITY_THRESHOLD
 )
 from phases.Phase5.mitm_agent import MITMAgent
@@ -45,13 +45,13 @@ def setup_mitm_context(tmp_path_factory):
     """
     Fixture initialisant l'Agent MITM, un graphe de connaissances de référence,
     et le Consolidateur SKOS avec des chemins temporaires isolés. La zone de
-    test matérialise les artefacts du registre DKG_SKOS_Master (jamais la TBox
+    test matérialise les artefacts du registre DKG_SKOS_Ref_Socle (jamais la TBox
     Master, hors de portée du consolidateur v2.3).
     """
     tmp_dir = tmp_path_factory.mktemp("phase5_mitm_data")
     mock_tbox_amber_dir = tmp_dir / "TBox_Amber"
-    mock_skos_master = mock_tbox_amber_dir / "DKG_SKOS_Master.ttl"
-    mock_skos_master_md = mock_tbox_amber_dir / "DKG_SKOS_Master.md"
+    mock_skos_master = mock_tbox_amber_dir / "DKG_SKOS_Ref_Socle.ttl"
+    mock_skos_master_md = mock_tbox_amber_dir / "DKG_SKOS_Ref_Socle.md"
 
     agent = MITMAgent(threshold=MITM_SIMILARITY_THRESHOLD)
 
@@ -74,17 +74,15 @@ def setup_mitm_context(tmp_path_factory):
     agent.index_existing_knowledge(knowledge_graph)
 
     # Monkeypatch : redirection des artefacts du registre SKOS vers la zone
-    # temporaire (le consolidateur v2.3 n'a plus accès à TBOX_MASTER_PATH,
+    # temporaire (le consolidateur v2.3 n'a plus accès à TBOX_REF_SOCLE_PATH,
     # DIR_SNAPSHOT_P5 ni load_base_tbox — tous abrogés).
     mp = MonkeyPatch()
     import phases.Phase5.skos_consolidator as sc_module
     import phases.Phase5.mitm_agent as mitm_module
 
-    mp.setattr(sc_module, "DIR_TBOX_AMBER", mock_tbox_amber_dir, raising=False)
-    mp.setattr(sc_module, "DKG_SKOS_MASTER_PATH", mock_skos_master, raising=False)
-    mp.setattr(sc_module, "DKG_SKOS_MASTER_MD_PATH", mock_skos_master_md, raising=False)
-
-    mp.setattr(mitm_module, "DIR_TBOX_AMBER", mock_tbox_amber_dir, raising=False)
+    mp.setattr(sc_module, "DIR_COFFRE_TBOX_AMBER", mock_tbox_amber_dir, raising=False)
+    mp.setattr(sc_module, "SKOS_REF_SOCLE_PATH", mock_skos_master, raising=False)
+    mp.setattr(sc_module, "SKOS_REF_SOCLE_MD_PATH", mock_skos_master_md, raising=False)
 
     consolidator = SKOSConsolidator()
 
@@ -151,9 +149,9 @@ def test_exg_mitm_02_reconciliation_threshold(setup_mitm_context):
 @pytest.mark.non_regression
 def test_exg_skos_01_taxonomic_consolidation(setup_mitm_context):
     """
-    EXG-TEC-P5-CON_3 : Alignement Taxonomique SKOS & Consolidation (registre DKG_SKOS_Master)
+    EXG-TEC-P5-CON_3 : Alignement Taxonomique SKOS & Consolidation (registre DKG_SKOS_Ref_Socle)
     Critère : Intégration et déduction des triplets réconciliés dans le registre
-    consolidé DKG_SKOS_Master.ttl (v2.3) — la TBox Master reste hors de portée.
+    consolidé DKG_SKOS_Ref_Socle.ttl (v2.3) — la TBox Master reste hors de portée.
     """
     agent = setup_mitm_context["agent"]
     consolidator = setup_mitm_context["consolidator"]
@@ -169,13 +167,13 @@ def test_exg_skos_01_taxonomic_consolidation(setup_mitm_context):
     assert (URIRef(cand_uri), SKOS.exactMatch, URIRef(f"{DKG_DATA}threat_actor_apt29")) in consolidator.consolidated_graph, \
         "Violation EXG-SKOS-01 : La relation skos:exactMatch n'est pas présente dans le registre consolidé."
     assert setup_mitm_context["mock_skos_master"].exists(), \
-        "Violation EXG-SKOS-01 : Le registre DKG_SKOS_Master.ttl n'a pas été matérialisé."
+        "Violation EXG-SKOS-01 : Le registre DKG_SKOS_Ref_Socle.ttl n'a pas été matérialisé."
     assert setup_mitm_context["mock_skos_master_md"].exists(), \
-        "Violation EXG-SKOS-01 : Le document miroir DKG_SKOS_Master.md n'a pas été généré."
+        "Violation EXG-SKOS-01 : Le document miroir DKG_SKOS_Ref_Socle.md n'a pas été généré."
 
     # GARDIEN v2.3 : le consolidateur ne doit référencer AUCUN chemin TBox Master
     import phases.Phase5.skos_consolidator as sc_module
-    assert not hasattr(sc_module, "TBOX_MASTER_PATH"), \
+    assert not hasattr(sc_module, "TBOX_REF_SOCLE_PATH"), \
         "Violation doctrine v2.3 : le consolidateur expose encore une référence à la TBox Master (sas)."
     assert not hasattr(SKOSConsolidator, "load_base_tbox"), \
         "Violation doctrine v2.3 : l API abrogée load_base_tbox est toujours présente."
@@ -187,14 +185,14 @@ def test_exg_skos_02_tlp_segregation_mitm():
     EXG-SKOS-02 / EXG-TEC-P5-CON_4 : Ségrégation TLP en Ingestion Interceptée
     Critère : Les déductions et alignements ne doivent pas écrire ni altérer la ABox CTI CLEAR.
     """
-    cti_path = Path(ABOX_CTI_PATH)
+    cti_path = Path(ABOX_EXT_CTI_PATH)
     if cti_path.exists():
         cti_graph = Graph()
         cti_graph.parse(str(cti_path), format="turtle")
 
         cand_ref = URIRef(f"{DKG_DATA}candidate_high_match")
         assert (cand_ref, None, None) not in cti_graph, \
-            "Violation EXG-SKOS-02 : Infiltration d'entités candidates interceptées dans ABOX_CTI_PATH (TLP:CLEAR) !"
+            "Violation EXG-SKOS-02 : Infiltration d'entités candidates interceptées dans ABOX_EXT_CTI_PATH (TLP:CLEAR) !"
 
 
 @pytest.mark.non_regression

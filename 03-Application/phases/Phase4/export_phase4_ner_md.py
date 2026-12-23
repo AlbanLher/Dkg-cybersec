@@ -20,16 +20,16 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 from core.config import (
-    ABOX_CTI_U_PATH,
+    ABOX_EXT_CTI_U_PATH,
     ABOX_CTI_U_MD_PATH,
-    DIR_ABOX_EXTERNE
+    DIR_COFFRE_ABOX_EXT
 )
 
 
 def generate_ner_markdown() -> None:
     g = Graph()
-    if ABOX_CTI_U_PATH.exists():
-        g.parse(str(ABOX_CTI_U_PATH), format="turtle")
+    if ABOX_EXT_CTI_U_PATH.exists():
+        g.parse(str(ABOX_EXT_CTI_U_PATH), format="turtle")
 
     master_md_path = ABOX_CTI_U_MD_PATH
 
@@ -37,7 +37,7 @@ def generate_ner_markdown() -> None:
         "# 📑 Livrable Phase 4 - Ingestion CTI Non Structurée (ABox-U)",
         "",
         "**Classification :** `TLP:CLEAR` (Public / Partageable)  ",
-        f"**Source Turtle :** `{ABOX_CTI_U_PATH.name}`  ",
+        f"**Source Turtle :** `{ABOX_EXT_CTI_U_PATH.name}`  ",
         f"**Nombre total de triples RDF :** {len(g)}  ",
         "",
         "---",
@@ -138,7 +138,7 @@ def generate_ner_markdown() -> None:
     lines.extend(["", "---", "*Document miroir généré automatiquement.*"])
 
     # Écriture DIRECTE du MD Master TLP:CLEAR (GOU_2 v2.3)
-    DIR_ABOX_EXTERNE.mkdir(parents=True, exist_ok=True)
+    DIR_COFFRE_ABOX_EXT.mkdir(parents=True, exist_ok=True)
     with open(master_md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"✅ Documentation Master TLP:CLEAR générée en direct : {master_md_path}")

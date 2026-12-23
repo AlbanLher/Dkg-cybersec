@@ -12,10 +12,10 @@ from rdflib import Graph, Literal, URIRef
 from core.config import (
     DKG_DATA,
     DKG_TBOX,
-    SEED_ABOX_SO2_PATH,
-    SEED_TBOX_DEMO_PATH,
-    SEED_TBOX_EXPOSITION_PATH,
-    SEED_SO2_EXPOSITION_PATH,
+    ABOX_INT_FONC_03_PATH,
+    TBOX_REF_DEMO_PATH,
+    TBOX_REF_EXPOSITION_PATH,
+    ABOX_INT_FONC_03_EXPOSITION_PATH,
 )
 from core.reachability import (
     atteignable,
@@ -33,10 +33,10 @@ def _graphe() -> Graph:
     """Terrain complet en mémoire : TBox P8+P10, ABox so2 P9+P10 (lecture pure)."""
     g = Graph()
     for p in (
-        SEED_TBOX_DEMO_PATH,
-        SEED_TBOX_EXPOSITION_PATH,
-        SEED_ABOX_SO2_PATH,
-        SEED_SO2_EXPOSITION_PATH,
+        TBOX_REF_DEMO_PATH,
+        TBOX_REF_EXPOSITION_PATH,
+        ABOX_INT_FONC_03_PATH,
+        ABOX_INT_FONC_03_EXPOSITION_PATH,
     ):
         g.parse(p, format="turtle")
     return g
@@ -100,7 +100,7 @@ def test_exg_req1_whatif_et_lecture_pure():
     assert atteignable(_graphe(), SVC_SMBV1, "LAN", "entrant") is True
 
     # Budget frugalité : coûts mesurés, jamais subis.
-    g_tbox = Graph(); g_tbox.parse(SEED_TBOX_EXPOSITION_PATH, format="turtle")
-    g_p10 = Graph(); g_p10.parse(SEED_SO2_EXPOSITION_PATH, format="turtle")
+    g_tbox = Graph(); g_tbox.parse(TBOX_REF_EXPOSITION_PATH, format="turtle")
+    g_p10 = Graph(); g_p10.parse(ABOX_INT_FONC_03_EXPOSITION_PATH, format="turtle")
     print(f"\n[RATIO-P10-BQ6] exposition P10={len(g_p10)} | TBox exposition={len(g_tbox)} triplets | what-if=3 triplets en mémoire")
 

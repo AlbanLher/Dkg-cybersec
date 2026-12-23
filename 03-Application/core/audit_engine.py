@@ -194,7 +194,7 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
     code dédié : le delta avant/après CTI est automatique.
     GREFFON EOL_3 (Brique C2 V4) : le paramètre eol (texte TTL du volume EOL
     de l ABox Externe) est OPTIONNEL et se replie sur le SSOT
-    settings.ABOX_EXTERNE_EOL_PATH — les appelants existants (routes, tests)
+    settings.ABOX_EXT_EOL_PATH — les appelants existants (routes, tests)
     restent inchangés. Toute correspondance composant-instance dkg-eol
     enrichit le finding concerné (statut support + date EOL sourcée + triplet
     source dkg:sourceNote) ; les findings sans correspondance EOL ainsi que
@@ -228,7 +228,7 @@ def _generate_risk_analysis(abox: str, cti: str, eol: str = "") -> Tuple[List[Di
         # ligne visible, jamais de crash ni de suppression silencieuse.
         eol_hits: Dict[str, Dict[str, Any]] = {}
         eol_notice = ""
-        eol_ttl = eol if eol else _read(settings.ABOX_EXTERNE_EOL_PATH)
+        eol_ttl = eol if eol else _read(settings.ABOX_EXT_EOL_PATH)
         if eol_ttl and "File not found" not in eol_ttl:
             try:
                 g_eol = Graph()

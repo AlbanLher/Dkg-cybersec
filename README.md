@@ -101,8 +101,12 @@ graph TD
 3. Consulter les spécifications et exigences dans `01-Principes_Spécifications/`, en particulier :
    - `ATELIER.md` — l'état de suivi de la couverture des exigences ;
    - `Architecture.md` — l'architecture canonique (et la vue corpus LLM §8).
-4. Consulter les données dans `02-Donnees/`.
-5. Consulter l'arborescence et les scripts dans `03-Application/`, en particulier :
+1. Consulter les données dans `02-Donnees organisé en 4 zone
+  - `Source_Gene_Graph/` — les sources des générateurs TTL (CTI, scan, passerelle, résidentiel) ;
+  - `Coffre/` — les références épinglées consommées par l'application (`Graph/` par TLP, `Non_Graph/` pour les registres) ;
+  - `Configuration_init_terrains/` — les manifestes de terrain (pinning fichier + version) ;
+  - `Workset/` — le runtime (gitignoré, réinitialisable sur une configuration).
+1. Consulter l'arborescence et les scripts dans `03-Application/`, en particulier :
    - `core/config.py` — tous les chemins en variables (SSOT) ;
    - `Test/` — les scripts de test, marquage Non-Reg, référence d'exigence en docstring.
 
@@ -111,6 +115,6 @@ graph TD
 Vous souhaitez adapter la méthode DKG-Framework à un autre cas d'usage (Santé, Finance, Logistique) ?
 
 1. **Adoptez la démarche _Spec-Driven_ :** Adaptez les exigences formelles dans `01-Principes_Spécifications/USECASE_METIER/` (le Framework capitalise des principes ; votre cas d'usage instancie).
-2. **Adaptez les données d'entrée :** Placez vos données dans `02-Donnees/Input_Phases/`.
+2. **Adaptez les données d'entrée :** Placez vos données sources dans `02-Donnees/Source_Gene_Graph/`.
 3. **Relancez les scripts :** Exécutez les scripts de chaque phase pour reconstruire TBox et ABox.
 4. **Interagissez avec le LLM :** Respectez les consignes de partage de données et de génération de contextes de fin de phase (`VUE_EXIGENCES_LLM.md`).

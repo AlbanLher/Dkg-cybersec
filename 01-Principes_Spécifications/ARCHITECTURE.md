@@ -214,6 +214,30 @@ Le sens ne vit pas au même endroit selon sa nature, et cette distinction fonde 
 | 4. Superposition des graphes (famille B) | SPARQL (langue-neutre), RBox (règles métier) | Bilan NL : rendu dans la langue de l'analyste via labels        | Findings identiques pour tous, lisibles dans la langue de chacun                                    |
 
 ## 3. Les données
+```test
+02-Donnees/
+├── Coffre
+│   ├── Graph
+│   │   ├── TLP_AMBER_TBox
+│   │   ├── TLP_CLEAR_ABox_Ext
+│   │   ├── TLP_GREEN_Com_Interne
+│   │   └── TLP_RED_ABox_Int
+│   └── Non_Graph
+├── Configuration_init_terrains
+│   ├── fonc_01.json
+│   ├── int_02.json
+│   ├── fonc_02.json
+│   └── fonc/intXX.json
+├── README.md
+├── Source_Gene_Graph
+└── Workset
+    ├── TLP_AMBER_TBox
+    ├── TLP_CLEAR_ABox_Ext
+    ├── TLP_RED_ABox_Int
+    └── TLP_GREEN_Com_Interne
+```
+
+
 
 ```text
 ├─ 02-Donnees/                              # Fonds de données RDF (Turtle) — segmentation TLP stricte
@@ -430,14 +454,14 @@ Les huit assistances alimentant chaque agent sont **déclarées au SCENARIO**.
 > Si générée par le builder, conserver le marqueur GENERATED et ne jamais l'éditer ; si tenue à la main, sa régénération est un point ouvert (elle dérive sinon).
 
 ```tsv
-[CONTEXT: DKG-CyberSec — Architecture & Assistant SOC_1 (canonique 2026-12-20)]
+[CONTEXT: DKG-CyberSec — Architecture & Assistant SOC_1 `(canonique 2026-12-23, D-6 doctrine 02-Donnees v2)`]
 - TWO LLM ROLES (do not confuse): (1) DEVELOPMENT ASSISTANT — outside the system (reads this corpus for cold start, helps author specs/docs/tests; never shipped, no EXG). (2) APPLICATIVE RUNTIME MODELS — inside the system (models/: embeddings, NER, local LLM via llm_bridge; air-gapped, EXG-traced, propose-only, graceful degradation to fixed templates). This corpus serves the former only.
 - MISSIONS vs ASSISTANCES (canonical articulation): the analyst's five missions (Mis1..Mis5) are DECLARED IN SCENARIO ONLY, which maps each mission to its assistance (traceability rule, no orphan assistance). The architecture and this corpus consume the ASSISTANCE referential only: FAMILY A governance (AA1 TBox coherence, AA2 internal ABox coherence, AA3 external ABox coherence & sobriety) and FAMILY B daily SOC loop (AB1 re-assessment of existing, AB2 remediation tracking & verified closure, AB3 what-if impact analysis, AB4 park graph hygiene, AB5 source catalog health, AB6 posture & trend report, AB7 posture assistance — firewall, AB8 posture assistance — OS hardening).
 - AI ASSISTANCE (helps, never decides): graph superposition analysis (formal SPARQL pass + implicit keyword/cosine); DISCRETION (AA3): no overly targeted public queries that would leak the private park — wide periodic delta capture, local-only park x sources crossing. Assistance level scales with allocated means (keyword v0 -> NER -> embeddings -> local fine-tuned model); developed IN STAGES per brick/application separation law.
 - MEANING CARRIERS: structural meaning lives in graph RELATIONS (TBox axioms, inverseOf — language-neutral, deterministic SPARQL reasoning); lexical meaning is carried by NER/embeddings bridging raw text to concepts, with SKOS as the multilingual pivot (prefLabel/altLabel per language @fr/@en, exactMatch/closeMatch across languages & jargons). International context: single structural graph, per-language SKOS labels; sources mostly English, analyst's language may differ; findings rendered via labels in analyst language. The more multilingual the context, the more weight on standards (verifiable, language-neutral) over models — models bridge text-to-concept, never guard meaning.
 - TWO WRITE REGIMES: operator direct write (SHACL-validated graph writes with provenance+timestamp, no HITL loop for human edits — park data incl. filtering rules & hardening postures) vs hitm_gateway sas for ALL agent proposals (TBox enrichment, ABox deltas). Agents never write; the formal SPARQL pass always prevails; LLM is a molded proposer (TTL/SPARQL) with degraded fixed-template mode, 0 token without need.
 - EXPOSITION MODELING (P10, OPT-1 arbitrated 2026-12-18): dkg:Service first-class (TBox AMBER); Asset --exposes--> Service --providedBy--> SoftwareComponent (inverseOf runsOn); dkg:FilteringRule + dkg:HardeningPosture = PARK DATA (ABox Interne RED) entered by operator via the direct-write regime through hitm_gateway (SHACL, provenance+timestamp); literal dkg:exposesService = tolerated join floor, progressive deprecation, formal prevails after approval; metric Exploitability(finding, context) = reachable ? x (severity x control factors) with severity = max(CVSS/10, KEV=1.0, EOL=0.7), factors {1.0 absent, 0.5 partial, 0.1 closed, floor 0.1}, no absolute score; reachability = deterministic bool SPARQL path (zone x rule x service). Posture confrontation pattern (AB7/AB8): posture = park data, public benchmarks = catalogued sources, single gate confrontation.py, recommendation only, what-if simulation (AB3).
-- DATA PYRAMID & ABOX VOCABULARY: Master_Transversal (TLP: AMBER TBox / RED internal ABox + .private / CLEAR EXTERNAL ABOX / GREEN API gateway zone) -> seed (phase replay via git tags phaseX-vN + terrain seed dirs Input_Phases/PhaseX/seed/, resettable — TO_seeds rev.2) -> workset (only writable space). Canonical: ABox Interne (TLP:RED) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; CTI is one feed of the external ABox, not its name.
+- DATA PYRAMID & ABOX VOCABULARY: Source_Gene_Graph (générateurs) -> Coffre/Graph (références épinglées TLP, promotions arbitrées) + Coffre/Non_Graph (registres) + Configuration_init_terrains (pinning fichier+version, contrat SHACL fail-fast au montage) -> Workset (seul espace écrit, gitignoré, reset sur configuration). Inférences non persistées (delta en mémoire). Canonical: ABox Interne (TLP:RED, par terrain fonc_XX, int_XX) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; pseudo-terrain Ref réservé TLP:AMBER.
 - CORE (03-Application/core/): config.py (SSOT Pydantic V2), hitm_gateway (sas module in core/: audit trail, idempotent merge; no governance logic in routes), frugal_engine, agent_tbox_guardian, mitm_engine (cosinus -> skos:exactMatch), simulator (personas Foyer->ETI, green abacuses), soc_engine, eol_engine (EOL source ingestion, PASSED, frozen findings contract), scan_engine + agent_local_host_abox (real non-intrusive host scan, TLP:RED, .private/), audit_engine (NL SOC audit + TBox guardian vocabulary control), ABox Guardian agent (planned: keyword v0 -> local model v1, HITL-validated delta, provenance+confidence), llm_bridge (socle livré P9 — moulage P10), playbook generator (planned). Module nature/role/EXG truth lives in the GENERATED registry (registry_modules.md — never edit by hand).
 - CANONICAL VOCABULARY: SOURCE = data reference (no goal, no behaviour). ENGINE/module = deterministic reusable tool with a recipe ("a goal makes an agent, a recipe makes an engine"). AGENT = specialized assistant with a GOAL, uses shared engines via MCP, proposes — never decides/writes. ORCHESTRATOR = the SOC Assistant itself (soc_engine + mcp_server), does not decide — the human arbitrates. Adding an agent = adding an MCP client combining existing tools, core untouched. ASSISTANCE (AA*/AB*) = declared in SCENARIO, entry point of the architecture.
 - AI LAYER (models/): fetch_models.py, cached embeddings (sentence-transformers), NER (GLiNER); local LLM runtime for llm_bridge (planned, RAM footprint in abacus layer 3). Local AI is frugal BY CONTRACT: measured before integration, never suffered.

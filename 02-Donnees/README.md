@@ -1,49 +1,38 @@
-# README — 02-Donnees · les données du démonstrateur
+Quatre zones, une règle : **la nature d'un fichier se lit depuis l'arborescence**.
 
-> Carte locale (EXG-FWK-P1-GOU_26) : rôle, inventaire, renvois — le local renvoie au global, jamais l'inverse.
+## Les quatre zones
 
-## Pourquoi ce répertoire
+- **`Source_Gene_Graph/`**
+  La matière première des générateurs TTL, par nature :  `CTI_structuree/`, `CTI_textuelle/`, `Scan_poste/`, `Gateway_payloads/`, `Residentiel/`.  
+    Lecture seule pour l'application ; les générateurs y puisent, ils n'y écrivent pas.
+- **`Coffre/`**
+  Les références épinglées consommées par l'application :
+    - `Graph/TLP_AMBER_TBox/` — l'ontologie de référence (pseudo-terrain `Ref`, réservé TLP:AMBER) ;
+    - `Graph/TLP_RED_ABox_Int/` — les ABox internes par terrain (`fonc_01`, `fonc_02`, `fonc_03`) ;
+    - `Graph/TLP_CLEAR_ABox_Ext/` — les ABox externes (CTI, EOL, compliance) ;
+    - `Graph/TLP_GREEN_Com_Interne/` — les produits runtime de la passerelle ;
+    - `Non_Graph/` — catalogues et registres (ex. registre des sources externes).  
+        Le Coffre n'évolue que par **promotions arbitrées** (trace dans `arbitrages.json`).
+- **`Configuration_init_terrains/`**
+  Les manifestes de terrain (`fonc_01.json`, …) :   le **pinning** fichier + `_vN`, la description du terrain et les fonctions d'assistance recettées. Un terrain s'ajoute en données, sans code (A-5).
+- **`Workset/`**
+  Le runtime, gitignoré : seul espace écrit par l'application, réinitialisable sur une configuration épinglée. Mêmes sous-répertoires TLP que le Coffre.
 
-La matière du démonstrateur : l'étalon du graphe (le Master), les registres
-de référence, les entrées de travail des phases, et le terrain où la
-démonstration s'écrit sans jamais polluer l'étalon. Le besoin didactique
-structure tout : le rejeu doit être possible, le Master ne se contamine pas.
+## Contrats
 
-## Ce qu'il contient
+- **Contrat de terrain** : la sélection TBox impose la conformité SHACL de la sélection, validée au montage (fail-fast GOU_32).
+- **Inférences non persistées** (A-1) : le delta déduit vit en mémoire ; le fossile   `DKG_ABox_Infered.ttl` est archivé en `06-Archives/`.
+- **Nommage fichiers** : `DKG_<Structure>_[<Terrain>]_<Complément>[_vN].ttl`,  
+    Structure ∈ {TBox, Rules, SHACL, SKOS, ABox-Int, ABox-Ext}.  
+    
+    Terrains nommés : 
+     -  `fonc_#` = fonctionnels :   `fonc_01` (résidentiel), `fonc_02` (hôte), `fonc_03` (ex-so2) ;  
+     - `int_#` = intégration : famille `Int` réservée (cadrage P11B) ; 
+     - `Ref` =  pseudo-terrain réservé  à l'ontologie TLP:AMBER.
 
-- `Master_Transversal/` — **l'étalon**, cinq zones à l'axe provenance+TLP :
-	-  `TLP_AMBER_Socle_TBox` (le socle terminologique — **unique et partagé entre scénarios**), 
-	- `TLP_CLEAR_Instances_ABox` (l'externe sourcé, deltas frugaux), 
-	- `TLP_RED_Instances_ABox` (le parc), 
-	- `TLP_RED_Infered_Graph` (l'inféré du raisonneur P5 : régénéré en delta direct au rejeu ; un`.ttl` vide n'est pas une anomalie — 0 fait déduit au jour J = résultat vrai), 
-- `TLP_GREEN_API_Gateway` (les contrats exposés) ; - `Registres/` — **les registres transversaux curés**, non-graphe :   présélection des sources externes publiques (SOC MITRE, EOL, flux CTI) —   le filtrage frugal avant ingestion ;
-- `Input_Phases/PhaseX…/` — entrées de travail par phase (scan M1, deltas,
-  fonds de recette) ; **durée de vie = la phase** (cf. règles locales) ;
-- `Workset_P8/` — **le terrain du démonstrateur** : copies de lecture des
-  zones + artefacts runtime (tampon frugal, rapports). Le seul espace que
-  la démo écrit ; un terrain par scénario, resettable ;
-- ~~`Snapshots_Phases/`~~ — ABROGÉ (rejeu par tags git, `phaseX-vN`) ;
-  reliquat purgé le 15/12. Historique : 06-Archives/Snapshots_Phases_Historique.
+## Abrogé par cette doctrine (D-6)
 
-## Les règles locales
+`Master_Transversal/`, les seeds `Input_Phases/PhaseX/seed/` (doctrine TO_seeds),  
+`Workset_P8/`, `Registres/`. Le figeage par copie est abrogé au profit du **pinning**  
+fichier + version avec témoin de rejeu au commit. L'historique reste dans les tags git.
 
-- **La pyramide, trois étages** : **Master** (étalon vivant, consolidé en delta direct, rejeu témoin avant tout commit de zone) → **Seed** (le point de départ réinitialisable du terrain) → **Workset** (le terrain d'exécution, seul espace écrit par la démo) ;
-- **Le seed, deux mécanismes assumés (TO_seeds rév. 2)** : le **rejeu des phases** se fait par tags git (`phaseX-vN`) ; 
-  Le **point de départ du terrain** est le répertoire `Input_Phases/PhaseX/seed/` (TLP-segmenté : TBox AMBER, ABox RED, CTI CLEAR — EXG-MET-P8-RES_1), consommé à l'initialisation du workset. 
-  Le workset se reset depuis le seed, jamais édité depuis la démo. Une TBox, N ABox. 
-  Le seed est l'exception à la durée de vie des entrées : il survit à  sa vague, c'est sa raison d'être ;
-- **Durée de vie des données de travail** : ce qui sert à développer une brique vit dans `Input_Phases/PhaseX/` ou le workset — jamais dans le
-  Master. À la clôture de vague, chacun reçoit son sort explicite : consolidation vers Master ou Registres si valeur pérenne, abrogation tracée sinon. Un dossier d'entrée ne survit pas à sa vague par inertie ;
-- **Le workset se reset** : son contenu n'a pas de valeur canonique —  artefacts runtime régénérés, copies rechargées. Reset = recharger depuis le seed, pas nettoyer sélectivement à la main ;
-- **Consolidation en delta direct** : tout `.ttl` est régénéré par le rejeu `phases/PhaseX/` puis consolidé en delta vers sa zone Master (fusion
-  abrogée) ; un Master jamais rejouable à l'identique = suspect de pollution   manuelle, à auditer, pas à commiter ;
-- **Aucun miroir `.md`/`.json` d'un `.ttl`** (dette connue : le raisonneur P5   écrit encore `DKG_ABox_Infered.md` — geste tracé au backlog) ;
-- **SHACL sur toute écriture** ; régimes M1/M2/HITL — jamais d'écriture  d'agent hors sas ;
-- **Chemins par `core/config.py` uniquement** (SSOT) ; volumes externes en   deltas filtrés, jamais en masse (frugalité).
-
-
-## Renvois
-
-CARTE_DOCUMENTS §1 et §3 · SCENARIO (pyramide, régimes d'écriture) ·
-ARCHITECTURE (zones TLP, frugalité) · `TradeOff/TO_seeds.md` (l'arbitrage
-des seeds) · `core/config.py`.
