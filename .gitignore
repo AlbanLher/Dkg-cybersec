@@ -79,7 +79,7 @@ DKG_ABox_Residential_Local.ttl
 **/hitl_validation_audit.log
 02-Donnees/Snapshots_Phases/*/workset/
 
-02-Donnees/Workset_P8/
+02-Donnees/Workset/
 *selected_cti_clear_buffer.ttl
 !02-Donnees/Master_Transversal/TLP_GREEN_API_Gateway/api_gateway_audit.log
 !02-Donnees/Master_Transversal/TLP_GREEN_API_Gateway/api_gateway_audit.log
@@ -92,3 +92,9 @@ tree*.txt
 06-Archives/Snapshots_Phases_Historique/
 06-Archives/Video_Historique/
 06-Archives/Snapshots_Phases_Historique/
+
+# Swaps/backup éditeurs
+*.bkpswp
+.*.swp
+.*.swo
+*~
