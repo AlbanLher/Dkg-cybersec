@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-20T22:25:03+00:00",
+  "generated_utc": "2026-12-23T21:00:42+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -49,7 +49,7 @@
         "EXG-FWK-P9-EOL_3",
         "EXG-TEC-P8-SIM_1"
       ],
-      "loc": 284,
+      "loc": 257,
       "has_docstring": true
     },
     {
@@ -116,7 +116,7 @@
         "EXG-MET-P8-DEM_4C",
         "EXG-TEC-P08-GR_1"
       ],
-      "loc": 78,
+      "loc": 80,
       "has_docstring": true
     },
     {
@@ -176,7 +176,7 @@
         "EXG-MET-P8-CON_1",
         "EXG-MET-P8-RES_1"
       ],
-      "loc": 115,
+      "loc": 131,
       "has_docstring": true
     },
     {

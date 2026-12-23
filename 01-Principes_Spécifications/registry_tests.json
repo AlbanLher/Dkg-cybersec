@@ -1455,7 +1455,7 @@
       "recettes": [
         "EXG-TEC-P5-CON_3"
       ],
-      "docstring": "EXG-TEC-P5-CON_3 : Alignement Taxonomique SKOS & Consolidation (registre DKG_SKOS_Master)"
+      "docstring": "EXG-TEC-P5-CON_3 : Alignement Taxonomique SKOS & Consolidation (registre DKG_SKOS_Ref_Socle)"
     },
     {
       "id": "test_phase5_mitm.py::test_exg_skos_02_tlp_segregation_mitm",

@@ -167,5 +167,26 @@
   "decision": "eol_fonds_recette.ttl -> DKG_ABox-Ext_EOL_Recette_v1.ttl (Coffre CLEAR) ; synthetic_qualification.ttl supprimé (git rm), retiré de la liste d'artefacts de GOU_2.",
   "motif": "Seul usage de synthetic_qualification = existence/parsabilité dans test GOU_2 ; rôle qualifiant mort. Le fonds EOL devient une référence épinglée.",
   "preuve": "greps 23/12 ; test_dette_gouvernance l.324 -> ABOX_EXT_EOL_RECETTE_PATH"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 correctif — résolution des terrains par constantes SSOT",
+  "decision": "local_volumes résout les entrées du manifeste via les constantes ABOX_INT_*_PATH (correspondance par nom épinglé, repli par terrain+position pour les fixtures), plus par joint de répertoire.",
+  "motif": "Les tests monkeypatchent les constantes SSOT ; un joint de répertoire lisait le vrai Coffre à leur place (échecs RES_1/GOU_22/LKG_1).",
+  "preuve": "pytest 172 passed"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 correctif — union so2 restituée même sans fonds CTI (offline-first)",
+  "decision": "Dans _load_abox_by_mode, le parse de l'union et la confrontation sont isolés : un fonds CTI absent ne fait plus perdre l'exposition (retour de l'union sérialisée + marqueur CON_1).",
+  "motif": "Défaut latent révélé par le Workset neuf (sans placeholder de buffer) : le except FileNotFoundError renvoyait le v0 seul, cassant LKG_1. Doctrine offline-first : l'union est servie dans tous les cas.",
+  "preuve": "diagnostic providedBy + pytest 172 passed"
+},
+{
+  "date": "2026-12-23",
+  "objet": "D-6 correctif — double référence fonc_02 rétablie (inventaire pur / CyberChain)",
+  "decision": "fonc_02_Hote_v1.ttl = seed inventaire pur P9 (démonstrateur, confrontation) ; DKG_ABox-Int_fonc_02_CyberChain_v1.ttl + constante ABOX_P2_CYBERCHAIN_PATH = livrable P2/P3 (chaînes CVE/CWE/CAPEC) ; tests P2/P3 repointés.",
+  "motif": "La migration avait fusionné deux artefacts distincts (ABOX_RED_PATH = ABox Master 'Operational' vs SEED_ABOX_HOTE_PATH = seed inventaire pur) ; aucun fichier unique ne pouvait satisfaire GOU_22 et ABO_3/ABO_4/CTI_1/CTI_3. Le contenu 'Operational' violait en outre le standard P9 (vulnérabilités en inventaire).",
+  "preuve": "diff des deux sources git + script_diag_01 + pytest 172 passed"
 }
 ]
