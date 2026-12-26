@@ -188,5 +188,61 @@
   "decision": "fonc_02_Hote_v1.ttl = seed inventaire pur P9 (démonstrateur, confrontation) ; DKG_ABox-Int_fonc_02_CyberChain_v1.ttl + constante ABOX_P2_CYBERCHAIN_PATH = livrable P2/P3 (chaînes CVE/CWE/CAPEC) ; tests P2/P3 repointés.",
   "motif": "La migration avait fusionné deux artefacts distincts (ABOX_RED_PATH = ABox Master 'Operational' vs SEED_ABOX_HOTE_PATH = seed inventaire pur) ; aucun fichier unique ne pouvait satisfaire GOU_22 et ABO_3/ABO_4/CTI_1/CTI_3. Le contenu 'Operational' violait en outre le standard P9 (vulnérabilités en inventaire).",
   "preuve": "diff des deux sources git + script_diag_01 + pytest 172 passed"
-}
+},
+  {
+    "date": "2026-12-26",
+    "uid": "EXG-FWK-P10-ABL_1",
+    "decision": "absorbee",
+    "absorbee_par": [
+      "EXG-FWK-P10-TBX_1",
+      "EXG-FWK-P10-TBX_2"
+    ],
+    "reliquat": "Émission des liens par l’agent résidentiel, portée par la vague LKG."
+  },
+  {
+    "uid": "EXG-FWK-P10-EOL_4",
+    "champ": "recette",
+    "valeur_spec": "reportee_P11",
+    "valeur_registre": "prevue",
+    "date": "2026-12-26",
+    "motif": "Normalisation du vocabulaire et report de l’adaptateur front en P11B/INTÉGRATION."
+  },
+  {
+    "uid": "EXG-FWK-P10-MET_1",
+    "champ": "recette",
+    "valeur_spec": "test_phase10_exploitability.py",
+    "valeur_registre": "auto",
+    "date": "2026-12-26",
+    "motif": "Le nom du test est déplacé dans le champ test ; la recette automatisée est auto."
+  },
+  {
+    "uid": "EXG-FWK-P10-REQ_1",
+    "champ": "recette",
+    "valeur_spec": "test_phase10_reachability.py",
+    "valeur_registre": "auto",
+    "date": "2026-12-26",
+    "motif": "Le nom du test est déplacé dans le champ test ; la recette automatisée est auto."
+  },
+  {
+    "uid": "EXG-FWK-P10-FOND_1",
+    "champ": "recette",
+    "valeur_spec": "prevue",
+    "valeur_registre": "auto",
+    "date": "2026-12-26",
+    "motif": "Recette automatisée cible encore partielle ; SHACL complet, rejeu idempotent et séparation EOL/menace restent en 5S2."
+  },
+  {
+    "uid": "EXG-FWK-P9-LLM_1",
+    "champ": "recette",
+    "valeur_spec": "prevue",
+    "valeur_registre": "auto",
+    "date": "2026-12-26",
+    "motif": "Besoin fait par les preuves P9 et P10-LLM_1M ; aucun report P11/P11B."
+  },
+  {
+    "date": "2026-12-26",
+    "objet": "Lot B 5S1 — compteurs d’arbitrages",
+    "decision": "Distinguer les entrées déclarées des opérations machine réellement appliquées, contrôler ces métadonnées au dry-run et reconnaître decision absorbee.",
+    "motif": "L’ancienne métadonnée arbitrations_applied comptait len(arbitrations), y compris les entrées documentaires."
+  }
 ]

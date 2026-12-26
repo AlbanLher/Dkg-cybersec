@@ -1,7 +1,8 @@
 {
-  "version": "2.36",
+  "version": "2.37",
   "generated": "build_registry.py",
-  "arbitrations_applied": 16,
+  "arbitrations_declared": 33,
+  "arbitrations_applied": 9,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -407,24 +408,13 @@
       "spec_source": "SPC-FWK-P1-T-RBox_01"
     },
     {
-      "id": "EXG-FWK-P10-ABL_1",
-      "domaine": "TEC",
-      "core": false,
-      "titre": "Imbrication Composants/Actifs (absorbée par BQ4)",
-      "critere": "Absorbée par la TBox exposition BQ4 (arbitrage 19/12) : les relations formelles dkg:exposes / dkg:providedBy / dkg:runsOn sont posées et recettées (EXG-FWK-P10-TBX_1/TBX_2). Le reliquat — l émission de ces liens par l agent ABox résidentiel lors de la matérialisation du scan réel — est porté par la vague LKG sur le terrain réel. Règle inchangée : aucune greffe manuelle ad hoc dans les .ttl, toute ABox validée SHACL.",
-      "test": "Couvert par test_phase10_exposition.py (BQ4) ; le reliquat agent sera recetté avec la vague LKG.",
-      "recette": "absorbee_par_BQ4",
-      "phase": "P10",
-      "spec_source": "SPC-FWK-P10-EOL_01"
-    },
-    {
       "id": "EXG-FWK-P10-EOL_4",
       "domaine": "UI",
       "core": false,
-      "titre": "Adaptateur Front EOL Pur (reporté P11)",
-      "critere": "Reporté à P11/INTÉGRATION (arbitrage 19/12, style EXG-MET-P12-COM_1) : le besoin est réel — le front exposera une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion depuis le contrat findings figé de la brique BQ2, zéro logique métier front, échec sonore sur champ manquant — mais il est hors phase brique P10 (loi de séparation : aucune route, aucun IHM). Le contrat findings BQ2 est figé et l attendra.",
-      "test": "Recette front (P11/INTÉGRATION).",
-      "recette": "reportee_P11",
+      "titre": "Adaptateur Front EOL Pur (reporté P11B)",
+      "critere": "Reporté à P11B/INTÉGRATION (arbitrage 19/12, style EXG-MET-P12-COM_1) : le besoin est réel — le front exposera une case à cocher « source EOL » activant le rendu des champs eol_date, sourceNote et successorVersion depuis le contrat findings figé de la brique BQ2, zéro logique métier front, échec sonore sur champ manquant — mais il est hors phase brique P10 (loi de séparation : aucune route, aucun IHM). Le contrat findings BQ2 est figé et l attendra.",
+      "test": "Recette front (P11B/INTÉGRATION).",
+      "recette": "prevue",
       "phase": "P10",
       "spec_source": "SPC-FWK-P10-EOL_01"
     },
@@ -434,8 +424,8 @@
       "core": false,
       "titre": "Contrat de contenu du jeu de données EOL (record SMBv1)",
       "critere": "Le jeu de données EOL de recette (TLP:CLEAR, faits publics uniquement) porte les records EndOfLife requis par les recettes en vigueur, dont le record protocole SMBv1 issu du scénario EternalBlue, au format canonique dkg-eol:EndOfLife complet (productName, componentVersion, supportStatus, eolDate, successorVersion, sourceNote, hasTLPMarking, providedBy), dates sourcées et sources tracées dans sourceNote (convention EXG-FWK-P9-EOL_3). CLAUSE DE SÉPARATION : le record EOL est un fait de cycle de vie, il ne porte jamais d instance de vulnérabilité ; toute donnée de menace collectée auprès d une source EOL entre exclusivement par la porte confrontation (EXG-FWK-P8-AGE_1) et enrichit l ABox des vulnérabilités ; les références CVE/KEV dans sourceNote sont de la provenance, pas des données de menace.",
-      "test": "Pytest EOL (rejeu moteur eol_engine idempotent sur le jeu enrichi) + SHACL du jeu de données.",
-      "recette": "prevue",
+      "test": "Partiel : test_dette_gouvernance.py::test_exg_fond1_record_smbv1_structure_complete (structure SMBv1). Reste en 5S2 : SHACL complet du jeu EOL, rejeu idempotent eol_engine et preuve de séparation EOL/menace.",
+      "recette": "auto",
       "phase": "P10",
       "spec_source": "SPC-FWK-P10-EOL_01"
     },
@@ -459,7 +449,7 @@
       "phase": "P10",
       "titre": "Formalisation des implicites moteur (généralisation AA2)",
       "critere": "Pour tout `linkage: implicite_litteral`, le moteur produit une proposition de delta formalisant l'implicite (littéral source, record matché, TTL candidat, confiance), soumise au sas hitm_gateway — jamais d'écriture directe ; en cas de conflit d'homonymie (même terme, sens divergent selon un contexte absent de la TBox), la proposition intègre le contexte différenciateur, jamais de fusion aveugle ; le pass SPARQL formel prime après approbation.",
-      "test": "Recette : finding SMBv1 → proposition de raccord Service/SoftwareComponent (ABL_1/EOL_4) soumise au sas ; rejet journalisé → finding inchangé, proposition retraçable à l'audit trail.",
+      "test": "Recette : finding SMBv1 → proposition de raccord Service/SoftwareComponent (EOL_4) soumise au sas ; rejet journalisé → finding inchangé, proposition retraçable à l'audit trail.",
       "recette": "auto",
       "spec_source": "SPC-FWK-P10-Exposition_01"
     },
@@ -483,7 +473,8 @@
       "phase": "P10",
       "titre": "Métrique d'exploitabilité conventionnelle",
       "critere": "Le DKG calcule, en lecture pure, l'exploitabilité de chaque service exposé : `exploitabilité(service) = sévérité_effective × facteur_contrôle`, où sévérité_effective = max(CVSS/10, KEV=1.0, EOL=0.7) sur les composants fournis (`dkg:providedBy`) et facteur_contrôle = min des facteurs {1.0/0.5/0.1, plancher 0.1} des contrôles actifs de la posture de l'actif exposant qui couvrent le vecteur du service, la couverture étant portée par la TBox (`dkg:ControlCoverage`, jointure `dkg:controlId`, arbitrage A2 du 18/12). Score borné [0,1] ; aucune persistance en BQ5 (arbitrage A3 : lecture pure, what-if par recompute en mémoire ; l'atteignabilité `FilteringRule` reste hors périmètre, portée par REQ_1).",
-      "recette": "test_phase10_exploitability.py",
+      "test": "Pytest test_phase10_exploitability.py : sévérité effective, couverture des contrôles SHACL/SPARQL, score borné, what-if en mémoire et plancher.",
+      "recette": "auto",
       "spec_source": "SPC-FWK-P10-Exposition_01"
     },
     {
@@ -494,8 +485,8 @@
       "phase": "P10",
       "titre": "Requêtes d'atteignabilité (what-if, AB3)",
       "critere": "Le DKG fournit un pass SPARQL lecture seule d'atteignabilité : `atteignable(service, zone, direction)` est un booléen déterministe (une `FilteringRule` existante filtrant le service depuis `inZone` dans `direction` bloque la voie ; service inconnu du graphe = False observable) ; le chemin `zone × règle × service exposé × composant × vulnérabilité` est lisible en SPARQL pur dans ses deux lectures (voies bloquées, voies ouvertes) ; le composite contextuel `exploitabilite_contextuelle = atteignable ? × (sévérité × facteurs de contrôle)` (formule canonique du carnet) vaut 0.0 sur voie bloquée. Aucune écriture graphe ; exploitable en what-if par recompute en mémoire.",
-      "test": "Recette : terrain so2 — SMBv1 filtré → atteignable = false ; SMBv1 exposé WAN → atteignable = true ; zéro écriture (grep preuve lecture seule).",
-      "recette": "test_phase10_reachability.py",
+      "test": "Pytest test_phase10_reachability.py : booléen déterministe, deux lectures du chemin, composite contextuel, what-if en mémoire et lecture pure.",
+      "recette": "auto",
       "spec_source": "SPC-FWK-P10-Exposition_01"
     },
     {
@@ -531,7 +522,7 @@
       "test": "Recette : CI GitHub Actions + test amorçage tmp_path",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-FWK-P11-ARB_1",
@@ -542,7 +533,7 @@
       "test": "Inspection : Synthèse de Clôture Phase_Content.md P11 §9 + arbitrages.json",
       "recette": "inspection",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-FWK-P11-GAR_1",
@@ -553,7 +544,7 @@
       "test": "Recette : test_phase11_gardien_abox.py (journalisation approbation/rejet, repli v0)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-FWK-P11-GAR_2",
@@ -564,7 +555,7 @@
       "test": "Recette : test_phase11_gardien_abox.py (bascule implicite→formel, formel prime)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-FWK-P11-GAR_3",
@@ -575,7 +566,7 @@
       "test": "Recette : test_phase11_gardien_v1.py (propose-only, dégradé, pas d'API distante)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-FWK-P11-REF_1",
@@ -586,7 +577,7 @@
       "test": "Recette : test_phase11_refacto.py (montage de terrain épinglé, passe SHACL d'init, rejeu des chemins SSOT) + grep de sûreté",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-FWK-P2-ABO_1",
@@ -836,8 +827,8 @@
       "phase": "P9",
       "titre": "Propositionneur Moulé Lecture Seule",
       "critere": "llm_bridge est un propositionneur moulé sur l'ontologie (candidats TTL/SPARQL pré-contraints) ; il ne produit jamais une écriture directe — toute proposition transite par la passerelle et son régime.",
-      "test": "Recette : toute sortie LLM est une proposition, aucune route d'écriture directe n'existe dans llm_bridge (grep d'imports = preuve de vie). Recette prevue (rév. 5, OPT-2 16/12) : le moulage des candidats pré-contraints dépend de la TBox exposition modélisée en P10 — motif daté : arbitrages.json 16/12 ; en P9, la preuve de vie propose-only est recettée au socle (grep d'imports + régime HITL).",
-      "recette": "prevue",
+      "test": "Recette acquise : test_phase9_llm_bridge.py::test_llm1_propose_only_aucune_ecriture_ni_import_fastapi (socle propose-only) + test_phase10_moulage.py, quatre tests EXG-FWK-P10-LLM_1M (moulage TTL, vocabulaire déclaré, HITL et dégradé). Besoin fait, aucun report P11/P11B.",
+      "recette": "auto",
       "spec_source": "SPC-FWK-P9-Briques_Coeur_01"
     },
     {
@@ -1242,7 +1233,7 @@
       "test": "Recette : test_phase11_abaque.py (cohérence des couches, exposition API)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-TEC-P11-ABA_2",
@@ -1253,7 +1244,7 @@
       "test": "Recette : test_phase11_abaque.py (mesure RSS inscrite, distincte de l'estimé)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-TEC-P11-BEN_1",
@@ -1264,7 +1255,7 @@
       "test": "Recette : test_phase11_benchmark.py (rejeu du protocole, export des mesures)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-TEC-P11-SIM_2",
@@ -1275,7 +1266,7 @@
       "test": "Recette : test_phase11_simulateur.py (génération personas, isolement écritures)",
       "recette": "auto",
       "phase": "P11",
-      "spec_source": "SPC-FWK-P11-Briques_Techniques_01"
+      "spec_source": "SPC-FWK-P11-GardABox"
     },
     {
       "id": "EXG-TEC-P2-ABO_1",

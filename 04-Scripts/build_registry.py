@@ -116,61 +116,130 @@ def _diff_fields(a: dict, b: dict) -> bool:
 
 
 def apply_arbitrations(exigences: list, arbitrations: list,
-                       current_entries: dict = None) -> list:
-    """Applique les decisions : abrogee -> retiree ; champ -> override ;
-    conservee -> reinsertion de l entree du registre courant (portage sans spec vivante)."""
-    by_uid = {e["id"]: e for e in exigences}
+                       current_entries: dict = None) -> tuple:
+    """Applique les decisions et compte les operations machine traitees."""
+    current_entries = current_entries or {}
+    stats = {"applied": 0, "not_applied": []}
+    removed_uids = {
+        str(a.get("uid", "")).strip().upper()
+        for a in arbitrations
+        if a.get("decision") in {"abrogee", "absorbee"}
+    }
+
+    def active_entry(uid_key):
+        return next(
+            (e for e in exigences if e["id"].upper() == uid_key),
+            None,
+        )
+
     for arb in arbitrations:
         uid_key = str(arb.get("uid", "")).strip().upper()
-        uid = next((e["id"] for e in exigences if e["id"].upper() == uid_key), uid_key)
         decision = arb.get("decision")
-        if decision == "abrogee":
-            exigences = [e for e in exigences if e["id"] != uid]
-            print(f"  ⚖️  ABROGEE   : {uid} ({arb.get('date','?')} — {arb.get('motif','')})")
-            continue
-        if decision == "conservee":
-            if current_entries and uid_key in current_entries and not any(
-                    e["id"].upper() == uid_key for e in exigences):
-                entry = dict(current_entries[uid_key])
-                exigences.append(entry)
-                print(f"  📌 CONSERVEE  : {uid} — entree REINSEREE depuis le registre courant "
-                      f"({arb.get('date','?')} — {arb.get('motif','')})")
+        entry = active_entry(uid_key) if uid_key else None
+        uid = entry["id"] if entry else uid_key
+
+        if decision in {"abrogee", "absorbee"}:
+            existed = bool(entry)
+            exigences = [
+                e for e in exigences if e["id"].upper() != uid_key
+            ]
+            if existed:
+                stats["applied"] += 1
             else:
-                print(f"  📌 CONSERVEE  : {uid} ({arb.get('date','?')} — {arb.get('motif','')})")
+                stats["not_applied"].append(
+                    f"{uid_key} : {decision} sans EXG cible"
+                )
+            if decision == "absorbee":
+                targets = arb.get("absorbee_par") or []
+                print(f"  ♻️  ABSORBEE  : {uid} -> {', '.join(targets) or 'cibles à préciser'}")
+            else:
+                print(f"  ⚖️  ABROGEE   : {uid} ({arb.get('date', '?')})")
             continue
+
+        if decision == "conservee":
+            if entry is None and uid_key in current_entries:
+                exigences.append(dict(current_entries[uid_key]))
+                stats["applied"] += 1
+                print(f"  📌 CONSERVEE  : {uid}: entree REINSEREE")
+            else:
+                stats["not_applied"].append(
+                    f"{uid_key} : conservation sans réinsertion"
+                )
+                print(f"  📌 CONSERVEE  : {uid}: aucune réinsertion")
+            continue
+
         champ = arb.get("champ")
-        if champ and uid in by_uid:
-            old = by_uid[uid].get(champ)
-            by_uid[uid][champ] = arb.get("valeur_registre")
-            print(f"  ✏️  OVERRIDE   : {uid}.{champ} : {old!r} -> {arb.get('valeur_registre')!r} "
-                  f"({arb.get('date','?')} — {arb.get('motif','')})")
+        if champ and entry is not None:
+            old = entry.get(champ)
+            entry[champ] = arb.get("valeur_registre")
+            stats["applied"] += 1
+            print(f"  ✏️  OVERRIDE   : {uid}.{champ} : {old!r} -> {arb.get('valeur_registre')!r}")
+        elif champ and uid_key in removed_uids:
+            stats["not_applied"].append(
+                f"{uid_key}.{champ} : override historique après retrait"
+            )
+            print(f"  ℹ️  OVERRIDE HISTORIQUE IGNORÉ : {uid_key}.{champ} (EXG retirée)")
         elif champ:
-            print(f"  ⚠️ OVERRIDE sur EXG absente des specs : {uid} — a arbitrer")
-    return exigences
+            stats["not_applied"].append(f"{uid_key}.{champ} : EXG absente")
+            print(f"  ⚠️ OVERRIDE sur EXG absente des specs : {uid}: a arbitrer")
+        else:
+            label = uid_key or str(arb.get("objet", "entrée documentaire"))
+            stats["not_applied"].append(
+                f"{label} : entrée documentaire ou non reconnue"
+            )
+
+    print(
+        f"  COMPTEUR : {stats['applied']} opérations appliquées / "
+        f"{len(arbitrations)} entrées déclarées"
+    )
+    print(
+        f"  ℹ️  {len(stats['not_applied'])} entrées non appliquées, "
+        "historiques ou documentaires"
+    )
+    return exigences, stats
 
 
-def compare_to_current(new: list, current_path: Path) -> None:
-    """Diff qualifie : EXG nouvelles / disparues / champs modifies."""
+def compare_to_current(new: list, current_path: Path,
+                       arbitrations: list, metadata: dict) -> None:
+    """Diff qualifie des EXG et des metadonnees d arbitrage."""
     current = json.loads(current_path.read_text(encoding="utf-8"))
     cur_ids = {e["id"]: e for e in current.get("exigences", [])}
-    new_ids = {e["id"] for e in new}
+    new_by_id = {e["id"]: e for e in new}
+    new_ids = set(new_by_id)
     added = sorted(new_ids - set(cur_ids))
     removed = sorted(set(cur_ids) - new_ids)
+
     print(f"\n== RAPPORT vs registre courant ({current_path.name}, "
           f"v{current.get('version', '?')}, {len(cur_ids)} EXG) ==")
     print(f"  NOUVELLES depuis specs ({len(added)}) : {', '.join(added) or 'aucune'}")
     print(f"  DISPARUES du registre ({len(removed)}) : {', '.join(removed) or 'aucune'}")
+
     changed = []
     for uid in sorted(new_ids & set(cur_ids)):
-        for k in ("titre", "critere", "recette", "phase", "domaine", "core", "test"):
-            if str(cur_ids[uid].get(k)) != str(next(e for e in new if e["id"] == uid).get(k)):
-                changed.append(f"{uid}.{k}")
+        for key in ("titre", "critere", "recette", "phase", "domaine", "core", "test"):
+            if str(cur_ids[uid].get(key)) != str(new_by_id[uid].get(key)):
+                changed.append(f"{uid}.{key}")
     print(f"  CHAMPS MODIFIES ({len(changed)}) : {', '.join(changed) or 'aucun'}")
-    missing_arbitration = sorted(set(cur_ids) - new_ids)
+
+    arbitrated_removals = {
+        str(a.get("uid", "")).strip().upper()
+        for a in arbitrations
+        if a.get("decision") in {"abrogee", "absorbee"}
+    }
+    missing_arbitration = sorted(
+        uid for uid in set(cur_ids) - new_ids
+        if uid.upper() not in arbitrated_removals
+    )
     if missing_arbitration:
-        print("  ⚠️ Les DISPARUES doivent etre soit declarees 'conservee', "
-              "soit abrogees explicitement dans arbitrages.json "
-              f"(conservation portage : {', '.join(missing_arbitration)})")
+        print("  ⚠️ Les DISPARUES doivent etre declarees 'conservee', "
+              "'abrogee' ou 'absorbee' dans arbitrages.json : "
+              + ", ".join(missing_arbitration))
+
+    for key in ("arbitrations_declared", "arbitrations_applied"):
+        old_value = current.get(key)
+        new_value = metadata.get(key)
+        if old_value != new_value:
+            print(f"  MÉTADONNÉE {key} : {old_value!r} -> {new_value!r}")
 
 
 def main() -> None:
@@ -201,7 +270,7 @@ def main() -> None:
                            json.loads(compare_path.read_text(encoding="utf-8")).get("exigences", [])}
 
     print("\n== APPLICATION DES ARBITRAGES ==")
-    exigences = apply_arbitrations(exigences, arbitrations, current_entries)
+    exigences, arb_stats = apply_arbitrations(exigences, arbitrations, current_entries)
 
     # tri stable pour des diffs lisibles
     exigences.sort(key=lambda e: e["id"].upper())
@@ -211,12 +280,13 @@ def main() -> None:
     registry = {
         "version": args.version,
         "generated": "build_registry.py",
-        "arbitrations_applied": len(arbitrations),
+        "arbitrations_declared": len(arbitrations),
+        "arbitrations_applied": arb_stats["applied"],
         "exigences": exigences,
     }
 
     if args.compare and Path(args.compare).exists():
-        compare_to_current(exigences, Path(args.compare))
+        compare_to_current(exigences, Path(args.compare), arbitrations, registry)
 
     out = Path(args.output) if args.output else Path("/tmp/registry_dryrun.json")
     out.parent.mkdir(parents=True, exist_ok=True)

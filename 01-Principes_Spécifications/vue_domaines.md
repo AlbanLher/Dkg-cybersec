@@ -21,7 +21,7 @@ generated: true
 | **Sécurité & Isolation** | 26 | 17 | 7 | PP1, PP10, PP11, PP2, PP3, PP5, PP6, PP8, PP9 |
 | **SHACL Shapes** | 1 | 1 | 0 | PP1 |
 | **TBox & Ontologies Master** | 8 | 7 | 1 | PP1, PP2, PP5 |
-| **Sobriété & Local-First** | 24 | 16 | 6 | PP10, PP11, PP2, PP6, PP7, PP8 |
+| **Sobriété & Local-First** | 23 | 16 | 6 | PP10, PP11, PP2, PP6, PP7, PP8 |
 | **UI** | 1 | 0 | 0 | PP10 |
 
 ## Carte didactique : domaines → dettes de recette
@@ -74,7 +74,7 @@ flowchart LR
   DSH["SHACL Shapes<br/>1 EXG · 1 ancrées"]
   DTB["TBox & Ontologies Master<br/>8 EXG · 7 ancrées"]
   DTB --> XEXG_FWK_P1_T_R_5
-  DTEC["Sobriété & Local-First<br/>24 EXG · 16 ancrées"]
+  DTEC["Sobriété & Local-First<br/>23 EXG · 16 ancrées"]
   DTEC --> XEXG_TEC_P07_MI_3
   DTEC --> XEXG_TEC_P08_GR_1
   DTEC --> XEXG_TEC_P08_GR_2

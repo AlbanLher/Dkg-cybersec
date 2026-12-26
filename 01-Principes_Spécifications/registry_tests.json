@@ -1,11 +1,11 @@
 {
   "version": "auto",
-  "registre_exigences_ref": "2.36",
+  "registre_exigences_ref": "2.37",
   "stats": {
     "tests": 172,
     "ancres": 175,
     "exg_ancrees": 77,
-    "exg_registre": 135,
+    "exg_registre": 134,
     "exg_sans_test_recette_auto": 42
   },
   "exg_vers_tests": {

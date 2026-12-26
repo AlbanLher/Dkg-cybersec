@@ -15,11 +15,11 @@ Les technologies d'IA basées sur les Graphes de Connaissances Dynamiques (DKG) 
 
 ## 2. La Vision & Les Piliers Techniques
 
-> Trois notions clé : **Connaissances · Confidentialité · Frugalité** qu'une application doit gérer.
+> Trois notions clés : **Connaissances · Confidentialité · Frugalité** qu'une application doit gérer.
 > Intuition que ce projet cherche à démontrer : l'IA frugale, locale, n'est pas incompatible avec la gestion de volumes. Le LLM propose sans jamais écrire ; le graphe garantit ce qui est écrit ; l'humain arbitre.
 
 1. **Adhérence W3C Stricte (100% OWL2 / SKOS / SHACL) :** Traçabilité formelle, réversibilité et validation logique formelle.
-2. **Sécurité & Isolation Native (TLP Matrix) :** Ségrégation absolue des flux (CLEAR, AMBER, RED) garantie par architecture et filtrage par passerelle.
+2. **Sécurité & Isolation Native (TLP Matrix) :** Ségrégation des flux (CLEAR, GREEN, AMBER, RED) garantie par architecture et filtrage par passerelle.
 3. **Green-by-Design & Local-First :** Calibré pour tourner en local et en mode Air-Gapped (poste standard de 16 Go de RAM, sans GPU dédié), minimisant l'empreinte carbone.
 4. **L'Arbitrage de Rupture (W3C vs Moteurs Propriétaires) :** Évaluer empiriquement les limites de charge du modèle standard avant d'envisager, si nécessaire, une passerelle vers des moteurs de graphes non-standards (type Neo4j), tout en documentant formellement la perte sémantique associée.
 
@@ -43,7 +43,7 @@ Les technologies d'IA basées sur les Graphes de Connaissances Dynamiques (DKG) 
 
 ## 4. Méthodologie & Co-Développement IA
 
-  Pour comprendre le projet la [[CARTE_DOCUMENTS]] propose un parcours de lecture en mode Quickstart :
+  Pour comprendre le projet, la [[CARTE_DOCUMENTS]] propose un parcours de lecture en mode Quickstart :
   ![[CARTE_DOCUMENTS#Brève introduction par les principaux documents de référence]]
 
 Ce projet est aussi un laboratoire méthodologique : l'approche **Spec-Driven** (spécifications et exigences déclarées avant le code, registres générés, preuves ancrées) appliquée au **développement assisté par LLM**, aidé par les fonctionnalités de l'atelier **Obsidian**. Les détails sont présentés dans [[README_METHODE]]
@@ -57,7 +57,7 @@ Ce projet est aussi un laboratoire méthodologique : l'approche **Spec-Driven** 
 
 - **Usage des Standards W3C (OWL2, SKOS, SHACL) :** Modélisation formelle pour éviter tout enfer propriétaire.
 - **Gouvernance & Qualité Stricte (SHACL CWA) :** Contrôle systématique aux portes d'entrée du graphe (_Closed World Assumption_).
-- **Gestion de la Confidentialité (TLP) :** Marquage natif de la sensibilité de la donnée (`TLP:CLEAR`, `TLP:AMBER`, `TLP:RED`).
+- **Gestion de la Confidentialité (TLP) :** Marquage natif de la sensibilité de la donnée (`TLP:CLEAR`, `TLP:GREEN`, `TLP:AMBER`, `TLP:RED`).
 - **Standardisation Agentique (MCP) :** Exposition des ressources du graphe et des outils de validation de manière découplée.
 - **Souveraineté & Sobriété :** Capacité d'exécution complète sur PC standard (16 Go RAM, sans GPU dédié), y compris en mode Air-Gapped.
 
@@ -94,23 +94,23 @@ graph TD
 6. Sélectionner différents « terrains », observer la TBox, l'ABox, en `.ttl` et en graphe.
 7. Cocher les sources externes et lancer l'analyse : observer les demandes de mise à jour de la TBox et les vulnérabilités remontées.
 
-### Adapter le demonstrateur à votre votre contexte. 
+### Adapter le démonstrateur à votre contexte
 
-1. Cloner le répertoire, environnement virtuel (`requirements.txt`), Obsidian configuré.
-2. Lire `CARTE_DOCUMENTS.md` (antisèche), puis le parcours qu'elle propose.
+1. Cloner le répertoire et créer l'environnement virtuel à partir de `requirements.txt`.
+2. Configurer Obsidian et lire `CARTE_DOCUMENTS.md`, puis le parcours de lecture qu'elle propose.
 3. Consulter les spécifications et exigences dans `01-Principes_Spécifications/`, en particulier :
-   - `ATELIER.md` — l'état de suivi de la couverture des exigences ;
-   - `Architecture.md` — l'architecture canonique (et la vue corpus LLM §8).
-1. Consulter les données dans `02-Donnees organisé en 4 zone
-  - `Source_Gene_Graph/` — les sources des générateurs TTL (CTI, scan, passerelle, résidentiel) ;
-  - `Coffre/` — les références épinglées consommées par l'application (`Graph/` par TLP, `Non_Graph/` pour les registres) ;
-  - `Configuration_init_terrains/` — les manifestes de terrain (pinning fichier + version) ;
-  - `Workset/` — le runtime (gitignoré, réinitialisable sur une configuration).
-1. Consulter l'arborescence et les scripts dans `03-Application/`, en particulier :
-   - `core/config.py` — tous les chemins en variables (SSOT) ;
-   - `Test/` — les scripts de test, marquage Non-Reg, référence d'exigence en docstring.
+   - `ATELIER.md` pour le suivi de couverture des exigences ;
+   - `ARCHITECTURE.md` pour l'architecture canonique et sa vue corpus LLM au §7.
+4. Consulter les données dans `02-Donnees/`, organisé en quatre zones :
+   - `Source_Gene_Graph/` pour les sources des générateurs TTL ;
+   - `Coffre/` pour les références épinglées, avec quatre zones TLP dans `Graph/` : AMBER, RED, CLEAR et GREEN, plus `Non_Graph/` pour les registres ;
+   - `Configuration_init_terrains/` pour les manifestes de terrain et le pinning fichier + version ;
+   - `Workset/` pour le runtime gitignoré, avec trois sous-répertoires SSOT : AMBER, RED et CLEAR.
+5. Consulter l'arborescence et les scripts dans `03-Application/`, en particulier :
+   - `core/config.py` pour les chemins et constantes SSOT ;
+   - `Test/` pour les tests, le marquage NonReg et les références d'exigence en docstring.
 
-### Appliquer la methodologie DKG à d'autres cas d'usage
+### Appliquer la méthodologie DKG à d'autres cas d'usage
 
 Vous souhaitez adapter la méthode DKG-Framework à un autre cas d'usage (Santé, Finance, Logistique) ?
 

@@ -92,7 +92,7 @@ Règle structurante (décision A2) : **aucune logique de gouvernance ne vit dans
 ├─ 04-Scripts/                        # builders (registres, vues, hook), utilitaires de rejeu
 └─ 06-Archives/                       # Non abordé ici
 ```
-Hors arborescence capitalisée : le **workset** (espace jetable créé à l'exécution) et `.private/` (scans, hors Git).
+Le **Workset** est une zone gitignorée de `02-Donnees/`, réinitialisable à l'exécution. `.private/` reste hors Git pour les scans et données locales sensibles.
 
 ### IA locale et ses enjeux (models/)
 
@@ -214,65 +214,79 @@ Le sens ne vit pas au même endroit selon sa nature, et cette distinction fonde 
 | 4. Superposition des graphes (famille B) | SPARQL (langue-neutre), RBox (règles métier) | Bilan NL : rendu dans la langue de l'analyste via labels        | Findings identiques pour tous, lisibles dans la langue de chacun                                    |
 
 ## 3. Les données
-```test
-02-Donnees/
-├── Coffre
-│   ├── Graph
-│   │   ├── TLP_AMBER_TBox
-│   │   ├── TLP_CLEAR_ABox_Ext
-│   │   ├── TLP_GREEN_Com_Interne
-│   │   └── TLP_RED_ABox_Int
-│   └── Non_Graph
-├── Configuration_init_terrains
-│   ├── fonc_01.json
-│   ├── int_02.json
-│   ├── fonc_02.json
-│   └── fonc/intXX.json
-├── README.md
-├── Source_Gene_Graph
-└── Workset
-    ├── TLP_AMBER_TBox
-    ├── TLP_CLEAR_ABox_Ext
-    ├── TLP_RED_ABox_Int
-    └── TLP_GREEN_Com_Interne
-```
 
-
+**Doctrine v2 issue de D-6.** `03-Application/core/config.py` est la source unique de vérité des chemins. La structure ci-dessous distingue les éléments présents au canon des familles réservées.
 
 ```text
-├─ 02-Donnees/                              # Fonds de données RDF (Turtle) — segmentation TLP stricte
-│   ├─ Master_Transversal/                  # Données capitalisées, l'étalon (replay gouverné)
-│   │   ├─ TLP_AMBER_Socle_TBox/            # Ontologie TBox & shapes SHACL Master — le sens structurel
-│   │   ├─ TLP_RED_Instances_ABox/          # ABox Interne : actifs du parc, composants, topologie (parc privé)
-│   │   ├─ TLP_RED_Infered_Graph/           # Graphe déduit persisté (pipeline Phase 5), lu par la gateway TLP:RED
-│   │   │                                   #   — régime live vs persisté à arbitrer au cadrage V4
-│   │   ├─ TLP_CLEAR_Instances_ABox/        # ABox Externe : apports publics filtrés (CTI, EOL, registres)
-│   │   └─ TLP_GREEN_API_Gateway/           # Zone applicative : journal d'audit HAB_3, résultats d'exécution
-│   ├─ Raw_Data_Interne/                    # Fichiers bruts, logs et rapports à vectoriser/trancher
-│   └─ Input_Phases/                        # Fonds de recette et seeds — le rejeu didactique
-│       └─ PhaseX/
-│           └── seed/                       # Seed de terrain (TLP-segmenté) : consommé à l'init du
-│                                           #   workset ; le rejeu des phases = tags git phaseX-vN
-│                                           #   (arbitrage TO_seeds rév. 2)
+02-Donnees/
+├── Source_Gene_Graph/
+│   ├── CTI_structuree/
+│   ├── CTI_textuelle/
+│   ├── Scan_poste/
+│   ├── Gateway_payloads/
+│   └── Residentiel/
+├── Coffre/
+│   ├── Graph/
+│   │   ├── TLP_AMBER_TBox/
+│   │   ├── TLP_RED_ABox_Int/
+│   │   ├── TLP_CLEAR_ABox_Ext/
+│   │   └── TLP_GREEN_Com_Interne/
+│   └── Non_Graph/
+├── Configuration_init_terrains/
+│   ├── fonc_01.json
+│   ├── fonc_02.json
+│   └── fonc_03.json
+├── Workset/
+│   ├── TLP_AMBER_TBox/
+│   ├── TLP_RED_ABox_Int/
+│   └── TLP_CLEAR_ABox_Ext/
+└── README.md
 ```
 
-### Socle de données (02-Donnees/)
+### Les quatre zones
 
-- **`Master_Transversal` (segmentation TLP)** :
-  - **TLP:AMBER** (Socle TBox & Règles) : `DKG_TBox_Master.ttl`, shapes SHACL, rôles d'inférence (RBox-rôles). Les règles métier (RBox règles) s'ajoutent à partir de P11.
-  - **TLP:RED** (Instances ABox & données privées) : actifs du parc (ABox Interne), inférences (graphe déduit persisté — régime à arbitrer au cadrage V4), données résidentielles/hôtes, `.private/` hors Git (scans).
-  - **TLP:CLEAR — ABox Externe** : instances d'origine publique rattachées à la TBox (CTI filtrée, fonds EOL de recette, registres de conformité).
-  - **TLP:GREEN — API_Gateway** : passerelle applicative démo (acté P6/P7, reprise) : journal HAB_3 `api_gateway_audit.log` versionné dans Git (exception .gitignore), `execution_results.json`.
-- **`Raw Data Interne`** : fichiers bruts, logs et rapports à vectoriser/trancher.
-- **`Snapshots_Phases/`** : **ABROGÉ** (reprise 2026-11-25, a015a37 → `06-Archives/Snapshots_Phases_Historique` ; constantes SSOT abrogées le 2026-12-16, chantier 5 G1-bis/G1-ter). La consolidation se fait désormais en **delta Master direct** ; le rejeu des phases se fait par **tags git** (`phaseX-vN`), les seeds de terrain et fonds de recette vivent en `Input_Phases/PhaseX/seed/` (arbitrage `TO_seeds` rév. 2).
+- **`Source_Gene_Graph/`** : matière première des générateurs TTL, en lecture seule pour l'application.
+- **`Coffre/`** : références épinglées et promotions arbitrées. Son `Graph/` contient **quatre zones TLP**, AMBER, RED, CLEAR et GREEN. `Non_Graph/` porte les catalogues et registres non RDF.
+- **`Configuration_init_terrains/`** : manifestes et pinning fichier + version. Seuls `fonc_01.json`, `fonc_02.json` et `fonc_03.json` sont présents au canon.
+- **`Workset/`** : espace d'exécution gitignoré et réinitialisable. Le SSOT lui donne **trois sous-répertoires**, AMBER, RED et CLEAR. Il n'a pas de zone GREEN au canon.
 
-> 📝 **Note de migration (à jour 2026-12-19)** : le renommage conceptuel « ABox Externe » est acté au niveau vocabulaire et documents ; le redomainage des exigences (EOL en DAT, CT = contenu de menace uniquement) est consommé. Les renommages **physiques** (dossier `TLP_CLEAR_Instances_ABox`, fichiers `DKG_ABox_CTI_External*.ttl`, namespace `dkg-cti`, variables `DIR_CTI_*` du SSOT) restent arbitrés en vague P10 — la brique BQ2 « intégration EOL » est livrée et PASSED (`eol_engine`, 2026-11-25) ; spec d'abord, avec rejeu des données et non-régression des tests, jamais à chaud.
+La zone `Coffre/Graph/TLP_GREEN_Com_Interne/` est bien une zone du Coffre. Le SSOT y épingle notamment `api_gateway_audit.log` et `execution_results.json`. Elle ne doit pas être confundue avec le Workset.
 
-### Les données publiques à ingérer (02-Donnees/Input_Phases/Registres)
-Sources publiques de référence
-Pour le cas d'usage SOC, les communs sont les bases externes de confiance identifiées par le SOC, recensant par exemple les menaces et vulnérabilités : **MITRE ATT&CK**, **CVE/NVD**, **CISA KEV**, **CAPEC**, feeds CTI, bases EOL.
-Dans ce projet nous identifions des sources accessibles en ligne.
-Rôle : matière brute externe, **jamais ingérées en masse depuis un support ou en ligne si non autorisé** — le catalogue décrit la volumétrie par descripteur, le filtrage frugal n'en capture que les deltas à haute densité sémantique, au seul bénéfice du rapprochement avec le parc (ABox INTERSECT CTI).
+### Terrains et nommage
+
+- Terrains fonctionnels : préfixe `fonc_XX`, avec `fonc_01`, `fonc_02`, `fonc_03` au canon.
+- Terrains d'intégration : manifestes JSON en `int_XX`, famille réservée au cadrage P11B. Aucun manifeste Int n'est présent au canon.
+- Ontologie de référence : marque documentaire `Ref_`, réservée à TLP:AMBER. Le pseudo-terrain `Ref` reste le terme du SSOT.
+- Les identifiants de récit `so1`, `so2`, `so3` ne sont pas des manifestes. La correspondance actée est `so2` → `fonc_03`.
+- Fichiers RDF : `DKG_<Structure>_[<Terrain>]_<Complément>[_vN].ttl`.
+
+### Contrats de données
+
+1. La sélection TBox impose la conformité SHACL au montage du terrain, en fail-fast.
+2. Les inférences ne sont pas persistées : le delta déduit vit en mémoire.
+3. La production et les fixtures résolvent les terrains par les constantes SSOT.
+4. L'absence d'une source externe dégrade un enrichissement, jamais l'exposition locale.
+5. Un terrain d'exécution et un livrable de recette ne sont fusionnés que si leurs contrats et contenus sont identiques.
+6. `.private/` reste hors Git pour les scans et données locales sensibles.
+
+### Abrogé par D-6
+
+Les éléments suivants ne décrivent plus la structure courante. Ils sont conservés uniquement pour l'historique :
+
+- `Master_Transversal/` ;
+- `Raw_Data_Interne/` ;
+- `Input_Phases/`, ses seeds et la doctrine `TO_seeds` ;
+- `Snapshots_Phases/` ;
+- `TLP_RED_Infered_Graph/` comme graphe déduit persisté ;
+- `Workset_P8/` et les anciens répertoires de registres à la racine.
+
+Le figeage par copie est remplacé par le pinning fichier + version et un témoin de rejeu. Le détail des corrections et de leurs preuves est capitalisé dans `00-Projet/phases/Phase11/bilan-5s-1-doctrine-des-données-v2.md`.
+
+### Les données publiques à ingérer
+
+Les sources publiques de référence sont cataloguées dans `Source_Gene_Graph/` et `Coffre/Non_Graph/` selon leur nature. Pour le cas d'usage SOC, les communs sont les bases externes de confiance identifiées par le SOC : **MITRE ATT&CK**, **CVE/NVD**, **CISA KEV**, **CAPEC**, feeds CTI et bases EOL.
+
+Rôle : matière brute externe, **jamais ingérée en masse depuis un support ou en ligne si non autorisé**. Le catalogue décrit la volumétrie par descripteur, le filtrage frugal ne capture que les deltas à haute densité sémantique, au seul bénéfice du rapprochement avec le parc.
 
 ## 4. Les scripts
 ```text
@@ -343,13 +357,13 @@ graph LR
   1. **Zéro logique métier** : le front consomme les contrats REST, jamais les moteurs ; la gouvernance vit dans `core/`, exposée par les deux portes (§ 1).
   2. **Rendu dans la langue de l'analyste** via les labels SKOS — findings identiques pour tous, lisibles dans la langue de chacun (§ 2).
   3. **Consommateur, jamais source** : aucune donnée de référence dans `static/`.
-- Projection P11/INTÉGRATION : panneaux what-if (composite atteignabilité × exploitabilité, lecture seule — § 2) ; adaptateur EOL pur (case « source EOL » consommant le contrat findings figé, zéro logique métier — arbitrage EOL_4 du 19/12).
+- Projection P11B/INTÉGRATION : panneaux what-if (composite atteignabilité × exploitabilité, lecture seule — § 2) ; adaptateur EOL pur (case « source EOL » consommant le contrat findings figé, zéro logique métier — arbitrage EOL_4 du 19/12).
 ### Tests  _( ./03-Application/Test/ )_
 **Tests — le giron unique pytest** (`Test/`) :
-- ✔ 158 tests ; le plancher NonReg est vérifié **à chaque commit** par le hook (doctrine 15).
-- **Traçabilité** : ancre « Recette : EXG-… » en docstring — 74 EXG ancrées /125, 161 ancres (test, EXG) ; les vues générées (vue_ancrages_tests, registry_tests) se lisent comme la couverture, jamais éditées à la main.
+- ✔ Preuves locales fournies le 2026-12-26 sur le canon `686dfb2` : **136 passed, 36 deselected** pour NonReg, puis **172 passed** pour la suite complète. Le hook reste le contrôle à chaque commit.
+- **Traçabilité** : ancre « Recette : EXG-… » en docstring. Au canon, les métadonnées générées indexent **77 EXG ancrées /135 et 175 ancres** ; ces statistiques ne sont pas une preuve d'exécution. Les vues générées se lisent comme la couverture, jamais éditées à la main.
 - **Domaines officiels** : marquage automatique via le mapping conftest — *tout renommage de fichier de test touche le conftest dans le même geste* (leçon du 19/12).
-- **Discipline** : lecture pure par défaut — un test qui écrit ne touche qu'un workset jetable, jamais le Master ni les seeds ; les recettes SPARQL sont déterministes (rejeu idempotent) ; la conformité SHACL (TBox + seeds) se recette elle-même (test_phase2_abox, test_phase3_shacl_conformance).
+- **Discipline** : lecture pure par défaut — un test qui écrit ne touche qu'un workset jetable, jamais le Coffre ni les manifestes de terrain ; les recettes SPARQL sont déterministes (rejeu idempotent) ; la conformité SHACL (TBox + seeds) se recette elle-même (test_phase2_abox, test_phase3_shacl_conformance).
 
 ### Règles des scripts
 #### Règles de nommage
@@ -440,7 +454,7 @@ Les huit assistances alimentant chaque agent sont **déclarées au SCENARIO**.
 
 | Agent — son but                                                                                                                 | Outils mobilisés (briques)                                                                                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Assistant SOC / orchestrateur** — auditer la superposition, hiérarchiser, recommander ; porte les huit assistances (SCENARIO) | soc_engine ✔ · simulateur ✔ · **règles de filtrage ✔ (P10-BQ4)** · **métrique d'exploitabilité ✔ (P10-BQ5)** · **atteignabilité/what-if ✔ (P10-BQ6)** · abaque 4 couches ◻ (P11) · playbooks ◻ (P11) · suivi MTTR/dette ◻ (P11) |
+| **Assistant SOC / orchestrateur** — auditer la superposition, hiérarchiser, recommander ; porte les huit assistances (SCENARIO) | soc_engine ✔ · simulateur ✔ · **règles de filtrage ✔ (P10-BQ4)** · **métrique d'exploitabilité ✔ (P10-BQ5)** · **atteignabilité/what-if ✔ (P10-BQ6)** · abaque 4 couches ◻ (P11) · playbooks ◻ (P11) · suivi MTTR/dette ◻ (P11B) |
 | **Gardien TBox** — superviser l'ingestion des deltas externes, garantir la cohérence de l'ontologie                             | frugal_engine ✔ · intégration EOL ✔ · SHACL/TBox ✔ · hitm_gateway ✔                                                                                                                                                             |
 | **Gardien ABox** — détecter les liens implicites du parc, proposer un delta ABox avec preuve                                    | mitm_engine ✔ · embeddings ✔ · llm_bridge ✔ socle · modèle local v1 ◻ (P11+) · hitm_gateway ✔                                                                                                                                   |
 | *Agent conformité (V5)*                                                                                                         | hitm_gateway (réutilisé) · SKOS poly-hiérarchies ◻ (P12)                                                                                                                                                                        |
@@ -451,21 +465,20 @@ Les huit assistances alimentant chaque agent sont **déclarées au SCENARIO**.
 ## 7. Vue condensée pour l'assistant de développement (corpus LLM)
 
 > **Périmètre — à lire avant tout usage.** Cette vue est la nourriture de l'**assistant de développement** (pack de démarrage, voir CARTE_DOCUMENTS) : un condensé de démarrage *hors système*, jamais livré, jamais recetté, sans EXG. Elle ne décrit **pas** l'IA applicative (models/, llm_bridge), qui est une brique du système — voir § 2 pour la distinction « deux assistants, deux terrains ».
-> Si générée par le builder, conserver le marqueur GENERATED et ne jamais l'éditer ; si tenue à la main, sa régénération est un point ouvert (elle dérive sinon).
+> Si générée par le builder, conserver le marqueur GENERATED et ne jamais l'éditer. Si tenue à la main, la mettre à jour dans le même commit que toute évolution de doctrine ou du référentiel des assistances.
 
 ```tsv
-[CONTEXT: DKG-CyberSec — Architecture & Assistant SOC_1 `(canonique 2026-12-23, D-6 doctrine 02-Donnees v2)`]
+[CONTEXT: DKG-CyberSec — Architecture & Assistant SOC_1 `(canonique 2026-12-26, D-6 doctrine 02-Donnees v2, 5S-2)`]
+- PHASE STATUS (2026-12-26): P11 ACTIVE (technical bricks and arbitrations); P11B PLANNED (SOC_1 integration). P10 PASSED. Documentary brick 5S-2 creates no new EXG.
 - TWO LLM ROLES (do not confuse): (1) DEVELOPMENT ASSISTANT — outside the system (reads this corpus for cold start, helps author specs/docs/tests; never shipped, no EXG). (2) APPLICATIVE RUNTIME MODELS — inside the system (models/: embeddings, NER, local LLM via llm_bridge; air-gapped, EXG-traced, propose-only, graceful degradation to fixed templates). This corpus serves the former only.
 - MISSIONS vs ASSISTANCES (canonical articulation): the analyst's five missions (Mis1..Mis5) are DECLARED IN SCENARIO ONLY, which maps each mission to its assistance (traceability rule, no orphan assistance). The architecture and this corpus consume the ASSISTANCE referential only: FAMILY A governance (AA1 TBox coherence, AA2 internal ABox coherence, AA3 external ABox coherence & sobriety) and FAMILY B daily SOC loop (AB1 re-assessment of existing, AB2 remediation tracking & verified closure, AB3 what-if impact analysis, AB4 park graph hygiene, AB5 source catalog health, AB6 posture & trend report, AB7 posture assistance — firewall, AB8 posture assistance — OS hardening).
 - AI ASSISTANCE (helps, never decides): graph superposition analysis (formal SPARQL pass + implicit keyword/cosine); DISCRETION (AA3): no overly targeted public queries that would leak the private park — wide periodic delta capture, local-only park x sources crossing. Assistance level scales with allocated means (keyword v0 -> NER -> embeddings -> local fine-tuned model); developed IN STAGES per brick/application separation law.
 - MEANING CARRIERS: structural meaning lives in graph RELATIONS (TBox axioms, inverseOf — language-neutral, deterministic SPARQL reasoning); lexical meaning is carried by NER/embeddings bridging raw text to concepts, with SKOS as the multilingual pivot (prefLabel/altLabel per language @fr/@en, exactMatch/closeMatch across languages & jargons). International context: single structural graph, per-language SKOS labels; sources mostly English, analyst's language may differ; findings rendered via labels in analyst language. The more multilingual the context, the more weight on standards (verifiable, language-neutral) over models — models bridge text-to-concept, never guard meaning.
 - TWO WRITE REGIMES: operator direct write (SHACL-validated graph writes with provenance+timestamp, no HITL loop for human edits — park data incl. filtering rules & hardening postures) vs hitm_gateway sas for ALL agent proposals (TBox enrichment, ABox deltas). Agents never write; the formal SPARQL pass always prevails; LLM is a molded proposer (TTL/SPARQL) with degraded fixed-template mode, 0 token without need.
 - EXPOSITION MODELING (P10, OPT-1 arbitrated 2026-12-18): dkg:Service first-class (TBox AMBER); Asset --exposes--> Service --providedBy--> SoftwareComponent (inverseOf runsOn); dkg:FilteringRule + dkg:HardeningPosture = PARK DATA (ABox Interne RED) entered by operator via the direct-write regime through hitm_gateway (SHACL, provenance+timestamp); literal dkg:exposesService = tolerated join floor, progressive deprecation, formal prevails after approval; metric Exploitability(finding, context) = reachable ? x (severity x control factors) with severity = max(CVSS/10, KEV=1.0, EOL=0.7), factors {1.0 absent, 0.5 partial, 0.1 closed, floor 0.1}, no absolute score; reachability = deterministic bool SPARQL path (zone x rule x service). Posture confrontation pattern (AB7/AB8): posture = park data, public benchmarks = catalogued sources, single gate confrontation.py, recommendation only, what-if simulation (AB3).
-- DATA PYRAMID & ABOX VOCABULARY: Source_Gene_Graph (générateurs) -> Coffre/Graph (références épinglées TLP, promotions arbitrées) + Coffre/Non_Graph (registres) + Configuration_init_terrains (pinning fichier+version, contrat SHACL fail-fast au montage) -> Workset (seul espace écrit, gitignoré, reset sur configuration). Inférences non persistées (delta en mémoire). Canonical: ABox Interne (TLP:RED, par terrain fonc_XX, int_XX) vs ABox Externe (TLP:CLEAR) — segmentation axis is provenance+TLP, not business domain; pseudo-terrain Ref réservé TLP:AMBER.
+- DATA DOCTRINE V2 & ABOX VOCABULARY: Source_Gene_Graph (sources des générateurs) -> Coffre/Graph with FOUR TLP zones (AMBER, RED, CLEAR, GREEN; pinned references and arbitrated promotions) + Coffre/Non_Graph (registries) + Configuration_init_terrains (file+version pinning, SHACL fail-fast at mount) -> Workset (gitignored runtime with THREE SSOT subdirectories: AMBER, RED, CLEAR; no GREEN at canon). Non-persisted inferences (delta in memory). Canonical: ABox Interne (TLP:RED, functional terrains fonc_XX; integration manifests int_XX reserved for P11B, none present at canon) vs ABox Externe (TLP:CLEAR). Segmentation axis is provenance+TLP, not business domain. Documentary mark Ref_ reserved for the TLP:AMBER reference ontology; pseudo-terrain Ref remains the SSOT term.
 - CORE (03-Application/core/): config.py (SSOT Pydantic V2), hitm_gateway (sas module in core/: audit trail, idempotent merge; no governance logic in routes), frugal_engine, agent_tbox_guardian, mitm_engine (cosinus -> skos:exactMatch), simulator (personas Foyer->ETI, green abacuses), soc_engine, eol_engine (EOL source ingestion, PASSED, frozen findings contract), scan_engine + agent_local_host_abox (real non-intrusive host scan, TLP:RED, .private/), audit_engine (NL SOC audit + TBox guardian vocabulary control), ABox Guardian agent (planned: keyword v0 -> local model v1, HITL-validated delta, provenance+confidence), llm_bridge (socle livré P9 — moulage P10), playbook generator (planned). Module nature/role/EXG truth lives in the GENERATED registry (registry_modules.md — never edit by hand).
 - CANONICAL VOCABULARY: SOURCE = data reference (no goal, no behaviour). ENGINE/module = deterministic reusable tool with a recipe ("a goal makes an agent, a recipe makes an engine"). AGENT = specialized assistant with a GOAL, uses shared engines via MCP, proposes — never decides/writes. ORCHESTRATOR = the SOC Assistant itself (soc_engine + mcp_server), does not decide — the human arbitrates. Adding an agent = adding an MCP client combining existing tools, core untouched. ASSISTANCE (AA*/AB*) = declared in SCENARIO, entry point of the architecture.
 - AI LAYER (models/): fetch_models.py, cached embeddings (sentence-transformers), NER (GLiNER); local LLM runtime for llm_bridge (planned, RAM footprint in abacus layer 3). Local AI is frugal BY CONTRACT: measured before integration, never suffered.
 - ACCESS LAYER (no business logic): FastAPI (api_backend + per-phase routes) + MCP server (new agent = new MCP client) + operator frontend (static/, tri-pane TLP dashboard + NL bilan) + pytest Test/ (EXG traceability, NonReg).
 ```
-
-

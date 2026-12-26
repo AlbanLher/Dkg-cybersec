@@ -116,8 +116,15 @@ exigences:
     test: "Test associé"
     recette: "auto"               # auto | inspection | prevue | visuelle
 ```
-Rappels de forme : ID au canon `EXG-<type-spec>-P<phase>-<ACRO>_<index>` (code en MAJUSCULES, `EXG-FWK-P1-GOU_9`) ; quotez toute valeur contenant un deux-points, jamais de tabulation — le builder est **fail-fast** : YAML invalide ou spec sans exigence interrompt le build (`EXG-FWK-P1-GOU_32`). Le contrat de `recette` : `auto` (**recette cible — le test reste à créer** ; le ⚠️ « auto sans test » du hook est l'état nominal d'une phase ouverte, il se referme à la clôture), `inspection` (relecture/grep), `prevue` (**exigence repoussée à une phase ultérieure** — rouge assumé et tracé, ex. EOL_4), `visuelle` (à l'œil). Convention actée le 2026-12-23 (aucune convention implicite).
+Rappels de forme : ID au canon `EXG-<type-spec>-P<phase>-<ACRO>_<index>` (code en MAJUSCULES, `EXG-FWK-P1-GOU_9`) ; quotez toute valeur contenant un deux-points, jamais de tabulation — le builder est **fail-fast** : YAML invalide ou spec sans exigence interrompt le build (`EXG-FWK-P1-GOU_32`).
 
+Le contrat de `recette` :
+- `auto`  (**recette cible, le test reste à créer** ; le ⚠️ « auto sans test » du hook est l'état nominal d'une phase ouverte, il se referme à la clôture),
+- `inspection` (relecture/grep),
+- `prevue` (**exigence repoussée à une phase ultérieure**, ex. EOL_4 reportée en P11B),
+- `visuelle` (à l'œil). Convention actée le 2026-12-23, complétée le 2026-12-26 (aucune convention implicite).
+
+Une exigence absorbée ne reçoit pas de valeur `recette`. Elle est retirée des specs et disparaît du registre lors de sa régénération. L’arbitrage d’absorption, conservé dans arbitrages.json, nomme les EXG absorbantes et le reliquat éventuel. Seules les EXG absorbantes portent la couverture.
 
 **Créer le registre** — les EXG déclarées n'existent pour la machine qu'une fois indexées dans `registry_exigences.json`, **généré** par le builder (jamais édité à la main, versionné à la main : l'acte de publication). Le geste complet :
 

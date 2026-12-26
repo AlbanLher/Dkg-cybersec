@@ -36,7 +36,7 @@ exigences:
     phase: P10
     titre: Formalisation des implicites moteur (généralisation AA2)
     critere: "Pour tout `linkage: implicite_litteral`, le moteur produit une proposition de delta formalisant l'implicite (littéral source, record matché, TTL candidat, confiance), soumise au sas hitm_gateway — jamais d'écriture directe ; en cas de conflit d'homonymie (même terme, sens divergent selon un contexte absent de la TBox), la proposition intègre le contexte différenciateur, jamais de fusion aveugle ; le pass SPARQL formel prime après approbation."
-    test: "Recette : finding SMBv1 → proposition de raccord Service/SoftwareComponent (ABL_1/EOL_4) soumise au sas ; rejet journalisé → finding inchangé, proposition retraçable à l'audit trail."
+    test: "Recette : finding SMBv1 → proposition de raccord Service/SoftwareComponent (EOL_4) soumise au sas ; rejet journalisé → finding inchangé, proposition retraçable à l'audit trail."
     recette: auto
   - id: EXG-FWK-P10-TBX_1
     domaine: SE
@@ -63,7 +63,8 @@ exigences:
     phase: P10
     titre: Métrique d'exploitabilité conventionnelle
     critere: "Le DKG calcule, en lecture pure, l'exploitabilité de chaque service exposé : `exploitabilité(service) = sévérité_effective × facteur_contrôle`, où sévérité_effective = max(CVSS/10, KEV=1.0, EOL=0.7) sur les composants fournis (`dkg:providedBy`) et facteur_contrôle = min des facteurs {1.0/0.5/0.1, plancher 0.1} des contrôles actifs de la posture de l'actif exposant qui couvrent le vecteur du service, la couverture étant portée par la TBox (`dkg:ControlCoverage`, jointure `dkg:controlId`, arbitrage A2 du 18/12). Score borné [0,1] ; aucune persistance en BQ5 (arbitrage A3 : lecture pure, what-if par recompute en mémoire ; l'atteignabilité `FilteringRule` reste hors périmètre, portée par REQ_1)."
-    recette: test_phase10_exploitability.py
+    test: "Pytest test_phase10_exploitability.py : sévérité effective, couverture des contrôles SHACL/SPARQL, score borné, what-if en mémoire et plancher."
+    recette: auto
   - id: EXG-FWK-P10-REQ_1
     domaine: TEC
     domaine_nom: Sobriété & Local-First
@@ -71,8 +72,8 @@ exigences:
     phase: P10
     titre: Requêtes d'atteignabilité (what-if, AB3)
     critere: "Le DKG fournit un pass SPARQL lecture seule d'atteignabilité : `atteignable(service, zone, direction)` est un booléen déterministe (une `FilteringRule` existante filtrant le service depuis `inZone` dans `direction` bloque la voie ; service inconnu du graphe = False observable) ; le chemin `zone × règle × service exposé × composant × vulnérabilité` est lisible en SPARQL pur dans ses deux lectures (voies bloquées, voies ouvertes) ; le composite contextuel `exploitabilite_contextuelle = atteignable ? × (sévérité × facteurs de contrôle)` (formule canonique du carnet) vaut 0.0 sur voie bloquée. Aucune écriture graphe ; exploitable en what-if par recompute en mémoire."
-    test: "Recette : terrain so2 — SMBv1 filtré → atteignable = false ; SMBv1 exposé WAN → atteignable = true ; zéro écriture (grep preuve lecture seule)."
-    recette: test_phase10_reachability.py
+    test: "Pytest test_phase10_reachability.py : booléen déterministe, deux lectures du chemin, composite contextuel, what-if en mémoire et lecture pure."
+    recette: auto
   - id: EXG-FWK-P10-LLM_1M
     domaine: TEC
     domaine_nom: Sobriété & Local-First
@@ -84,7 +85,6 @@ exigences:
     recette: auto
 renvois:  # exigences déclarées canoniquement ailleurs — non dupliquées ici
   - EXG-FWK-P10-FOND_1
-  - EXG-FWK-P10-ABL_1
   - EXG-FWK-P10-EOL_4
 ---
 
@@ -118,7 +118,7 @@ Phase brique de la vague 4 : le terrain so2 gagne sa TBox d'exposition (règles 
 - Frontière §3.7 héritée : findings `eol_*` figés (amendés par LKG_1, ajout rétro-compatible), fonds EOL 6 records au SSOT, moteur + greffon câblés dans /audit.
 
 ## 🎯 4. Critères de sortie (Definition of Done)
-- Les 7 EXG ci-dessus recettées (`auto`, preuve de commits) + vague EOL (FOND_1, ABL_1, EOL_4) close.
+- Les 7 EXG ci-dessus recettées (`auto`, preuve de commits) + vague EOL (FOND_1, EOL_4) close.
 - **Clôture = arbitrage documenté** : convention de pondération figée + granularité benchmark retenue.
 - Registre publié (v2.31 attendu à la pose) ; plancher NonReg au commit ; budgets mesurés par brique (triplets, persisté/RAM, durée) au §4.bis du Phase_Content.
 
