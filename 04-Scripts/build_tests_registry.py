@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Couvre EXG-FWK-P1-GOU_5 (SSOT), EXG-FWK-P1-GOU_8 (domaines),
+# EXG-FWK-P1-GOU_35 (giron unique) et EXG-FWK-P11-REF_1 (D-6).
 """Registre des tests (9bis) : miroir preuve du registre des exigences.
 Génère registry_tests.json : chaque test exécuté avec ses ancres Recette, marqueurs,
 domaine (FILE_DOMAIN_MAPPING conftest). Garde-fous (doctrine §1.9 + CARTE 9bis) :
@@ -17,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TESTS_DIR = ROOT / "03-Application" / "Test"
 REG_EXG = ROOT / "01-Principes_Spécifications" / "registry_exigences.json"
-CONFTEST = TESTS_DIR / "conftest.py"
+CONFTEST = ROOT / "03-Application" / "conftest.py"
 
 ID_RE = re.compile(r"EXG-(FWK|MET|TEC)-P[0-9]+-[A-Z0-9]+(?:[-_][A-Z0-9]+)*")
 EXG_VAGUE = re.compile(r"EXG-[A-Za-z0-9_]+")

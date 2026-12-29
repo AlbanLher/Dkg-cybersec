@@ -1,5 +1,5 @@
 """
-03-Application/Test/test_dkg_pipeline.py
+03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py
 Tests unitaires et d'intégration globale pour la Phase 8 et le socle DKG-CyberSec.
 """
 

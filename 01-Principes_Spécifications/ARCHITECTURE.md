@@ -361,7 +361,7 @@ graph LR
 ### Tests  _( ./03-Application/Test/ )_
 **Tests — le giron unique pytest** (`Test/`) :
 - ✔ Preuves locales fournies le 2026-12-26 sur le canon `686dfb2` : **136 passed, 36 deselected** pour NonReg, puis **172 passed** pour la suite complète. Le hook reste le contrôle à chaque commit.
-- **Traçabilité** : ancre « Recette : EXG-… » en docstring. Au canon, les métadonnées générées indexent **77 EXG ancrées /135 et 175 ancres** ; ces statistiques ne sont pas une preuve d'exécution. Les vues générées se lisent comme la couverture, jamais éditées à la main.
+- **Traçabilité** : ancre « Recette : EXG-… » en docstring. Au 28/12/2026, les métadonnées générées indexent **78 EXG ancrées / 134 EXG au registre et 176 ancres** ; ces statistiques ne sont pas une preuve d'exécution. Les vues générées se lisent comme la couverture, jamais éditées à la main.
 - **Domaines officiels** : marquage automatique via le mapping conftest — *tout renommage de fichier de test touche le conftest dans le même geste* (leçon du 19/12).
 - **Discipline** : lecture pure par défaut — un test qui écrit ne touche qu'un workset jetable, jamais le Coffre ni les manifestes de terrain ; les recettes SPARQL sont déterministes (rejeu idempotent) ; la conformité SHACL (TBox + seeds) se recette elle-même (test_phase2_abox, test_phase3_shacl_conformance).
 

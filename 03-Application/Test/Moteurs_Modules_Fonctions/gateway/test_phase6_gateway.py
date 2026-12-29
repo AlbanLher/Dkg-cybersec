@@ -1,5 +1,5 @@
 """
-03-Application/Test/test_phase6_gateway.py
+03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py
 Suite de tests PyTest - Phase 6 : API Gateway, Immutabilité & Isolation TLP.
 """
 
@@ -8,10 +8,9 @@ from pathlib import Path
 import pytest
 from rdflib import Graph, RDF, URIRef
 
-# Ancrage SSOT dans sys.path
-APP_DIR = Path(__file__).resolve().parent.parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+# Ré-ancrage SSOT 5S2 (27/12/2026) : l'amorçage de sys.path vers 03-Application/
+# est porté par le conftest racine ; ce module ne calcule plus de chemin par
+# __file__. Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
 
 from phases.Phase6.p6_schemas import SPARQLQueryRequest, TLPLevel
 from phases.Phase6.api_gateway import APIGateway

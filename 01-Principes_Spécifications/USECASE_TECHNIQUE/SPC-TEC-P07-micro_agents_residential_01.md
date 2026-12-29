@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-TEC-P07-micro_agents_residential_01
-revision: 3
+revision: 4
 titre: "Micro-agents residentiels : API agnostique & isolation"
 titre_court: micro_agents_residential
 description: Spécification technique de l'orchestrateur, des micro-agents, du découplage d'API et de la robustesse de lecture des propriétés.
@@ -28,9 +28,9 @@ exigences:
     core: true
     phase: P7
     titre: Isolation TLP & Config Externe
-    critere: "Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6]."
-    test: Audit de code & Logs
-    recette: inspection
+    critere: "Respect de la ségrégation TLP:CLEAR et lecture dynamique des sources JSON à chaque exécution."
+    test: "PyTest hors ligne avec sources JSON temporaires et HTTP simulé"
+    recette: auto
   - id: EXG-TEC-P07-MI_3
     domaine: TEC
     domaine_nom: Technique & Core Framework
@@ -80,8 +80,7 @@ Pour éviter les échecs de lecture de propriétés (constatés lors des phases 
 
 ### 3.2 Exemple de Schéma d'Entrée Externe (`external_sources_config.json`)
 
-Stocké dans `02-Donnees/Input_Phases/` pour piloter les connecteurs réseau de l'agent CTI sans modifier le code source :
-
+Stocké dans `02-Donnees/Source_Gene_Graph/Residentiel/` pour piloter les connecteurs réseau de l'agent CTI sans modifier le code source. Le catalogue `external_sources_catalog.json` suit le même contrat de marquage.
 
 ```json
 {
@@ -90,7 +89,8 @@ Stocké dans `02-Donnees/Input_Phases/` pour piloter les connecteurs réseau de 
       "source_id": "cisa_kev",
       "name": "CISA Known Exploited Vulnerabilities",
       "type": "Structured",
-      "endpoint_url": "[https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json](https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json)",
+      "target_tlp": "TLP:CLEAR",
+      "endpoint_url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
       "timeout_seconds": 10,
       "enabled": true
     }
@@ -98,21 +98,23 @@ Stocké dans `02-Donnees/Input_Phases/` pour piloter les connecteurs réseau de 
 }
 ```
 
+Les fichiers live et catalogue sont relus à chaque appel de `fetch_all_cti()`. Toute source absente de marquage `target_tlp: TLP:CLEAR`, ou portant un autre marquage, est refusée avant tout appel réseau. Une absence de fichier ou un JSON illisible produit un log visible et une liste vide, afin de préserver le fonctionnement hors ligne sans masquer l'erreur.
+
 ## 📊 4. Matrice d'Exigences Techniques (EXG-)
 
 <!-- GENERATED:TABLE_EXG ne pas éditer -->
 | EXG | Domaine | Core | Titre | Critère | Test | Recette |
 | :--- | :--: | :--: | :--- | :--- | :--- | :--: |
 | `EXG-TEC-P07-MI_1` | TEC | ✅ | Immuabilité & Parsers Défensifs | Classes Pydantic V2 frozen=True et gestion anti-crash des clés JSON[cite: 6]. | PyTest unitaire | auto |
-| `EXG-TEC-P07-MI_2` | TEC | ✅ | Isolation TLP & Config Externe | Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6]. | Audit de code & Logs | inspection |
+| `EXG-TEC-P07-MI_2` | TEC | ✅ | Isolation TLP & Config Externe | Respect de la ségrégation TLP:CLEAR et lecture dynamique des sources JSON à chaque exécution. | PyTest hors ligne avec sources JSON temporaires et HTTP simulé | auto |
 | `EXG-TEC-P07-MI_3` | TEC | ✅ | Contrat d'API Agnostique | Exposition des services par routes JSON pour découplage d'IHM. | Tests de contrat API | auto |
 <!-- /GENERATED:TABLE_EXG -->
 
 
 ## 🛡️ 5. Outillage & Traçabilité Pytest
 
-- **Scripts d'Implémentation :** `03-Application/micro_agents_runner.py` et `03-Application/api_backend.py`
+- **Scripts d'Implémentation :** `03-Application/phases/Phase7/external_cti_agent.py`, `correlation_agent.py`, `residential_agent.py` et `home_soc_orchestrator.py`
     
-- **Suite de Test Associée :** `tests/test_p7_micro_agents_robustness.py`
+- **Suite de Test Associée :** `03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py`
     
-- **Artefacts Produits :** `02-Donnees/Snapshots_Phases/Phase7_Residential_Box/DKG_ABox_Residential.ttl`
+- **Artefacts Produits :** chemins portés par `03-Application/core/config.py`. L'ancien chemin `Snapshots_Phases` est historique. Toute fusion ou relocation des modules et artefacts reste arbitrée dans la brique 5S3.

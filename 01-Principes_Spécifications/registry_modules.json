@@ -1,6 +1,6 @@
 {
   "version": "v0.2",
-  "generated_utc": "2026-12-23T21:00:42+00:00",
+  "generated_utc": "2026-12-29T11:14:32+00:00",
   "core_dir": "03-Application/core",
   "modules": [
     {
@@ -49,7 +49,7 @@
         "EXG-FWK-P9-EOL_3",
         "EXG-TEC-P8-SIM_1"
       ],
-      "loc": 257,
+      "loc": 259,
       "has_docstring": true
     },
     {

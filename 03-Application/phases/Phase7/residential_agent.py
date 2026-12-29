@@ -1,45 +1,74 @@
+# Exécute EXG-MET-P7-01, EXG-MET-P7-02, EXG-MET-P7-03
 """
 03-Application/phases/Phase7/residential_agent.py
 
-Pipeline résidentiel (Phase 7, UC Individuel TLP:RED) : validation Pydantic,
-corrélation CTI, génération de l'ABox résidentielle et du rapport MD.
+Pipeline résidentiel : validation Pydantic V2, corrélation CTI TLP:CLEAR,
+génération de l'ABox résidentielle TLP:RED et du rapport Markdown.
 
-Rév. 2026-11-25 (étape 3, vague 3) — v2.3 :
-- ÉCRITURE DIRECTE au Master RED (GOU_2 v2.3) : l'ABox résidentielle et son MD
-  vivent désormais dans TLP_RED_Instances_ABox (relogement acté, ex-Snapshots_Phases/Phase7).
-- ABROGATION de la « promotion » par copie sur ABOX_INT_FONC_02_PATH (shutil.copy2) :
-  l'ABox RED Master a UN SEUL écrivain (generate_phase2_abox, sas v2.3) et la
-  spec SPC-MET-P7-UC_INDIVIDUEL_01 §5 désigne DKG_ABox_Residential.ttl comme
-  artefact dédié — jamais une fusion dans le Master. Cette promotion n'était
-  spécifiée nulle part et n'avait jamais été rejouée.
-- Imports corrigés vers phases.Phase7.* (ancien chemin top-level abrogé).
+Rév. 2026-12-28, correctif borné 5S2 :
+- utilisation de la constante SSOT existante ABOX_INT_FONC_01_MD_PATH ;
+- conservation des risques locaux hors ligne et ajout des liens CTI explicites ;
+- marquage TLP:RED des services et traçabilité de la source TLP:CLEAR des risques ;
+- ajout optionnel de l'arbitrage de pré-installation au rapport Markdown.
+
+Historique conservé : les imports phases.Phase7.* et l'écriture directe dans
+les chemins du SSOT remplacent les anciens ancrages et promotions par copie.
+Aucun déplacement ou fusion de module n'est effectué par ce correctif.
 """
 
+import json
 import sys
 from pathlib import Path
 
-# Injection dynamique du répertoire 03-Application dans le sys.path (SSOT)
-# Pattern canonique phases/PhaseN : relatif au FICHIER (parent x3 = 03-Application)
+from rdflib import BNode, Graph, Literal, RDF, URIRef
+
 APP_DIR = Path(__file__).resolve().parent.parent.parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
-import json
-from rdflib import Graph, Literal, RDF, BNode, URIRef
-
 from core.config import (
     INPUT_RESIDENTIAL_JSON_PATH,
     ABOX_INT_FONC_01_PATH,
-    ABOX_RESIDENTIAL_MD_PATH,
-    DKG_DATA
+    ABOX_INT_FONC_01_MD_PATH,
+    DKG_DATA,
 )
 from phases.Phase7.residential_models import ResidentialFamilyEnvironment
 from phases.Phase7.external_cti_agent import ExternalCTIAgent
 from phases.Phase7.correlation_agent import CorrelationAgent, RiskPath
 
 
-def generate_markdown_report(env_data: ResidentialFamilyEnvironment, risks: list[RiskPath], md_output_path: Path) -> None:
-    """Génère le rapport humain complet au format .md incluant les risques corrélés et le diagramme Mermaid."""
+def _append_preinstallation_markdown(md_content: str, preinstallation: dict) -> str:
+    cve_ids = ", ".join(preinstallation.get("cve_ids", [])) or "Aucune"
+    alternative = preinstallation.get("safer_alternative") or "Aucune"
+    return md_content + f"""
+## 4. Arbitrage de pré-installation
+- **Logiciel :** `{preinstallation.get('software', 'Non renseigné')}`
+- **Actif :** `{preinstallation.get('asset_id', 'Non renseigné')}`
+- **Niveau de patch :** `{preinstallation.get('patch_level', 'Non renseigné')}`
+- **Dépôt :** `{preinstallation.get('repository_url', 'Non renseigné')}`
+- **Dépôt de confiance :** `{preinstallation.get('repository_trusted', False)}`
+- **Verdict :** `{preinstallation.get('verdict', 'NON RENSEIGNÉ')}`
+- **CVE associées :** {cve_ids}
+- **Alternative proposée :** {alternative}
+- **Recommandation :** {preinstallation.get('recommendation', 'Non renseignée')}
+
+## 5. Topologie & Vecteurs de Risque (Diagramme Mermaid)
+```mermaid
+graph TD
+    subgraph Box_FAI ["Passerelle Domestique"]
+        WAN[Exposition WAN: Plex]
+        LAN[Réseau Local LAN]
+    end
+"""
+
+
+def generate_markdown_report(
+    env_data: ResidentialFamilyEnvironment,
+    risks: list[RiskPath],
+    md_output_path: Path,
+    preinstallation: dict | None = None,
+) -> None:
+    """Génère le rapport humain Markdown, les risques et l'arbitrage éventuel."""
     md_content = f"""# 📄 Rapport d'Audit & SOC Résidentiel (`TLP:RED`)
 
 ## 1. Vue d'ensemble de la Passerelle
@@ -55,18 +84,27 @@ def generate_markdown_report(env_data: ResidentialFamilyEnvironment, risks: list
 - **OS / Firmware :** `{asset.os}`
 - **Adresse IP :** `{asset.ip_address}`
 - **Services Locaux :**\n"""
-        for srv in asset.local_services:
-            md_content += f"  - `{srv.name}` (Port: `{srv.port}`, Statut: `{srv.status}`, CVE: `{srv.associated_cve}`)\n"
+        for service in asset.local_services:
+            md_content += (
+                f"  - `{service.name}` (Port: `{service.port}`, "
+                f"Statut: `{service.status}`, CVE: `{service.associated_cve}`)\n"
+            )
 
     md_content += f"""
 ## 3. Analyse des Risques & Chemins de Compromission ({len(risks)} alertes détectées)
 | Niveau | Actif | Description du Risque | Action Recommandée |
 | :--- | :--- | :--- | :--- |
 """
-    for r in risks:
-        md_content += f"| **{r.risk_level}** | `{r.asset_id}` | {r.description} | {r.recommended_action} |\n"
+    for risk in risks:
+        md_content += (
+            f"| **{risk.risk_level}** | `{risk.asset_id}` | {risk.description} "
+            f"| {risk.recommended_action} |\n"
+        )
 
-    md_content += """
+    if preinstallation is not None:
+        md_content = _append_preinstallation_markdown(md_content, preinstallation)
+    else:
+        md_content += """
 ## 4. Topologie & Vecteurs de Risque (Diagramme Mermaid)
 ```mermaid
 graph TD
@@ -75,117 +113,125 @@ graph TD
         LAN[Réseau Local LAN]
     end
 """
+
     for asset in env_data.assets:
         clean_id = asset.host_id.replace("-", "_")
         md_content += f"    LAN --- {clean_id}\n"
 
-    for r in risks:
-        if r.risk_level == "CRITICAL":
-            clean_id = r.asset_id.replace("-", "_")
-            md_content += f"    style {clean_id} fill:#ff9999,stroke:#ff0000,stroke-width:2px;\n"
+    for risk in risks:
+        if risk.risk_level == "CRITICAL":
+            clean_id = risk.asset_id.replace("-", "_")
+            md_content += (
+                f"    style {clean_id} "
+                "fill:#ff9999,stroke:#ff0000,stroke-width:2px;\n"
+            )
 
-    md_content += """```
-"""
+    md_content += "```\n"
     md_output_path.parent.mkdir(parents=True, exist_ok=True)
     md_output_path.write_text(md_content, encoding="utf-8")
 
-def run_residential_pipeline() -> tuple[Path, Path]:
-    """
-    1. Valide les données JSON du foyer (Pydantic V2).
-    2. Charge la CTI externe (ExternalCTIAgent).
-    3. Exécute l'analyse de corrélation (CorrelationAgent).
-    4. Génère le RDF résidentiel TLP:RED incluant les risques.
-    5. Écriture DIRECTE au Master RED (ABOX_INT_FONC_01_PATH, GOU_2 v2.3 —
-       jamais de promotion vers ABOX_INT_FONC_02_PATH, artefact dédié spec P7).
-    6. Génère le rapport Markdown complet avec Mermaid (même toit TLP:RED).
-    """
+
+def run_residential_pipeline() -> Path:
+    """Exécute le pipeline et retourne le chemin de l'ABox TLP:RED produite."""
     input_path = INPUT_RESIDENTIAL_JSON_PATH
     output_turtle = ABOX_INT_FONC_01_PATH
-    output_md = ABOX_RESIDENTIAL_MD_PATH
-    
+    output_md = ABOX_INT_FONC_01_MD_PATH
+
     if not input_path.exists():
         raise FileNotFoundError(f"Fichier d'entrée introuvable : {input_path}")
-        
-    with open(input_path, "r", encoding="utf-8") as f:
-        raw_data = json.load(f)
-        
-    # 1. Validation Pydantic V2
+
+    with input_path.open("r", encoding="utf-8") as stream:
+        raw_data = json.load(stream)
+
     env_data = ResidentialFamilyEnvironment(**raw_data)
-    
-    # 2. Chargement CTI Externe
-    cti_agent = ExternalCTIAgent()
-    cti_entries = cti_agent.fetch_all_cti()
-    
-    # 3. Corrélation des Risques
-    correlation_agent = CorrelationAgent()
-    risks = correlation_agent.analyze_risks(env_data, cti_entries)
-   
-    # 4. Construction du Graphe RDF enrichi
-    g = Graph()
-    g.bind("dkg-data", DKG_DATA)
-    
+    cti_entries = ExternalCTIAgent().fetch_all_cti()
+    risks = CorrelationAgent().analyze_risks(env_data, cti_entries)
+
+    graph = Graph()
+    graph.bind("dkg-data", DKG_DATA)
+
     snapshot_ref = URIRef(DKG_DATA.ResidentialSnapshot)
-    g.add((snapshot_ref, RDF.type, URIRef(DKG_DATA.SecuritySnapshot)))
-    g.add((snapshot_ref, URIRef(DKG_DATA.hasTLP), Literal("TLP:RED")))
-    
-    # Marquage TLP global et partagé pour référence
+    graph.add((snapshot_ref, RDF.type, URIRef(DKG_DATA.SecuritySnapshot)))
+    graph.add((snapshot_ref, URIRef(DKG_DATA.hasTLP), Literal("TLP:RED")))
+
     tlp_red_ref = URIRef(DKG_DATA["TLP-RED"])
-    g.add((tlp_red_ref, RDF.type, URIRef(DKG_DATA.TLPMarking)))
-    
-    gw_ref = URIRef(DKG_DATA[env_data.network_environment.gateway_name])
-    g.add((gw_ref, RDF.type, URIRef(DKG_DATA.Gateway)))
-    g.add((gw_ref, RDF.type, URIRef(DKG_DATA.Asset))) # Intégrité TBox
-    g.add((gw_ref, URIRef(DKG_DATA.hasTLPMarking), tlp_red_ref))
-    g.add((gw_ref, URIRef(DKG_DATA.wanExposureRisk), Literal(env_data.network_environment.wan_exposure_risk)))
-    
+    graph.add((tlp_red_ref, RDF.type, URIRef(DKG_DATA.TLPMarking)))
+
+    gateway_ref = URIRef(DKG_DATA[env_data.network_environment.gateway_name])
+    graph.add((gateway_ref, RDF.type, URIRef(DKG_DATA.Gateway)))
+    graph.add((gateway_ref, RDF.type, URIRef(DKG_DATA.Asset)))
+    graph.add((gateway_ref, URIRef(DKG_DATA.hasTLPMarking), tlp_red_ref))
+    graph.add(
+        (
+            gateway_ref,
+            URIRef(DKG_DATA.wanExposureRisk),
+            Literal(env_data.network_environment.wan_exposure_risk),
+        )
+    )
+
     for asset in env_data.assets:
         asset_ref = URIRef(DKG_DATA[asset.host_id])
-        # Double typage pour satisfaire la hiérarchie TBox (Asset + HostAsset)
-        g.add((asset_ref, RDF.type, URIRef(DKG_DATA.Asset)))
-        g.add((asset_ref, RDF.type, URIRef(DKG_DATA.HostAsset)))
-        
-        # Application indispensable du marquage TLP:RED sur chaque actif (SPEC-METIER)
-        g.add((asset_ref, URIRef(DKG_DATA.hasTLPMarking), tlp_red_ref))
-        
-        g.add((asset_ref, URIRef(DKG_DATA.operatingSystem), Literal(asset.os)))
-        g.add((asset_ref, URIRef(DKG_DATA.ipAddress), Literal(asset.ip_address)))
-        g.add((asset_ref, URIRef(DKG_DATA.connectedToGateway), gw_ref))
-        
-        for srv in asset.local_services:
-            srv_node = BNode()
-            g.add((asset_ref, URIRef(DKG_DATA.runsService), srv_node))
-            g.add((srv_node, RDF.type, URIRef(DKG_DATA.SoftwareComponent))) # Typage propre du service
-            g.add((srv_node, URIRef(DKG_DATA.serviceName), Literal(srv.name)))
-            g.add((srv_node, URIRef(DKG_DATA.servicePort), Literal(srv.port)))
-            g.add((srv_node, URIRef(DKG_DATA.serviceStatus), Literal(srv.status)))
-            
-            # Si une CVE est associée, on structure le lien vers la vulnérabilité
-            if srv.associated_cve:
-                cve_node = URIRef(DKG_DATA[srv.associated_cve])
-                g.add((srv_node, URIRef(DKG_DATA.hasVulnerability), cve_node))
-                g.add((cve_node, RDF.type, URIRef(DKG_DATA.Vulnerability)))
+        graph.add((asset_ref, RDF.type, URIRef(DKG_DATA.Asset)))
+        graph.add((asset_ref, RDF.type, URIRef(DKG_DATA.HostAsset)))
+        graph.add((asset_ref, URIRef(DKG_DATA.hasTLPMarking), tlp_red_ref))
+        graph.add((asset_ref, URIRef(DKG_DATA.operatingSystem), Literal(asset.os)))
+        graph.add((asset_ref, URIRef(DKG_DATA.ipAddress), Literal(asset.ip_address)))
+        graph.add((asset_ref, URIRef(DKG_DATA.connectedToGateway), gateway_ref))
 
-    # Injection des risques corrélés dans le graphe RDF avec typage rigoureux des Nœuds
-    for r in risks:
+        for service in asset.local_services:
+            service_node = BNode()
+            graph.add((asset_ref, URIRef(DKG_DATA.runsService), service_node))
+            graph.add((service_node, RDF.type, URIRef(DKG_DATA.SoftwareComponent)))
+            graph.add((service_node, URIRef(DKG_DATA.hasTLPMarking), tlp_red_ref))
+            graph.add((service_node, URIRef(DKG_DATA.serviceName), Literal(service.name)))
+            graph.add((service_node, URIRef(DKG_DATA.servicePort), Literal(service.port)))
+            graph.add((service_node, URIRef(DKG_DATA.serviceStatus), Literal(service.status)))
+
+            if service.associated_cve:
+                cve_node = URIRef(DKG_DATA[service.associated_cve])
+                graph.add((service_node, URIRef(DKG_DATA.hasVulnerability), cve_node))
+                graph.add((cve_node, RDF.type, URIRef(DKG_DATA.Vulnerability)))
+
+    for risk in risks:
         risk_node = BNode()
-        g.add((snapshot_ref, URIRef(DKG_DATA.hasSecurityRisk), risk_node))
-        g.add((risk_node, RDF.type, URIRef(DKG_DATA.SecurityRisk)))
-        g.add((risk_node, URIRef(DKG_DATA.riskLevel), Literal(r.risk_level)))
-        g.add((risk_node, URIRef(DKG_DATA.riskDescription), Literal(r.description)))
-        g.add((risk_node, URIRef(DKG_DATA.recommendedAction), Literal(r.recommended_action)))
+        graph.add((snapshot_ref, URIRef(DKG_DATA.hasSecurityRisk), risk_node))
+        graph.add((risk_node, RDF.type, URIRef(DKG_DATA.SecurityRisk)))
+        graph.add((risk_node, URIRef(DKG_DATA.riskLevel), Literal(risk.risk_level)))
+        graph.add((risk_node, URIRef(DKG_DATA.riskDescription), Literal(risk.description)))
+        graph.add(
+            (
+                risk_node,
+                URIRef(DKG_DATA.recommendedAction),
+                Literal(risk.recommended_action),
+            )
+        )
+        graph.add((risk_node, URIRef(DKG_DATA.riskAsset), URIRef(DKG_DATA[risk.asset_id])))
 
+        if risk.service_name:
+            graph.add(
+                (risk_node, URIRef(DKG_DATA.riskService), Literal(risk.service_name))
+            )
+        if risk.cve_id:
+            # Référence seule : le nœud CTI et son marquage vivent dans le graphe CLEAR.
+            graph.add(
+                (
+                    risk_node,
+                    URIRef(DKG_DATA.hasVulnerability),
+                    URIRef(DKG_DATA[risk.cve_id]),
+                )
+            )
+        if risk.source_tlp:
+            graph.add(
+                (risk_node, URIRef(DKG_DATA.sourceTLP), Literal(risk.source_tlp))
+            )
 
-    # 5. Écriture DIRECTE du Turtle au Master RED (GOU_2 v2.3)
     output_turtle.parent.mkdir(parents=True, exist_ok=True)
-    g.serialize(destination=str(output_turtle), format="turtle")
-
-    # 6. Génération du rapport Markdown enrichi (Tableau de risques + Mermaid)
-    output_md.parent.mkdir(parents=True, exist_ok=True)
+    graph.serialize(destination=str(output_turtle), format="turtle")
     generate_markdown_report(env_data, risks, output_md)
-
     return output_turtle
 
+
 if __name__ == "__main__":
-    t_out = run_residential_pipeline()
-    print(f"[SUCCESS] Pipeline complet exécuté !")
-    print(f" -> ABox Résidentielle Master (TLP:RED) : {t_out}")
+    output = run_residential_pipeline()
+    print("[SUCCESS] Pipeline complet exécuté !")
+    print(f" -> ABox Résidentielle Master (TLP:RED) : {output}")

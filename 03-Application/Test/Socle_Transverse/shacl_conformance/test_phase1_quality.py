@@ -2,12 +2,11 @@ import sys
 from pathlib import Path
 import pytest
 
-# 1. Résolution de la racine pour l'import SSOT (EXG-OR-05)
-APP_DIR = Path(__file__).resolve().parent.parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+# Ré-ancrage SSOT 5S2 (27/12/2026) : l'amorçage de sys.path vers 03-Application/
+# est porté par le conftest racine ; ce module ne calcule plus de chemin par
+# __file__. Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
 
-# Importation directe et exclusive des clés config.py (EXG-OR-05)
+# Importation directe et exclusive des clés config.py
 from core.config import (
     DIR_COFFRE_TBOX_AMBER,
     TBOX_REF_SOCLE_PATH,

@@ -174,7 +174,7 @@ WHERE {
         
 - **Modèles Locaux Utilisés** : `sentence-transformers/all-MiniLM-L6-v2` (`DIR_EMBEDDING_MODEL`)
     
-- **Suites de Tests Associées** : `03-Application/Tests/test_phase5_mitm.py`
+- **Suites de Tests Associées** : `03-Application/Test/Moteurs_Modules_Fonctions/mitm_engine/test_phase5_mitm.py`
     
 - **Artefacts Produits** : `02-Donnees/Master_Transversal/TLP_AMBER_Socle_TBox/DKG_SKOS_Master.ttl`
     

@@ -278,7 +278,7 @@ Ces exigences proviennent des spécifications transversales (`SPC-FWK-*`, `SPC-T
 		- Catalogue Maître JSON : 02-Donnees/Input_Phases/Phase8_Compliance/external_sources.json
 		- Vivier CTI Local : 02-Donnees/Master_Transversal/TLP_CLEAR_Instances_ABox/*.ttl
 - Suites de Tests Associées :
-		- 03-Application/Test/test_phase8_demonstrator.py
+		- 03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py
 		- 03-Application/Test/test_phase8_compliance.py
 	
 - Critères d'Acceptation :

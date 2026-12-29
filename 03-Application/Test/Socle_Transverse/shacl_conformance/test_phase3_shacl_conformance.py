@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# Couvre EXG-FWK-P2-ABO_2 (SHACL) et EXG-FWK-P1-GOU_5 (SSOT).
 """
-test_shacl_conformance.py
+test_phase3_shacl_conformance.py
 Validation SHACL automatisée de l'ABox Master Consolidée (Phase 3).
 Utilise exclusivement les constantes SSOT fournies par config.py.
 """
@@ -9,7 +10,7 @@ import pytest
 from pyshacl import validate
 from rdflib import Graph
 
-from config import (
+from core.config import (
     TBOX_REF_SOCLE_PATH,
     SHACL_REF_SOCLE_PATH,
     ABOX_INT_FONC_02_PATH,

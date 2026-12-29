@@ -30,7 +30,6 @@ neo4j-*
 Thumbs.db
 
 # Ignorer tout le répertoire de cache des modèles (HuggingFace / SentenceTransformers)
-03-Application/models/
 03-Application/models/cache/
 03-Application/models/cache/*
 node_modules/

@@ -1,4 +1,4 @@
-# 03-Application/Test/test_confrontation.py
+# 03-Application/Test/Fonctionnel_Assistances/test_phase8_confrontation.py
 # =============================================================================
 # Recette CONFRONTATION_1 (P9 anticipé) — R1..R5 du DIFF_integration_applicative.
 # Traçabilité : EXG-MET-P8-CON_1, RES_1 (seeds jamais modifiés), AGE_1 (Local-First

@@ -1,4 +1,4 @@
-# 03-Application/Test/test_phase10_moulage.py
+# 03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_moulage.py
 """
 3-TEST — chaîne P10, brique LLM_1M (moulage du propositionneur « (b) bornée ») —
 Recette : EXG-FWK-P10-LLM_1M

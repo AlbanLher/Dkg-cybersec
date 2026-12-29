@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-MET-P07-assistant_soc_foyer_01
-revision: 3
+revision: 4
 titre: Assistant SOC du Foyer et Analyse de Risque Résidentiel
 titre_court: assistant_soc_foyer
 description: Cadrage métier, modélisation comportementale et règles décisionnelles (Agent Conseil) pour la sécurité d'un réseau domestique.
@@ -99,7 +99,14 @@ Avant toute installation de logiciel sur un actif du foyer, l'Agent Conseil exé
     - _AUTORISER_ si le risque est maîtrisé.
         
     - _SUGGÉRER_ un équivalent logiciel plus sécurisé si une alternative existe.
-        
+
+### 3.2 Contrat de recette de l'arbitrage
+
+L'API Python `AdvisorAgent.evaluate_preinstallation(...)` reçoit l'actif, le logiciel, l'URL du dépôt, le niveau de patch, la liste `trusted_repositories` et, le cas échéant, `safer_alternative`. Le niveau de patch est une preuve explicite fournie par l'appelant, car les modèles P7 actuels ne portent pas ce champ.
+
+Le verdict est `BLOQUER` en présence d'un croisement CTI, d'un patch inconnu ou obsolète, ou d'un dépôt hors liste de confiance. Il est `AUTORISER` si tous les contrôles sont favorables et `SUGGÉRER` si une alternative plus sûre est fournie sans motif de blocage. Une alternative ne masque jamais un verdict `BLOQUER`.
+
+Le résultat structuré porte `verdict`, `cve_ids`, `matched_threats`, `repository_trusted`, `patch_level`, `safer_alternative` et `recommendation`. `generate_markdown_report(..., preinstallation=resultat)` ajoute cet arbitrage au rapport de risque. Cette preuve utilise l'API Python et ne crée pas de route REST, qui reste du ressort distinct de `EXG-TEC-P07-MI_3`.
 
 ## 📊 4. Matrice d'Exigences & Critères d'Acceptation (EXG-)
 
@@ -112,6 +119,6 @@ Avant toute installation de logiciel sur un actif du foyer, l'Agent Conseil exé
 <!-- /GENERATED:TABLE_EXG -->
 ## 🛡️ 5. Outillage & Traçabilité
 
-- **Scripts d'Orchestration :** `03-Application/home_soc_orchestrator.py`
+- **Scripts d'Orchestration :** `03-Application/phases/Phase7/home_soc_orchestrator.py` et `03-Application/phases/Phase7/residential_agent.py`
     
-- **Artefacts :** `DKG_ABox_Residential.ttl`
+- **Artefacts :** chemins portés par `03-Application/core/config.py`. La déduplication des deux pipelines et la relocation éventuelle de `DKG_ABox_Residential.ttl` restent arbitrées dans la brique 5S3.

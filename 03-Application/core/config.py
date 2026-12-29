@@ -7,6 +7,8 @@ recettées — hitm_gateway (sas M1/HITL), intégration EOL (BQ2 ; terrain de
 recette `so2`, seed dédié doctrine TO_seeds — EXG-FWK-P9-EOL_3), llm_bridge
 socle OPT-2 (BQ3 ; moulage et runtime portés à P10). Plancher NonReg : 146
 passed ; registre exigences : v2.30.
+Référence courante au 2026-12-28 : 172 passed ; registre exigences v2.38 ;
+172 tests, 176 ancres, 78 EXG ancrées, 134 EXG au registre, 41 dettes auto.
 """
 
 from pathlib import Path

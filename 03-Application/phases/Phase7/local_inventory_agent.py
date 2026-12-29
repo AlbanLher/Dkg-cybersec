@@ -1,3 +1,4 @@
+# Exécute EXG-MET-P7-01
 import sys
 from pathlib import Path
 import json
@@ -6,8 +7,10 @@ from pydantic import BaseModel, Field
 from typing import List, Optional
 from rdflib import Graph, Literal, RDF, URIRef, Namespace
 
-# Ajout du dossier parent (03-Application) au chemin Python pour importer config
-sys.path.append(str(Path(__file__).resolve().parent.parent))
+# Ancrage file-relatif canonique : phases/Phase7 -> 03-Application
+APP_DIR = Path(__file__).resolve().parent.parent.parent
+if str(APP_DIR) not in sys.path:
+    sys.path.insert(0, str(APP_DIR))
 from core.config import (
     INPUT_RESIDENTIAL_JSON_PATH, 
     ABOX_INT_FONC_01_PATH, 

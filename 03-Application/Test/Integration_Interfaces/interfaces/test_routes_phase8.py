@@ -1,4 +1,8 @@
-# 03-Application/Test/test_routes_phase8.py
+# 03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py
+# Exécute EXG-MET-P8-DEM_1, EXG-MET-P8-DEM_2, EXG-MET-P8-DEM_3,
+# EXG-MET-P8-DEM_4B, EXG-MET-P8-DEM_7, EXG-MET-P8-RES_1,
+# EXG-FWK-P8-AGE_1, EXG-FWK-P8-AGE_2, EXG-FWK-P9-GTW_1,
+# EXG-FWK-P9-GTW_2 et EXG-TEC-P07-MI_3.
 """
 TEST — routes Phase 8 (adaptateur HTTP — api/routes_phase8.py) —
 recette/EXG :
@@ -96,13 +100,19 @@ AGE_1 : RBox locale servie — la route ne fait aucune requête réseau."""
 
 def test_exg_dem2_audit_foyer_bilan_nl(client, sandbox):
     """
-    Recette : EXG-MET-P8-DEM_2
-DEM_2 : audit sans source réseau → bilan NL (liste) servie."""
+    Recette : EXG-MET-P8-DEM_2 + EXG-TEC-P07-MI_3
+DEM_2 : audit sans source réseau → bilan NL (liste) servie.
+MI_3 : contrat HTTP JSON consommé sans IHM ; les content-type et les
+clés de réponse sont vérifiés, sans appel réseau."""
     sandbox["ABOX_INT_FONC_01_PATH"].write_text(SEED_TBOX, encoding="utf-8")
     r = client.post("/api/phase8/audit", json={"mode": "foyer",
                                                "enabled_network_sources": []})
     assert r.status_code == 200
+    assert r.request.headers["content-type"].startswith("application/json")
+    assert r.headers["content-type"].startswith("application/json")
     body = r.json()
+    assert {"tbox_ttl", "abox_ttl", "cti_clear_ttl", "nl_bilan",
+            "network_requests_made"} <= body.keys()
     assert isinstance(body["nl_bilan"], list) and body["nl_bilan"]
     assert body["network_requests_made"] == 0
 

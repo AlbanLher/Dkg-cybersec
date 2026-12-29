@@ -6,12 +6,13 @@
 | Phase | **P11 active**, briques techniques et arbitrage |
 | Phase suivante | **P11B planifiée**, intégration SOC_1 |
 | Canon de référence au cadrage | GitHub `686dfb23f69535461dc9b63f4bd35587a67fc967` |
-| Registre local après Lot B | **v2.37, 134 EXG, 33 arbitrages déclarés, 9 appliqués** |
+| Registre courant P7 | **v2.38 publiée localement le 28/12/2026 : 134 EXG uniques, 34 arbitrages déclarés, 10 appliqués**. Dry-run post-écriture historique **0/0/0**, puis dry-run MI_3 du 28/12/2026 également **0/0/0**, sans métadonnée modifiée. Aucun commit ni push |
 | Nomenclature 5S | **5S1 `./02-Donnees/`**, **5S2 `./03-Application/Test/`**, **5S3 `./03-Application/phases/`** |
-| Brique 5S1, données | D-6, Lot A et Lot B réalisés ; **recette locale obtenue, revue Git de clôture en attente** |
-| Prochaine étape | **Contrôler le diff Git du Lot B, puis arbitrer séparément tout commit et le démarrage de 5S2** |
-| Briques suivantes | **5S2 Tests**, puis **5S3 phases/scripts** |
-| Nature de cette version | Consolidation des preuves d’exécution fournies par l’opérateur. Modifications locales dans son clone, aucun commit ni push effectué. |
+| Brique 5S1, données | **CLOSE** : D-6, Lot A et Lot B intégrés dans le commit `a3c7a477dacf59fa07cad51157e2b3c239098a26`, présent sur `main` et `origin/main` |
+| Brique 5S2 Tests | **ACTIVE** : ré-ancrage SSOT, preuves P7, fossiles du conftest, mapping de **26 fichiers** puis déplacement borné de P7 vers `Moteurs_Modules_Fonctions/residential/` **appliqué et recetté le 28/12/2026** ; racine `Test/` sans `test_*.py`. Ancrage de MI_3 **recetté fonctionnellement en 10.12** : 172 tests, 176 ancres, 78 EXG et **41 dettes `auto`**. Nettoyage documentaire : **recette fonctionnelle verte en 10.14.4 (113 puis 172 passed, registre 0/0/0, 28 specs), apply/verify réels sur 27 fichiers, revue Git et clôture suspendues à trois qualifications** |
+| Prochaine étape | **Qualifier avant clôture** : statut Git réel de `03-Application/models/fetch_models.py` absent du status, diffs des registres/vues régénérés, et statut du rapport non suivi `00-Projet/phases/Phase11/inventory_5s2_cleanup.md`. Recette fonctionnelle déjà verte. Aucun commit, push, suppression ou publication de registre |
+| Briques suivantes | **Poursuite de 5S2 Tests**, puis **5S3 phases/scripts** |
+| Nature de cette version | Version canonique restaurée depuis `a3c7a477dacf59fa07cad51157e2b3c239098a26`, puis réalignée le 28/12/2026 avec le cadrage 5S2, le correctif P7 sur place, la publication locale v2.38, le nettoyage du conftest, l’application bornée du mapping à 26 fichiers, la correction du consommateur de domaines, les recettes fournies par l’opérateur, l’arbitrage du déplacement P7 puis son application et sa recette réelles, la préparation et la recette fonctionnelle réelle de l’ancrage MI_3, le pré-inventaire outillé puis **l’inventaire réel du clone, la spécification de 5S2-CLEAN-1, la validation sur fixture de son outil, le refus sans écriture du dry-run initial, la livraison corrigée, le dry-run réel relu puis apply et verify réels en sections 10.14 à 10.14.3**. **Les 27 corrections sont appliquées et vérifiées, la recette fonctionnelle est verte en section 10.14.4, mais la revue Git reste ouverte avant clôture.** Aucun nouveau commit ou push n’est consigné. |
 
 ## 1. Transition : un seul carnet de phase
 
@@ -32,10 +33,10 @@ Règles de transition actées pour éviter la dispersion :
 - **P10 : PASSED.**
 - **P11 : ACTIVE**, briques techniques et arbitrage chiffré.
 - **P11B : Planifiée**, intégration SOC_1 après consommation des briques P11 PASSED.
-- **Brique 5S1 `./02-Donnees/` : recettée localement.** D-6, le Lot A et le Lot B sont réalisés. La revue Git de clôture reste à effectuer avant tout commit.
+- **Brique 5S1 `./02-Donnees/` : CLOSE.** D-6, le Lot A et le Lot B sont intégrés dans le commit `a3c7a477dacf59fa07cad51157e2b3c239098a26`. Ce commit est présent sur `main` et `origin/main`.
 - **Lot A de 5S1 : terminé.** Les échanges sur sa clôture ont masqué l’avancement réel du Lot B.
 - **Lot B de 5S1 : recetté le 26/12/2026.** Registre v2.37 régénéré, **32 tests réussis** sur les six fichiers ciblés et dry-run final **0/0/0** avec compteurs stables **9/33**. C’est une subdivision de clôture de 5S1, pas la brique 5S2.
-- **Brique 5S2 `./03-Application/Test/` : prochaine brique**, à démarrer après la revue Git de clôture de 5S1 et un arbitrage explicite de l’opérateur.
+- **Brique 5S2 `./03-Application/Test/` : ACTIVE.** Le cadrage et le mapping ont été arbitrés le 27/12/2026. Le ré-ancrage SSOT, le correctif borné des quatre preuves P7, le nettoyage des fossiles du conftest, le mapping de **26 fichiers** puis le déplacement borné de P7 ont été recettés le 28/12/2026. **P7 rejoint `Moteurs_Modules_Fonctions/residential/` avec SHA-256 `2a132d6f7652e50f289e9cde06ab9d783a770aeb1968a4e2c4f79c89d07ed278` préservé**, et la racine `Test/` ne contient plus aucun `test_*.py`. La recette réelle produit **4 passed in 0.19s**, **172 passed in 10.93s** puis `VERIFY OK` sur 27 destinations. Le registre des exigences **v2.38 reste publié localement**, sans réécriture pendant le mapping, le geste P7 ou le geste MI_3. L’ancrage de MI_3 sur `test_exg_dem2_audit_foyer_bilan_nl` est **recetté fonctionnellement en section 10.12** : **1 passed in 0.43s**, **14 passed in 0.66s**, **172 passed in 11.43s**, dry-run **0/0/0**, puis **172 tests / 176 ancres / 78 EXG / 134 EXG / 41 dettes `auto`**. MI_3 est absente de la liste des 41 dettes. Les vues sont régénérées et le registre des modules est inchangé par idempotence. `git diff --check` est silencieux. Le nettoyage documentaire fait l’objet d’un **pré-inventaire en section 10.13**, puis de l’**inventaire réel et de l’outil 5S2-CLEAN-1 en sections 10.14 à 10.14.2** : dry-run initial refusé sans écriture, version corrigée validée sur fixture puis dry-run réel relu, 27 remplacements bornés, **apply/verify réels en section 10.14.3 et recette fonctionnelle verte en section 10.14.4, revue Git encore ouverte**. Aucun commit ni push.
 - **Brique 5S3 `./03-Application/phases/` : planifiée** après clôture de 5S2.
 
 ### 2.2 Preuves conservées
@@ -53,6 +54,19 @@ Règles de transition actées pour éviter la dispersion :
 | Régénération du Lot B, 26/12/2026 | Registre du dépôt passé en **v2.37, 134 EXG uniques**, ABL_1 absente, `arbitrations_declared: 33`, `arbitrations_applied: 9` ; JSON valide et `git diff --check` propre | Écriture effectuée par le builder dans le clone de l’opérateur, sauvegarde préalable dans `/tmp` |
 | Tests ciblés du Lot B, 26/12/2026 | **32 passed in 1.26s** sur les six fichiers P9/P10 et gouvernance demandés | Preuve locale ciblée, pas une nouvelle exécution de la suite complète |
 | Dry-run post-écriture du Lot B, 26/12/2026 | **0 nouvelle / 0 disparue / 0 champ modifié**, aucune métadonnée modifiée, compteur **9/33** | Rejeu contre le registre v2.37 réellement écrit dans le clone |
+| Suite après ré-ancrage SSOT, 28/12/2026 | **172 passed in 11.54s** depuis la racine du Workspace | Preuve d’amorçage autonome avec `03-Application/conftest.py` |
+| Sonde en sous-répertoire, 28/12/2026 | **8 passed in 0.07s** pour `test_phase1_quality.py` copié dans `Test/_probe/`, puis sonde supprimée | Preuve d’indépendance à la profondeur pour ce fichier |
+| Dry-run après ré-ancrage, 28/12/2026 | **134 EXG, 0/0/0, 9/33**, aucune métadonnée modifiée, sortie `/tmp/registry_dryrun.json` | Commande à chemins absolus. À cette étape, v2.38 était candidate non publiée et le registre courant restait v2.37 |
+| Dry-runs P7 avant publication, 28/12/2026 | **134 EXG, 0 nouvelle / 0 disparue / 3 champs modifiés** sur MI_2 (`critere`, `recette`, `test`) ; compteurs **33 → 34** et **9 → 10** | Résultat initial puis rejeu après correction documentaire de `valeur_spec` à `inspection`. Aucun fichier du dépôt modifié pendant ces dry-runs |
+| Publication locale v2.38, 28/12/2026 | Registre écrit par le builder après autorisation explicite : **134 EXG uniques, 34/10, MI_2 `auto`**. Sauvegarde `/tmp/registry_exigences.before-p7-v2.38.json`. Rejeu post-écriture : **0/0/0**, aucune métadonnée modifiée, compteur stable **10/34** | Publication locale seulement, sans commit ni push |
+| Recette pytest finale après v2.38, 28/12/2026 | **4 passed in 0.17s** sur `test_phase7_residential.py`, puis **172 passed in 11.11s** sur `03-Application/Test` | Exécution locale dans le venv `mlops_314`. La première recette avant publication avait produit 4 passed in 0.21s et 172 passed in 14.62s |
+| Régénération finale des vues après v2.38, 28/12/2026 | **28 specs régénérées**, **172 tests**, **175 ancres**, **77/134 EXG ancrées**, **0 fantôme / 0 non conforme / 0 test nu** ; registre des modules inchangé par idempotence | `registry_tests.json` est régénéré contre v2.38. `git diff --check` sans sortie. Les **42 EXG `auto` sans test** restent une dette distincte et inchangée |
+| Nettoyage borné du conftest, 28/12/2026 | Contrôle AST : **27 clés uniques**, doublon identique supprimé, en-tête réancré et aucun `EXG-OR` dans le fichier. Recette opérateur : **4 passed in 0.17s**, puis **172 passed in 10.96s** ; **28 specs régénérées**, compteurs **172/175/77** et zéro défaut d’ancrage | Preuve locale dans `mlops_314`, détaillée en section 10.8. Vues à jour, registre des modules inchangé, **42 dettes `auto` inchangées** et `git diff --check` propre. Aucune écriture de registre ni nouveau dry-run lors de ce geste |
+| Application bornée du mapping 5S2, 28/12/2026 | Dry-run puis **26 déplacements**, SHA-256 préservé pour chaque fichier. Recette : **2 passed in 0.19s**, **4 passed in 0.17s**, **172 passed in 11.57s**, puis `VERIFY OK`. **28 specs**, compteurs **172/175/77**, zéro défaut d’ancrage et 42 dettes inchangées | Preuve locale détaillée en section 10.9. P7 reste sur place. Domaines corrigés : **AR 4, CT 4, HW 12, IN 4, MET 25, QU 29, SE 33, SH 12, TEC 49**. `registry_tests.json` régénéré, `registry_exigences.json` v2.38 non réécrit, `git diff --check` propre |
+| Application et recette P7, 28/12/2026 | Dry-run puis **un déplacement réel**, SHA-256 `2a132d6f7652e50f289e9cde06ab9d783a770aeb1968a4e2c4f79c89d07ed278` préservé. Recette opérateur : **4 passed in 0.19s**, **172 passed in 10.93s**, **28 specs**, compteurs **172/175/77/134/42**, zéro défaut d’ancrage puis `VERIFY OK` sur **27 destinations** | Preuve réelle dans `mlops_314`, détaillée en section 10.11. Racine `Test/` sans `test_*.py`, domaines inchangés, registre des modules non reposé par idempotence, `registry_exigences.json` v2.38 non réécrit, `git diff --check` propre. Aucun commit ni push |
+| Préparation MI_3 sur l’existant, 28/12/2026 | Fichier complet de **275 lignes**, SHA-256 `fd84db0b7a67a41f0ad0fcc7a462692a2d622c599a5a261ddd08425deca9b38f`. Contrôle AST : **14 tests inchangés**, seule `test_exg_dem2_audit_foyer_bilan_nl` modifiée, ancre MI_3 détectée par la regex du builder et en-tête `# Exécute` conforme aux **11 EXG** couvertes. Simulation initiale : **172/176/78/134/41** | Preuve de préparation historique en section 10.12. À cette étape, aucun pytest réel n’était revendiqué et FastAPI était absent du sandbox. Recette réelle consignée dans le témoin suivant |
+| Recette fonctionnelle MI_3, 28/12/2026 | **1 passed in 0.43s**, **14 passed in 0.66s**, **172 passed in 11.43s**. Dry-run : **134 EXG, 0/0/0**, **34 déclarés / 10 appliqués**, sortie `/tmp/registry_dryrun.json`, aucun fichier du dépôt modifié par ce dry-run. `build_all.py` : **28 specs**, **172 tests / 176 ancres / 78 EXG / 134 EXG / 41 dettes**, zéro fantôme, non-conformité ou test nu | Preuve réelle dans `mlops_314`, section 10.12. MI_3 absente des 41 dettes. Registre des modules inchangé par idempotence, vues à jour et `git diff --check` silencieux. Hash du fichier destination et décompte détaillé des domaines non fournis dans le journal. Aucun commit ni push |
+| Pré-inventaire du nettoyage 5S2, 28/12/2026 | Outil Python de **383 lignes**, SHA-256 `de7d9285d6fd0348490571b45d637aa21e5bab2255c86656e26344804920c646`. Fixture synthétique de **10 fichiers** et reconstruction de **47 fichiers dont 37 Python et 27 tests**, empreintes avant/après identiques. Pré-inventaire : **16 chemins complets différents + 1 basename**, **1 référence de spec**, **2 lignes config.py**, **4 prose + 1 métrique à revoir**, **0 import legacy top-level** dans les sources examinées | **Préparé sur copies fournies, non confirmé dans le clone**, section 10.13. Aucun nettoyage, pytest, dry-run registre ou Git réel revendiqué pour ce geste. Les registres n’étaient pas inclus dans la reconstruction |
 | Fichier swap `.config.py.bkpswp` | Supprimé au canon `686dfb2` | Point historique clos |
 
 Les tests du Lot A de 5S1 ont été exécutés sur un arbre de travail contenant des modifications locales. Ils ne constituent pas une preuve isolée du HEAD propre. La présente consolidation documentaire n’a pas rejoué ces contrôles et ne leur attribue pas de nouvelle date d’exécution.
@@ -250,7 +264,7 @@ Défauts structurels corrigés et leçons durables :
 
 Le Lot A a été implémenté localement par l’opérateur sur six fichiers : README racine, README `02-Donnees`, ARCHITECTURE, ROADMAP, SCENARIO et présent carnet. Le bilan canonique de la brique 5S1 a été restauré depuis HEAD après détection d’une suppression dans le staging.
 
-**Le Lot B est recetté localement le 26/12/2026.** Les contrôles de fin de Lot A avaient masqué son avancement réel. Le diagnostic initial ci-dessous est une **lecture au canon `686dfb2`**. Les dry-runs successifs sont conservés pour la chronologie en section E ; la recette finale et sa portée sont consignées en section F. La revue Git de clôture reste à faire.
+**Le Lot B est recetté localement le 26/12/2026.** Les contrôles de fin de Lot A avaient masqué son avancement réel. Le diagnostic initial ci-dessous est une **lecture historique au canon `686dfb2`**. Les dry-runs successifs sont conservés pour la chronologie en section E ; la recette finale et sa portée sont consignées en section F. La mention « revue Git de clôture reste à faire » décrivait l’état au 26/12, avant le commit `a3c7a477dacf59fa07cad51157e2b3c239098a26`.
 
 #### A. Constat sur la métadonnée `16 / 26`
 
@@ -340,13 +354,15 @@ Suivi des étapes dans le clone de l’opérateur :
 - **Dry-run post-écriture vert** : contre le registre v2.37 réellement écrit, le builder produit **0 nouvelle / 0 disparue / 0 champ modifié**, aucune modification de métadonnée et le même compteur **9/33**. Sortie temporaire : `/tmp/registry_lotb_postwrite.json`.
 - **Portée** : preuves obtenues dans l’arbre de travail local de l’opérateur. Les six fichiers de tests constituent une recette ciblée, pas une nouvelle suite complète. Aucun commit ni push n’a été effectué.
 
-**Conclusion : le Lot B est recetté localement.** Les critères fonctionnels de sortie sont satisfaits. La brique 5S1 attend maintenant la revue Git de clôture. Les dettes `42 auto`, `candidate_99`, les compléments de FOND_1 en 5S2 et le report d’EOL_4 en P11B restent explicitement ouverts et hors de cette recette.
+**Conclusion historique au 26/12/2026 : le Lot B est recetté localement.** Les critères fonctionnels de sortie sont satisfaits. Les dettes `42 auto`, `candidate_99`, les compléments de FOND_1 en 5S2 et le report d’EOL_4 en P11B restent explicitement ouverts et hors de cette recette.
+
+**Rectificatif de statut au 28/12/2026 :** le commit de clôture a depuis été confirmé sur `main` et `origin/main`. Le Lot A et le Lot B sont intégrés dans `a3c7a477dacf59fa07cad51157e2b3c239098a26`, présent sur `main` et `origin/main`. Les mentions antérieures « revue à faire » et « aucun commit ni push » décrivent uniquement l’état avant ce commit.
 
 ### 8.3 Dettes explicitement hors des lots A/B de 5S1
 
 | Dette | Périmètre | Disposition |
 |---|---|---|
-| Dette globale de 42 exigences `auto` sans test | Hors lots A/B de 5S1, sauf les cas explicitement listés en section 8.2 | Backlog de gouvernance dédié, sans masquer le solde |
+| Dette globale de 41 exigences `auto` sans test après MI_3 | Hors lots A/B de 5S1, sauf les cas explicitement listés en section 8.2. Solde antérieur : 42 avant la recette MI_3 | Backlog de gouvernance dédié, sans masquer le solde |
 | Contenu `candidate_99` dans `DKG_SKOS_Ref_Socle.ttl` | Hors lots A/B de 5S1 | Arbitrage métier avec le consolidateur SKOS, analyse SPARQL/rdflib, pas grep de contenu TTL |
 
 Ces deux dettes ne doivent pas être ajoutées silencieusement au périmètre du Lot B. Leur traitement fera l’objet d’arbitrages dédiés.
@@ -372,7 +388,7 @@ Les anciennes mentions `Master_Transversal`, `Input_Phases`, `Workset_P8`, `TLP_
 
 ## 10. Brique 5S2 : `./03-Application/Test/`
 
-**Statut : prochaine brique, après revue Git de 5S1 et arbitrage explicite de l’opérateur.** Le Lot B est recetté localement, mais aucun déplacement ou renommage de test n’a été effectué. La brique 5S2 porte exclusivement sur la capitalisation et la ventilation des tests. La brique 5S3 portera ensuite sur `./03-Application/phases/`.
+**Statut au 28/12/2026 : brique ACTIVE.** Le cadrage et le mapping ont été arbitrés le 27/12. Le ré-ancrage SSOT, le correctif borné des preuves P7, le nettoyage du conftest et l’application du mapping ont été recettés le 28/12. **26 fichiers à destination fixe ont été déplacés sans renommage, suppression ou fusion. `test_phase7_residential.py` reste sur place en attente d’un arbitrage séparé.** Les commentaires de chemins et certaines références de prose restent à nettoyer par un geste borné. La brique 5S3 portera ensuite sur `./03-Application/phases/`, y compris la déduplication des deux pipelines P7.
 
 ### 10.1 Objectif
 
@@ -380,67 +396,713 @@ Introduire trois familles complémentaires et les consolider à la fin de chaque
 
 | Famille | Ce qu’elle prouve | Données et fixtures |
 |---|---|---|
-| **Tests fonctionnels** | Une assistance ou un comportement métier du SCENARIO, de bout en bout du point de vue utilisateur | Terrains canoniques `fonc_XX` et contrats communs. Le test rejoue le scénario, il n’invente pas ses données |
+| **Tests fonctionnels** | Une assistance ou un comportement métier du SCENARIO, de bout en bout du point de vue utilisateur | Terrains canoniques `fonc_XX` et contrats communs. Le test rejoue le scénario, il ne l’invente pas |
 | **Tests moteurs, modules et fonctions** | Un contrat unitaire, de module ou de fonction, avec des résultats déterministes | Fixtures locales restreintes et explicites, jamais des terrains communs par commodité |
 | **Tests d’intégration** | Interfaces et enchaînements entre modules, puis parcours consolidés de fin de vague | Jeux spécifiques à l’interface. Si un terrain canonique est nécessaire, famille `int_XX` à cadrer, réservée à P11B |
 
-Les tests structurels de governance et d’architecture restent dans un espace **Socle transverse**. Cet espace n’est pas une quatrième famille métier.
+Les tests structurels de gouvernance et d’architecture restent dans un espace **Socle transverse**. Cet espace n’est pas une quatrième famille métier.
 
-### 10.2 Arborescence validée, à appliquer après la clôture de 5S1
+### 10.2 Implantation recettée et cibles restantes
 
-Les noms de répertoires sont validés. L’inventaire et le mapping fichier par fichier resteront à faire après le Lot B de 5S1, avant tout déplacement.
+**L’implantation réelle et recettée du conftest unique est `03-Application/conftest.py`, à la racine applicative, et non `03-Application/Test/conftest.py`.** Les fixtures de session et `FILE_DOMAIN_MAPPING` y sont préservés. Le marquage par basename permet un déplacement sans renommage sans modifier ce mapping.
+
+L’arborescence ci-dessous est l’**implantation réelle recettée après le mapping de 26 fichiers puis le déplacement P7 le 28/12/2026**. Chaque fichier conserve son basename et ses ancres. Les hashes sont préservés pendant chaque déplacement ; les deux corrections de contenu documentées en section 10.9 sont antérieures au mapping, et le geste P7 de la section 10.11 n’a édité aucun contenu. Les répertoires nécessaires aux **27 destinations** ont été créés.
 
 ```text
-03-Application/Test/
+03-Application/
 ├── conftest.py
-├── Fonctionnel_Assistances/
-│   ├── AA1_Gouvernance/
-│   └── AB*_Assistance/
-├── Moteurs_Modules_Fonctions/
-│   ├── frugal_engine/
-│   ├── mitm_engine/
-│   ├── eol_engine/
-│   ├── llm_bridge/
-│   ├── hitm_gateway/
-│   └── scan_engine/
-├── Integration_Interfaces/
-│   ├── interfaces/
-│   └── parcours_de_bout_en_bout/
-└── Socle_Transverse/
-    ├── architecture_separation.py
-    ├── dette_gouvernance.py
-    └── mcp_server.py
+└── Test/
+    ├── Fonctionnel_Assistances/
+    │   ├── test_phase8_confrontation.py
+    │   └── test_phase8_demonstrateur.py
+    ├── Integration_Interfaces/
+    │   ├── interfaces/
+    │   │   └── test_routes_phase8.py
+    │   └── parcours_de_bout_en_bout/
+    │       └── test_dkg_pipeline.py
+    ├── Moteurs_Modules_Fonctions/
+    │   ├── eol_engine/
+    │   │   └── test_phase9_eol_engine.py
+    │   ├── exposition/
+    │   │   ├── test_phase10_exploitability.py
+    │   │   ├── test_phase10_exposition.py
+    │   │   └── test_phase10_reachability.py
+    │   ├── formalisation/
+    │   │   ├── test_phase10_formalisation.py
+    │   │   ├── test_phase10_linkage.py
+    │   │   └── test_phase10_moulage.py
+    │   ├── gateway/
+    │   │   └── test_phase6_gateway.py
+    │   ├── hitm_gateway/
+    │   │   └── test_phase9_hitm_gateway.py
+    │   ├── llm_bridge/
+    │   │   └── test_phase9_llm_bridge.py
+    │   ├── local_volumes/
+    │   │   └── test_phase8_local_volumes.py
+    │   ├── mitm_engine/
+    │   │   └── test_phase5_mitm.py
+    │   ├── reasoning_engine/
+    │   │   └── test_phase5_inference.py
+    │   ├── residential/
+    │   │   └── test_phase7_residential.py
+    │   └── scan_engine/
+    │       └── test_agent_local_host_abox.py
+    └── Socle_Transverse/
+        ├── test_architecture_separation.py
+        ├── test_dette_gouvernance.py
+        ├── test_mcp_server.py
+        └── shacl_conformance/
+            ├── test_phase1_quality.py
+            ├── test_phase2_abox.py
+            ├── test_phase3_cti_validation.py
+            ├── test_phase3_shacl_conformance.py
+            └── test_phase4_ner_validation.py
 ```
 
-Les fixtures restent **colocalisées avec leur famille ou leur moteur**. Il n’est pas proposé de recréer un magasin commun de fixtures d’intégration.
+Les répertoires `AA1_Gouvernance/`, `AB*_Assistance/` et `frugal_engine/` ne sont pas créés. **`residential/` est désormais créé et contient P7**, comme le confirme le `VERIFY OK` de la section 10.11. La racine `Test/` ne contient plus aucun `test_*.py`. Les autres cibles non arbitrées restent hors périmètre.
 
-### 10.3 Mapping initial à confirmer fichier par fichier
+Les fixtures locales restent **colocalisées avec leur famille ou leur moteur** lors de la ventilation future, sans recréer un magasin commun de fixtures d’intégration. Les trois fixtures de session actuelles, `master_dir`, `tbox_graph` et `shacl_graph`, restent dans le conftest racine.
 
-L’ancien inventaire mentionnait 21 fichiers de tests. Il doit être actualisé au démarrage du chantier depuis le registre et la collecte réelle, sans présumer que ce nombre est encore courant.
+### 10.3 Règles de geste et gate de fin de vague
 
-| Tests actuels ou familles historiques | Destination proposée |
-|---|---|
-| `test_phase8_demonstrateur.py`, `test_phase8_confrontation.py`, `test_routes_phase8.py` | `Fonctionnel_Assistances`, selon DEM/RES et l’assistance réellement prouvée |
-| `test_phase5_mitm.py` | `Moteurs_Modules_Fonctions/mitm_engine` |
-| Tests EOL, `llm_bridge`, `hitm_gateway` de P9 | `Moteurs_Modules_Fonctions/<moteur>` |
-| Suites `test_phase10_*.py` | Classement EXG par EXG : fonctionnel pour une chaîne d’assistance, moteur ou intégration pour une interface |
-| `test_architecture_separation.py`, `test_dette_gouvernance.py`, `test_mcp_server.py` | `Socle_Transverse` |
-| `test_dkg_pipeline.py` | `Integration_Interfaces/parcours_de_bout_en_bout`, proposition à valider |
-| `test_phase8_local_volumes.py` | Moteur/SSOT volumes ou Socle, selon le contrat dominant |
-| `test_agent_local_host_abox.py`, `test_phase4_ner_validation.py` | À classer après lecture de l’assistance ou du moteur réellement prouvé |
-| Tests des phases 1 à 7 | Tri Seiri préalable. Aucun archivage ou suppression automatique |
-
-### 10.4 Règles de geste et gate de fin de vague
-
-1. **Inventaire d’abord** : liste des fichiers, EXG ancrées, marqueurs, fixtures et consommateurs dans le présent carnet.
+1. **Inventaire d’abord** : fichiers, EXG ancrées, marqueurs, fixtures et consommateurs dans le présent carnet.
 2. **Mapping avant déplacement** : chaque fichier reçoit une destination et une justification. Les cas ambigus restent explicitement « À arbitrer ».
-3. **Traçabilité conservée** : l’ancre EXG et la docstring portent la phase. Le préfixe `test_phaseX_` n’est plus le principe de rangement cible.
-4. **`conftest.py` unique à la racine** : ancres EXG, marqueurs et génération des registres sont préservés. Les domaines du conftest suivent les déplacements.
+3. **Traçabilité conservée** : ancres EXG et docstrings portent la phase. Le préfixe `test_phaseX_` n’est plus le principe de rangement cible, mais **aucun renommage n’est autorisé dans le mapping actuel**.
+4. **`conftest.py` unique à la racine applicative `03-Application/`** : ancres EXG, marqueurs, fixtures et `FILE_DOMAIN_MAPPING` sont préservés.
 5. **Même mécanisme de configuration** pour la production et les fixtures, conformément à D-6.
 6. **Aucune suppression ou fusion silencieuse** : diff de contenu et témoins pytest requis.
-7. **Attendus recalibrés par arbitrage** : 172 tests, 175 ancres et 77/135 EXG sont des références datées, pas des quotas à forcer après ventilation.
-8. **Consolidation de fin de vague** : toutes les interfaces ont une famille, les parcours d’intégration sont rejoués, les registres sont régénérés, pytest est vert et le carnet consigne les écarts arbitrés.
-9. **Capitalisation dans `PhaseX_content.md` uniquement** : mapping, décisions, preuves et dette restante y sont consignés. Pas de nouveau fichier d’index parallèle.
+7. **Attendus recalibrés par arbitrage** : 172 tests, 175 ancres et 77 EXG ancrées au 27/12 sont des références datées, pas des quotas à forcer.
+8. **Consolidation de fin de vague** : interfaces classées, parcours rejoués, registres régénérés, pytest vert et écarts arbitrés dans ce carnet.
+9. **Capitalisation dans `PhaseX_content.md` uniquement** : pas de nouveau fichier d’index parallèle.
+
+### 10.4 Inventaire daté du 27/12/2026
+
+**Vue datée.** Sources : `registry_tests.json`, `registry_exigences.json` v2.37, `conftest.py` et les 27 fichiers fournis. Angle : ouverture de 5S2. Zoom : fichiers, tests, fixtures, consommateurs et destination.
+
+- **27 fichiers, 172 tests, 175 ancres, 77 EXG ancrées et 42 EXG `auto` sans test**, avec **0 test nu et 0 ancre fantôme** au registre.
+- À cette date, les **77 EXG ancrées incluaient quatre EXG P7 dont les ancres étaient non probantes** en raison des coquilles `assert True`. Ce constat est historique : les preuves ont été réécrites et recettées en section 10.7, sans modification des compteurs. Les 42 exigences `auto` sans test constituent une dette séparée et inchangée.
+- **Fixtures** : trois fixtures de session dans le conftest racine et fixtures locales `tmp_path` / `monkeypatch` colocalisées. Aucun magasin commun de fixtures à créer.
+- **Marquage** : `FILE_DOMAIN_MAPPING` est clé par basename. Un déplacement sans renommage préserve les marqueurs `domain`.
+- **Dépendance 5S3** : les consommateurs dans `phases/Phase5` et `phases/Phase6` doivent être séquencés avec la remise en sens des modules, sans mélanger les deux briques.
+
+### 10.5 Mapping arbitré le 27/12/2026, appliqué le 28/12 pour 26 fichiers
+
+Le mapping est acté **sans renommage et sans fusion**. Les destinations ci-dessous sont des répertoires ; les basenames et ancres restent inchangés. Après choix explicite de l’opérateur, les **26 destinations fixes ont été appliquées le 28/12/2026**, avec diff, hashes et témoins pytest consignés en section 10.9. **P7 est resté sur place lors de cette application**, car sa destination `residential/` n’était pas encore arbitrée ; l’arbitrage, puis l’application et la recette ultérieures sont consignés en section 10.11 sans modifier rétroactivement la preuve de la section 10.9.
+
+**Lecture des compteurs, calculés depuis `registry_tests.json`** : `Tests` et `Ancres` totalisent respectivement **172** et **175**. `EXG distinctes` compte les EXG propres à chaque fichier ; une même EXG peut apparaître dans plusieurs fichiers. Leur union donne **77 EXG globales distinctes**, et non la somme des valeurs par fichier.
+
+| Fichier | Tests | Ancres | EXG distinctes | Destination arbitrée ou à arbitrer | Base de décision |
+|---|---:|---:|---:|---|---|
+| `test_architecture_separation.py` | 4 | 4 | 1 | `Socle_Transverse/` | Structurel, ré-ancrage SSOT préalable recetté |
+| `test_dette_gouvernance.py` | 11 | 11 | 6 | `Socle_Transverse/` | Gouvernance et compléments FOND_1 |
+| `test_mcp_server.py` | 4 | 4 | 1 | `Socle_Transverse/` | Interface MCP transverse |
+| `test_phase5_mitm.py` | 5 | 6 | 5 | `Moteurs_Modules_Fonctions/mitm_engine/` | Moteur dédié, dépendance 5S3 |
+| `test_phase9_eol_engine.py` | 11 | 11 | 6 | `Moteurs_Modules_Fonctions/eol_engine/` | Moteur EOL et audit |
+| `test_phase9_hitm_gateway.py` | 14 | 15 | 7 | `Moteurs_Modules_Fonctions/hitm_gateway/` | Passerelle HITL |
+| `test_phase9_llm_bridge.py` | 5 | 5 | 3 | `Moteurs_Modules_Fonctions/llm_bridge/` | Moteur socle P9 |
+| `test_agent_local_host_abox.py` | 8 | 8 | 4 | `Moteurs_Modules_Fonctions/scan_engine/` | Scan local arbitré le 27/12 |
+| `test_phase8_local_volumes.py` | 6 | 6 | 2 | `Moteurs_Modules_Fonctions/local_volumes/` | Nouveau répertoire arbitré |
+| `test_phase10_exploitability.py` | 4 | 4 | 1 | `Moteurs_Modules_Fonctions/exposition/` | Boîte à outils exposition |
+| `test_phase10_reachability.py` | 4 | 4 | 1 | `Moteurs_Modules_Fonctions/exposition/` | Boîte à outils exposition |
+| `test_phase10_exposition.py` | 4 | 4 | 2 | `Moteurs_Modules_Fonctions/exposition/` | Boîte à outils exposition |
+| `test_phase10_linkage.py` | 5 | 5 | 1 | `Moteurs_Modules_Fonctions/formalisation/` | Boîte à outils formalisation |
+| `test_phase10_formalisation.py` | 5 | 5 | 1 | `Moteurs_Modules_Fonctions/formalisation/` | Boîte à outils formalisation |
+| `test_phase10_moulage.py` | 4 | 4 | 1 | `Moteurs_Modules_Fonctions/formalisation/` | Boîte à outils formalisation |
+| `test_phase8_demonstrateur.py` | 18 | 18 | 8 | `Fonctionnel_Assistances/` | Assistance métier P8 |
+| `test_phase8_confrontation.py` | 7 | 7 | 4 | `Fonctionnel_Assistances/` | Assistance métier P8 |
+| `test_routes_phase8.py` | 14 | 14 | 10 | `Integration_Interfaces/interfaces/` | TestClient et contrats d’interface |
+| `test_dkg_pipeline.py` | 5 | 5 | 4 | `Integration_Interfaces/parcours_de_bout_en_bout/` | Parcours consolidé |
+| `test_phase1_quality.py` | 8 | 8 | 8 | `Socle_Transverse/shacl_conformance/` | Socle commun, tri Seiri préalable |
+| `test_phase2_abox.py` | 6 | 7 | 6 | `Socle_Transverse/shacl_conformance/` | Socle commun, tri Seiri préalable |
+| `test_phase3_shacl_conformance.py` | 2 | 2 | 1 | `Socle_Transverse/shacl_conformance/` | Socle commun, import `core.config` corrigé dans le geste de la section 10.9 |
+| `test_phase3_cti_validation.py` | 4 | 4 | 3 | `Socle_Transverse/shacl_conformance/` | Socle commun, tri Seiri préalable |
+| `test_phase4_ner_validation.py` | 3 | 3 | 2 | `Socle_Transverse/shacl_conformance/` | Socle commun, tri Seiri préalable |
+| `test_phase5_inference.py` | 4 | 4 | 4 | `Moteurs_Modules_Fonctions/reasoning_engine/` | Nouveau moteur dédié, dépendance 5S3 |
+| `test_phase6_gateway.py` | 3 | 3 | 3 | `Moteurs_Modules_Fonctions/gateway/` | Nouveau moteur dédié, dépendance 5S3 |
+| `test_phase7_residential.py` | 4 | 4 | 4 | `Moteurs_Modules_Fonctions/residential/` **appliqué et recetté en 10.11** | Déplacement pur avec SHA-256 préservé ; tests de modules/fonctions à fixtures locales, imports absolus et chemins SSOT ; **4 passed**, suite **172 passed** et exception procédurale close |
+
+Pour P10, le découpage suit la cohérence fonctionnelle pour les agents et la volumétrie : `exposition/` regroupe **12 tests et 4 EXG**, `formalisation/` regroupe **14 tests et 3 EXG**. Ce regroupement en répertoires ne fusionne aucun fichier.
+
+
+### 10.6 Geste DEV borné : ré-ancrage SSOT recetté le 28/12/2026
+
+**Autorisation et périmètre.** Seul le ré-ancrage des chemins sur `core.config.DIR_APP` et l’amorçage unique de `sys.path` dans `03-Application/conftest.py` ont été autorisés. Le geste couvre `EXG-FWK-P1-GOU_5` et `EXG-FWK-P11-REF_1`, sans modifier les ancres `EXG-FWK-P1-GOU_9`. Il ne clôt pas `EXG-FWK-P1-GOU_34`.
+
+**Correction d’implantation.** La première version livrée supposait à tort `Test/conftest.py` et calculait `parent.parent`. Elle est **historique, ne pas utiliser**. La version canonique, placée dans `03-Application/conftest.py`, utilise `_APP_DIR = Path(__file__).resolve().parent` et échoue explicitement si `core/config.py` est introuvable. Les fixtures et `FILE_DOMAIN_MAPPING` sont inchangés.
+
+Neuf fichiers de tests ont été livrés en versions complètes avec leurs docstrings et ancres préservées : `test_dette_gouvernance.py`, `test_phase1_quality.py`, `test_phase2_abox.py`, `test_phase3_cti_validation.py`, `test_phase5_inference.py`, `test_phase5_mitm.py`, `test_phase6_gateway.py`, `test_architecture_separation.py` et `test_mcp_server.py`.
+
+**Recette depuis la racine du Workspace :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python -m pytest 03-Application/Test -q
+
+mkdir -p 03-Application/Test/_probe
+cp 03-Application/Test/test_phase1_quality.py 03-Application/Test/_probe/
+python -m pytest 03-Application/Test/_probe/test_phase1_quality.py -q
+rm -rf 03-Application/Test/_probe
+```
+
+Résultats fournis par l’opérateur : **172 passed in 11.54s**, puis **8 passed in 0.07s**. Contrairement au premier essai lancé depuis `03-Application`, ces contrôles ne peuvent pas être expliqués par la seule présence du dossier courant dans `sys.path`.
+
+**Dry-run retenu, avec chemins absolus :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python3 04-Scripts/build_registry.py \
+  --version 2.38 \
+  --specs-dir "$PWD/01-Principes_Spécifications" \
+  --arbitrations "$PWD/01-Principes_Spécifications/arbitrages.json" \
+  --compare "$PWD/01-Principes_Spécifications/registry_exigences.json"
+```
+
+Résultat à cette étape : **134 EXG, 9 opérations appliquées / 33 entrées déclarées, 0 nouvelle / 0 disparue / 0 champ modifié**, aucune ligne de métadonnée modifiée. Sortie limitée à `/tmp/registry_dryrun.json`. **La v2.38 n’était alors pas publiée et le registre courant restait v2.37.** La publication ultérieure est consignée en section 10.7.
+
+**Anomalie de chemins relatifs conservée pour diagnostic.** Un premier dry-run relatif a signalé `arbitrages.json` absent et produit une génération brute avec deux critères modifiés et des métadonnées `33 -> 0`, `9 -> 0`. Ce résultat est écarté. Les contrôles ultérieurs ont établi que le fichier existe, est un fichier régulier et est suivi par Git. Le rejeu à chemins absolus, avec le même builder de SHA-256 `3ad18396f2bb6cdad1c8f84e02978d176a28e05c1f446eb7b53513a020b7fa54`, charge bien les 33 arbitrages. **La cause de l’anomalie relative n’est pas établie ; aucune modification du builder n’est justifiée par ces éléments.**
+
+**Limites de la recette.** Elle valide uniquement le ré-ancrage SSOT. Elle ne valide ni le mapping, ni une ventilation. Les preuves P7 font l’objet du geste distinct consigné en section 10.7. Aucun registre ou vue générée n’a été édité manuellement. Aucun nouveau commit ou push n’est consigné.
+
+### 10.7 Geste DEV borné : preuves P7 corrigées sur place et recettées le 28/12/2026
+
+**Autorisation et périmètre.** L’opérateur a choisi **« Corriger P7 sur place, sans déplacement »**. Les quatre coquilles de `03-Application/Test/test_phase7_residential.py` ont été remplacées par des preuves hors ligne, avec les mêmes noms de tests et les mêmes ancres. Aucun module ou test n’a été déplacé, renommé, supprimé ou fusionné. Les deux pipelines P7 incompatibles sont conservés : leur déduplication reste en **5S3**. `config.py`, `residential_models.py` et `external_sources_catalog.json` sont inchangés.
+
+#### Preuves obtenues par ancre
+
+| Ancre conservée | Test | Preuve réellement exécutée |
+|---|---|---|
+| `EXG-MET-P7-01` | `test_local_inventory_loading` | Validation Pydantic V2 des **5 actifs**, de leurs identifiants, OS, adresses IP et de la passerelle ; refus d’une mutation d’un modèle frozen et d’un actif sans `asset_id` |
+| `EXG-MET-P7-02` | `test_family_inventory_loading` | Pipeline hors ligne sur fichiers temporaires, puis requête SPARQL sur les graphes RED et CLEAR combinés : une ligne relie l’actif Fedora, le service Plex et la CVE ; le marquage CLEAR de la CVE n’est pas copié dans le graphe RED |
+| `EXG-TEC-P07-MI_2` | `test_external_cti_feed` | Sources JSON temporaires et HTTP simulé : relecture dynamique de la configuration et du catalogue, puis refus d’une source ou d’un catalogue hors `TLP:CLEAR` **avant tout appel réseau supplémentaire** ; le fichier RED témoin reste intact |
+| `EXG-MET-P7-03` | `test_advisor_agent_risk_evaluation` | Risque critique et CVE dans le rapport, verdicts `BLOQUER`, `AUTORISER` et `SUGGÉRER`, blocage si patch inconnu ou dépôt non fiable, alternative plus sûre et présence de l’arbitrage dans le Markdown avec topologie Mermaid |
+
+#### Correctifs bornés des modules et specs
+
+- `residential_agent.py` réutilise la constante SSOT existante `ABOX_INT_FONC_01_MD_PATH`. Le graphe RED porte `riskAsset`, `riskService` et `sourceTLP`, sans copier le marquage CLEAR des CVE. `generate_markdown_report(..., preinstallation=...)` intègre l’arbitrage.
+- `CorrelationAgent` consomme réellement `cti_entries`. `RiskPath` porte `cve_id`, `source_tlp` et `service_name`. Les risques locaux restent disponibles hors ligne.
+- `AdvisorAgent` accepte les deux modèles P7 et expose `evaluate_preinstallation(...)`. Le niveau de patch est une preuve explicite fournie par l’appelant. Il s’agit d’une **API Python**, pas d’une nouvelle route REST : `EXG-TEC-P07-MI_3` restait séparée et sans test **à cette étape**. Sa vérification puis son ancrage sur un test existant ont été préparés puis recettés fonctionnellement en section 10.12, sans créer de route pour `evaluate_preinstallation`.
+- `ExternalCTIAgent` relit les JSON à chaque appel et refuse toute source live ou catalogue sans `target_tlp: TLP:CLEAR` avant réseau. Fichier absent ou JSON illisible : log visible et liste vide. `external_sources_config.json` déclare deux sources `TLP:CLEAR`.
+- `local_inventory_agent.py` est limité à la correction de l’en-tête EXG et de l’ancrage SSOT `parent.parent.parent`.
+- Les deux specs passent en **révision 4**. Pour MI_2, `critere`, `test` et `recette` sont alignés sur la preuve automatique, avec `recette: auto`. L’ancien artefact `` `JSON[cite: 6]` `` est retiré du critère MI_2. Les tables `GENERATED:TABLE_EXG` sont régénérées par `build_all.py`, jamais éditées manuellement.
+
+#### Recette pytest dans le venv
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python -m pytest 03-Application/Test/test_phase7_residential.py -q
+python -m pytest 03-Application/Test -q
+```
+
+Première recette fournie par l’opérateur dans `mlops_314` : **4 passed in 0.21s**, puis **172 passed in 14.62s**. Après publication v2.38, le rejeu final produit **4 passed in 0.17s**, puis **172 passed in 11.11s**. Les tentatives avec `/usr/bin/python` et `/usr/bin/python3` hors venv échouaient sur `No module named pytest` avant toute collecte ; elles ne constituaient pas des échecs fonctionnels.
+
+#### Dry-run et vues générées
+
+Le dry-run initial à chemins absolus a produit **134 EXG, 0 nouvelle / 0 disparue / 3 champs modifiés** sur MI_2 (`critere`, `recette`, `test`), avec compteurs **33 → 34** et **9 → 10**. Sortie temporaire `/tmp/registry_dryrun.json` en v2.38, sans modification du dépôt.
+
+La consolidation a ensuite corrigé une métadonnée documentaire dans la nouvelle entrée MI_2 d’`arbitrages.json` : `valeur_spec` vaut **inspection**, ancienne valeur de la spec, tandis que `valeur_registre` vaut **auto**, cible appliquée par le builder. Après remplacement du JSON complet, le dry-run rejoué a confirmé le même résultat : **134 EXG, 0/0/3 champs, compteurs 34/10**.
+
+Après autorisation explicite de l’opérateur, le builder a publié **localement** le registre v2.38. Sauvegarde préalable : `/tmp/registry_exigences.before-p7-v2.38.json`. Le contrôle JSON confirme **134 EXG uniques**, **34 entrées déclarées**, **10 opérations appliquées** et MI_2 en `auto`. Le dry-run post-écriture contre v2.38 produit **0 nouvelle / 0 disparue / 0 champ modifié**, aucune ligne de métadonnée et le compteur stable **10/34**.
+
+Après publication, `python 04-Scripts/build_all.py` a régénéré **28 specs, 0 ignorée**, puis produit **172 tests, 175 ancres, 77/134 EXG ancrées**, avec **0 ancre fantôme, 0 non conforme et 0 test nu**. `registry_tests.json` est bien régénéré contre v2.38. Le registre des modules est inchangé par idempotence et `git diff --check` ne signale rien. Les **42 EXG `auto` sans test** restent inchangés, MI_2 n’en faisant pas partie avant ni après ce geste.
+
+**Limites conservées à cette étape.** HTTP est simulé : aucun appel live n’est recetté. L’arbitrage pré-installation est prouvé par son API Python, pas par une route REST. Le mapping 5S2 n’est alors pas appliqué. La publication v2.38 est locale et recettée, mais **aucun commit ou push n’est consigné**. La brique 5S2 reste active.
+
+### 10.8 Geste DEV borné : fossiles du conftest nettoyés et recettés le 28/12/2026
+
+**Autorisation et périmètre.** L’opérateur a choisi **« Clean conftest fossils first »**. Seul `03-Application/conftest.py` a été corrigé : suppression d’une seconde occurrence strictement identique de `test_phase10_exploitability.py: TEC` et remplacement de l’en-tête obsolète `EXG-OR-*` par `EXG-FWK-P1-GOU_5` (SSOT), `EXG-FWK-P1-GOU_8` (domaines) et `EXG-FWK-P11-REF_1` (D-6). Aucun test, fixture, hook pytest ou destination de domaine n’a été déplacé, renommé, supprimé, fusionné ou modifié. À cette étape, le mapping arbitré reste non appliqué.
+
+**Preuve statique.** Le fichier complet livré compte **92 lignes** et **27 clés uniques** dans `FILE_DOMAIN_MAPPING`. Les deux occurrences initiales avaient la même valeur `TEC` et une seule a été supprimée : le dictionnaire résultant est donc inchangé. Une comparaison AST avant/après confirme que le seul retrait exécutable est ce doublon. `test_phase10_exploitability.py` apparaît exactement une fois, les fixtures et le hook sont inchangés et aucun `EXG-OR` ne reste dans ce fichier. SHA-256 du fichier recetté : `918e8541428dbc33fec6cc715e48d0eee14163dd5dad5abe5affcfae06f506ab`.
+
+**Recette exécutée par l’opérateur dans `mlops_314` :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python - <<'PY'
+import ast
+from pathlib import Path
+
+source = Path("03-Application/conftest.py").read_text(encoding="utf-8")
+tree = ast.parse(source)
+assignment = next(
+    node for node in ast.walk(tree)
+    if isinstance(node, ast.Assign)
+    and any(
+        isinstance(target, ast.Name) and target.id == "FILE_DOMAIN_MAPPING"
+        for target in node.targets
+    )
+)
+keys = [ast.literal_eval(key) for key in assignment.value.keys]
+assert len(keys) == 27
+assert len(keys) == len(set(keys))
+assert keys.count("test_phase10_exploitability.py") == 1
+assert "EXG-OR" not in source
+assert "EXG-FWK-P1-GOU_5" in source
+assert "EXG-FWK-P1-GOU_8" in source
+assert "EXG-FWK-P11-REF_1" in source
+print("conftest OK : AST valide, 27 clés uniques, en-tête ancré")
+PY
+
+python -m pytest 03-Application/Test/test_phase7_residential.py -q
+python -m pytest 03-Application/Test -q
+python 04-Scripts/build_all.py
+git diff --check
+git status --short
+```
+
+Résultats fournis : contrôle AST conforme, **4 passed in 0.17s**, puis **172 passed in 10.96s**. `build_all.py` régénère **28 specs, 0 ignorée**, puis confirme **172 tests collectés, 175 ancres et 77/134 EXG ancrées**, avec **0 test nu, 0 ancre fantôme et 0 ancre non conforme**. Les vues sont à jour, le registre des modules est inchangé par idempotence, `git diff --check` ne produit aucune erreur et les **42 EXG `auto` sans test** sont inchangés.
+
+**Limites conservées à cette étape.** Ce geste n’applique alors ni le mapping ni une ventilation et ne modifie aucune spec. Aucune commande d’écriture ou de dry-run du registre des exigences n’a été exécutée : la **v2.38 reste la version locale publiée**, sans nouveau dry-run revendiqué pour ce geste. Les ancres portées par l’en-tête du conftest ne sont pas des ancres de test : en particulier, `EXG-FWK-P11-REF_1` demeure dans les 42 dettes `auto`. Les autres occurrences `EXG-OR` dans les scripts, documents et archives restent hors périmètre. Aucun commit ni push.
+
+### 10.9 Geste DEV borné : mapping 5S2 appliqué à 26 fichiers et recetté le 28/12/2026
+
+**Autorisation et spec source.** L’opérateur a choisi **« Apply the arbitrated test mapping »**. Le geste applique les sections 10.3 et 10.5, sans extension aux destinations non arbitrées. Il couvre `EXG-FWK-P1-GOU_5` (SSOT), `EXG-FWK-P1-GOU_8` (domaines), `EXG-FWK-P1-GOU_35` (giron unique) et `EXG-FWK-P11-REF_1` (D-6). Ces références ne clôturent pas les dettes de recette correspondantes : GOU_35 et REF_1 restent notamment dans les 42 EXG `auto` sans test.
+
+**Livrables complets.** Trois fichiers ont été fournis : `apply_5s2_mapping.py`, SHA-256 `9d59af7041d5703cdd51ced732439757567bea9f8541e21c2bdc227842d9dbf3` ; `build_tests_registry.py`, SHA-256 `7d2e2f2139823f8d64d2e3dcfa3a0da438abd2d547350122b9c7518003f5e4a3` ; `test_phase3_shacl_conformance.py`, SHA-256 `94ee574a82a7c1235062a5e6db1791fff457fe728864fdda5eb35e6c99c533c3`. Le script de migration est un outil temporaire exécuté depuis `/tmp`, pas un nouveau support de capitalisation. Seules les 26 destinations fixes de la section 10.5 sont appliquées. **P7 reste à la racine de `Test/`.**
+
+**Préservation du contenu.** Le dry-run valide les 27 sources, les 26 destinations, le caractère suivi des fichiers et le mapping de 27 domaines avant toute écriture. Chaque `git mv` est accompagné d’un contrôle SHA-256 avant/après. Les 26 hashes sont préservés. Aucun basename, test, fixture ou docstring d’ancre n’est renommé, supprimé ou fusionné pendant les déplacements.
+
+**Deux corrections de consommateurs strictement nécessaires.**
+
+1. `test_phase3_shacl_conformance.py` remplace `from config import ...` par `from core.config import ...` et aligne le nom dans son docstring de module. Une comparaison AST confirme que les fonctions de test et leurs docstrings sont strictement inchangées.
+2. `build_tests_registry.py` affecte `CONFTEST = ROOT / "03-Application" / "conftest.py"` au lieu de `TESTS_DIR / "conftest.py"`. Ses fonctions sont inchangées. Avant correction, la distribution de référence du registre était **TEC = 172**, car le mauvais chemin produisait un mapping vide. Après régénération, la distribution officielle est **AR 4, CT 4, HW 12, IN 4, MET 25, QU 29, SE 33, SH 12, TEC 49**. Cette évolution de `registry_tests.json` est intentionnelle et générée, jamais éditée manuellement.
+
+**Recette exécutée par l’opérateur dans `mlops_314` :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python /tmp/apply_5s2_mapping.py
+python /tmp/apply_5s2_mapping.py --apply
+
+python -m pytest 03-Application/Test/Socle_Transverse/shacl_conformance/test_phase3_shacl_conformance.py -q
+python -m pytest 03-Application/Test/test_phase7_residential.py -q
+python -m pytest 03-Application/Test -q
+
+python 04-Scripts/build_all.py
+python /tmp/apply_5s2_mapping.py --verify
+
+git diff --check
+git diff --summary -- 03-Application/Test
+git status --short
+```
+
+**Résultats fournis.** Le dry-run annonce **26 déplacements validés, 168 tests et 171 ancres concernés**, sans écriture. L’application termine les 26 déplacements avec **SHA-256 préservé pour chaque fichier**. Les recettes produisent **2 passed in 0.19s**, **4 passed in 0.17s**, puis **172 passed in 11.57s**. `build_all.py` régénère **28 specs, 0 ignorée**, puis confirme **172 tests, 175 ancres, 77/134 EXG ancrées**, avec **0 test nu, 0 ancre fantôme et 0 ancre non conforme**. Les 42 dettes `auto` sont inchangées et le registre des modules reste idempotent.
+
+La vérification finale affiche `VERIFY OK` : **26 destinations, P7 sur place, 27 basenames uniques et AST valides**, registre toujours lié à **v2.38**, compteurs **172/175/77/134/42** et distribution de domaines exactement conforme. `git diff --check` ne produit aucune erreur. Git présente 26 entrées `R` ou `RM` : `R` désigne un déplacement pur, `RM` un déplacement portant des modifications déjà présentes ou les deux corrections bornées ci-dessus, pas une réécriture implicitement ajoutée par le script.
+
+**Limites conservées à cette étape.** La destination `Moteurs_Modules_Fonctions/residential/` restait à arbitrer lors de ce geste ; elle est arbitrée puis appliquée et recettée ultérieurement en section 10.11, sans modifier les preuves ci-dessus. Les commentaires de chemins dans les fichiers déplacés et les références historiques de prose ne sont pas réécrits dans ce geste. Aucune commande `build_registry.py`, publication ou dry-run de `registry_exigences.json` n’est exécutée : la **v2.38 reste inchangée**. Seul `registry_tests.json` est régénéré par `build_all.py`. Archives, non-suivis, specs et modules P7 ne sont pas modifiés par le script. Aucun commit ni push. La brique 5S2 reste active.
+
+### 10.10 Points ouverts et hors périmètre au 28/12/2026
+
+| Point | État et disposition |
+|---|---|
+| Modules P7 | Correctif sur place recetté. La déduplication des deux pipelines et la relocation éventuelle des artefacts restent à arbitrer en 5S3 |
+| `conftest.py` | **Fossiles clos le 28/12/2026** : localisation résolue, clé dupliquée supprimée et en-tête `EXG-OR-*` remplacé, avec recette en section 10.8. Le mapping des 26 destinations fixes est recetté en section 10.9 |
+| Mapping P7 | **Clos le 28/12/2026 en section 10.11** : déplacement réel vers `Moteurs_Modules_Fonctions/residential/`, SHA-256 préservé, **4 passed**, **172 passed**, vues régénérées et `VERIFY OK` sur 27 destinations. La racine `Test/` ne contient plus de `test_*.py` |
+| `EXG-TEC-P07-MI_3` | **Clos fonctionnellement le 28/12/2026 en section 10.12** : exigence déjà spécifiée en révision 4, ancrage réel sur `test_exg_dem2_audit_foyer_bilan_nl`, tests 1/14/172 verts et compteurs **172/176/78/134/41**. MI_3 est absente des dettes. Limite de preuve : hash du fichier destination non fourni |
+| Commentaires `EXG-OR-05` | **Clos** : les deux commentaires ont déjà été retirés de `test_dette_gouvernance.py` et `test_phase2_abox.py` lors du ré-ancrage SSOT. Le geste de nettoyage du conftest n’a pas modifié ces fichiers |
+| Commentaires de chemins et prose | **Inventaire réel reçu et geste outillé en 10.14** : 17 en-têtes, 7 puces de specs et 1 métrique courante dans le périmètre apply, sous réserve du dry-run et des hashes du clone. Les 4 références de specs non résolues et les 73 autres occurrences chiffrées restent à revue séparée. Historiques, archives et vues générées exclus |
+| `config.py` et imports | L’import legacy de `test_phase3_shacl_conformance.py` est corrigé en section 10.9. Inventaire réel 10.14 : **1 insertion datée dans `config.py`** et **1 import legacy dans `models/fetch_models.py`** outillés avec contrôle AST des exports. Les **7 variantes** `from core import config` sont préservées. Dry-run du clone requis sous GOU_5 |
+| Working tree | Au 28/12 après mapping, P7 et MI_3, Git présente **27 entrées `R`/`RM`**, les modifications bornées antérieures et la régénération de `registry_tests.json`. Le `RM` de `test_routes_phase8.py` porte le déplacement déjà recetté puis l’ancrage MI_3. Le `RM` de P7 reflète ses modifications antérieures à HEAD, pas une édition pendant le déplacement. Le `M` de `registry_exigences.json` correspond à la publication locale v2.38 antérieure, pas à une réécriture pendant MI_3. Restent quatre modifications dans `06-Archives/` et les non-suivis `0`, `=` et ancien carnet, hors périmètre |
+| Pack de démarrage | TSV des EXG P11, journal de reprise et vue LLM compacte de ROADMAP restent à compléter pour la prochaine session de geste |
+| Dettes courantes | **41 `auto` sans test** après la recette MI_3. `candidate_99`, compléments FOND_1 et report EOL_4 en P11B restent ouverts |
+
+### 10.11 Geste DEV borné : exception P7 levée, déplacement appliqué et recetté le 28/12/2026
+
+**Constat et arbitrage.** L’exception de P7 à la racine de `Test/` était **procédurale, non architecturale** : la section 10.7 autorisait seulement une correction sur place, puis la section 10.9 appliquait uniquement les 26 destinations déjà arbitrées. Sur validation explicite de l’opérateur, la destination `Moteurs_Modules_Fonctions/residential/` a été actée puis appliquée :
+
+```text
+03-Application/Test/test_phase7_residential.py
+-> 03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py
+```
+
+Ce classement correspond à la famille **tests moteurs, modules et fonctions** : les quatre tests visent les modèles et micro-agents résidentiels avec des fixtures locales `tmp_path` / `monkeypatch`. Les imports absolus `core.config` et `phases.Phase7...`, les chemins SSOT et l’amorçage de `sys.path` par le conftest racine ont été confirmés par la recette réelle à cette nouvelle profondeur. Le basename conserve le mapping de domaine `HW` et le contenu inchangé conserve les quatre tests et les quatre ancres. La relocation et la déduplication des modules P7 restent en **5S3**.
+
+**Autorisation et périmètre réel.** Un seul `git mv`, sans renommage, fusion, suppression ni édition de contenu. Le SHA-256 avant/après est identique : `2a132d6f7652e50f289e9cde06ab9d783a770aeb1968a4e2c4f79c89d07ed278`. Le déplacement ne modifie ni `conftest.py`, ni les modules P7, ni `registry_exigences.json`. `build_all.py` régénère les specs et vues pendant la recette, sans édition manuelle. Le commentaire de chemin dans la docstring P7 reste volontairement inchangé pour préserver le hash ; son nettoyage appartient au geste documentaire séparé. Aucun commit ni push.
+
+**Outil utilisé.** `apply_5s2_p7_residential.py`, fichier complet de **306 lignes**, SHA-256 `2ef6ed3ba012e228cdc71d1c6ee76bcbbbe39c0b7be8ae0b5cfbc2434702ccd1`. La validation synthétique préalable avec stub Git contrôlé est historique. Les preuves ci-dessous sont les **résultats réels fournis par l’opérateur dans `mlops_314`**. L’ancien `apply_5s2_mapping.py` n’a pas été rejoué.
+
+**Recette exécutée par l’opérateur :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python /tmp/apply_5s2_p7_residential.py
+python /tmp/apply_5s2_p7_residential.py --apply
+
+python -m pytest 03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py -q
+python -m pytest 03-Application/Test -q
+python 04-Scripts/build_all.py
+python /tmp/apply_5s2_p7_residential.py --verify
+
+git diff --check
+git status --short
+```
+
+**Résultats fournis.**
+
+- Le dry-run valide **1 déplacement P7, 4 tests et 4 ancres**, contrôle les 26 destinations précédentes, les 27 fichiers suivis, les domaines et le registre v2.38, sans écriture.
+- L’application termine le déplacement avec le **SHA-256 attendu préservé**.
+- Pytest produit **4 passed in 0.19s** sur le fichier déplacé, puis **172 passed in 10.93s** sur toute la suite.
+- `build_all.py` régénère **28 specs, 0 ignorée**. La vue d’ancrages confirme **77 EXG ancrées, 175 ancres, 0 fantôme, 0 non conforme et 0 test nu**.
+- `registry_tests.json` est régénéré avec **172 tests, 77/134 EXG ancrées, 175 ancres et 42 dettes `auto` inchangées**. Le registre des modules scanne 22 modules `core/`, sans avertissement, et indique que le registre est **inchangé et non reposé** par idempotence. Toutes les vues générées sont à jour.
+- La vérification finale affiche `VERIFY OK` : **27 destinations dont P7, racine `Test/` sans `test_*.py`, 27 basenames uniques et AST valides**. Les compteurs restent **172/175/77/134/42** et les domaines **AR 4, CT 4, HW 12, IN 4, MET 25, QU 29, SE 33, SH 12, TEC 49**.
+- `git diff --check` ne produit aucune sortie. Git présente désormais **27 entrées `R`/`RM`** pour les déplacements.
+
+**Lecture du statut Git.** Le `RM` de P7 ne signale pas une édition ajoutée par le script : le fichier corrigé était déjà modifié par rapport à HEAD avant le `git mv`, et son hash est strictement identique avant/après. Les modifications de contenu déjà présentes, notamment les specs P7, `arbitrages.json`, `registry_exigences.json`, le conftest et les modules P7, sont antérieures à ce geste ; les specs et vues ont seulement été régénérées par `build_all.py`. En particulier, **`registry_exigences.json` v2.38 n’a pas été réécrit** : aucune commande `build_registry.py`, aucun dry-run et aucune publication de ce registre n’ont été exécutés.
+
+**Limites conservées et état courant.** Le point **Mapping P7 est clos**. Restent les commentaires de chemins dans les docstrings, certaines références de prose, l’en-tête figé de `config.py` et les autres imports à inventorier dans un geste borné séparé. À l’issue de ce geste, `EXG-TEC-P07-MI_3` demeurait une dette de recette distincte parmi les 42 EXG `auto` ; sa préparation puis sa recette fonctionnelle sont consignées en section 10.12. Tant que les compteurs restent **172/175/77/134/42**, seul **`python /tmp/apply_5s2_p7_residential.py --verify`** est approprié : le dry-run et `--apply` attendent l’état initial avant déplacement et ne doivent pas être rejoués. Ce vérificateur fige ces anciens compteurs ; depuis la recette MI_3 qui les a fait évoluer, il ne doit plus être utilisé sans adaptation arbitrée. La brique 5S2 reste active. Aucun commit ni push.
+
+### 10.12 Geste DEV borné : MI_3 vérifiée, ancrée sur l’existant puis recettée le 28/12/2026
+
+**Statut courant : RECETTE FONCTIONNELLE VERTE, obtenue chez l’opérateur le 28/12/2026.** La préparation ci-dessous était initialement non recettée. Les résultats réels sont consignés en fin de section. Aucun pytest réel n’a été exécuté dans le sandbox.
+
+**Correction de terminologie.** `EXG-TEC-P07-MI_3` existe déjà dans `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P07-micro_agents_residential_01.md`, révision 4, et dans le registre local v2.38 : titre « Contrat d'API Agnostique », critère « Exposition des services par routes JSON pour découplage d'IHM », `test: Tests de contrat API`, `recette: auto`. Le raccourci précédent « spécifier ou cadrer MI_3 » était donc incorrect. Le besoin est de **vérifier la preuve existante, puis de la rendre traçable par une ancre de fonction**. La spec MI_3 n’est pas modifiée.
+
+**Vérification de l’existant et choix borné.** Le docstring module de `test_routes_phase8.py` cite déjà MI_3, mais `04-Scripts/build_tests_registry.py` ne lit que les docstrings des fonctions de test : cette mention module est invisible pour le registre et MI_3 restait parmi les 42 dettes `auto` à cette étape. Sur choix explicite de l’opérateur **« Vérifier puis ancrer l’existant »**, le test retenu est `test_exg_dem2_audit_foyer_bilan_nl`. Il appelle déjà `POST /api/phase8/audit` avec `json={"mode":"foyer","enabled_network_sources":[]}`, vérifie HTTP 200, un `nl_bilan` non vide et `network_requests_made == 0`.
+
+**Portée de la preuve retenue.** L’ancrage MI_3 porte sur le contrat HTTP JSON de l’audit foyer consommé par `TestClient` sans IHM : payload JSON, réponse JSON et clés du contrat. Il ne crée **pas** une route REST pour `AdvisorAgent.evaluate_preinstallation`, qui reste une API Python. Aucun module de production, aucune spec, `conftest.py`, builder ou script de migration n’est modifié. Aucun test doublon n’est créé.
+
+**Modification préparée.** Le fichier complet `03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py` compte **275 lignes**, SHA-256 `fd84db0b7a67a41f0ad0fcc7a462692a2d622c599a5a261ddd08425deca9b38f`. Son commentaire de chemin est aligné sur sa destination réelle et son en-tête `# Exécute EXG-…` cite exactement les **11 EXG** couvertes par les fonctions. Dans la seule fonction cible, la docstring ajoute MI_3 et trois assertions explicitent le `content-type` JSON de la requête, celui de la réponse et les clés minimales `tbox_ttl`, `abox_ttl`, `cti_clear_ttl`, `nl_bilan`, `network_requests_made`. Les assertions DEM_2 existantes sont conservées.
+
+**Contrôles locaux réellement exécutés.** Compilation AST réussie ; mêmes **14 noms de tests** ; docstring module inchangée ; seule `test_exg_dem2_audit_foyer_bilan_nl` diffère ; tous les autres corps de fonctions sont AST-identiques ; hors docstring et trois assertions ajoutées, le corps cible est inchangé. La regex `ID_RE` extraite du builder détecte `EXG-MET-P8-DEM_2` et `EXG-TEC-P07-MI_3` dans la docstring de fonction. L’en-tête `# Exécute` correspond exactement à l’union des ancres de fonctions. FastAPI est absent du sandbox : le contrôle HTTP synthétique a été ignoré et aucune exécution TestClient locale n’est revendiquée.
+
+**Impact simulé avant recette.** Une seule paire `(test, EXG)` et une EXG distincte sont ajoutées : **172 tests / 176 ancres / 78 EXG ancrées / 134 EXG au registre / 41 dettes `auto`**, au lieu de 172/175/77/134/42. MI_3 sort de la liste des dettes. Les domaines restent **AR=4, CT=4, HW=12, IN=4, MET=25, QU=29, SE=33, SH=12, TEC=49**.
+
+**Recette opérateur prescrite.**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+cp /tmp/test_routes_phase8.py 03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py
+
+python -m pytest 03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py::test_exg_dem2_audit_foyer_bilan_nl -q
+python -m pytest 03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py -q
+python -m pytest 03-Application/Test -q
+
+python3 04-Scripts/build_registry.py \
+  --version 2.38 \
+  --specs-dir "$PWD/01-Principes_Spécifications" \
+  --arbitrations "$PWD/01-Principes_Spécifications/arbitrages.json" \
+  --compare "$PWD/01-Principes_Spécifications/registry_exigences.json"
+
+python 04-Scripts/build_all.py
+git diff --check
+git status --short
+```
+
+**Résultats attendus et critère d’arrêt.** Le test cible doit produire **1 passed**, le fichier **14 passed**, puis la suite **172 passed**. Comme aucune spec ne change, le dry-run du registre doit afficher **134 EXG, 0 nouvelle / 0 disparue / 0 champ modifié**, compteurs **34/10** inchangés et sortie temporaire `/tmp/registry_dryrun.json`, sans modifier le dépôt. Tout écart de spec ou de métadonnée impose l’arrêt. `build_all.py` doit régénérer **28 specs**, confirmer **172/176/78/134/41**, zéro test nu, zéro ancre fantôme ou non conforme, retirer MI_3 des dettes et conserver les domaines. `git diff --check` doit être silencieux.
+
+**Vérificateur P7 volontairement exclu.** `apply_5s2_p7_residential.py --verify` fige **175 ancres / 77 EXG / 42 dettes** : il serait faux après le changement attendu. Son dry-run, `--apply` et `--verify` n’ont pas été rejoués dans cette recette. Le geste ne déplace aucun fichier. Aucune publication de `registry_exigences.json`, aucun commit et aucun push n’ont été effectués.
+
+
+**Résultats réels fournis par l’opérateur le 28/12/2026.**
+
+- Pytest produit **1 passed in 0.43s** sur le test cible, **14 passed in 0.66s** sur le fichier puis **172 passed in 11.43s** sur toute la suite.
+- Le dry-run du registre confirme **134 EXG**, **0 nouvelle / 0 disparue / 0 champ modifié**, **10 opérations appliquées / 34 entrées déclarées**, avec sortie `/tmp/registry_dryrun.json` et la mention explicite qu’aucun fichier du dépôt n’est modifié par ce dry-run.
+- `build_all.py` régénère **28 specs, 0 ignorée**. La vue d’ancrages confirme **78 EXG ancrées, 0 fantôme, 0 non conforme et 0 test nu**. Le registre des tests confirme **172 tests, 176 ancres, 78/134 EXG et 41 dettes `auto`**. `EXG-TEC-P07-MI_3` est absente de la liste des 41 dettes. `vue_domaines.md` est régénérée.
+- Le registre des modules scanne **22 modules `core/`**, sans avertissement, reste **inchangé et non reposé** par idempotence. Toutes les vues générées sont à jour.
+- `git diff --check` ne produit aucune sortie. Le statut Git présente le `RM` attendu de `test_routes_phase8.py` vers `Integration_Interfaces/interfaces/`, avec ses modifications de contenu, et les autres modifications antérieures. Le `M` de `registry_exigences.json` correspond à la publication locale v2.38 antérieure, pas à une réécriture pendant ce dry-run ou ce `build_all.py`. Aucun commit ni push n’est consigné.
+
+**Limites de preuve conservées.** L’extrait fourni ne montre ni la commande initiale `cp`, ni un `sha256sum` du fichier destination, ni le décompte détaillé des domaines après régénération. Le SHA-256 `fd84db0b7a67a41f0ad0fcc7a462692a2d622c599a5a261ddd08425deca9b38f` est donc celui du **livrable préparé**, pas une valeur re-mesurée dans le clone. Ces absences ne remettent pas en cause les résultats fonctionnels et compteurs ci-dessus, mais ne sont pas comblées par déduction.
+
+### 10.13 Inventaire préparatoire du nettoyage borné, confirmation du clone requise le 28/12/2026
+
+**Statut : PRÉ-INVENTAIRE RÉALISÉ SUR COPIES FOURNIES, AUCUNE CORRECTION APPLIQUÉE.** L’opérateur a arbitré le principe : « go pour la prochaine étape, l’inventaire puis le nettoyage borné des autres commentaires de chemins, de la prose et de `config.py` / imports ». La liste définitive sera figée après lecture du rapport produit dans le clone réel.
+
+**Outil livré.** Le canvas de code **« Inventaire 5S2 du nettoyage borné »** contient un script Python complet de **383 lignes**, SHA-256 `de7d9285d6fd0348490571b45d637aa21e5bab2255c86656e26344804920c646`, avec en-tête `# Exécute EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_35 et EXG-FWK-P11-REF_1`. Il analyse les commentaires, docstrings, imports et prose, compare les chemins déclarés aux chemins réels et écrit seulement `/tmp/inventory_5s2_cleanup.md` par défaut. Il refuse toute sortie dans le dépôt. Il ne contient pas de mode d’application.
+
+**Validations locales réelles.** Compilation réussie. Un fixture synthétique de **10 fichiers** couvre ancien chemin, mauvais basename, pluriel `Tests/`, import legacy, variante valide, spec, historique, génération et chaîne runtime. Toutes les détections attendues sont obtenues, la chaîne runtime est ignorée et les empreintes avant/après sont identiques. Une reconstruction de **47 fichiers**, dont **37 Python et 27 tests** aux destinations 5S2, produit le pré-inventaire ci-dessous avec **47 empreintes inchangées**. Les copies disponibles mélangent des versions antérieures et des correctifs déjà livrés : ce résultat n’est pas présenté comme l’état autoritaire du clone. Les registres ne sont pas inclus dans la reconstruction.
+
+**Résultats du pré-inventaire.**
+
+| Famille | Résultat préliminaire | Disposition proposée |
+|---|---|---|
+| Chemins complets d’en-têtes de tests | **16 chemins différents du chemin réel**, dont trois anciens basenames et un pluriel `Tests/` | Corriger seulement la ligne de chemin après confirmation du hash source |
+| Basename seul | **1** : `test_phase2_abox.py` déclare `test_phase2_quality.py` | Aligner sur `test_phase2_abox.py` |
+| Référence déjà correcte | `test_routes_phase8.py` porte déjà son chemin actuel | Exclure des corrections ; ses 17 occurrences de chemin ne doivent pas être comptées comme dette |
+| Spec normative | **1** : `SPC-TEC-P07-micro_agents_residential_01.md`, ligne 118, ancien chemin P7 | Correction de prose hors table générée, puis dry-run registre |
+| `config.py` | **2 lignes** mêlant clôture P9 historique, 146 passed et v2.30 | Conserver les repères historiques explicites et ajouter une référence datée au 28/12/2026 |
+| Imports | **0 legacy top-level** dans les sources examinées ; 20 `from core.config import`, 8 `import core.config`, 1 `from core import config` | Ne rien normaliser sans occurrence legacy confirmée ; préserver la variante valide |
+| Prose courante | **4 références de chemin + 1 ligne de métriques** à revoir manuellement | Ne corriger que les références courantes certaines, pas les règles GOU_33/GOU_35 ni l’historique |
+| Exclusions comptées | **32 occurrences de carnet historique**, **1 vue générée**, **1 métrique historique explicite** | Préserver sans réécriture automatique |
+
+**Tests candidats aux corrections de chemins, sous réserve du rapport du clone.**
+
+| Fichier réel | Anomalie préliminaire |
+|---|---|
+| `03-Application/Test/Fonctionnel_Assistances/test_phase8_confrontation.py` | Ancien chemin et basename `test_confrontation.py` |
+| `03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py` | Ancien chemin racine |
+| `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/eol_engine/test_phase9_eol_engine.py` | Ancien basename `test_eol_engine.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_formalisation.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_linkage.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_moulage.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/hitm_gateway/test_phase9_hitm_gateway.py` | Ancien basename `test_hitm_gateway.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/local_volumes/test_phase8_local_volumes.py` | Ancien basename `test_local_volumes.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/mitm_engine/test_phase5_mitm.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/reasoning_engine/test_phase5_inference.py` | Pluriel `03-Application/Tests/` et ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py` | Ancien chemin racine |
+| `03-Application/Test/Moteurs_Modules_Fonctions/scan_engine/test_agent_local_host_abox.py` | Ancien chemin racine |
+| `03-Application/Test/Socle_Transverse/test_architecture_separation.py` | Ancien chemin racine |
+| `03-Application/Test/Socle_Transverse/test_mcp_server.py` | Ancien chemin racine |
+| `03-Application/Test/Socle_Transverse/shacl_conformance/test_phase2_abox.py` | Basename `test_phase2_quality.py` au lieu de `test_phase2_abox.py` |
+
+**Prose à revoir sans correction automatique.** `ARCHITECTURE.md` conserve un témoin daté du 26/12 et une ligne « Au canon » à **77 EXG / 135 / 175 ancres** : distinguer l’historique de l’état courant **78/134/176** avant tout ajout daté. `CARTE_DOCUMENTS.md` et le titre de `README_METHODE.md` portent le giron racine `03-Application/Test/`, toujours exact avec ses sous-répertoires. La règle de nommage de `README_METHODE.md` ligne 168 relève de GOU_33 et ne sera pas réécrite dans ce geste documentaire. Les commandes anciennes du présent carnet sont des preuves historiques et restent inchangées.
+
+**Inventaire opérateur requis avant le nettoyage.** Après export du canvas vers `/tmp/inventory_5s2_cleanup.py` :
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+python /tmp/inventory_5s2_cleanup.py
+```
+
+Résultat attendu : rapport `/tmp/inventory_5s2_cleanup.md`, lecture des registres réels **v2.38** et **172/176/78/134/41**, liste des occurrences du clone et mention « Aucun fichier du dépôt modifié ». Retourner ce rapport permet de figer les fichiers, anciennes chaînes, nouvelles chaînes et SHA-256 avant/après. **Aucun nettoyage n’est appliqué à cette étape.** Aucun registre, commit ou push.
+
+### 10.14 Spécification du geste 5S2-CLEAN-1 après inventaire réel du clone, 28/12/2026
+
+**Statut : SPÉCIFICATION AVANT CODE, PUIS OUTIL LIVRÉ ET VALIDÉ SUR FIXTURE. Inventaire réel reçu, aucune correction appliquée dans le clone.** Le rapport `/tmp/inventory_5s2_cleanup.md` analyse **90 fichiers Python dont 27 tests**, confirme le registre **v2.38** et les compteurs **172 tests / 176 ancres / 78 EXG ancrées / 134 EXG au registre / 41 dettes `auto`**. Il diffère du pré-inventaire sur copies : le clone contient notamment **1 import legacy**, **13 occurrences de specs** et davantage de prose. Seules les occurrences ci-dessous dont la cible réelle est établie entrent dans le geste.
+
+**Preuve historique de la première livraison, remplacée par la section 10.14.1.** Le Canvas **« Nettoyage borné 5S2 : dry-run, apply, verify »** contient le script complet de **688 lignes**, SHA-256 `2835694c6171275a2c28aeb4f13af4f03e73efd9efcabf50014a89ee2acbff69`, avec en-tête `# Exécute EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_35 et EXG-FWK-P11-REF_1`. Compilation réussie et corps du Canvas strictement identique au fichier testé. Cinq scénarios sur fixture synthétique des 27 fichiers sont verts : dry-run sans modification du dépôt, apply puis verify avec 27 hashes conformes et sauvegarde de 27 originaux plus le plan, refus avant écriture sur hash divergent, refus sur plan altéré, refus sur export `DIR_MODELS` absent, et restauration complète après échec simulé au deuxième fichier. Les fins de ligne CRLF de `config.py` sont préservées dans le fixture. **Ces preuves locales ne sont ni un pytest ni un apply réel dans le clone. Version initiale historique : ne pas utiliser ce hash après l’addendum 10.14.1.**
+
+#### Contrat fonctionnel
+
+Le geste 5S2-CLEAN-1 réalise **27 remplacements localisés dans 27 fichiers** :
+
+| Famille | Nombre | Disposition |
+|---|---:|---|
+| En-têtes de tests | **17** | Remplacer uniquement la ligne déclarée par le chemin réel, sans déplacer ni renommer de fichier |
+| Prose normative de specs | **7** | Corriger sept puces hors tables `GENERATED`, puis imposer un dry-run du registre |
+| Métrique courante | **1** | Actualiser `ARCHITECTURE.md` ligne 364 au 28/12/2026, sans toucher au témoin daté ligne 363 |
+| En-tête de `config.py` | **1 insertion** | Préserver les lignes 8 et 9 historiques et ajouter la référence courante datée après la ligne 9 |
+| Import legacy | **1** | Remplacer le module top-level par `core.config` et aliaser `DIR_MODELS` en `MODELS_DIR`, après contrôle des exports |
+
+Les **17 corrections d’en-têtes** sont les suivantes. Les numéros de ligne et le texte intégral ancien sont des préconditions d’arrêt, pas de simples indices.
+
+| Fichier et ligne | Ancien texte | Nouveau texte |
+|---|---|---|
+| `03-Application/Test/Fonctionnel_Assistances/test_phase8_confrontation.py:1` | `# 03-Application/Test/test_confrontation.py` | `# 03-Application/Test/Fonctionnel_Assistances/test_phase8_confrontation.py` |
+| `03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py:1` | `# 03-Application/Test/test_phase8_demonstrateur.py` | `# 03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py` |
+| `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py:2` | `03-Application/Test/test_dkg_pipeline.py` | `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/eol_engine/test_phase9_eol_engine.py:1` | `# 03-Application/Test/test_eol_engine.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/eol_engine/test_phase9_eol_engine.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_formalisation.py:1` | `# 03-Application/Test/test_phase10_formalisation.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_formalisation.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_linkage.py:1` | `# 03-Application/Test/test_phase10_linkage.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_linkage.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_moulage.py:1` | `# 03-Application/Test/test_phase10_moulage.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_moulage.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py:2` | `03-Application/Test/test_phase6_gateway.py` | `03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/hitm_gateway/test_phase9_hitm_gateway.py:1` | `# 03-Application/Test/test_hitm_gateway.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/hitm_gateway/test_phase9_hitm_gateway.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/local_volumes/test_phase8_local_volumes.py:1` | `# 03-Application/Test/test_local_volumes.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/local_volumes/test_phase8_local_volumes.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/mitm_engine/test_phase5_mitm.py:2` | `03-Application/Test/test_phase5_mitm.py` | `03-Application/Test/Moteurs_Modules_Fonctions/mitm_engine/test_phase5_mitm.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/reasoning_engine/test_phase5_inference.py:2` | `03-Application/Tests/test_phase5_inference.py` | `03-Application/Test/Moteurs_Modules_Fonctions/reasoning_engine/test_phase5_inference.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py:3` | `03-Application/Test/test_phase7_residential.py` | `03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py` |
+| `03-Application/Test/Moteurs_Modules_Fonctions/scan_engine/test_agent_local_host_abox.py:1` | `# 03-Application/Test/test_agent_local_host_abox.py` | `# 03-Application/Test/Moteurs_Modules_Fonctions/scan_engine/test_agent_local_host_abox.py` |
+| `03-Application/Test/Socle_Transverse/shacl_conformance/test_phase2_abox.py:3` | `test_phase2_quality.py` | `test_phase2_abox.py` |
+| `03-Application/Test/Socle_Transverse/test_architecture_separation.py:1` | `# 03-Application/Test/test_architecture_separation.py` | `# 03-Application/Test/Socle_Transverse/test_architecture_separation.py` |
+| `03-Application/Test/Socle_Transverse/test_mcp_server.py:2` | `03-Application/Test/test_mcp_server.py` | `03-Application/Test/Socle_Transverse/test_mcp_server.py` |
+
+Les **7 corrections de specs**, toutes sur des puces et non dans une table générée, sont :
+
+| Fichier et ligne | Chemin ancien | Chemin nouveau |
+|---|---|---|
+| `01-Principes_Spécifications/TRANSVERSAL/SPC-FWK-P5-RULES_01__Reasoning_Rules_RBox_Inference.md:169` | `03-Application/Tests/test_phase5_inference.py` | `03-Application/Test/Moteurs_Modules_Fonctions/reasoning_engine/test_phase5_inference.py` |
+| `01-Principes_Spécifications/TRANSVERSAL/SPC-FWK-P6_Matrice_Habilitations_TLP.md:96` | `03-Application/Test/test_phase6_gateway.py` | `03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py` |
+| `01-Principes_Spécifications/USECASE_METIER/SPC-MET-P8-demonstrateur_phase8_01.md:281` | `03-Application/Test/test_phase8_demonstrator.py` | `03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py` |
+| `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P07-micro_agents_residential_01.md:118` | `03-Application/Test/test_phase7_residential.py` | `03-Application/Test/Moteurs_Modules_Fonctions/residential/test_phase7_residential.py` |
+| `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P5-CONSO_01__AgentMITM_Consolidation_SKOS-RéconciliationSémantique.md:177` | `03-Application/Tests/test_phase5_mitm.py` | `03-Application/Test/Moteurs_Modules_Fonctions/mitm_engine/test_phase5_mitm.py` |
+| `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P5-DATA_01_Raisonnement_Propagation_Silent_Cascade.md:132` | `03-Application/Tests/test_phase5_inference.py` | `03-Application/Test/Moteurs_Modules_Fonctions/reasoning_engine/test_phase5_inference.py` |
+| `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P6_API_Gateway_TLP_01.md:130` | `03-Application/Test/test_phase6_gateway.py` | `03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py` |
+
+Les trois autres remplacements sont :
+
+1. `01-Principes_Spécifications/ARCHITECTURE.md:364` : remplacer uniquement la phrase « Au canon » par **« Au 28/12/2026 »** et les compteurs par **78 EXG ancrées / 134 EXG au registre et 176 ancres**. La ligne 363, témoin daté explicite, reste inchangée.
+2. `03-Application/core/config.py:9` : conserver `passed ; registre exigences : v2.30.` puis insérer `Référence courante au 2026-12-28 : 172 passed ; registre exigences v2.38 ;` et `172 tests, 176 ancres, 78 EXG ancrées, 134 EXG au registre, 41 dettes auto.`
+3. `03-Application/models/fetch_models.py:9` : remplacer `from config import MODELS_DIR, NER_MODEL_NAME, EMBEDDING_MODEL_NAME` par un import parenthésé depuis `core.config`, avec `DIR_MODELS as MODELS_DIR`, `NER_MODEL_NAME` et `EMBEDDING_MODEL_NAME`. Le dry-run doit vérifier par AST que ces trois exports existent dans le `config.py` réel, sinon arrêt.
+
+#### Exclusions et arrêt sur ambiguïté
+
+- `03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py:1` est déjà exact : **aucune correction**.
+- Les **7 variantes** `from core import config` sont valides et préservées, ainsi que les autres styles `import core.config` et `from core.config import`.
+- Les deux occurrences de `SPC-FWK-P1-GOUVERNANCE_01.md` décrivent le bon giron racine ; GOU_33 et GOU_35 ne sont pas réécrites.
+- Les références à `test_phase8_compliance.py` (**2**), `test_phase5_ner_validation.py` (**1**) et `test_simulator.py` (**1**) n’ont pas de destination réelle établie dans le rapport : **exclues, aucun chemin deviné**.
+- Les chemins racine dans `CARTE_DOCUMENTS.md`, `README_METHODE.md`, `ATELIER.md`, les doctrines et le code Dataview sont des girons ou du code valide : **exclus**.
+- Les **74 occurrences chiffrées** ne sont pas toutes des dettes. Seule `ARCHITECTURE.md:364` est corrigée ; les **73 autres** restent hors apply automatique et à revue séparée. Les **14 historiques explicites**, **61 occurrences du carnet**, **2 vues générées**, archives et non-suivis sont préservés.
+- Aucune vue, table `GENERATED`, registry JSON, règle de nommage GOU_33 ou preuve historique n’est éditée manuellement.
+
+#### Contrat de sécurité et recette
+
+L’outil livre trois commandes distinctes :
+
+1. `dry-run` : valider toutes les lignes anciennes, les chemins réels, l’absence de cible `GENERATED` et les exports de config ; calculer les SHA-256 avant et après simulé ; écrire un plan JSON hors du dépôt, sans aucune écriture dans le clone.
+2. `apply --plan …` : exiger le plan du dry-run, recalculer chaque SHA-256 courant et **arrêter avant toute écriture si une copie diffère**. Sauvegarder chaque original dans `/tmp`, appliquer atomiquement, restaurer les originaux en cas d’échec, puis contrôler les SHA-256 après.
+3. `verify --plan …` : exiger les nouvelles lignes et les SHA-256 après du plan, sans écrire.
+
+Recette opérateur attendue après apply : tests ciblés des 17 fichiers, suite complète **172 passed**, dry-run `build_registry.py --version 2.38 --compare …` à **0/0/0**, `build_all.py` à **28 specs** et compteurs **172/176/78/134/41**, `git diff --check` silencieux et `git status --short` relu. **Aucun commit, push ou publication de `registry_exigences.json` sans autorisation séparée.**
+
+### 10.14.1 Addendum de spécification après refus du dry-run initial, 29/12/2026
+
+**Statut : DRY-RUN INITIAL REFUSÉ AVANT TOUTE ÉCRITURE, PUIS CORRECTIF SPÉCIFIÉ, LIVRÉ ET VALIDÉ SUR FIXTURE.** Le hash de l’outil exporté est conforme à `2835694c6171275a2c28aeb4f13af4f03e73efd9efcabf50014a89ee2acbff69`, mais deux lignes réelles diffèrent des chaînes déduites du rapport nettoyé. Le refus est une preuve de fonctionnement des gardes, pas un échec fonctionnel du clone. Aucun plan applicable n’a été produit et aucun fichier du dépôt n’a été modifié.
+
+Les deux chaînes exactes à préserver sont arbitrées ainsi :
+
+1. `01-Principes_Spécifications/USECASE_METIER/SPC-MET-P8-demonstrateur_phase8_01.md:281` commence par **deux tabulations réelles**, suivies de `- 03-Application/Test/test_phase8_demonstrator.py`. La nouvelle ligne conserve ces deux tabulations et remplace seulement le chemin par `03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py`.
+2. `03-Application/models/fetch_models.py:9` commence par **quatre espaces**. Le nouvel import parenthésé conserve quatre espaces sur `from core.config import (`, huit espaces sur les trois lignes de noms et quatre espaces sur la parenthèse fermante. L’alias `DIR_MODELS as MODELS_DIR` et le contrôle AST des exports restent inchangés.
+
+Le périmètre demeure **27 remplacements dans 27 fichiers**. Toute autre divergence d’indentation ou de contenu doit continuer à arrêter le dry-run. Le script initial au hash `2835694c…cff69` est **historique, ne pas utiliser**.
+
+**Livraison corrigée le 29/12/2026.** Le même Canvas contient désormais la version complète canonique de **688 lignes**, SHA-256 `ed4a03149d5a6d080c2663b4c9f153230f72d279f920f15aa9cf30a7a17022b7`, strictement identique au script compilé et testé. Les **5 scénarios du fixture sont de nouveau verts**, avec assertions explicites sur les deux tabulations de la spec et les quatre/huit espaces de l’import, en plus des gardes hash, plan, exports, CRLF et rollback. **Un nouveau dry-run dans le clone reste requis ; aucun ancien plan ne pourra être réutilisé et aucune correction réelle n’est revendiquée.**
+
+### 10.14.2 Dry-run corrigé réel validé et revue avant apply, 29/12/2026
+
+**Statut : DRY-RUN RÉEL OK, REVUE TERMINÉE, APPLY ET VERIFY AUTORISÉS SUR LE PLAN EXACT. Aucune correction encore appliquée.** L’opérateur a réexporté l’outil avec le SHA-256 conforme `ed4a03149d5a6d080c2663b4c9f153230f72d279f920f15aa9cf30a7a17022b7`. Le clone produit `DRY-RUN OK : 27 remplacements dans 27 fichiers`, le plan `/tmp/cleanup_5s2_plan.json` et le rapport `/tmp/cleanup_5s2_dryrun.md`, avec la mention explicite **« Aucun fichier du dépôt modifié »**.
+
+La revue du rapport complet confirme :
+
+- **17 en-têtes, 7 puces de specs, 1 métrique, 1 insertion de config et 1 import**, soit 27 fichiers et 27 couples de SHA-256 avant/après simulé ;
+- les deux tabulations réelles de la spec P8 et les quatre/huit espaces de l’import sont préservés ;
+- les chemins nouveaux correspondent aux fichiers réels, sans cible `GENERATED`, sans référence non résolue et sans variante d’import valide normalisée ;
+- le hash avant de `test_phase7_residential.py` est bien `2a132d6f7652e50f289e9cde06ab9d783a770aeb1968a4e2c4f79c89d07ed278`, déjà connu comme hash du déplacement P7 recetté ;
+- les registres réels cités par l’outil restent **v2.38** et **172/176/78/134/41**. Les dates du 28/12 inscrites dans `config.py` et `ARCHITECTURE.md` désignent cet état constaté, pas une exécution prétendument réalisée le 29/12.
+
+**Décision :** apply puis verify sont autorisés uniquement avec ce plan et ce hash d’outil, avec sauvegardes dans `/tmp/cleanup_5s2_backup_20261229`. Toute divergence doit arrêter le geste. Résultats attendus : `APPLY OK : 27 remplacements` puis `VERIFY OK : 27 remplacements`. Les preuves de sortie doivent être retournées avant les tests ciblés, la suite 172, le dry-run du registre, `build_all.py` et les contrôles Git. Aucun commit, push ou publication de registre n’est autorisé par cette revue.
+
+### 10.14.3 Apply et verify réels du nettoyage borné, 29/12/2026
+
+**Statut : APPLY ET VERIFY RÉELS RÉUSSIS. Recette complète requise avant clôture.** Sur le plan relu en section 10.14.2, l’opérateur exécute apply avec l’outil SHA-256 `ed4a03149d5a6d080c2663b4c9f153230f72d279f920f15aa9cf30a7a17022b7` et les sauvegardes `/tmp/cleanup_5s2_backup_20261229`.
+
+Preuves retournées :
+
+```text
+APPLY OK : 27 remplacements
+Sauvegardes : /tmp/cleanup_5s2_backup_20261229
+Rapport : /tmp/cleanup_5s2_apply.md
+VERIFY OK : 27 remplacements, hashes et nouveaux blocs conformes
+Aucun fichier modifié par verify.
+```
+
+Les **27 remplacements dans 27 fichiers** sont donc appliqués, avec hashes après et nouveaux blocs conformes. Les originaux et le plan sont sauvegardés hors du dépôt. Verify n’a effectué aucune écriture. Cette preuve ne couvre ni les tests fonctionnels, ni le dry-run du registre, ni la régénération des vues, ni Git.
+
+**Recette autorisée et attendue :** tests ciblés des 17 fichiers de tests, suite complète **172 passed**, dry-run `build_registry.py --version 2.38 --compare …` à **0/0/0**, `build_all.py` à **28 specs** et **172/176/78/134/41**, nouveau verify après régénération, `git diff --check` silencieux et `git status --short` relu. Le hash de `registry_exigences.json` doit rester identique avant/après `build_all.py`. Toute sortie divergente doit être retournée avant poursuite. Aucun commit, push ou publication de `registry_exigences.json`.
+
+### 10.14.4 Recette fonctionnelle verte et revue Git avant clôture, 29/12/2026
+
+**Statut : RECETTE FONCTIONNELLE ET DOCUMENTAIRE VERTE. Clôture suspendue à la qualification du working tree.** Les preuves réelles retournées par l’opérateur sont :
+
+- tests ciblés des 17 fichiers : **113 passed in 11.35s** ;
+- suite complète : **172 passed in 12.07s** ;
+- dry-run du registre : **134 EXG**, **0 nouvelle / 0 disparue / 0 champ modifié**, **10 opérations appliquées / 34 entrées déclarées**, sortie `/tmp/registry_dryrun.json`, aucun fichier du dépôt modifié ;
+- `build_all.py` : **28 specs régénérées, 0 ignorée**, **172 tests**, **176 ancres**, **78 EXG ancrées / 134**, **0 ancre fantôme**, **0 non conforme**, **0 test nu**, **41 dettes `auto`** inchangées, registre des modules et docstrings cohérents, toutes les vues générées à jour ;
+- SHA-256 de `registry_exigences.json` identique avant et après `build_all.py` : `00f65192faf6590fc3293227f7275d37e829c32de154cb09276df2f42ba7934e` ;
+- nouveau verify après régénération : **27 remplacements, hashes et nouveaux blocs conformes**, aucune écriture ;
+- `git diff --check` : aucune sortie d’erreur.
+
+**Trois qualifications Git restent requises avant clôture :**
+
+1. `03-Application/models/fetch_models.py` est bien modifié et vérifié par le plan, avec original sauvegardé, mais **n’apparaît pas dans `git status --short`**. Il faut établir par `git ls-files`, `git check-ignore` et le diff contre la sauvegarde s’il est suivi, ignoré, non suivi ou masqué par un flag Git. Aucune conclusion déduite du seul status.
+2. `registry_modules.json`, `registry_tests.json`, `vue_ancrages_tests.md` et `vue_domaines.md` apparaissent modifiés. Leurs diffs doivent être relus pour distinguer régénération attendue et état préexistant. Le hash inchangé de `registry_exigences.json` exclut en revanche une réécriture de ce registre pendant `build_all.py`.
+3. `00-Projet/phases/Phase11/inventory_5s2_cleanup.md` apparaît **non suivi** dans le répertoire du carnet. Le carnet unique reste la seule capitalisation : ce rapport doit rester hors commit et son déplacement vers `/tmp` ou sa conservation non suivie requiert un arbitrage explicite. Les non-suivis `0`, `=` et l’ancien carnet, ainsi que les modifications d’archives, restent hors périmètre et préservés.
+
+**Aucun commit, push, suppression, publication de registre ou statut CLOSE n’est acté à cette étape.**
+
+### 10.14.5 Revue du diff généré et arbitrage Git de `fetch_models.py`, 29/12/2026
+
+**Statut : DIFF GÉNÉRÉ ACCEPTÉ ET RAPPORT SATELLITE DÉPLACÉ. Arbitrage de principe acté pour suivre le source Python, spécification du correctif `.gitignore` encore requise. 5S2 reste ACTIVE.**
+
+**Revue bornée des quatre fichiers générés.** Le diff `/tmp/cleanup_5s2_generated.diff`, long de **1 208 lignes**, a fait l’objet d’un inventaire exhaustif de toutes ses lignes ajoutées et supprimées. Il ne contient que les changements attendus :
+
+- `registry_modules.json` : horodatage `2026-12-29T11:14:32+00:00` et `loc` de `core/config.py` de **257 à 259**, conséquence directe des deux lignes ajoutées par 5S2-CLEAN-1 ;
+- `registry_tests.json` : référence **2.37 → 2.38**, compteurs **175/77/42 → 176/78/41**, ajout de l’ancrage MI_3 sur `test_routes_phase8.py::test_exg_dem2_audit_foyer_bilan_nl`, retrait de MI_3 des dettes et mise à jour correspondante de ses `recettes` et de sa docstring ;
+- **123 couples de lignes `domaine`**, tous des transitions `TEC` vers `AR` (**4**), `CT` (**4**), `HW` (**12**), `IN` (**4**), `MET` (**25**), `QU` (**29**), `SE` (**33**) ou `SH` (**12**), correspondant au mapping déjà recetté ;
+- `vue_ancrages_tests.md` : ajout de la seule ligne MI_3 ;
+- `vue_domaines.md` : Sobriété & Local-First passe de **16 à 17 EXG ancrées** et de **6 à 5 dettes**, avec retrait de l’arête MI_3.
+
+Aucun autre type de changement n’a été détecté dans ce diff. Cette acceptation couvre ces quatre fichiers seulement, pas l’intégralité du working tree. Elle ne vaut ni commit, ni staging, ni publication.
+
+**Qualification de `fetch_models.py` et arbitrage opérateur.** Le fichier est local et ignoré : `.gitignore:33` porte `03-Application/models/`, et `git status --short --ignored` le classe `!!`. Le diff contre `/tmp/cleanup_5s2_backup_20261229/03-Application/models/fetch_models.py` confirme que seul l’import a changé. L’opérateur arbitre que **le source Python doit être pris en compte par Git**, que seules les données volumineuses des modèles doivent rester exclues et que **la correction d’import vers `core.config` doit être conservée**. Aucune restauration de l’ancien import n’est donc autorisée.
+
+**Spécification à valider avant code.** La piste bornée recommandée est de conserver `03-Application/models/fetch_models.py` à sa place, de resserrer `.gitignore` sur `03-Application/models/cache/` et les autres données volumineuses effectivement inventoriées, puis de contrôler que le source apparaît non ignoré. Un déplacement vers `core/` ou `scripts/` n’est pas acté : il exigerait d’abord un inventaire des consommateurs et une recette d’import séparée. Le `.gitignore` complet et la liste des fichiers du répertoire `models/` sont requis avant toute livraison complète. Tout `git add`, commit ou push reste soumis à une autorisation explicite séparée.
+
+**Rapport satellite.** L’opérateur confirme avoir déplacé `00-Projet/phases/Phase11/inventory_5s2_cleanup.md` vers `/tmp/inventory_5s2_cleanup_clone.md`. La capitalisation reste donc uniquement dans le présent carnet. Les autres non-suivis et les modifications d’archives hors périmètre sont préservés. **La clôture de 5S2-CLEAN-1 reste suspendue au correctif Git spécifié, appliqué et recetté, puis à une revue finale du status.**
+
+### 10.14.6 Spécification du correctif Git 5S2-CLEAN-1-GIT-1, 29/12/2026
+
+**Statut : SPÉCIFICATION VALIDÉE AVANT CODE, OUTIL LIVRÉ ET VALIDÉ SUR FIXTURE. Dry-run réel requis, aucun apply autorisé à cette étape. 5S2 reste ACTIVE.**
+
+**Inventaire réel figé.** Le `.gitignore` complet a été fourni, avec SHA-256 `25fb96a6822320d841eaed9782bab3c4e9c9ec4eb42d338df0c4c3dba5d830f6`. `03-Application/models/fetch_models.py` a SHA-256 `26cf02be4b45a9c4fef96eb15bec17ae92a001d4926bc87e9318e646690fb86c` et une taille de **3 430 octets**. Aucun fichier de `03-Application/models/` n’est suivi par Git. L’inventaire trouve **15 fichiers** : les **14 fichiers du cache** et ce seul source hors cache. Le cache occupe **1,8 G**, avec `model.safetensors` de **90 864 192 octets** et `pytorch_model.bin` de **1 782 000 995 octets**. `git check-ignore -v` attribue actuellement les trois chemins contrôlés à `.gitignore:33:03-Application/models/`.
+
+**Contrat fonctionnel borné.** Supprimer **uniquement la ligne 33 `03-Application/models/`**. Conserver byte pour byte toutes les autres lignes, notamment `03-Application/models/cache/` et `03-Application/models/cache/*`, ainsi que les fins de ligne et les espaces finaux. Ne modifier ni déplacer `fetch_models.py`, dont le hash doit rester `26cf02be…b86c`. Ne toucher à aucun autre fichier, à l’index Git, aux registres ou aux vues générées. Aucun `git add`, commit ou push n’est inclus.
+
+**Contrat de l’outil.** Le dry-run doit valider la racine, les deux hashes et l’inventaire exact des 15 chemins/tailles ; exiger une occurrence unique de la ligne globale ; produire hors du dépôt un candidat complet, un plan JSON et un diff unified limité à cette suppression. Dans un dépôt Git temporaire sous `/tmp`, il doit prouver par `git check-ignore --no-index` que `fetch_models.py` n’est plus ignoré et que les 14 fichiers de cache le restent. Apply devra exiger ce plan et le hash de l’outil, revérifier toutes les préconditions, sauvegarder l’original sous `/tmp`, écrire atomiquement et restaurer en cas d’échec. Verify sera strictement read-only : hash candidat, hash du source inchangé, cache toujours ignoré et `git ls-files --others --exclude-standard -- 03-Application/models` limité au seul `fetch_models.py`.
+
+**Livraison et validation locale.** Le Canvas **« Correctif Git 5S2 : suivre fetch_models.py, ignorer le cache »** contient le script complet de **568 lignes**, SHA-256 `1cc2d6eadec3e9f06fb922f1aa8233068c418e3d4e2f66558afb718e932322e4`, avec en-tête `# Exécute EXG-FWK-P1-GOU_5, EXG-FWK-P1-GOU_35 et EXG-FWK-P11-REF_1`. Son corps est strictement identique au fichier compilé et testé. Le script de test, SHA-256 `4ecc66bbf47c18a98c794b82accdddb224e28aa7dc4f693c4c664a5fd48484d1`, produit **9 scénarios verts** : dry-run/apply/verify et préservation de l’index, refus sur hash `.gitignore`, inventaire inattendu, plan altéré et source modifié, rollback après échec simulé, verify read-only, préservation CRLF et refus d’une exclusion globale conservée. **L’exécutable Git est absent du sandbox : ces scénarios utilisent un double Git contrôlé. Ils ne constituent ni un dry-run réel, ni une preuve avec le vrai Git, ni un pytest dans le clone.**
+
+**Rectificatif sur le rapport satellite.** La confirmation antérieure de déplacement reste un témoignage historique, mais le contrôle du 29/12 indique que `/tmp/inventory_5s2_cleanup_clone.md` est **introuvable**, tandis que le rapport est bien absent du dépôt. Il ne faut ni conclure à une suppression volontaire ni recréer un satellite dans le dépôt. Sa localisation ou sa régénération read-only hors du dépôt reste un point de clôture séparé.
+
+### 10.14.7 Dry-run réel de 5S2-CLEAN-1-GIT-1 validé et revue avant apply, 29/12/2026
+
+**Statut : DRY-RUN RÉEL OK, REVUE TERMINÉE, APPLY ET VERIFY AUTORISÉS SUR LE PLAN EXACT. Aucun apply encore revendiqué. 5S2 reste ACTIVE.**
+
+L’opérateur a exporté l’outil avec SHA-256 conforme `1cc2d6eadec3e9f06fb922f1aa8233068c418e3d4e2f66558afb718e932322e4`. Le dry-run réel produit `DRY-RUN OK : 1 ligne supprimée, source visible, 14 fichiers de cache ignorés` et la mention explicite **« Aucun fichier du dépôt modifié »**. Les preuves relues sont :
+
+- `.gitignore` avant : `25fb96a6822320d841eaed9782bab3c4e9c9ec4eb42d338df0c4c3dba5d830f6` ;
+- candidat complet : `/tmp/cleanup_5s2_gitignore_20261229_candidate`, SHA-256 `cab9a08e78a2e26f70c21e4cc3e07aed987a99d0f1117a887b512ec9faa7acd8` ;
+- `fetch_models.py` inchangé : `26cf02be4b45a9c4fef96eb15bec17ae92a001d4926bc87e9318e646690fb86c` ;
+- index Git figé : `fce6201f85aacab50c6ca9d237ac1d27ac39ccff802ac285a4099a8758903568` ;
+- plan : `/tmp/cleanup_5s2_gitignore_20261229_plan.json` et rapport : `/tmp/cleanup_5s2_gitignore_20261229_dryrun.md` ;
+- preuve avec le vrai Git dans le dépôt temporaire : source non ignoré, **14/14 fichiers de cache ignorés**, seul `03-Application/models/fetch_models.py` visible ;
+- diff unified limité à la suppression de la ligne 33 `03-Application/models/`, avec conservation de `03-Application/models/cache/` et `03-Application/models/cache/*`.
+
+**Rapport satellite retrouvé.** La recherche retourne `/tmp/inventory_5s2_cleanup.md`, sous son nom initial et non sous le suffixe `_clone`. Le rapport est donc bien hors du dépôt et localisé. Aucune suppression n’est déduite de l’ancienne absence du chemin `_clone`, et aucun nouveau déplacement n’est nécessaire.
+
+**Décision :** apply puis verify sont autorisés avec l’outil et le plan ci-dessus, sauvegarde `/tmp/cleanup_5s2_gitignore_backup_20261229` et rapport `/tmp/cleanup_5s2_gitignore_20261229_apply.md`. Résultats attendus : `APPLY OK : 1 ligne supprimée dans .gitignore`, puis `VERIFY OK : suppression unique, source visible, cache 14/14 ignoré, index inchangé`. Les preuves et les contrôles Git doivent être retournés avant la recette pytest. Aucun `git add`, commit, push ou publication de registre n’est autorisé par cette revue.
+
+### 10.14.8 Apply et verify réels de 5S2-CLEAN-1-GIT-1, contrôles Git conformes, 29/12/2026
+
+**Statut : APPLY ET VERIFY RÉELS RÉUSSIS, CONTRÔLES GIT CONFORMES. Recette pytest et verify final requis avant clôture. 5S2 reste ACTIVE.**
+
+Sur le plan relu en section 10.14.7, l’opérateur obtient :
+
+```text
+APPLY OK : 1 ligne supprimée dans .gitignore
+Sauvegarde : /tmp/cleanup_5s2_gitignore_backup_20261229
+Rapport : /tmp/cleanup_5s2_gitignore_20261229_apply.md
+VERIFY OK : suppression unique, source visible, cache 14/14 ignoré, index inchangé
+Aucun fichier modifié par verify.
+```
+
+Les contrôles réels confirment :
+
+- `git diff -- .gitignore` limité à la suppression de `03-Application/models/`, avec conservation des deux règles de cache ;
+- status `.gitignore` modifié **non indexé**, `?? 03-Application/models/fetch_models.py`, et les **14 fichiers de cache** en `!!` ;
+- SHA-256 de `.gitignore` : `cab9a08e78a2e26f70c21e4cc3e07aed987a99d0f1117a887b512ec9faa7acd8` ;
+- SHA-256 de `fetch_models.py` inchangé : `26cf02be4b45a9c4fef96eb15bec17ae92a001d4926bc87e9318e646690fb86c` ;
+- index Git inchangé par verify et `git diff --check` sans sortie.
+
+**Recette autorisée.** Contrôler par AST que `fetch_models.py` contient bien un `ImportFrom` depuis `core.config`, exécuter la suite complète avec résultat attendu **172 passed**, puis rejouer verify avec le même plan et `git diff --check`. Les preuves doivent être retournées avant toute proposition de clôture. Aucun `git add`, commit, push, `build_all.py` ou publication de registre n’est inclus dans ce geste Git seul.
+
+### 10.14.9 Recette fonctionnelle finale de 5S2-CLEAN-1-GIT-1, 29/12/2026
+
+**Statut : RECETTE CORRECTIVE VERTE. Revue Git globale après tests requise avant de décider la clôture de 5S2-CLEAN-1. La brique 5S2 reste ACTIVE.**
+
+Les preuves réelles retournées par l’opérateur sont :
+
+- contrôle AST : `AST OK : import core.config présent` ;
+- suite complète : **172 passed in 11.90s** ;
+- verify rejoué après pytest : `VERIFY OK : suppression unique, source visible, cache 14/14 ignoré, index inchangé`, sans écriture ;
+- `git diff --check` : aucune sortie ;
+- status ciblé inchangé : `.gitignore` modifié non indexé, `fetch_models.py` en `??`, les **14 fichiers de cache** en `!!`.
+
+Le correctif Git est donc fonctionnellement recetté et ne modifie ni le source, ni l’index, ni les registres. Les preuves antérieures de 5S2-CLEAN-1 restent valides : **113 tests ciblés**, **172 tests**, dry-run registre **134 EXG, 0/0/0**, **28 specs**, compteurs **172/176/78/134/41**, diff généré accepté et rapport satellite localisé hors du dépôt. Aucun `build_all.py` supplémentaire n’est requis pour une modification limitée à `.gitignore`.
+
+**Dernière revue requise.** Relever le status global et les stats des diffs indexé/non indexé après pytest, confirmer l’absence de sous-produits inattendus et distinguer les archives et non-suivis préexistants. La clôture documentaire de 5S2-CLEAN-1 et de son correctif ne vaut ni `git add`, ni commit, ni push. Les **41 dettes `auto`** et les autres chantiers maintiennent la brique 5S2 ACTIVE même si ce geste borné est clos.
+
+### 10.14.10 Clôture documentaire de 5S2-CLEAN-1 et de 5S2-CLEAN-1-GIT-1, 29/12/2026
+
+**Statut : 5S2-CLEAN-1 CLOSE et 5S2-CLEAN-1-GIT-1 CLOSE sur preuves. Clôture documentaire sans intégration Git. La brique 5S2 reste ACTIVE avec 41 dettes `auto`.**
+
+**Revue Git globale acceptée avant recopie du carnet.** Le status après pytest ne contient aucun sous-produit inattendu. Par rapport à la revue précédente, les seuls ajouts sont le ` M .gitignore` et le `?? 03-Application/models/fetch_models.py` attendus. Les non-suivis préexistants `0`, `=` et `00-Projet/phases/Phase11/phase11_content-md-briques-5s1-5s2-et-5s3.md` sont préservés, ainsi que les modifications d’archives hors périmètre. Le diff indexé contient **27 fichiers renommés, 0 insertion et 0 suppression**, avec SHA-256 inchangé `fce6201f85aacab50c6ca9d237ac1d27ac39ccff802ac285a4099a8758903568`. Les hashes finaux sont `.gitignore` `cab9a08e78a2e26f70c21e4cc3e07aed987a99d0f1117a887b512ec9faa7acd8` et `fetch_models.py` `26cf02be4b45a9c4fef96eb15bec17ae92a001d4926bc87e9318e646690fb86c`. `git diff --check` est silencieux.
+
+**Critères de clôture réunis.** Les 27 remplacements initiaux sont appliqués et vérifiés ; les recettes ciblée et complète sont vertes ; le dry-run du registre est à 0/0/0 ; les 28 specs et les compteurs 172/176/78/134/41 sont conformes ; le diff généré est relu et accepté ; le rapport satellite est localisé hors du dépôt sous `/tmp/inventory_5s2_cleanup.md` ; le correctif `.gitignore` a ses propres preuves dry-run/apply/verify, AST, **172 passed in 11.90s**, verify après tests et revue Git globale.
+
+**Limites explicites de la clôture.** Le working tree n’est pas propre et les changements ne sont pas intégrés dans un commit. `.gitignore` reste modifié non indexé et `fetch_models.py` reste non suivi `??`. Les 27 renommages déjà indexés et toutes les modifications préexistantes sont préservés. Aucun `git add` supplémentaire, commit, push ou nouvelle publication de `registry_exigences.json` n’est acté. Les 41 dettes `auto`, `candidate_99`, les archives et les autres chantiers restent hors de ce geste clos.
+
+**Recopie du carnet.** La revue ci-dessus est faite avant recopie de `Phase11_content.md` dans le clone. La présente version publiée devient la version canonique à recopier ; son SHA-256 est communiqué avec la livraison pour contrôle après recopie. Ne pas reconstruire le carnet depuis les sections historiques.
 
 ## 11. Priorités et backlog consolidé
 
@@ -448,8 +1110,8 @@ L’ancien inventaire mentionnait 21 fichiers de tests. Il doit être actualisé
 
 | Priorité | Brique et périmètre | Statut |
 |---:|---|---|
-| **1** | **5S1 `./02-Donnees/`, revue Git de clôture, section 8.2** | **D-6, Lot A et Lot B recettés localement ; diff Git à contrôler, aucun commit sans autorisation** |
-| **2** | **5S2 `./03-Application/Test/`**, capitalisation et ventilation des tests | Prochaine brique après revue Git de 5S1 et arbitrage de l’opérateur, arborescence validée |
+| **1** | **5S1 `./02-Donnees/`, section 8.2** | **CLOSE** : D-6, Lot A et Lot B intégrés dans `a3c7a477dacf59fa07cad51157e2b3c239098a26`, présent sur `main` et `origin/main` |
+| **2** | **5S2 `./03-Application/Test/`**, capitalisation et ventilation des tests | **ACTIVE** : **5S2-CLEAN-1 et 5S2-CLEAN-1-GIT-1 CLOSE documentairement en 10.14.10**, recettes et revue Git globale conformes, mais changements non commités ; **41 dettes `auto`** et autres chantiers 5S2 ouverts |
 | **3** | **5S3 `./03-Application/phases/`**, remise en sens des modules et scripts | Planifiée après clôture de 5S2 |
 
 Pour la brique 5S3, la cible historique reste une réduction des scripts de `phases/` vers `core/`, `api/`, `models/` et `scripts/`, avec fusions plutôt que copies pour les doublons. Cette brique ne doit pas être mélangée à la ventilation des tests de 5S2.
@@ -459,7 +1121,7 @@ Pour la brique 5S3, la cible historique reste une réduction des scripts de `pha
 | Item | Statut |
 |---|---|
 | Briques techniques P11 et leurs recettes | P11 active, pilotage distinct des briques 5S, aucun statut technique inventé par la consolidation |
-| Dette globale de 42 exigences `auto` et contenu `candidate_99` | Dettes hors lots A/B de 5S1, section 8.3, arbitrages dédiés |
+| Dette globale de 41 exigences `auto` après MI_3 et contenu `candidate_99` | Dettes hors lots A/B de 5S1, section 8.3, arbitrages dédiés. Solde antérieur : 42 avant la recette MI_3 |
 | Cadrage détaillé P11B | Après clôture P11 et consommation des mesures |
 | Évolution du registre des sources externes fiables et choix entre énumération SSOT et scan déterministe des zones TLP | Points hérités de l’ancien pack, à ouvrir seulement par arbitrage dédié |
 
@@ -474,7 +1136,7 @@ Pour la brique 5S3, la cible historique reste une réduction des scripts de `pha
 - [x] les dry-runs séparés et les **32 tests ciblés réussis** sont consignés ici avec leur date et leur portée ;
 - [x] les décisions et les preuves sont dans **ce carnet**, sans nouveau fichier satellite dans le dépôt.
 
-**La recette locale ne vaut ni commit ni push.** La prochaine étape est la revue Git de clôture de 5S1. Les briques 5S2 Tests et 5S3 phases ne démarrent qu’après cette revue et un arbitrage explicite de l’opérateur. Les dettes hors périmètre restent ouvertes.
+**Rectificatif au 28/12/2026 :** cette conclusion décrivait l’état au 26/12, avant le commit de clôture. Le commit de clôture 5S1 `a3c7a477dacf59fa07cad51157e2b3c239098a26` est désormais présent sur `main` et `origin/main`. Dans 5S2, le ré-ancrage SSOT, le correctif P7 sur place, le nettoyage borné des fossiles du conftest et le mapping de 26 fichiers sont recettés. Le déplacement P7 vers `Moteurs_Modules_Fonctions/residential/` est appliqué et recetté en section 10.11, avec hash préservé, 4 tests ciblés réussis, suite 172 passed et `VERIFY OK` sur 27 destinations. Le registre v2.38 est publié localement avec rejeu 0/0/0. Toute ventilation supplémentaire reste soumise à un acte explicite séparé. Les dettes hors périmètre restent ouvertes.
 
 ## 13. Journal de travail consolidé
 
@@ -490,5 +1152,47 @@ Pour la brique 5S3, la cible historique reste une réduction des scripts de `pha
 - **2026-12-26, rectificatif sur les absorptions** : l’opérateur écarte tout statut `absorbee` dans les specs pour ne pas complexifier la couverture. **ABL_1 sera supprimée de sa spec et du registre.** La décision `absorbee` reste uniquement dans `arbitrages.json` et le builder, avec renvoi vers TBX_1/TBX_2 et le reliquat LKG. Le dry-run attendu passe donc à **0 nouvelle / 1 disparue / 134 EXG**.
 - **2026-12-26, premier dry-run opérateur** : JSON valide, ABL_1 absente des specs et du registre temporaire, 134 EXG, 0 nouvelle / 1 disparue / seul `LKG_2.test` modifié. Le builder est encore ancien (`arbitrations_declared: None`, `arbitrations_applied: 27`), l’absorption n’est pas reconnue et les cinq autres corrections de specs restent à appliquer. **Régénération v2.37 alors suspendue.**
 - **2026-12-26, recette du Lot B** : compteur corrigé et stable, double dry-run temporaire concluant, registre v2.37 régénéré avec 134 EXG et compteurs 33/9, **32 tests ciblés réussis**, puis dry-run post-écriture **0/0/0** sans métadonnée modifiée. Autorisation de régénération et de tests donnée explicitement par l’opérateur.
+- **2026-12-26, clôture Git de 5S1** : Lot A et Lot B intégrés dans `a3c7a477dacf59fa07cad51157e2b3c239098a26`. Le hook conserve **172 passed**. Le commit est présent sur `main` et `origin/main`.
+- **2026-12-27, cadrage 5S2** : inventaire de **27 fichiers / 172 tests**, détection de quatre coquilles P7, mapping arbitré sans renommage ni fusion. **Aucun déplacement et aucune écriture de registre.** Autorisation d’un geste DEV borné au seul ré-ancrage SSOT.
+- **2026-12-28, recette du ré-ancrage SSOT** : implantation réelle du conftest corrigée à `03-Application/conftest.py`, **172 passed** depuis la racine, sonde **8 passed** en sous-répertoire, puis dry-run à chemins absolus **0/0/0**, **134 EXG**, compteur **9/33**. À cette étape, v2.38 n’était pas publiée. Anomalie des chemins relatifs conservée sans cause établie.
+- **2026-12-28, correctif P7 sur place** : modules identifiés, quatre coquilles remplacées par des preuves hors ligne, specs passées en révision 4 et arbitrage MI_2 ajouté. Les deux pipelines sont conservés pour 5S3. Dry-run initial : **134 EXG, 0/0/3 champs**, compteurs **34/10**, sans écriture du registre.
+- **2026-12-28, recette P7 et vues** : dans `mlops_314`, **4 passed in 0.21s** puis **172 passed in 14.62s**. `build_all.py` régénère 28 specs et confirme **172 tests / 175 ancres / 77 EXG**, avec **0 test nu, 0 fantôme, 0 non conforme**. Les 42 dettes `auto` restent inchangées.
+- **2026-12-28, correction documentaire et dry-run corrigé** : `valeur_spec` de l’arbitrage MI_2 est corrigée à **inspection**. Le JSON complet corrigé est posé et le dry-run rejoué confirme **134 EXG, 0/0/3 champs**, compteurs **34/10**.
+- **2026-12-28, publication locale v2.38 et recette finale** : après autorisation explicite, le builder écrit v2.38 avec **134 EXG uniques et 34/10**. Sauvegarde dans `/tmp`, dry-run post-écriture **0/0/0** sans métadonnée modifiée. `build_all.py` régénère les vues contre v2.38. Recette finale : **4 passed in 0.17s**, puis **172 passed in 11.11s**. `git diff --check` est propre. Aucun commit ni push.
+- **2026-12-28, nettoyage borné du conftest** : sur choix explicite « Clean conftest fossils first », suppression du doublon identique `test_phase10_exploitability.py: TEC` et ré-ancrage de l’en-tête sur GOU_5, GOU_8 et REF_1. Contrôle AST à **27 clés uniques**, puis **4 passed in 0.17s** et **172 passed in 10.96s**. `build_all.py` confirme **28 specs / 172 tests / 175 ancres / 77 EXG**, zéro défaut d’ancrage et 42 dettes `auto` inchangées. À cette étape, aucun test n’est déplacé et le mapping n’est pas appliqué. Aucune écriture de registre, aucun commit ni push.
+- **2026-12-28, application bornée du mapping 5S2** : sur choix explicite « Apply the arbitrated test mapping », dry-run puis **26 git mv** avec SHA-256 préservé, P7 conservé sur place. Corrections bornées de l’import `core.config` dans `test_phase3_shacl_conformance.py` et du chemin du conftest dans `build_tests_registry.py`. Recette : **2 passed in 0.19s**, **4 passed in 0.17s**, **172 passed in 11.57s**, puis `VERIFY OK`. `build_all.py` confirme **28 specs / 172 tests / 175 ancres / 77 EXG / 42 dettes**. Domaines régénérés : **AR 4, CT 4, HW 12, IN 4, MET 25, QU 29, SE 33, SH 12, TEC 49**. `registry_exigences.json` v2.38 n’est pas réécrit. À cette étape, commentaires de chemins et destination P7 restent ouverts. Aucun commit ni push.
 
-**Frontière de cette version :** les corrections et la recette ont été effectuées par l’opérateur dans son clone local. Aucun commit, push, déplacement de test ou publication n’a été effectué. La prochaine étape est la revue Git de clôture de 5S1, puis un arbitrage séparé pour tout commit et pour le démarrage de 5S2.
+- **2026-12-28, arbitrage P7 et préparation bornée** : sur validation explicite de l’opérateur, l’exception P7 est identifiée comme procédurale et la destination `Moteurs_Modules_Fonctions/residential/` est actée. Le script dédié `apply_5s2_p7_residential.py` est validé par compilation et scénario synthétique avec stub Git contrôlé : dry-run sans écriture, un déplacement à hash préservé, `VERIFY OK` sur 27 destinations. **À cette étape préparatoire**, aucun déplacement réel, Git réel, pytest ou `build_all.py` n’est revendiqué ; P7 reste alors sur place dans le clone en attente de recette. Aucune écriture de registre des exigences, aucun commit ni push.
+
+- **2026-12-28, application et recette du déplacement P7** : dry-run puis un seul `git mv` vers `Moteurs_Modules_Fonctions/residential/`, SHA-256 `2a132d6f7652e50f289e9cde06ab9d783a770aeb1968a4e2c4f79c89d07ed278` préservé. Recette réelle opérateur : **4 passed in 0.19s**, **172 passed in 10.93s**, **28 specs régénérées**, **172 tests / 175 ancres / 77 EXG / 134 EXG / 42 dettes**, zéro défaut d’ancrage, registre des modules non reposé par idempotence puis `VERIFY OK` sur **27 destinations**. Racine `Test/` sans `test_*.py`, domaines inchangés et `git diff --check` propre. `registry_exigences.json` v2.38 n’est pas réécrit. Le point Mapping P7 est clos ; commentaires de chemins et MI_3 restent ouverts. Aucun commit ni push.
+- **2026-12-28, vérification puis préparation de l’ancrage MI_3 sur l’existant** : sur choix explicite « Vérifier puis ancrer l’existant », la spec MI_3 déjà présente en révision 4 est confirmée et le raccourci « spécifier MI_3 » est corrigé. Le test existant `test_exg_dem2_audit_foyer_bilan_nl` est retenu pour son contrat `POST /api/phase8/audit` JSON sans IHM. Fichier complet de **275 lignes**, SHA-256 `fd84db0b7a67a41f0ad0fcc7a462692a2d622c599a5a261ddd08425deca9b38f`, en-tête `# Exécute` de **11 EXG**, mêmes **14 tests**, seule la fonction cible modifiée. Contrôles AST et regex du builder verts ; simulation **172/176/78/134/41**. **Préparé, non recetté à cette étape** : FastAPI absent du sandbox, aucun pytest réel ou `build_all.py` revendiqué à ce moment. Recette opérateur et exclusion du vérificateur P7 figé documentées en section 10.12. Aucune spec, aucun registre des exigences, aucun commit ni push.
+
+- **2026-12-28, recette fonctionnelle de l’ancrage MI_3** : dans `mlops_314`, **1 passed in 0.43s**, **14 passed in 0.66s** et **172 passed in 11.43s**. Dry-run registre **134 EXG, 0/0/0**, compteurs **34/10**, sans modification du dépôt par ce dry-run. `build_all.py` régénère **28 specs** et confirme **172 tests / 176 ancres / 78 EXG / 134 EXG / 41 dettes**, zéro défaut d’ancrage. MI_3 est absente des 41 dettes. Registre des modules inchangé par idempotence, vues à jour et `git diff --check` silencieux. Le vérificateur P7 figé sur les anciens compteurs n’est pas rejoué. Hash destination et décompte détaillé des domaines non fournis. Aucun registre des exigences réécrit, aucun commit ni push.
+
+- **2026-12-28, pré-inventaire du nettoyage documentaire 5S2** : sur arbitrage explicite de l’opérateur, outil de **383 lignes** validé par compilation, fixture de **10 fichiers** et reconstruction de **47 fichiers dont 27 tests**, toutes empreintes avant/après inchangées. Pré-inventaire : **16 chemins complets + 1 basename**, **1 spec**, **2 lignes config.py**, **4 prose + 1 métrique à revoir**, **0 import legacy top-level** dans les sources examinées. Outil en lecture seule livré dans le canvas « Inventaire 5S2 du nettoyage borné », SHA-256 `de7d9285d6fd0348490571b45d637aa21e5bab2255c86656e26344804920c646`. **Confirmation du clone requise, aucune correction appliquée**, aucun pytest ou registre réel revendiqué pour ce geste.
+
+- **2026-12-28, inventaire réel et spécification de 5S2-CLEAN-1** : le rapport du clone confirme **90 fichiers Python / 27 tests**, registre **v2.38** et compteurs **172/176/78/134/41**. Après exclusion des faux positifs et des cibles non résolues, le geste est spécifié à **27 remplacements dans 27 fichiers** : 17 en-têtes, 7 puces de specs, 1 métrique courante, 1 insertion datée dans `config.py` et 1 import legacy avec alias. Contrats dry-run/apply/verify, SHA-256, sauvegardes `/tmp` et arrêt sur divergence définis **avant le code**. Aucune correction appliquée, aucun pytest ou Git réel revendiqué pour cette version, aucun commit ni push.
+
+- **2026-12-28, livraison de l’outil 5S2-CLEAN-1 après spécification** : script complet de **688 lignes**, SHA-256 `2835694c6171275a2c28aeb4f13af4f03e73efd9efcabf50014a89ee2acbff69`, publié dans le Canvas « Nettoyage borné 5S2 : dry-run, apply, verify ». Compilation et **5 scénarios sur fixture** réussis, y compris CRLF, arrêt sur hash ou plan divergent et rollback après échec simulé. Le dry-run produit les chaînes exactes et les SHA-256 avant/après ; apply exige ce plan et sauvegarde dans `/tmp`. **Aucun apply, pytest, dry-run de registre, build_all ou Git réel dans le clone n’est revendiqué pour cette livraison.** Aucun commit ni push.
+
+- **2026-12-29, refus du dry-run initial et correction canonique de 5S2-CLEAN-1** : hash initial conforme, mais dry-run refusé sans écriture sur deux indentations absentes du rapport nettoyé. La spec fournie confirme deux tabulations réelles à la ligne 281 ; `fetch_models.py:9` porte quatre espaces. Addendum spécifié avant code, puis version complète corrigée de **688 lignes**, SHA-256 `ed4a03149d5a6d080c2663b4c9f153230f72d279f920f15aa9cf30a7a17022b7`. Cinq scénarios de fixture rejoués avec assertions d’indentation explicites. **Nouveau dry-run opérateur requis, aucun apply réel, aucun commit ni push.**
+
+- **2026-12-29, dry-run corrigé réel et revue avant apply** : hash `ed4a0314…22b7` confirmé par l’opérateur, **27 remplacements dans 27 fichiers** validés sans écriture du dépôt. Rapport complet relu : chaînes, indentations, chemins réels, exclusions et 27 couples de hashes conformes ; hash avant P7 retrouvé à `2a132d6f…d278`. **Apply puis verify autorisés sur `/tmp/cleanup_5s2_plan.json` avec sauvegardes `/tmp/cleanup_5s2_backup_20261229`**, sous réserve de retour des preuves avant recette. Aucun apply réel encore revendiqué, aucun commit ni push.
+
+- **2026-12-29, apply et verify réels de 5S2-CLEAN-1** : sur le plan relu, **27 remplacements appliqués dans 27 fichiers**, sauvegardes et plan conservés dans `/tmp/cleanup_5s2_backup_20261229`, rapport `/tmp/cleanup_5s2_apply.md`. Verify confirme les **27 hashes après et nouveaux blocs**, sans écrire. Recette fonctionnelle, registre, vues et Git maintenant requise ; aucun commit ni push.
+
+- **2026-12-29, recette 5S2-CLEAN-1 verte, revue Git ouverte** : **113 passed in 11.35s** sur les 17 fichiers puis **172 passed in 12.07s**. Dry-run registre **134 EXG, 0/0/0**, 34/10, sans écriture. `build_all.py` : **28 specs**, **172/176/78/134/41**, zéro fantôme, non-conformité ou test nu, vues à jour. Hash `registry_exigences.json` inchangé à `00f65192…934e`, verify post-génération OK sur 27 fichiers et `git diff --check` sans erreur. Clôture suspendue : absence de `fetch_models.py` dans le status à expliquer, diffs générés à relire et rapport d’inventaire non suivi à arbitrer. Aucun commit ni push.
+
+- **2026-12-29, revue Git et arbitrage `fetch_models.py`** : audit exhaustif du diff généré de **1 208 lignes**, limité aux quatre fichiers demandés, sans changement inattendu. `registry_modules.json` reflète le passage de `config.py` de **257 à 259 LOC** ; `registry_tests.json` et les deux vues reflètent v2.38, MI_3, les compteurs **176/78/41** et les **123 transitions de domaine** déjà recettées. Diff accepté. L’opérateur confirme le déplacement du rapport d’inventaire vers `/tmp/inventory_5s2_cleanup_clone.md`. Il arbitre que le source `fetch_models.py` doit être suivi par Git, que seules les données volumineuses restent exclues et que l’import corrigé vers `core.config` est conservé. **Correctif `.gitignore` à spécifier avant code, aucun déplacement vers `core/` acté, 5S2 toujours ACTIVE, aucun staging, commit ou push.**
+
+- **2026-12-29, inventaire models et livraison de 5S2-CLEAN-1-GIT-1** : `.gitignore` figé à `25fb96a6…30f6`, `fetch_models.py` à `26cf02be…b86c`, aucun source models déjà suivi, **15 fichiers dont 14 dans le cache de 1,8 G** et seul `fetch_models.py` hors cache. L’opérateur valide le correctif sur place. Spécification puis outil complet de **568 lignes**, SHA-256 `1cc2d6ea…322e4`, publiés dans le Canvas « Correctif Git 5S2 : suivre fetch_models.py, ignorer le cache ». Compilation et **9 scénarios verts avec double Git contrôlé**, aucun vrai Git disponible dans le sandbox. **Dry-run réel requis avant toute revue apply, aucun apply, staging, commit ou push.** Contrôle séparé : le rapport est absent du dépôt mais `/tmp/inventory_5s2_cleanup_clone.md` est introuvable, sans conclusion de suppression déduite.
+
+- **2026-12-29, dry-run réel de 5S2-CLEAN-1-GIT-1 accepté** : hash outil `1cc2d6ea…322e4` conforme, `.gitignore` avant `25fb96a6…30f6`, candidat `cab9a08e…acd8`, source inchangé `26cf02be…b86c`, index figé `fce6201f…3568`. Le vrai Git temporaire confirme source visible et **14/14 caches ignorés** ; le diff supprime seulement la ligne globale. **Apply puis verify autorisés sur `/tmp/cleanup_5s2_gitignore_20261229_plan.json`**, sans staging, commit ou push. Le rapport satellite est retrouvé sous `/tmp/inventory_5s2_cleanup.md`, hors du dépôt.
+
+- **2026-12-29, apply et verify réels de 5S2-CLEAN-1-GIT-1 conformes** : une ligne supprimée, sauvegarde `/tmp/cleanup_5s2_gitignore_backup_20261229`, verify OK sur source visible, **14/14 caches ignorés** et index inchangé. `.gitignore` atteint `cab9a08e…acd8`, `fetch_models.py` reste à `26cf02be…b86c`, status conforme avec source `??` non indexé et cache `!!`, `git diff --check` silencieux. **Recette AST puis 172 passed et verify final requis, aucun staging, commit, push ou build_all.**
+
+- **2026-12-29, recette finale de 5S2-CLEAN-1-GIT-1 verte** : AST de l’import `core.config` OK, **172 passed in 11.90s**, verify après tests OK sur suppression unique, source visible, **14/14 caches ignorés** et index inchangé, `git diff --check` silencieux. **Revue du status global et des stats de diffs après tests requise avant clôture documentaire du geste borné**, sans staging, commit ou push. Les 41 dettes `auto` maintiennent 5S2 ACTIVE.
+
+- **2026-12-29, clôture documentaire de 5S2-CLEAN-1 et 5S2-CLEAN-1-GIT-1** : revue globale sans sous-produit inattendu, index inchangé à `fce6201f…3568` avec **27 renommages purs 0/0**, `.gitignore` `cab9a08e…acd8`, source `26cf02be…b86c`, `git diff --check` silencieux et rapport satellite localisé sous `/tmp/inventory_5s2_cleanup.md`. **Les deux gestes bornés sont CLOSE sur preuves, sans intégration Git** : `.gitignore` reste non indexé, `fetch_models.py` reste `??`, aucun staging supplémentaire, commit ou push. La brique 5S2 reste **ACTIVE** avec 41 dettes `auto`. Version canonique du carnet publiée pour recopie et contrôle de hash.
+
+**Frontière de cette version :** les commandes et preuves ont été exécutées par l’opérateur dans son clone local. Le ré-ancrage SSOT, le correctif P7 sur place, le nettoyage borné du conftest, le mapping de **26 fichiers** puis le déplacement borné de P7 sont recettés. **`test_phase7_residential.py` est désormais dans `Moteurs_Modules_Fonctions/residential/`**, avec SHA-256 préservé, **4 passed in 0.19s**, **172 passed in 10.93s** et `VERIFY OK` sur **27 destinations** ; la racine `Test/` ne contient plus de `test_*.py`. Le registre des exigences **v2.38 reste publié localement**, avec dry-run post-publication historique 0/0/0 puis dry-run MI_3 **0/0/0**. Il n’est réécrit ni pendant le mapping, ni pendant le geste P7, ni pendant le geste MI_3. `registry_tests.json` et les vues sont régénérés par `build_all.py`, le registre des modules est inchangé par idempotence. Le dernier état réel est **172 tests / 176 ancres / 78 EXG / 134 EXG / 41 dettes `auto`**. Le point Mapping P7 est clos et **MI_3, déjà spécifiée, est recettée fonctionnellement sur le test existant en section 10.12**. Le nettoyage documentaire a un **pré-inventaire en section 10.13**, puis un **inventaire réel, une spécification et un outil 5S2-CLEAN-1 validé sur fixture en section 10.14**, avec **dry-run initial refusé sans écriture, version corrigée `ed4a0314…22b7` en section 10.14.1 puis dry-run réel relu en section 10.14.2 et apply/verify réels réussis en section 10.14.3** ; **les 27 corrections sont appliquées et vérifiées, la recette fonctionnelle est verte en section 10.14.4, le diff généré est accepté en section 10.14.5, le correctif 5S2-CLEAN-1-GIT-1 est validé sur fixture en section 10.14.6, son dry-run réel est accepté en section 10.14.7 et apply/verify ainsi que les contrôles Git sont conformes en section 10.14.8, la recette corrective est verte en section 10.14.9 et la revue Git globale est acceptée en section 10.14.10 : **5S2-CLEAN-1 et 5S2-CLEAN-1-GIT-1 sont CLOSE documentairement, sans intégration Git**. Le rapport satellite est retrouvé hors du dépôt sous `/tmp/inventory_5s2_cleanup.md`. Restent les archives modifiées et les non-suivis hors périmètre. Le hash du fichier MI_3 destination n’est pas fourni et n’est pas déduit ; le décompte des transitions de domaine du diff généré est documenté en section 10.14.5. La brique 5S2 reste active. Aucun nouveau commit ou push n’est consigné.

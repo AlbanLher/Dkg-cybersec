@@ -1,14 +1,18 @@
 """
-03-Application/Test/test_mcp_server.py
+03-Application/Test/Socle_Transverse/test_mcp_server.py
 Tests unitaires pour le serveur MCP (Model Context Protocol) central.
 Valide l'enregistrement des ressources et l'exécution standardisée des outils (Tools).
 """
 
 import sys
-from pathlib import Path
 import pytest
 
-sys.path.append(str(Path(__file__).resolve().parent.parent / "core"))
+# Ré-ancrage SSOT 5S2 (27/12/2026) : racine résolue par le SSOT, plus par
+# __file__. Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
+# Amorçage sys.path porté par le conftest racine.
+from core.config import DIR_APP
+
+sys.path.append(str(DIR_APP / "core"))
 from mcp_server import DKGMCPRegistry
 
 

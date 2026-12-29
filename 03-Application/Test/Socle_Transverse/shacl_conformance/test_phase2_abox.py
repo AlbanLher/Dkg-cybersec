@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-test_phase2_quality.py
+test_phase2_abox.py
 Suite de tests d'intégration, d'intégrité référentielle et de recette SHACL (Phase 2).
 Aligné sur les spécifications SPEC-SOCLE, SPEC-TECH et SPEC-METIER.
 Respect strict de la règle SSOT : uniquement des constantes issues de config.py.
@@ -12,10 +12,9 @@ import pytest
 from rdflib import Graph
 from pyshacl import validate
 
-# 1. Ancrage sys.path vers 03-Application/ pour importer config.py (EXG-OR-05)
-APP_DIR = Path(__file__).resolve().parent.parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+# Ré-ancrage SSOT 5S2 (27/12/2026) : l'amorçage de sys.path vers 03-Application/
+# est porté par le conftest racine ; ce module ne calcule plus de chemin par
+# __file__. Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
 
 # Import exclusif des constantes déclarées dans config.py
 from core.config import (

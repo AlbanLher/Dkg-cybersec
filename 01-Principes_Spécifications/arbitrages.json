@@ -244,5 +244,13 @@
     "objet": "Lot B 5S1 — compteurs d’arbitrages",
     "decision": "Distinguer les entrées déclarées des opérations machine réellement appliquées, contrôler ces métadonnées au dry-run et reconnaître decision absorbee.",
     "motif": "L’ancienne métadonnée arbitrations_applied comptait len(arbitrations), y compris les entrées documentaires."
+  },
+  {
+    "uid": "EXG-TEC-P07-MI_2",
+    "champ": "recette",
+    "valeur_spec": "inspection",
+    "valeur_registre": "auto",
+    "date": "2026-12-28",
+    "motif": "Preuve PyTest hors ligne de la relecture JSON dynamique et du refus des sources hors TLP:CLEAR avant réseau. Les champs critere et test sont alignés dans la spec source. Publication du registre séparée après dry-run et recette verte."
   }
 ]

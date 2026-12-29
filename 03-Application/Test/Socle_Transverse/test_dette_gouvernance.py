@@ -19,12 +19,11 @@ import pytest
 from rdflib import Graph, URIRef, Literal
 from pyshacl import validate
 
-# Ancrage sys.path vers 03-Application/ (EXG-OR-05, même convention que test_phase2_abox)
-APP_DIR = Path(__file__).resolve().parent.parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
-
+# Ré-ancrage SSOT 5S2 (27/12/2026) : sys.path amorcé par le conftest racine,
+# chemins résolus par le SSOT, plus par __file__.
+# Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
 from core.config import (
+    DIR_APP,
     DKGConfig,
     TBOX_REF_SOCLE_PATH,
     SHACL_REF_SOCLE_PATH,
@@ -46,7 +45,7 @@ def test_exg_gou_5_ssot_config_contrat():
     et chemins dérivés depuis une seule racine (pas de constantes éparses)."""
     cfg = DKGConfig()
     # 1. racine unique : toutes les propriétés répertoires dérivent de dir_app
-    assert cfg.dir_app == Path(__file__).resolve().parent.parent
+    assert cfg.dir_app == DIR_APP
     assert cfg.dir_root == cfg.dir_app.parent
     assert cfg.dir_data == cfg.dir_root / "02-Donnees"
     # 2. les chemins module-level du SSOT sont cohérents avec l instance
@@ -61,7 +60,7 @@ def test_exg_gou_5_ssot_config_contrat():
 def test_exg_gou_5_ssot_env_override(monkeypatch):
     """EXG-FWK-P1-GOU_5 : le SSOT reste pilotable par variable d environnement
     (DKG_DIR_APP) — priorité env > défaut, sans modifier le code."""
-    app_dir = str(Path(__file__).resolve().parent.parent)
+    app_dir = str(DIR_APP)
     monkeypatch.setenv("DKG_DIR_APP", app_dir)
     cfg = DKGConfig()
     assert str(cfg.dir_app) == app_dir, "Override DKG_DIR_APP ignoré par le SSOT"
@@ -166,7 +165,7 @@ la contrainte est active sous CWA, pas décorative."""
 import json
 import re as _re
 
-REPO_ROOT = APP_DIR.parent
+REPO_ROOT = DIR_APP.parent
 ATELIER_011_PATH = REPO_ROOT / "01-Principes_Spécifications" / "ATELIER.md"
 REGISTRY_PATH = REPO_ROOT / "01-Principes_Spécifications" / "registry_exigences.json"
 

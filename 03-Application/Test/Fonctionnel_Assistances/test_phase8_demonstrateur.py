@@ -1,4 +1,4 @@
-# 03-Application/Test/test_phase8_demonstrateur.py
+# 03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py
 """
 Suite de tests d'intégration et de recette backend Phase 8 — v2 migrée.
 Traçabilité : EXG-MET-P8-DEM_1, DEM_2, DEM_3, DEM_5 (audit trail),

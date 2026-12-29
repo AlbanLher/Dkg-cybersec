@@ -127,7 +127,7 @@ class SPARQLQueryResponse(BaseModel):
 
 - **Scripts de Génération / Exécution** : `03-Application/Phase6/generate_phase6_gateway.py`
     
-- **Suites de Tests Associées** : `03-Application/Test/test_phase6_gateway.py`
+- **Suites de Tests Associées** : `03-Application/Test/Moteurs_Modules_Fonctions/gateway/test_phase6_gateway.py`
     
 - **Artefacts Produits** : `02-Donnees/Snapshots_Phases/Phase6_API_Gateway/api_gateway_audit.log`
     

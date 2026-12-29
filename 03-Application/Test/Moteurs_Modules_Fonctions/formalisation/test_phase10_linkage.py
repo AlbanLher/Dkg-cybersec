@@ -1,4 +1,4 @@
-# 03-Application/Test/test_phase10_linkage.py
+# 03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_linkage.py
 """
 3-TEST — chaîne P10, brique LKG_1 (statut de jointure des findings) —
 Recette : EXG-FWK-P10-LKG_1

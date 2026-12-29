@@ -1,4 +1,4 @@
-# 03-Application/Test/test_hitm_gateway.py
+# 03-Application/Test/Moteurs_Modules_Fonctions/hitm_gateway/test_phase9_hitm_gateway.py
 """
 TEST — sas hitm_gateway (brique C1, P9) — recette/EXG :
   EXG-FWK-P9-GTW_1 (exposition API+MCP du sas), GTW_2 (régimes d'écriture,

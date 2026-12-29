@@ -1,8 +1,8 @@
 {
-  "version": "2.37",
+  "version": "2.38",
   "generated": "build_registry.py",
-  "arbitrations_declared": 33,
-  "arbitrations_applied": 9,
+  "arbitrations_declared": 34,
+  "arbitrations_applied": 10,
   "exigences": [
     {
       "id": "EXG-FWK-P1-GOU_1",
@@ -1171,9 +1171,9 @@
       "core": true,
       "phase": "P7",
       "titre": "Isolation TLP & Config Externe",
-      "critere": "Respect de la ségrégation et lecture dynamique des sources via JSON[cite: 6].",
-      "test": "Audit de code & Logs",
-      "recette": "inspection",
+      "critere": "Respect de la ségrégation TLP:CLEAR et lecture dynamique des sources JSON à chaque exécution.",
+      "test": "PyTest hors ligne avec sources JSON temporaires et HTTP simulé",
+      "recette": "auto",
       "spec_source": "SPC-TEC-P07-micro_agents_residential_01"
     },
     {

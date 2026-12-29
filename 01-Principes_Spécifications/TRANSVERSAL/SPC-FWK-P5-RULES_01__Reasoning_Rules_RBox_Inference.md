@@ -166,7 +166,7 @@ Tout triplet déduit croisant une entité `TLP:CLEAR` (CTI) et une entité `TLP:
 
 - **Scripts de Génération / Exécution** : `03-Application/Phase5/reasoning_engine.py`
     
-- **Suites de Tests Associées** : `03-Application/Tests/test_phase5_inference.py`
+- **Suites de Tests Associées** : `03-Application/Test/Moteurs_Modules_Fonctions/reasoning_engine/test_phase5_inference.py`
     
 - **Artefacts Produits** : `02-Donnees/Snapshots_Phases/Phase5/DKG_ABox_Infered.ttl`
     

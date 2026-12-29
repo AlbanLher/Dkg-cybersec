@@ -1,4 +1,4 @@
-# 03-Application/Test/test_eol_engine.py
+# 03-Application/Test/Moteurs_Modules_Fonctions/eol_engine/test_phase9_eol_engine.py
 """
 Recette brique C2 — moteur EOL (EXG-FWK-P9-EOL_1, EOL_2, EOL_3, FRG_1,
 GTW_2) + greffon audit_engine V4. Sandbox : tous les chemins SSOT

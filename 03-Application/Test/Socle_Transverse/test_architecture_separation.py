@@ -1,4 +1,4 @@
-# 03-Application/Test/test_architecture_separation.py
+# 03-Application/Test/Socle_Transverse/test_architecture_separation.py
 """
 TEST — loi de séparation brique/application (EXG-inc_1, Exigence Intégrité
 d'Architecture) — recette/EXG : inc_1 « interdiction du monolithique ».
@@ -11,7 +11,12 @@ Aucune écriture, aucun réseau : lecture pure des sources.
 """
 from pathlib import Path
 
-APP_DIR = Path(__file__).resolve().parents[1]   # 03-Application/
+# Ré-ancrage SSOT 5S2 (27/12/2026) : racine résolue par le SSOT, plus par
+# __file__. Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
+# Amorçage sys.path porté par le conftest racine.
+from core.config import DIR_APP
+
+APP_DIR = DIR_APP   # 03-Application/
 CORE_DIR = APP_DIR / "core"
 API_DIR = APP_DIR / "api"
 PHASES_DIR = APP_DIR / "phases"

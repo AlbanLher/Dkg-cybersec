@@ -1,11 +1,27 @@
 # conftest.py — fixtures TBox/SHACL & marquage automatique par domaine officiel.
-# Exécute EXG-OR-* (Organisation & Processus : traçabilité Cycle en V / Spec-Driven).
+# Couvre EXG-FWK-P1-GOU_5 (SSOT), EXG-FWK-P1-GOU_8 (domaines) et EXG-FWK-P11-REF_1 (D-6).
 # Révision 2026-11-17 : ajout mapping test_phase8_demonstrator.py (MET, officialisé),
 # avertissement explicite pour fichier non mappé (règle « aucune erreur silencieuse »).
 # Révision 2026-11-24 : ajout mapping test_eol_engine.py (TEC — brique C2/P9,
 # EXG-FWK-P9-EOL_1/2/3 + FRG_1 + GTW_2 : moteur core, domaine Core Framework).
+import sys
+from pathlib import Path
+
 import pytest
 from rdflib import Graph
+
+# Geste 5S2 « ré-ancrage SSOT » (27/12/2026, implantation corrigée le 28/12/2026)
+# Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
+# Amorçage UNIQUE de sys.path vers 03-Application/. Le présent conftest reste à
+# la racine de 03-Application/ (invariant préservé par la ventilation des tests) :
+# la racine applicative est donc son propre dossier, indépendamment de la profondeur
+# des fichiers de tests. Ces derniers résolvent leurs chemins par core.config.DIR_APP.
+_APP_DIR = Path(__file__).resolve().parent
+if not (_APP_DIR / "core" / "config.py").is_file():
+    raise RuntimeError(f"conftest.py mal placé : core/config.py introuvable depuis {_APP_DIR}")
+if str(_APP_DIR) not in sys.path:
+    sys.path.insert(0, str(_APP_DIR))
+
 from core.config import DIR_COFFRE_TBOX_AMBER, TBOX_REF_SOCLE_PATH, SHACL_REF_SOCLE_PATH
 
 @pytest.fixture(scope="session")
@@ -53,7 +69,6 @@ FILE_DOMAIN_MAPPING = {
     "test_phase9_eol_engine.py": "TEC",         # Moteur EOL (ex test_eol_engine.py)
     "test_phase10_reachability.py": "TEC",      # Moteur atteignabilité P10 (REQ_1, BQ6)    
     "test_phase10_exposition.py": "SH",         # TBox exposition P10 (TBX_1/2) — recettes SHACL + SPARQL
-    "test_phase10_exploitability.py": "TEC",    # Moteur exploitabilité P10 (MET_1, BQ5)
     "test_phase10_exploitability.py": "TEC",    # Moteur exploitabilité P10 (MET_1, BQ5)
     "test_phase10_linkage.py": "QU",            # Chaîne formalisation P10 (LKG_1) — Qualité & Explicabilité
     "test_phase10_formalisation.py": "QU",      # Formalisation des implicites P10 (LKG_2) — Qualité & Explicabilité

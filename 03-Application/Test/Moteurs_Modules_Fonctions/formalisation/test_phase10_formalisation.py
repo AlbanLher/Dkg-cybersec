@@ -1,4 +1,4 @@
-# 03-Application/Test/test_phase10_formalisation.py
+# 03-Application/Test/Moteurs_Modules_Fonctions/formalisation/test_phase10_formalisation.py
 """
 3-TEST — chaîne P10, brique LKG_2 (formalisation des implicites moteur) —
 Recette : EXG-FWK-P10-LKG_2

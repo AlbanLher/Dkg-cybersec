@@ -1,5 +1,5 @@
 """
-03-Application/Test/test_phase5_mitm.py
+03-Application/Test/Moteurs_Modules_Fonctions/mitm_engine/test_phase5_mitm.py
 
 Suite de tests automatisés Pytest pour l'Agent MITM & la Consolidation SKOS (Phase 5).
 Valide la conformité aux exigences SPC-TEC-P5-CONSO_01 :
@@ -25,10 +25,9 @@ from pathlib import Path
 from _pytest.monkeypatch import MonkeyPatch
 from rdflib import Graph, URIRef, Literal, RDF, SKOS, OWL
 
-# Ancrage dynamique du dossier 03-Application dans le PYTHONPATH
-APP_DIR = Path(__file__).resolve().parent.parent
-if str(APP_DIR) not in sys.path:
-    sys.path.insert(0, str(APP_DIR))
+# Ré-ancrage SSOT 5S2 (27/12/2026) : l'amorçage de sys.path vers 03-Application/
+# est porté par le conftest racine ; ce module ne calcule plus de chemin par
+# __file__. Couvre EXG-FWK-P1-GOU_5 (SSOT) et EXG-FWK-P11-REF_1 (D-6).
 
 from core.config import (
     DKG_TBOX,
