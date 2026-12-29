@@ -1,7 +1,7 @@
 ---
 type: spec
 reference: SPC-FWK-P1-GOUV_01
-revision: 4
+revision: 5
 titre: SPC-FWK-P1-GOUVERNANCE 01
 titre_court: GOUV
 phase_code: P1
@@ -190,9 +190,9 @@ exigences:
   - id: EXG-FWK-P1-GOU_33
     domaine: OR
     core: true
-    titre: Nommage des fichiers de test
-    critere: "Tout fichier de test suit le schéma test_phase<N>_<suite>.py ; la phase dans le nom rend le fichier auto-localisable."
-    test: 04-Scripts/build_tests_registry.py (giron)
+    titre: Localisabilité et stabilité des fichiers de test
+    critere: "Tout fichier test_*.py possède un basename unique dans 03-Application/Test/ et est rangé dans la famille qui porte sa recette : assistance fonctionnelle, moteur/module/fonction, interface d’intégration ou socle transverse. La phase et les EXG recettées sont déclarées dans les docstrings et les registres, jamais déduites du nom du fichier. Tout déplacement suit un mapping arbitré et préserve les ancres."
+    test: "04-Scripts/build_tests_registry.py ; contrôles positif et négatifs dans 03-Application/Test/Socle_Transverse/test_dette_gouvernance.py"
     recette: auto
   - id: EXG-FWK-P1-GOU_34
     domaine: OR
@@ -398,7 +398,7 @@ Toute exigence doit respecter la forme regex : `^EXG-([A-Z]{2,4})-[0-9]{2,3}$` (
 | `EXG-FWK-P1-GOU_30` | OR | ✅ | La saga précède, les specs font foi | Le scénario est l'amont narratif de la Roadmap et ne déclare aucune exigence ; toute exigence vit dans les specs et le registre. | 04-Scripts/build_registry.py (aucune EXG hors specs) | auto |
 | `EXG-FWK-P1-GOU_31` | OR | ✅ | Centralisation des arbitrages | Les décisions d'arbitrage vivent uniquement dans arbitrages.json ; les specs les matérialisent par ligne datée, UID barré et renvoi, sans dupliquer le motif. | 04-Scripts/build_registry.py (application des arbitrages) | auto |
 | `EXG-FWK-P1-GOU_32` | OR | ✅ | Builder fail-fast | Frontmatter YAML invalide ou spec collectée avec zéro exigence interrompt le build ; aucune perte silencieuse n'est tolérée. | 04-Scripts/build_registry.py (code d'erreur) | auto |
-| `EXG-FWK-P1-GOU_33` | OR | ✅ | Nommage des fichiers de test | Tout fichier de test suit le schéma test_phase<N>_<suite>.py ; la phase dans le nom rend le fichier auto-localisable. | 04-Scripts/build_tests_registry.py (giron) | auto |
+| `EXG-FWK-P1-GOU_33` | OR | ✅ | Localisabilité et stabilité des fichiers de test | Tout fichier test_*.py possède un basename unique dans 03-Application/Test/ et est rangé dans la famille qui porte sa recette : assistance fonctionnelle, moteur/module/fonction, interface d’intégration ou socle transverse. La phase et les EXG recettées sont déclarées dans les docstrings et les registres, jamais déduites du nom du fichier. Tout déplacement suit un mapping arbitré et préserve les ancres. | 04-Scripts/build_tests_registry.py ; contrôles positif et négatifs dans 03-Application/Test/Socle_Transverse/test_dette_gouvernance.py | auto |
 | `EXG-FWK-P1-GOU_34` | OR | ✅ | La preuve rejoint la déclaration | Un test qui recette un comportement déclaré nulle part n'est pas rattachable par complaisance : le comportement est d'abord déclaré dans la spec compétente, puis le test l'ancre. | 04-Scripts/build_vue_ancrages.py (ancres fantômes à zéro) | auto |
 | `EXG-FWK-P1-GOU_35` | OR | ✅ | Giron unique des tests | Tout fichier test_*.py vit dans 03-Application/Test/ ; le registre scanne tout 03-Application et signale tout test hors giron. | 04-Scripts/build_tests_registry.py (violations giron) | auto |
 | `EXG-FWK-P1-GOU_36` | OR | ✅ | Frontmatter = Référence unique | La déclaration d'une exigence vit une seule fois, dans le frontmatter de sa spec ; la table §4 est une vue générée (marqueurs GENERATED) jamais éditée ; même loi pour toute future représentation. | 04-Scripts/build_tables_specs.py (marqueurs GENERATED) | auto |

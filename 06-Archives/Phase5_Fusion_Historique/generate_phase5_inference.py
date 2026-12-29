@@ -17,9 +17,9 @@ if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
 from core.config import (
-    TBOX_MASTER_PATH,
+    TBOX_REF_SOCLE_PATH,
     ABOX_RED_PATH,
-    ABOX_CTI_PATH,
+    ABOX_EXT_CTI_PATH,
     RULES_MASTER_PATH,
     ABOX_INFERED_PATH,
     ABOX_INFERED_MD_PATH,
@@ -62,9 +62,9 @@ def run_pipeline():
     bind_mandatory_prefixes(full_graph)
 
     paths_to_load = [
-        ("TBox Master incluant SKOS (TLP:AMBER)", TBOX_MASTER_PATH),
+        ("TBox Master incluant SKOS (TLP:AMBER)", TBOX_REF_SOCLE_PATH),
         ("ABox Interne (TLP:RED)", ABOX_RED_PATH),
-        ("ABox CTI Externe (TLP:CLEAR)", ABOX_CTI_PATH),
+        ("ABox CTI Externe (TLP:CLEAR)", ABOX_EXT_CTI_PATH),
         ("Règles Master (TLP:AMBER)", RULES_MASTER_PATH)
     ]
 
@@ -115,8 +115,8 @@ def run_pipeline():
     # 4. Validation SHACL Finale de Conformité
     print("[+] Validation SHACL finale sur le graphe unifié...")
     shacl_shapes = Graph()
-    if Path(TBOX_MASTER_PATH).exists():
-        shacl_shapes.parse(str(TBOX_MASTER_PATH), format="ttl")
+    if Path(TBOX_REF_SOCLE_PATH).exists():
+        shacl_shapes.parse(str(TBOX_REF_SOCLE_PATH), format="ttl")
 
     final_conforms, _, final_report = pyshacl.validate(
         data_graph=full_graph,

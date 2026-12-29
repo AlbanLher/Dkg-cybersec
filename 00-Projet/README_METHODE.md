@@ -165,7 +165,7 @@ rôles du LLM et de l'humain, respect du SSOT, bornes des scripts d'une phase.)*
 
 **L'objectif de la couverture : recetter en `auto` au maximum.** Les docstrings d'ancrage (`Recette : EXG-…`) et le marquage pytest sont là pour aider **la gestion et la vérification de la couverture** : chaque test déclare l'exigence qu'il prouve, les registres générés en font l'index, l'ATELIER en fait la lecture.
 
-Tout test vit dans le giron unique `03-Application/Test/` (`EXG-FWK-P1-GOU_35`), sous le nom `test_phase<N>_<suite>.py` (`EXG-FWK-P1-GOU_33`).
+Tout fichier `test_*.py` vit sous `03-Application/Test/` (`EXG-FWK-P1-GOU_35`), avec un basename unique dans la famille fonctionnelle ou architecturale de sa recette (`EXG-FWK-P1-GOU_33`). La phase et les EXG recettées sont portées par les docstrings et les registres, pas par un préfixe `test_phase<N>` dans le nom du fichier.
 
 **L'ancrage** (`EXG-FWK-P1-GOU_9`) : le docstring de la fonction, UID registre en tête — le nom du fichier ne fonde rien, sans le docstring la fonction remonte en orphelin :
 
@@ -233,6 +233,7 @@ Le triptyque du projet : **le LLM propose, le graphe garantit, l'humain arbitre.
 - **La Release est un acte d'INTÉGRATION, au jugé de l'opérateur** : elle se pose quand le démonstrateur montre du nouveau à l'humain (P8 en est l'exemple) ; les phases briques n'en produisent normalement pas — donc **P9 n'en porte pas, votre réflexe était juste** — mais aucune règle stricte : la main reste à l'opérateur, au cas par cas, tel qu'arbitré.
 - **Contenu normé** : titre `V<vague>-P<phase>`, notes avec étape du fil directeur, plancher NonReg observé, version du registre, commit de tête — une Release devient un témoin rejouable, pas un simple repère.
 - **Branche unique par défaut** (`main` toujours livrable : plancher au commit + CI en garde) ; la branche reste l'exception motivée : un chantier long cassant le plancher (la dette B2, le futur benchmark P11) ouvre une éphémère `chantier/<nom>` à clôture tracée, sinon pas de branche.
+- Les sorties du hook ou de `build_all.py` sont relues par l’auteur et incluses dans le même commit que leurs sources. Les tables et vues `GENERATED` ne sont jamais éditées manuellement.
 
 ## Règles transverses
 

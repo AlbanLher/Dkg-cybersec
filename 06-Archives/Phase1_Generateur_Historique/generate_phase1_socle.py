@@ -12,9 +12,9 @@ if str(DIR_APP) not in sys.path:
 # Import exclusif des constantes validées à l'étape A
 from core.config import (
     DIR_SNAPSHOT_P1,
-    DIR_MASTER_TBOX,
-    TBOX_MASTER_PATH,
-    SHACL_MASTER_PATH,
+    DIR_COFFRE_TBOX_AMBER,
+    TBOX_REF_SOCLE_PATH,
+    SHACL_REF_SOCLE_PATH,
     DKG_TBOX,
     DKG_DATA,
     RDF,
@@ -239,13 +239,13 @@ def main():
     print("Exécution Phase 1 : Replay -> Safe Sync Master...")
     
     DIR_SNAPSHOT_P1.mkdir(parents=True, exist_ok=True)
-    DIR_MASTER_TBOX.mkdir(parents=True, exist_ok=True)
+    DIR_COFFRE_TBOX_AMBER.mkdir(parents=True, exist_ok=True)
 
     # Dérivation dynamique des noms d'artefacts via les constantes Path de config.py (EXG-OR-05)
-    tbox_snapshot_ttl = DIR_SNAPSHOT_P1 / TBOX_MASTER_PATH.name
-    tbox_snapshot_json = DIR_SNAPSHOT_P1 / TBOX_MASTER_PATH.with_suffix(".json").name
-    tbox_snapshot_md = DIR_SNAPSHOT_P1 / TBOX_MASTER_PATH.with_suffix(".md").name
-    shacl_snapshot_ttl = DIR_SNAPSHOT_P1 / SHACL_MASTER_PATH.name
+    tbox_snapshot_ttl = DIR_SNAPSHOT_P1 / TBOX_REF_SOCLE_PATH.name
+    tbox_snapshot_json = DIR_SNAPSHOT_P1 / TBOX_REF_SOCLE_PATH.with_suffix(".json").name
+    tbox_snapshot_md = DIR_SNAPSHOT_P1 / TBOX_REF_SOCLE_PATH.with_suffix(".md").name
+    shacl_snapshot_ttl = DIR_SNAPSHOT_P1 / SHACL_REF_SOCLE_PATH.name
     synthetic_snapshot_ttl = DIR_SNAPSHOT_P1 / "synthetic_qualification.ttl"
 
     # 1. Écriture initiale dans Snapshot (Principe de Replay)
@@ -266,10 +266,10 @@ def main():
 
     # 2. Synchronisation sécurisée vers Master_Transversal (EXG-OR-06)
     for file in DIR_SNAPSHOT_P1.glob("*.*"):
-        shutil.copy(file, DIR_MASTER_TBOX / file.name)
+        shutil.copy(file, DIR_COFFRE_TBOX_AMBER / file.name)
         
     print(f"✅ Génération Snapshot validée : {DIR_SNAPSHOT_P1}")
-    print(f"✅ Safe Sync Master effectuée   : {DIR_MASTER_TBOX}")
+    print(f"✅ Safe Sync Master effectuée   : {DIR_COFFRE_TBOX_AMBER}")
 
 
 if __name__ == "__main__":

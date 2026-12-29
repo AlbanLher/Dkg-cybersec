@@ -48,7 +48,7 @@ Fichiers à joindre : ci-dessous ; à défaut, demander. État des lieux avant t
 > prohibited in core docstrings, une seule version finale par livrable).
 
 ## 📌 Fichiers à joindre obligatoirement dans votre message :
-1. `03-Application/config.py`
+1. `03-Application/core/config.py`
 2. Le **registre des exigences** vivant :
    `01-Principes_Spécifications/registry_exigences.json` (TSV de la phase si
    encore utilisé)
@@ -90,7 +90,7 @@ Fichiers à joindre : ci-dessous ; à défaut, demander. État des lieux avant t
       (commande + résultat attendu) ; toute analyse du graphe passe par
       SPARQL, jamais par regex sur `.ttl` ; **échec SONORE obligatoire**, pas
       de tolérance silencieuse ni de valeur par défaut masquante.
-- [ ] **Non-régression :** le plancher **130 passed** doit rester vert —
+- [ ] **Non-régression :** le plancher NonReg courant déclaré dans le carnet de phase doit rester vert —
       rejoué AVANT chaque commit, jamais après ; tout renommage/suppression
       passe par le rejeu des données et le NonReg avant consolidation.
       Un NonReg cassé par une réorientation n'est PAS commitable.

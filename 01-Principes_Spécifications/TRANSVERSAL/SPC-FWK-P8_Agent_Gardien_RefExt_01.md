@@ -113,7 +113,11 @@ graph TD
 
 - **Scripts de Génération / Exécution** : `03-Application/Phase8/compliance_steward_agent.py`
     
-- **Suites de Tests Associées** : `03-Application/Test/test_phase8_compliance.py`
+- **Suites de Tests Associées** :
+  - `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py`
+  - `03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py`
+  - `03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py`
+  - `03-Application/Test/Moteurs_Modules_Fonctions/local_volumes/test_phase8_local_volumes.py`
     
 - **Critères d'Acceptation** : Validation syntaxique RDFlib, absence de violation sous pySHACL (`sh:Violation` = 0).
     

@@ -124,7 +124,7 @@ Tout triplet issu du NER ne peut être injecté que si `dkg:nerConfidenceScore` 
 
 - **Scripts de Génération / Exécution** : `03-Application/Phase5/ner_cti_extractor.py`
     
-- **Suites de Tests Associées** : `03-Application/Tests/test_phase5_ner_validation.py`
+- **Suites de Tests Associées** : `03-Application/Test/Socle_Transverse/shacl_conformance/test_phase4_ner_validation.py`
     
 - **Artefacts Produits** : `02-Donnees/Master_Transversal/DKG_ABox_CTI_External.ttl`
     

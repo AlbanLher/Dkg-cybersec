@@ -252,5 +252,15 @@
     "valeur_registre": "auto",
     "date": "2026-12-28",
     "motif": "Preuve PyTest hors ligne de la relecture JSON dynamique et du refus des sources hors TLP:CLEAR avant réseau. Les champs critere et test sont alignés dans la spec source. Publication du registre séparée après dry-run et recette verte."
-  }
+  },
+  {
+  "date": "2026-12-29",
+  "objet": "5S2 — localisabilité structurelle des fichiers de test",
+  "decision": "EXG-FWK-P1-GOU_33 amendée : basename unique test_*.py, rangement par famille fonctionnelle ou architecturale, phase portée par les ancres EXG. Les six basenames existants sont conservés, sans renommage automatique.",
+  "motif": "L’ancien préfixe test_phase<N> contredit le mapping 5S2 et n’est pas contrôlé par le builder. GOU_35 conserve le giron unique ; GOU_9 et GOU_34 conservent la traçabilité par docstring.",
+  "specs_impactees": [
+    "SPC-FWK-P1-GOUVERNANCE_01"
+  ],
+  "registre": "Dry-run attendu : 134 EXG, 0 nouvelle / 0 disparue / 1 modifiée, uniquement EXG-FWK-P1-GOU_33."
+}  
 ]

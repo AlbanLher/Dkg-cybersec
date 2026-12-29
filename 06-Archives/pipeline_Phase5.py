@@ -22,9 +22,9 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 
 from config import (
     ABOX_RED_PATH,
-    ABOX_CTI_PATH,
+    ABOX_EXT_CTI_PATH,
     ABOX_INFERED_PATH,
-    TBOX_MASTER_PATH,
+    TBOX_REF_SOCLE_PATH,
     DKG_TBOX,
     DKG_DATA,
     MITM_SIMILARITY_THRESHOLD
@@ -57,8 +57,8 @@ def run_pipeline_phase5():
     knowledge_base = Graph()
     if Path(ABOX_RED_PATH).exists():
         knowledge_base.parse(str(ABOX_RED_PATH), format="turtle")
-    if Path(ABOX_CTI_PATH).exists():
-        knowledge_base.parse(str(ABOX_CTI_PATH), format="turtle")
+    if Path(ABOX_EXT_CTI_PATH).exists():
+        knowledge_base.parse(str(ABOX_EXT_CTI_PATH), format="turtle")
 
     mitm.index_existing_knowledge(knowledge_base)
 

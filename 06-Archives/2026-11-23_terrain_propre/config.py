@@ -213,22 +213,22 @@ DIR_ROOT = _settings.dir_root
 DIR_DATA = _settings.dir_data
 
 DIR_SNAPSHOT_P1 = _settings.dir_snapshot_p1
-DIR_MASTER_TBOX = _settings.dir_master_tbox
+DIR_COFFRE_TBOX_AMBER = _settings.dir_master_tbox
 
 DIR_INPUT_P2 = _settings.dir_input_p2
 DIR_SNAPSHOT_P2 = _settings.dir_snapshot_p2
-DIR_MASTER_ABOX = _settings.dir_master_abox
+DIR_COFFRE_ABOX_INT = _settings.dir_master_abox
 
-DIR_INPUTS_P3 = _settings.dir_inputs_p3
+DIR_GENE_CTI_STRUCTUREE = _settings.dir_inputs_p3
 DIR_SNAPSHOT_P3 = _settings.dir_snapshot_p3
 DIR_CTI_ABOX = _settings.dir_cti_abox
 
-DIR_TBOX_AMBER = _settings.dir_tbox_amber
+DIR_COFFRE_TBOX_AMBER = _settings.dir_tbox_amber
 DIR_ABOX_RED = _settings.dir_abox_red
 DIR_CTI_CLEAR = _settings.dir_cti_clear
 DIR_INFERED_RED = _settings.dir_infered_red
 
-DIR_INPUTS_P4 = _settings.dir_inputs_p4
+DIR_GENE_CTI_TEXTUELLE = _settings.dir_inputs_p4
 DIR_SNAPSHOT_P4 = _settings.dir_snapshot_p4
 DIR_UNSTRUCTURED_CTI = _settings.dir_unstructured_cti
 
@@ -238,11 +238,11 @@ DIR_EMBEDDING_MODEL = _settings.dir_embedding_model
 DIR_NER_MODEL = _settings.dir_ner_model
 
 DIR_SNAPSHOT_P6 = _settings.dir_snapshot_p6
-DIR_INPUTS_P6 = _settings.dir_inputs_p6
+DIR_GENE_GATEWAY_PAYLOADS = _settings.dir_inputs_p6
 DIR_PROJET_P6 = _settings.dir_projet_p6
 
 DIR_SNAPSHOT_P7 = _settings.dir_snapshot_p7
-DIR_INPUTS_P7 = _settings.dir_inputs_p7
+DIR_GENE_RESIDENTIEL = _settings.dir_inputs_p7
 DIR_PROJET_P7 = _settings.dir_projet_p7
 
 PROJECT_ROOT = _settings.dir_root
@@ -254,51 +254,51 @@ DIR_SNAPSHOT_P8 = _settings.dir_snapshot_p8
 DIR_PROJET_P8 = _settings.dir_projet_p8
 
 # 2. ARTEFACTS ET FICHIERS RDF (_PATH)
-TBOX_MASTER_PATH = DIR_MASTER_TBOX / "DKG_TBox_Master.ttl"
-TBOX_MASTER_MD_PATH = DIR_MASTER_TBOX / "DKG_TBox_Master.md"
+TBOX_REF_SOCLE_PATH = DIR_COFFRE_TBOX_AMBER / "DKG_TBox_Master.ttl"
+TBOX_MASTER_MD_PATH = DIR_COFFRE_TBOX_AMBER / "DKG_TBox_Master.md"
 
-SHACL_MASTER_PATH = DIR_MASTER_TBOX / "DKG_SHACL_Master.ttl"
-SHACL_MASTER_MD_PATH = DIR_MASTER_TBOX / "DKG_SHACL_Master.md"
+SHACL_REF_SOCLE_PATH = DIR_COFFRE_TBOX_AMBER / "DKG_SHACL_Master.ttl"
+SHACL_MASTER_MD_PATH = DIR_COFFRE_TBOX_AMBER / "DKG_SHACL_Master.md"
 
-ABOX_MASTER_PATH = DIR_MASTER_ABOX / "DKG_ABox_Master.ttl"
-ABOX_MASTER_MD_PATH = DIR_MASTER_ABOX / "DKG_ABox_Master.md"
+ABOX_INT_FONC_02_PATH = DIR_COFFRE_ABOX_INT / "DKG_ABox_Master.ttl"
+ABOX_MASTER_MD_PATH = DIR_COFFRE_ABOX_INT / "DKG_ABox_Master.md"
 
-ABOX_RED_PATH = ABOX_MASTER_PATH
+ABOX_RED_PATH = ABOX_INT_FONC_02_PATH
 
-INPUT_CTI_JSON_PATH = DIR_INPUTS_P3 / "external_nvd_capec_feed.json"
-ABOX_CTI_PATH = DIR_CTI_CLEAR / "DKG_ABox_CTI_External.ttl"
+INPUT_CTI_JSON_PATH = DIR_GENE_CTI_STRUCTUREE / "external_nvd_capec_feed.json"
+ABOX_EXT_CTI_PATH = DIR_CTI_CLEAR / "DKG_ABox_CTI_External.ttl"
 ABOX_CTI_MD_PATH = DIR_CTI_CLEAR / "DKG_ABox_CTI_External.md"
 
-INPUT_CTI_U_JSON_PATH = DIR_INPUTS_P4 / "bulletin_apt29.txt"
-ABOX_CTI_U_PATH = DIR_CTI_CLEAR / "DKG_ABox_CTI_U_External.ttl"
+INPUT_CTI_U_JSON_PATH = DIR_GENE_CTI_TEXTUELLE / "bulletin_apt29.txt"
+ABOX_EXT_CTI_U_PATH = DIR_CTI_CLEAR / "DKG_ABox_CTI_U_External.ttl"
 ABOX_CTI_U_MD_PATH = DIR_CTI_CLEAR / "DKG_ABox_CTI_U_External.md"
 
-RULES_MASTER_PATH = DIR_TBOX_AMBER / "DKG_Rules_Master.ttl"
-RULES_MASTER_MD_PATH = DIR_TBOX_AMBER / "DKG_Rules_Master.md"
+RULES_MASTER_PATH = DIR_COFFRE_TBOX_AMBER / "DKG_Rules_Master.ttl"
+RULES_MASTER_MD_PATH = DIR_COFFRE_TBOX_AMBER / "DKG_Rules_Master.md"
 
 ABOX_INFERED_PATH = DIR_INFERED_RED / "DKG_ABox_Infered.ttl"
 ABOX_INFERED_MD_PATH = DIR_INFERED_RED / "DKG_ABox_Infered.md"
 
-INPUT_P6_QUERY_PAYLOAD = DIR_INPUTS_P6 / "sample_query_payloads.json"
+INPUT_P6_QUERY_PAYLOAD = DIR_GENE_GATEWAY_PAYLOADS / "sample_query_payloads.json"
 PATH_P6_GATEWAY_LOG = DIR_SNAPSHOT_P6 / "api_gateway_audit.log"
 
-INPUT_RESIDENTIAL_JSON_PATH = DIR_INPUTS_P7 / "input_residential_family_env.json"
-ABOX_RESIDENTIAL_PATH = DIR_SNAPSHOT_P7 / "DKG_ABox_Residential.ttl"
+INPUT_RESIDENTIAL_JSON_PATH = DIR_GENE_RESIDENTIEL / "input_residential_family_env.json"
+ABOX_INT_FONC_01_PATH = DIR_SNAPSHOT_P7 / "DKG_ABox_Residential.ttl"
 
-EXTERNAL_SOURCES_CONFIG_PATH = DIR_INPUTS_P7 / "external_sources_config.json"
-EXTERNAL_SOURCES_CATALOG_PATH = DIR_INPUTS_P7 / "external_sources_catalog.json"
+EXTERNAL_SOURCES_CONFIG_PATH = DIR_GENE_RESIDENTIEL / "external_sources_config.json"
+EXTERNAL_SOURCES_CATALOG_PATH = DIR_GENE_RESIDENTIEL / "external_sources_catalog.json"
 
 # Chemins TLP:RED sécurisés et non versionnés
 SECURE_INPUT_RESIDENTIAL_PATH = DIR_PRIVATE_RED / "input_residential_family_env.json"
-SECURE_ABOX_RESIDENTIAL_PATH = DIR_PRIVATE_RED / "DKG_ABox_Residential.ttl"
+SECURE_ABOX_INT_FONC_01_PATH = DIR_PRIVATE_RED / "DKG_ABox_Residential.ttl"
 
 
 # Paramètres de Sécurité & Filtrage TLP
 API_GATEWAY_HOST = "127.0.0.1"
 API_GATEWAY_PORT = 8000
-TLP_CLEAR_READ_GRAPH = [ABOX_CTI_PATH, ABOX_CTI_U_PATH]
-TLP_AMBER_READ_GRAPH = TLP_CLEAR_READ_GRAPH + [TBOX_MASTER_PATH]
-TLP_RED_READ_GRAPH = TLP_AMBER_READ_GRAPH + [ABOX_MASTER_PATH, ABOX_INFERED_PATH]
+TLP_CLEAR_READ_GRAPH = [ABOX_EXT_CTI_PATH, ABOX_EXT_CTI_U_PATH]
+TLP_AMBER_READ_GRAPH = TLP_CLEAR_READ_GRAPH + [TBOX_REF_SOCLE_PATH]
+TLP_RED_READ_GRAPH = TLP_AMBER_READ_GRAPH + [ABOX_INT_FONC_02_PATH, ABOX_INFERED_PATH]
 
 # Fichiers de données et registres Phase 8 (Pas de noms en dur dans le code)
 EXTERNAL_SOURCES_COMPLIANCE_REGISTRY_PATH = DIR_INPUTS_P8 / "external_sources_compliance_registry.json"

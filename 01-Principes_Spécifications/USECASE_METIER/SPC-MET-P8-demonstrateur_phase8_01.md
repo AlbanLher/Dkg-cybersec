@@ -279,7 +279,7 @@ Ces exigences proviennent des spécifications transversales (`SPC-FWK-*`, `SPC-T
 		- Vivier CTI Local : 02-Donnees/Master_Transversal/TLP_CLEAR_Instances_ABox/*.ttl
 - Suites de Tests Associées :
 		- 03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py
-		- 03-Application/Test/test_phase8_compliance.py
+		- 03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py
 	
 - Critères d'Acceptation :
 		- Absence de requêtes HTTP lorsque le dictionnaire de toggles est vide ({}).

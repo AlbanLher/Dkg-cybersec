@@ -130,7 +130,7 @@ graph TD
 ## 🛡️ 5. Outillage, CI/CD & Traçabilité Pytest
 
 - **Scripts de Génération / Exécution** : `03-Application/[script].py`
-- **Suites de Tests Associées** : `03-Application/Test/test_[module].py`
+- **Suites de Tests Associées** : `03-Application/Test/.../test_phase<N>_<suite>.py`
 - **Critères d'Acceptation** : [Validation syntaxique, tests unitaires]
 - **Artefacts Produits** : [Fichier_Maître.ttl]
 

@@ -69,7 +69,7 @@ git status                          # état du working tree — toujours AVANT u
 git diff <fichier>                  # vérifier le diff avant de poser un livrable
 git log --oneline -5                # derniers gestes
 git add <fichier1> <fichier2>       # JAMAIS git add -A — nommer les fichiers
-git commit -m "<le geste en une phrase> (plancher : 146 passed)"
+git commit -m "<le geste en une phrase> (plancher : <N> passed)"
 git restore <fichier>               # retour à l'état commité (undo d'un rejeu d'écriture)
 ```
 
@@ -152,7 +152,7 @@ Tout chemin nouveau passe par un `@property` + export dans `config.py`
 ## 8. build registery - dry-run
 
 ```bash
-python 04-Scripts/build_registry.py --version v2.31 \
+python 04-Scripts/build_registry.py --version <version_cible> \
   --compare 01-Principes_Spécifications/registry_exigences.json
 ```
 

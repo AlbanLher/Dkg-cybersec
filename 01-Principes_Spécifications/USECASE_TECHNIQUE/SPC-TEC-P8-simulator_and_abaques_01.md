@@ -21,7 +21,7 @@ exigences:
     phase: P8
     titre: Génération Procédurale Frugale
     critere: Le simulateur produit des triplets respectant le seuil de RAM fixé (< 20 Mo de delta).
-    test: pytest tests/test_simulator.py
+    test: pytest 03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py::test_dkg_simulator_benchmark
     recette: auto
   - id: EXG-TEC-P8-SIM_2
     domaine: TEC
@@ -82,7 +82,7 @@ le simulateur prend en charge la génération de topologies de réseaux segment�
 <!-- GENERATED:TABLE_EXG ne pas éditer -->
 | EXG | Domaine | Core | Titre | Critère | Test | Recette |
 | :--- | :--: | :--: | :--- | :--- | :--- | :--: |
-| `EXG-TEC-P8-SIM_1` | TEC | ✅ | Génération Procédurale Frugale | Le simulateur produit des triplets respectant le seuil de RAM fixé (< 20 Mo de delta). | pytest tests/test_simulator.py | auto |
+| `EXG-TEC-P8-SIM_1` | TEC | ✅ | Génération Procédurale Frugale | Le simulateur produit des triplets respectant le seuil de RAM fixé (< 20 Mo de delta). | pytest 03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py::test_dkg_simulator_benchmark | auto |
 | `EXG-TEC-P8-SIM_2` | TEC | ✅ | Traçabilité des Abaques | Consignation automatisée des temps de traitement et des volumes dans les rapports. | Validation des logs d'exécution | auto |
 <!-- /GENERATED:TABLE_EXG -->
 
@@ -90,7 +90,7 @@ le simulateur prend en charge la génération de topologies de réseaux segment�
 
 - **Scripts de Génération / Exécution** : `03-Application/core/simulator.py`
     
-- **Suites de Tests Associées** : `03-Application/Test/test_simulator.py`
+- **Suites de Tests Associées** : `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py`
     
 - **Critères d'Acceptation** : Validation du temps d'exécution ($< 2 \text{ s}$ pour $30\,000$ triplets) et de la stabilité de la RAM.
     

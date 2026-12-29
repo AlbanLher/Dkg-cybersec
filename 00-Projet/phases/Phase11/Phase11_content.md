@@ -1104,6 +1104,275 @@ Le correctif Git est donc fonctionnellement recetté et ne modifie ni le source,
 
 **Recopie du carnet.** La revue ci-dessus est faite avant recopie de `Phase11_content.md` dans le clone. La présente version publiée devient la version canonique à recopier ; son SHA-256 est communiqué avec la livraison pour contrôle après recopie. Ne pas reconstruire le carnet depuis les sections historiques.
 
+### 10.15 Spécification validée du tri des 41 dettes `auto` et de la revue documentaire, 29/12/2026
+
+**Statut : CADRAGE VALIDÉ PAR L’OPÉRATEUR. Capitalisation dans ce carnet uniquement. Aucun code, test, registre, spec source, staging, commit ou push autorisé par cette validation. La brique 5S2 reste ACTIVE.**
+
+**Périmètre arbitré.** Le point 1, addendum post-commit, est explicitement écarté pour le moment. Les points 2 et 3 sont ouverts : tri des **41 EXG `recette=auto` sans ancre** et revue des références documentaires résiduelles. Les fiches détaillées utilisées pour préparer le tri sont en v2.37 ; leurs 41 identifiants ont été recoupés avec la liste v2.38 du hook. Chaque disposition devra être confirmée sur la spec v2.38 réelle du clone avant implémentation.
+
+#### Lot A : compléter ou ancrer une preuve existante, 12 EXG
+
+| EXG | Disposition spécifiée |
+|---|---|
+| `EXG-FWK-P1-GOU_7` | Vérifier la couverture Pydantic stricte, compléter les cas manquants puis ancrer. |
+| `EXG-FWK-P1-GOU_9` | Ajouter le contrôle structurel regex et unicité. La conformité des domaines reste distincte, sous GOU_8. |
+| `EXG-FWK-P1-T-R_5` | Étendre le contrôle SKOS : `prefLabel` FR et EN, `definition`, classes et propriétés. |
+| `EXG-FWK-P5-RUL_1` | Comportement HighRiskAsset déjà prouvé. Arbitrer double ancrage avec DAT_1 ou absorption, sans doublon. |
+| `EXG-FWK-P5-RUL_2` | Comportement Cascade déjà prouvé. Arbitrer double ancrage avec DAT_2 ou absorption. |
+| `EXG-MET-P3-SIL_1` | Preuve de détection de cascade existante. Arbitrer son rattachement explicite. |
+| `EXG-MET-P3-SIL_2` | Preuve d’étanchéité existante. Arbitrer son rattachement explicite. |
+| `EXG-MET-P5-CTI_2` | Compléter le test d’ingestion : le `target_tlp` de configuration ne prouve pas le marquage du graphe. |
+| `EXG-MET-P8-DEM_4C` | Compléter les assertions sur les écritures `.private`, `.gitignore` et l’exclusion des métriques. |
+| `EXG-MET-P8-DEM_6` | Compléter le contrat CLI + API, les adaptateurs purs et le 422 uniforme avant ancrage. |
+| `EXG-TEC-P5-NER_3` | Réancrer le test SHACL NER actuellement rattaché à NER_4, après arbitrage. NER_4 garde sa preuve réseau/local distincte. |
+| `EXG-TEC-P8-SIM_2` | Compléter le benchmark pour automatiser la journalisation des temps et volumes. |
+
+#### Lot B : faire évoluer les builders et leurs tests de gouvernance, 8 EXG
+
+| EXG | Disposition spécifiée |
+|---|---|
+| `EXG-FWK-P1-GOU_27` | Ajouter le contrôle des promotions FWK/TEC et de leur arbitrage explicite. |
+| `EXG-FWK-P1-GOU_28` | Implémenter le contrôle `test_niveau` et la cohérence marqueur/déclaration. |
+| `EXG-FWK-P1-GOU_30` | Ajouter le refus des EXG déclarées hors specs. |
+| `EXG-FWK-P1-GOU_31` | Tester la centralisation et l’application des arbitrages. |
+| `EXG-FWK-P1-GOU_32` | Rendre le builder fail-fast sur YAML invalide et spec à zéro EXG, avec tests négatifs. |
+| `EXG-FWK-P1-GOU_34` | Ajouter un test négatif prouvant le rejet des ancres fantômes. |
+| `EXG-FWK-P1-GOU_35` | Étendre le scan à tout `03-Application` et tester la détection d’un test hors giron. |
+| `EXG-FWK-P1-GOU_36` | Contrôler le frontmatter unique et la protection des tables `GENERATED`. |
+
+#### Lot C : spécifier un nouveau test, 6 EXG
+
+| EXG | Preuve à spécifier |
+|---|---|
+| `EXG-FWK-P1-GOU_20` | Validation SHACL CWA transverse : datatypes, plages et formats. |
+| `EXG-MET-P8-INC_2` | Fusion d’un delta avec validation SHACL, distincte du contrôle SHACL générique. |
+| `EXG-TEC-P08-GR_2` | Modification mineure sans réindexation ni revectorisation globale. |
+| `EXG-TEC-P2-ABO_2` | URIs déterministes pour Actifs, CVE, CWE et CAPEC. Ne pas confondre avec les EXG FWK. |
+| `EXG-TEC-P5-DAT_3` | Validation SHACL du graphe **Base + Inferred** après inférence. |
+| `EXG-TEC-P5-NER_1` | Résolution par `skos:altLabel` sur un jeu de référence, avec dénominateur explicite pour le « 100 % ». |
+
+#### Lot D : recette non unitaire, 3 EXG
+
+| EXG | Disposition spécifiée |
+|---|---|
+| `EXG-FWK-P1-GOU_6` | Recette du script Snapshot → Master, avec témoin anti-`SameFileError`. |
+| `EXG-MET-P8-DEM_4A` | Recette IHM des messages didactiques après chaque action. Pas une simple ancre unittest. |
+| `EXG-TEC-P08-GR_1` | Benchmark sur poste 16 Go, sans GPU dédié et Air-Gapped. Ne pas l’absorber dans AGE_2. |
+
+#### Lot E : arbitrage de spec préalable, 2 EXG
+
+| EXG | Arbitrage nécessaire |
+|---|---|
+| `EXG-FWK-P1-GOU_33` | Trancher entre le mapping acté et la règle `test_phase<N>_<suite>.py`. Six noms sont concernés. **Aucun renommage automatique.** |
+| `EXG-TEC-P2-ABO_5` | Trancher entre doublon de `EXG-FWK-P2-ABO_2` et preuve TEC distincte à conserver. |
+
+#### Lot F : report assumé vers P11/P12, 10 EXG
+
+| EXG | Disposition spécifiée |
+|---|---|
+| `EXG-FWK-P11-AMO_1` | Report P11 : clone vierge, CI et amorçage `tmp_path`. |
+| `EXG-FWK-P11-GAR_1` | Report P11 : détecteur v0 et journalisation approbation/rejet. |
+| `EXG-FWK-P11-GAR_2` | Report P11 : formalisation au sas. Capitaliser LKG_2 comme preuve partielle. |
+| `EXG-FWK-P11-GAR_3` | Report P11 : modèle local propose-only et mode dégradé. |
+| `EXG-FWK-P11-REF_1` | Report P11, après découpe éventuelle de ce critère D-6 très composite. |
+| `EXG-TEC-P11-ABA_1` | Report P11 : abaque quatre couches et exposition API. |
+| `EXG-TEC-P11-ABA_2` | Report P11 : RSS réel. Le harnais actuel reste partiel. |
+| `EXG-TEC-P11-BEN_1` | Report P11 : protocole reproductible rdflib/Oxigraph. |
+| `EXG-TEC-P11-SIM_2` | Report P11 : personas ETI et isolation des écritures. |
+| `EXG-MET-P12-COM_1` | Report P12, cohérent avec son arbitrage `conservee` du 26/11/2026. |
+
+**Ordonnancement de cadrage.** Traiter d’abord le lot E, puis le lot B, puis les lots A, C et D par sous-lots bornés. Le lot F reste visible comme report, sans création de tests de complaisance. Chaque sous-lot exige sa propre confirmation sur les specs v2.38, un dry-run avant écriture lorsque l’outil le prévoit, une recette fonctionnelle et une revue Git. Les vues et registres `GENERATED` ne sont jamais édités manuellement.
+
+#### Point 3 : protocole guidé de la revue documentaire
+
+Quatre références restent sans destination établie : `test_phase8_compliance.py` (**2**), `test_phase5_ner_validation.py` (**1**) et `test_simulator.py` (**1**). Après correction d’`ARCHITECTURE.md:364`, **73 occurrences** restent à classer. Aucun chemin ne doit être deviné.
+
+La première commande opérateur est un inventaire read-only sur le dépôt, avec rapport hors dépôt :
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+git status --short
+python /tmp/inventory_5s2_cleanup.py \
+  --root "$PWD" \
+  --output /tmp/inventory_5s2_cleanup_revue.md
+git status --short
+sha256sum /tmp/inventory_5s2_cleanup.py /tmp/inventory_5s2_cleanup_revue.md
+```
+
+Si `/tmp/inventory_5s2_cleanup.py` est absent, arrêter et réexporter l’outil canonique depuis le Canvas « Inventaire 5S2 du nettoyage borné ». Ne pas le reconstruire de mémoire. Comparer les deux status : ils doivent être identiques. Transmettre ensuite le rapport complet et les deux hashes. Le classement attendu est **conserver**, **corriger**, **historique/archive** ou **vue générée**. Les variantes d’import valides, girons racine, règles GOU_33/GOU_35, historiques, archives, non-suivis et tables `GENERATED` restent exclus de toute correction automatique.
+
+#### Inventaire réel du 29/12/2026 et classement proposé
+
+**Preuves opérateur.** Outil SHA-256 `de7d9285d6fd0348490571b45d637aa21e5bab2255c86656e26344804920c646`, rapport `/tmp/inventory_5s2_cleanup_revue.md` SHA-256 `deadc859cd4120242c44afe86ca2249bafdd685d746819ba35ed79ef70cf6355`. L’inventaire confirme **90 fichiers Python / 27 tests**, registre **v2.38** et compteurs **172/176/78/134/41**. Les status avant et après sont strictement identiques : quatre archives modifiées et les non-suivis `0`, `=` et l’ancien carnet, tous préservés. **Aucun fichier du dépôt modifié, aucune correction appliquée.**
+
+Le rapport réel compte **129 lignes détaillées** et **104 occurrences déjà exclues** par l’outil : 14 historiques explicites, 2 vues générées et **88 occurrences du carnet**. Ce chiffre réel de 88 remplace l’estimation antérieure de 61. Les catégories du rapport ne doivent pas être additionnées pour retrouver artificiellement les 73 occurrences initiales.
+
+| Population du rapport | Classement proposé |
+|---|---|
+| 17 chemins Python | **17 conserver** : chaque chemin déclaré est identique au chemin du fichier porteur. |
+| 7 imports | **7 conserver** : variantes `from core import config` valides. |
+| 13 prose de specs | **8 conserver**, **1 exclure** car table générée, **4 destinations à établir**. |
+| 4 lignes d’en-tête `config.py` | **4 conserver** : lignes 8-9 historiques, lignes 10-11 référence datée courante. |
+| 14 prose manuelle | **13 conserver** : giron racine, règles ou code Dataview valides ; **1 arbitrage éditorial** pour le gabarit de spec. |
+| 74 prose chiffrée | **70 hors dette de chemins ou témoins à préserver** ; **4 revues de source séparées** pour des versions/planchers potentiellement courants. |
+
+Les **4 références sans destination** restent exactement :
+
+1. `01-Principes_Spécifications/TRANSVERSAL/SPC-FWK-P8_Agent_Gardien_RefExt_01.md:116` : `test_phase8_compliance.py` ;
+2. `01-Principes_Spécifications/USECASE_METIER/SPC-MET-P8-demonstrateur_phase8_01.md:282` : `test_phase8_compliance.py` ;
+3. `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P5-NER_01__Ingestion_CTI_NER_Normalisation.md:127` : `test_phase5_ner_validation.py` ;
+4. `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P8-simulator_and_abaques_01.md:93` : `test_simulator.py`.
+
+**Périmètre arbitré par l’opérateur le 29/12/2026 : le prochain lot documentaire inclut les 4 références sans destination et les 5 retouches éditoriales.** Ces dernières sont `00-Projet/Templates/SPEC_Template_.md:133` pour le gabarit `test_[module].py`, `PROMPT_STEP_DEV_DATA.md:47` et `:93` pour v2.5 et le plancher 130, `TUTO_GENERIQUE-Pense_Bete_Commandes.md:72` et `:155` pour les exemples 146 passed et v2.31. Leur source complète est requise avant de spécifier toute correction. **Aucun apply n’est encore autorisé.**
+
+**Commandes read-only proposées pour établir les destinations et lire les contextes :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+
+find 03-Application/Test -type f -name 'test_*.py' -print | sort
+grep -RIn --include='test_*.py' \
+  -E 'ner_shacl_conformance|dkg_simulator_benchmark|compliance|simulator' \
+  03-Application/Test
+grep -RIn --exclude-dir=.git \
+  -E 'test_phase8_compliance\.py|test_phase5_ner_validation\.py|test_simulator\.py' \
+  01-Principes_Spécifications 00-Projet 03-Application 04-Scripts
+
+sed -n '104,124p' 01-Principes_Spécifications/TRANSVERSAL/SPC-FWK-P8_Agent_Gardien_RefExt_01.md
+sed -n '270,290p' 01-Principes_Spécifications/USECASE_METIER/SPC-MET-P8-demonstrateur_phase8_01.md
+sed -n '115,135p' 01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P5-NER_01__Ingestion_CTI_NER_Normalisation.md
+sed -n '82,102p' 01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P8-simulator_and_abaques_01.md
+
+sed -n '124,140p' 00-Projet/Templates/SPEC_Template_.md
+sed -n '40,52p;86,99p' 00-Projet/AssistanceLLM/Prompts/PROMPT_STEP_DEV_DATA.md
+sed -n '64,78p;148,162p' 00-Projet/Tutos/TUTO_GENERIQUE-Pense_Bete_Commandes.md
+```
+
+Toute destination devra être confirmée par le contenu du test et la spec compétente, pas par similarité de nom. Les cinq retouches éditoriales devront être distinguées entre référence courante à corriger et exemple historique à dater ou préserver. La spec du lot devra énumérer les chaînes exactes avant tout outil d’apply.
+
+#### 10.15.2 Spec proposée du lot DOC-5S2-1, 29/12/2026
+
+**Statut : ARBITRAGES DE PRINCIPE ACQUIS, SPEC SOUMISE À VALIDATION. Aucun apply réel, aucune publication 2.39, aucun commit ou push à cette étape.** L’opérateur a choisi le remplacement MET par `test_routes_phase8.py`, l’inclusion du frontmatter SIM et du chemin `config.py` du prompt, et le principe d’une publication **2.39** après dry-run. La présente spec doit encore être validée avant la préparation de l’outil sur fixture.
+
+**Contrat borné.** Dix opérations manuelles dans **7 fichiers sources**, puis régénération par les builders. Aucun test, aucun module Python, aucune ancre et aucun fichier d’archive ne sont modifiés. Les blocs ci-dessous définissent les chaînes attendues pour le dry-run ; ils ne constituent pas une livraison de fichiers partiels. L’outil devra lire les fichiers complets, produire des candidats complets et arrêter sur toute divergence de hash ou de contenu.
+
+##### Opérations manuelles spécifiées
+
+1. **FWK AGE, `01-Principes_Spécifications/TRANSVERSAL/SPC-FWK-P8_Agent_Gardien_RefExt_01.md:116`.** Remplacer la ligne unique `- **Suites de Tests Associées** : \`03-Application/Test/test_phase8_compliance.py\`` par le bloc suivant, sans toucher à la table `GENERATED` voisine :
+
+```markdown
+- **Suites de Tests Associées** :
+  - `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py`
+  - `03-Application/Test/Fonctionnel_Assistances/test_phase8_demonstrateur.py`
+  - `03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py`
+  - `03-Application/Test/Moteurs_Modules_Fonctions/local_volumes/test_phase8_local_volumes.py`
+```
+
+2. **MET démonstrateur, `01-Principes_Spécifications/USECASE_METIER/SPC-MET-P8-demonstrateur_phase8_01.md:282`.** Remplacer uniquement `03-Application/Test/test_phase8_compliance.py` par `03-Application/Test/Integration_Interfaces/interfaces/test_routes_phase8.py`, en préservant les **deux tabulations** et le reste de la ligne.
+
+3. **NER, `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P5-NER_01__Ingestion_CTI_NER_Normalisation.md:127`.** Remplacer uniquement `03-Application/Tests/test_phase5_ner_validation.py` par `03-Application/Test/Socle_Transverse/shacl_conformance/test_phase4_ner_validation.py`. Cette correction documentaire ne modifie pas l’ancrage NER_3/NER_4, traité dans le lot EXG.
+
+4. **Simulateur, prose de `01-Principes_Spécifications/USECASE_TECHNIQUE/SPC-TEC-P8-simulator_and_abaques_01.md:93`.** Remplacer uniquement `03-Application/Test/test_simulator.py` par `03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py`.
+
+5. **Simulateur, frontmatter de la même spec, ligne 24.** Remplacer uniquement la valeur `pytest tests/test_simulator.py` par `pytest 03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py::test_dkg_simulator_benchmark`, en préservant la clé `test:` et ses quatre espaces. C’est la seule opération qui modifie une donnée du registre des exigences.
+
+6. **Gabarit, `00-Projet/Templates/SPEC_Template_.md:133`.** Remplacer uniquement `03-Application/Test/test_[module].py` par `03-Application/Test/.../test_phase<N>_<suite>.py`.
+
+7. **Prompt DEV, `00-Projet/AssistanceLLM/Prompts/PROMPT_STEP_DEV_DATA.md`, consigne opérationnelle ligne 93.** Remplacer uniquement `le plancher **130 passed** doit rester vert` par `le plancher NonReg courant déclaré dans le carnet de phase doit rester vert`. La note de révision datée 2026-11-25 portant v2.5 et 130 reste **strictement inchangée** comme témoin historique.
+
+8. **Prompt DEV, même fichier, liste des fichiers à joindre.** Remplacer la ligne exacte ``1. `03-Application/config.py` `` par ``1. `03-Application/core/config.py` ``. Le dry-run doit exiger l’unicité de cette ligne cible.
+
+9. **Tutoriel, `00-Projet/Tutos/TUTO_GENERIQUE-Pense_Bete_Commandes.md:72`.** Remplacer uniquement `plancher : 146 passed` par `plancher : <N> passed`.
+
+10. **Tutoriel, même fichier, ligne 155.** Remplacer uniquement `--version v2.31` par `--version <version_cible>`.
+
+##### Garde-fous et exclusions
+
+- Confirmer dans le `registry_tests.json` **v2.38** du clone la présence de `test_dkg_pipeline.py::test_dkg_simulator_benchmark` pour SIM_1, de `test_phase4_ner_validation.py` pour NER, et des quatre suites AGE listées. Toute absence arrête le lot.
+- Ne jamais éditer manuellement la table `GENERATED` du simulateur ligne 85, `registry_exigences.json:1502`, `registry_tests.json`, les vues ou toute autre sortie générée.
+- Préserver les occurrences historiques du carnet, les archives, les non-suivis `0`, `=` et l’ancien carnet, ainsi que les quatre modifications d’archives préexistantes.
+- Ne corriger ni le mauvais ancrage NER_3/NER_4, ni les dettes SIM_2, AGE_1/AGE_2 ou NER_1/NER_4 dans ce lot documentaire.
+
+##### Registre 2.39 et recette attendue
+
+1. **Dry-run documentaire** : exiger les 10 chaînes anciennes uniques, calculer les SHA-256 avant/après et produire un plan hors dépôt sans écriture. Arrêt sur toute divergence.
+2. **Dry-run registre avant publication** : avec `--version 2.39 --compare 01-Principes_Spécifications/registry_exigences.json`, résultat attendu **0 nouvelle / 0 disparue / 1 modifiée**, uniquement `EXG-TEC-P8-SIM_1.test`. Tout autre écart arrête le lot.
+3. **Apply documentaire** : uniquement après revue du plan et autorisation explicite, avec sauvegardes `/tmp` et restauration sur échec.
+4. **Publication 2.39** : principe acté, mais exécution soumise à la revue du dry-run et à une autorisation d’apply séparée. Le registre doit contenir 134 EXG et seuls `SIM_1.test` et les métadonnées de version peuvent changer.
+5. **Régénération** : `build_all.py` met à jour la table SIM et les sorties dépendantes. Compteurs attendus inchangés : **172 tests / 176 ancres / 78 EXG ancrées / 134 EXG / 41 dettes auto**.
+6. **Recette fonctionnelle** : suite complète **172 passed**, aucun test ajouté ou supprimé. Revue ligne à ligne des diffs sources et générés, `git diff --check` ciblé silencieux et status global comparé aux préexistants.
+7. **Contrôle final des références** : les anciens basenames ne doivent plus apparaître dans les specs actives ou le registre courant. Leurs occurrences dans ce carnet restent des témoins historiques. **Aucun commit ni push n’est inclus.**
+
+#### 10.15.3 Livraison de l’outil DOC-5S2-1 validé sur fixture, 29/12/2026
+
+**Statut : OUTIL COMPLET LIVRÉ ET VALIDÉ SUR FIXTURE. Dry-run réel requis. Aucun apply réel, aucune publication 2.39, aucun build_all, pytest, commit ou push revendiqué.** Le Canvas **« DOC-5S2-1 : corrections documentaires bornées »** contient le script canonique de **649 lignes**, SHA-256 `0f2c3cec9332f03139ded714924b8eba6d97fb91d06e752670d2b6ca1e0f7769`. Son corps est strictement identique au fichier compilé et testé.
+
+Le script de test de **302 lignes**, SHA-256 `87c22dd3dc91586f98f617ee953de9e8a322567e3fdf4c470f16fa399308d4c8`, produit **12 scénarios verts** : dry-run sans écriture et candidats complets ; apply/verify avec sauvegardes ; verify en 2.38 puis 2.39 cohérent ; refus des versions de registre incohérentes ; refus sur ligne divergente ; refus sur plan altéré ; refus sur fichier courant modifié ; rollback après échec simulé ; préservation CRLF ; refus d’une cible `GENERATED` ; refus sur ancre absente ; refus d’une sortie dans le dépôt ; refus sur modification de la note historique du prompt.
+
+**Gardes livrées.** Le dry-run exige les registres 2.38 cohérents, les compteurs 172/176/78/134/41, les ancres SIM/NER/MET/AGE et les chemins réels. Il fige **10 opérations dans 7 fichiers**, calcule les hashes avant/après et écrit plan, rapport et candidats uniquement hors dépôt. Apply recharge le plan, revérifie l’outil, la racine, les opérations et tous les hashes courants, sauvegarde les 7 originaux puis écrit chaque fichier une seule fois atomiquement. Verify est read-only et accepte seulement un couple de registres 2.38 ou 2.39 cohérent, avec compteurs inchangés. Le script ne publie pas le registre et ne lance aucun builder, test ou Git.
+
+**Commande réelle attendue après export du corps du Canvas sous `/tmp/doc_5s2_1.py` :**
+
+```bash
+cd /data/SyncData/Projets/T2C_1/Workspace
+sha256sum /tmp/doc_5s2_1.py
+git status --short
+python /tmp/doc_5s2_1.py dry-run \
+  --root "$PWD" \
+  --plan /tmp/doc_5s2_1_plan.json \
+  --report /tmp/doc_5s2_1_dryrun.md \
+  --candidate-dir /tmp/doc_5s2_1_candidates
+git status --short
+```
+
+Le hash de l’outil doit être `0f2c3cec…7769`, le résultat attendu est `DRY-RUN OK : 10 opérations dans 7 fichiers`, et les deux status doivent être identiques. Transmettre le plan, le rapport et les hashes pour revue avant toute décision d’apply.
+
+#### 10.15.4 Dry-run réel et revue avant apply de DOC-5S2-1, 29/12/2026
+
+**Statut : DRY-RUN RÉEL OK, REVUE CONFORME, APPLY RÉEL OK SUR RAPPORT. Verify, status et diff restent à fournir avant toute étape registre.** L’opérateur confirme le hash de l’outil `0f2c3cec9332f03139ded714924b8eba6d97fb91d06e752670d2b6ca1e0f7769` et obtient `DRY-RUN OK : 10 opérations dans 7 fichiers`. Les status avant/après sont strictement identiques. La modification de `00-Projet/phases/Phase11/Phase11_content.md` était déjà présente avant le dry-run ; elle est hors des 7 cibles et reste préservée, comme les quatre archives et les trois non-suivis.
+
+**Empreintes des preuves relues.** Plan `/tmp/doc_5s2_1_plan.json`, SHA-256 `5a3c3394c7e64ea1453895360d9288f92c2f913420aa6528eeff1fb517008ad6`. Rapport `/tmp/doc_5s2_1_dryrun.md`, SHA-256 `34a85b14a3d3f126bc90a794abf65e684c33b29d1de522ffbaeff024e60758ed`. Candidats `/tmp/doc_5s2_1_candidates`.
+
+**Revue effectuée.** Le plan et le rapport ont été comparés automatiquement aux 10 opérations figées dans le script et à la spec 10.15.2 : racine, hash de l’outil, versions 2.38/2.39, 7 chemins, ordre des opérations, anciens et nouveaux blocs, hashes avant/après et absence de cible `GENERATED` sont conformes. Les **deux tabulations** de MET ligne 282 et les **quatre espaces** du frontmatter SIM ligne 24 sont préservés. Le bloc AGE comporte les quatre suites réelles. Les opérations SIM et prompt sont appliquées en ordre décroissant de lignes dans le plan, évitant tout décalage. Aucun écart n’a été détecté.
+
+**Décision actée par l’opérateur.** Apply puis verify sont autorisés uniquement sur `/tmp/doc_5s2_1_plan.json`, avec le même outil, sauvegardes dans un nouveau répertoire `/tmp/doc_5s2_1_backup` et rapport `/tmp/doc_5s2_1_apply.md`. Les hashes de l’outil et du plan doivent être revérifiés avant apply. Toute divergence arrête le geste. Cette autorisation ne couvre toujours pas la publication 2.39, `build_all`, pytest, commit ou push, qui exigeront leurs preuves et revues séparées.
+
+#### 10.15.5 Apply réel de DOC-5S2-1, preuve partielle reçue, 29/12/2026
+
+**Statut : APPLY OK SUR RAPPORT, VERIFY ET REVUE GIT ENCORE REQUIS. Aucun dry-run registre 2.39 à ce stade.** Le rapport `/tmp/doc_5s2_1_apply.md`, SHA-256 `0f5d94c0211050668a334af34c447e8d86dba417bc8f7a18c124cdd2999b2e28`, déclare `APPLY OK : 10 opérations dans 7 fichiers`, avec sauvegardes `/tmp/doc_5s2_1_backup` et plan `/tmp/doc_5s2_1_plan.json`.
+
+Cette preuve couvre le résultat déclaré par l’outil apply, pas le résultat de verify, les hashes courants, le status Git ou le contenu du diff. Ces éléments n’ont pas été joints. **Aucun succès de verify, aucune revue Git et aucune recette fonctionnelle ne sont déduits.** La prochaine preuve attendue est la sortie read-only de `python /tmp/doc_5s2_1.py verify --root "$PWD" --plan /tmp/doc_5s2_1_plan.json`, puis `git status --short`, `git diff --stat` et le `git diff --check` ciblé sur les 7 fichiers. Publication 2.39, `build_all`, pytest, commit et push restent suspendus.
+
+#### 10.15.6 Verify réel et revue Git de DOC-5S2-1, 29/12/2026
+
+**Statut : APPLY ET VERIFY RÉELS OK, DIFF CIBLÉ PROPRE. Prochain geste proposé : dry-run du registre 2.39 uniquement. Publication, `build_all`, pytest, commit et push restent soumis à des autorisations séparées.**
+
+La sortie opérateur confirme `VERIFY OK : 10 opérations dans 7 fichiers`, le registre courant **2.38**, les compteurs inchangés et `Aucun fichier modifié par verify.` Le `git diff --check` ciblé sur les 7 fichiers n’a produit aucune sortie : il est donc propre.
+
+Le `git status --short` montre les **7 cibles documentaires**, le carnet `00-Projet/phases/Phase11/Phase11_content.md` et les **quatre archives préexistantes**. Les non-suivis `0`, `=` et `00-Projet/phases/Phase11/phase11_content-md-briques-5s1-5s2-et-5s3.md` sont toujours présents et préservés. Aucun fichier supplémentaire inattendu n’apparaît dans la sortie fournie ; les lignes ` M` indiquent des modifications non indexées.
+
+Le `git diff --stat` global compte **12 fichiers, 296 insertions et 59 suppressions**, car il inclut le carnet et les archives préexistantes en plus des 7 cibles. Ce total global n’est pas attribué au seul lot DOC-5S2-1.
+
+**Preuve suivante attendue :** `python 04-Scripts/build_registry.py --version 2.39 --compare 01-Principes_Spécifications/registry_exigences.json`, avec **0 nouvelle / 0 disparue / 1 modifiée**, uniquement `EXG-TEC-P8-SIM_1.test`. Tout autre écart arrête le lot. La revue de ce dry-run ne vaudra pas autorisation de publication.
+
+#### 10.15.7 Dry-run réel du registre 2.39 conforme, 29/12/2026
+
+**Statut : DRY-RUN REGISTRE 2.39 CONFORME ET PUBLICATION LOCALE AUTORISÉE. Syntaxe d’écriture et sauvegarde préalable requises avant exécution. Aucun `build_all`, pytest, commit ou push autorisé.**
+
+La commande `python 04-Scripts/build_registry.py --version 2.39 --compare 01-Principes_Spécifications/registry_exigences.json` collecte **134 EXG déclarées en spec**. Le rapport contre le registre courant **v2.38, 134 EXG** donne exactement **0 nouvelle / 0 disparue / 1 champ modifié**, uniquement `EXG-TEC-P8-SIM_1.test`.
+
+Les nombreuses lignes `OVERRIDE` du journal correspondent au rejeu des arbitrages déjà déclarés ; le comparateur au registre courant ne retient que le champ SIM_1.test attendu. La sortie temporaire est `/tmp/registry_dryrun.json`, avec **134 EXG, version 2.39**, et le builder confirme `Mode dry-run : aucun fichier du repo modifie.` Aucun écart par rapport au critère d’arrêt n’est observé.
+
+**Décision actée par l’opérateur :** la publication locale du registre **2.39** est autorisée, avec sauvegarde préalable dans `/tmp` et confirmation de la syntaxe exacte d’écriture avant exécution. Cette autorisation exclut explicitement `build_all`, pytest, commit et push. Après publication, un dry-run post-écriture **0/0/0**, puis `build_all` et la suite **172 passed**, feront l’objet d’autorisations et de preuves séparées.
+
+#### 10.15.8 Syntaxe de publication 2.39 confirmée et sauvegarde vérifiée, 29/12/2026
+
+**Statut : PUBLICATION LOCALE AUTORISÉE ET PRÊTE, NON EXÉCUTÉE À CETTE ÉTAPE. La commande doit préserver le hash courant et comparer contre la sauvegarde immuable.**
+
+Le registre courant `01-Principes_Spécifications/registry_exigences.json` et sa sauvegarde `/tmp/registry_exigences_v2.38_before_doc_5s2_1.json` portent tous deux le SHA-256 `00f65192faf6590fc3293227f7275d37e829c32de154cb09276df2f42ba7934e`. L’aide réelle de `04-Scripts/build_registry.py` confirme `--version`, `--compare` et `--output`, avec `fichier de sortie (defaut : dry-run, aucun fichier modifie)`.
+
+La publication utilisera donc `--version 2.39 --compare /tmp/registry_exigences_v2.38_before_doc_5s2_1.json --output 01-Principes_Spécifications/registry_exigences.json`, précédée d’une garde exigeant que les hashes du registre courant et de la sauvegarde restent tous deux égaux à `00f65192…934e`. La comparaison contre la sauvegarde évite de lire et d’écrire simultanément le même chemin. Résultat attendu : **134 EXG, 0 nouvelle / 0 disparue / 1 modifiée**, uniquement `EXG-TEC-P8-SIM_1.test`. Aucun `build_all`, pytest, commit ou push n’est inclus.
+
 ## 11. Priorités et backlog consolidé
 
 ### 11.1 Ordre des briques 5S confirmé
@@ -1195,4 +1464,4 @@ Pour la brique 5S3, la cible historique reste une réduction des scripts de `pha
 
 - **2026-12-29, clôture documentaire de 5S2-CLEAN-1 et 5S2-CLEAN-1-GIT-1** : revue globale sans sous-produit inattendu, index inchangé à `fce6201f…3568` avec **27 renommages purs 0/0**, `.gitignore` `cab9a08e…acd8`, source `26cf02be…b86c`, `git diff --check` silencieux et rapport satellite localisé sous `/tmp/inventory_5s2_cleanup.md`. **Les deux gestes bornés sont CLOSE sur preuves, sans intégration Git** : `.gitignore` reste non indexé, `fetch_models.py` reste `??`, aucun staging supplémentaire, commit ou push. La brique 5S2 reste **ACTIVE** avec 41 dettes `auto`. Version canonique du carnet publiée pour recopie et contrôle de hash.
 
-**Frontière de cette version :** les commandes et preuves ont été exécutées par l’opérateur dans son clone local. Le ré-ancrage SSOT, le correctif P7 sur place, le nettoyage borné du conftest, le mapping de **26 fichiers** puis le déplacement borné de P7 sont recettés. **`test_phase7_residential.py` est désormais dans `Moteurs_Modules_Fonctions/residential/`**, avec SHA-256 préservé, **4 passed in 0.19s**, **172 passed in 10.93s** et `VERIFY OK` sur **27 destinations** ; la racine `Test/` ne contient plus de `test_*.py`. Le registre des exigences **v2.38 reste publié localement**, avec dry-run post-publication historique 0/0/0 puis dry-run MI_3 **0/0/0**. Il n’est réécrit ni pendant le mapping, ni pendant le geste P7, ni pendant le geste MI_3. `registry_tests.json` et les vues sont régénérés par `build_all.py`, le registre des modules est inchangé par idempotence. Le dernier état réel est **172 tests / 176 ancres / 78 EXG / 134 EXG / 41 dettes `auto`**. Le point Mapping P7 est clos et **MI_3, déjà spécifiée, est recettée fonctionnellement sur le test existant en section 10.12**. Le nettoyage documentaire a un **pré-inventaire en section 10.13**, puis un **inventaire réel, une spécification et un outil 5S2-CLEAN-1 validé sur fixture en section 10.14**, avec **dry-run initial refusé sans écriture, version corrigée `ed4a0314…22b7` en section 10.14.1 puis dry-run réel relu en section 10.14.2 et apply/verify réels réussis en section 10.14.3** ; **les 27 corrections sont appliquées et vérifiées, la recette fonctionnelle est verte en section 10.14.4, le diff généré est accepté en section 10.14.5, le correctif 5S2-CLEAN-1-GIT-1 est validé sur fixture en section 10.14.6, son dry-run réel est accepté en section 10.14.7 et apply/verify ainsi que les contrôles Git sont conformes en section 10.14.8, la recette corrective est verte en section 10.14.9 et la revue Git globale est acceptée en section 10.14.10 : **5S2-CLEAN-1 et 5S2-CLEAN-1-GIT-1 sont CLOSE documentairement, sans intégration Git**. Le rapport satellite est retrouvé hors du dépôt sous `/tmp/inventory_5s2_cleanup.md`. Restent les archives modifiées et les non-suivis hors périmètre. Le hash du fichier MI_3 destination n’est pas fourni et n’est pas déduit ; le décompte des transitions de domaine du diff généré est documenté en section 10.14.5. La brique 5S2 reste active. Aucun nouveau commit ou push n’est consigné.
+**Frontière de cette version :** les commandes et preuves ont été exécutées par l’opérateur dans son clone local. Le ré-ancrage SSOT, le correctif P7 sur place, le nettoyage borné du conftest, le mapping de **26 fichiers** puis le déplacement borné de P7 sont recettés. **`test_phase7_residential.py` est désormais dans `Moteurs_Modules_Fonctions/residential/`**, avec SHA-256 préservé, **4 passed in 0.19s**, **172 passed in 10.93s** et `VERIFY OK` sur **27 destinations** ; la racine `Test/` ne contient plus de `test_*.py`. Le registre des exigences **v2.38 reste publié localement**, avec dry-run post-publication historique 0/0/0 puis dry-run MI_3 **0/0/0**. Il n’est réécrit ni pendant le mapping, ni pendant le geste P7, ni pendant le geste MI_3. `registry_tests.json` et les vues sont régénérés par `build_all.py`, le registre des modules est inchangé par idempotence. Le dernier état réel est **172 tests / 176 ancres / 78 EXG / 134 EXG / 41 dettes `auto`**. Le point Mapping P7 est clos et **MI_3, déjà spécifiée, est recettée fonctionnellement sur le test existant en section 10.12**. Le nettoyage documentaire a un **pré-inventaire en section 10.13**, puis un **inventaire réel, une spécification et un outil 5S2-CLEAN-1 validé sur fixture en section 10.14**, avec **dry-run initial refusé sans écriture, version corrigée `ed4a0314…22b7` en section 10.14.1 puis dry-run réel relu en section 10.14.2 et apply/verify réels réussis en section 10.14.3** ; **les 27 corrections sont appliquées et vérifiées, la recette fonctionnelle est verte en section 10.14.4, le diff généré est accepté en section 10.14.5, le correctif 5S2-CLEAN-1-GIT-1 est validé sur fixture en section 10.14.6, son dry-run réel est accepté en section 10.14.7 et apply/verify ainsi que les contrôles Git sont conformes en section 10.14.8, la recette corrective est verte en section 10.14.9 et la revue Git globale est acceptée en section 10.14.10 : **5S2-CLEAN-1 et 5S2-CLEAN-1-GIT-1 sont CLOSE documentairement, sans intégration Git**. Le rapport satellite est retrouvé hors du dépôt sous `/tmp/inventory_5s2_cleanup.md`. Restent les archives modifiées et les non-suivis hors périmètre. Le hash du fichier MI_3 destination n’est pas fourni et n’est pas déduit ; le décompte des transitions de domaine du diff généré est documenté en section 10.14.5. La brique 5S2 reste active. **DOC-5S2-1 a ses 10 corrections appliquées et vérifiées dans 7 fichiers en section 10.15.6, puis son dry-run registre 2.39 est conforme en section 10.15.7 : 134 EXG, 0 nouvelle, 0 disparue et seul `EXG-TEC-P8-SIM_1.test` modifié**. La publication locale 2.39 est autorisée, sauvegardée et prête avec garde de hash en section 10.15.8, mais pas encore exécutée ; `build_all`, pytest et intégration Git ne sont pas autorisés. Aucun nouveau commit ou push n’est consigné.

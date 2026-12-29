@@ -12,16 +12,16 @@ TLP: CLEAR
 
 ## 1. Les règles qui gouvernent l'assistant
 
-| Règle : formule | Domicile (EXG) |
-| :--- | :--- |
-| **Ancrage d'un test** : toute fonction `test_*` cite un ID complet du registre dans son docstring | `EXG-FWK-P1-GOU_9` |
-| **La preuve rejoint la déclaration** : un test sans déclaration derrière lui n'est pas rattachable par complaisance — on déclare d'abord, on ancre ensuite | `EXG-FWK-P1-GOU_34` |
-| **Le frontmatter des SPEC est l'unique déclaration valide** : tables et vues sont générées, jamais éditées à la main | `EXG-FWK-P1-GOU_36` |
-| **Historisation des arbitrages** : unique, dans `arbitrages.json` — jamais de motif dupliqué dans une spec | `EXG-FWK-P1-GOU_31` |
-| **Builder fail-fast** : un YAML invalide ou une spec sans exigence interrompt le build ; l'assistant ne contourne jamais un échec de build | `EXG-FWK-P1-GOU_32` |
-| **Niveaux de test** : chaque test porte `test_niveau` (unit \| integration \| nonreg), cohérent avec ses marqueurs | `EXG-FWK-P1-GOU_28` |
-| **Localisation et nommage des scripts de tests** : `03-Application/Test/test_phase<N>_<suite>.py` | `GOU_35` + `GOU_33` |
-| **Domicile unique des informations** : on ne recopie jamais une information de référence — on la déclare, on la projette, on y renvoie | `EXG-FWK-P1-GOU_23` |
+| Règle : formule                                                                                                                                              | Domicile (EXG)      |
+| :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------ |
+| **Ancrage d'un test** : toute fonction `test_*` cite un ID complet du registre dans son docstring                                                            | `EXG-FWK-P1-GOU_9`  |
+| **La preuve rejoint la déclaration** : un test sans déclaration derrière lui n'est pas rattachable par complaisance — on déclare d'abord, on ancre ensuite   | `EXG-FWK-P1-GOU_34` |
+| **Le frontmatter des SPEC est l'unique déclaration valide** : tables et vues sont générées, jamais éditées à la main                                         | `EXG-FWK-P1-GOU_36` |
+| **Historisation des arbitrages** : unique, dans `arbitrages.json` — jamais de motif dupliqué dans une spec                                                   | `EXG-FWK-P1-GOU_31` |
+| **Builder fail-fast** : un YAML invalide ou une spec sans exigence interrompt le build ; l'assistant ne contourne jamais un échec de build                   | `EXG-FWK-P1-GOU_32` |
+| **Niveaux de test** : chaque test porte `test_niveau` (unit \| integration \| nonreg), cohérent avec ses marqueurs                                           | `EXG-FWK-P1-GOU_28` |
+| **Localisation et nommage des tests** : basename unique `test_*.py` sous `03-Application/Test/`, rangé par famille ; phase et EXG portées par les docstrings | `GOU_35` + `GOU_33` |
+| **Domicile unique des informations** : on ne recopie jamais une information de référence — on la déclare, on la projette, on y renvoie                       | `EXG-FWK-P1-GOU_23` |
 
 ## 2. Implicites en attente de déclaration (matière première de `SPC-FWK-P1-LLM_01`)
 

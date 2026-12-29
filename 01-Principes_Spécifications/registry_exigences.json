@@ -1,7 +1,7 @@
 {
-  "version": "2.38",
+  "version": "2.40",
   "generated": "build_registry.py",
-  "arbitrations_declared": 34,
+  "arbitrations_declared": 35,
   "arbitrations_applied": 10,
   "exigences": [
     {
@@ -217,9 +217,9 @@
       "id": "EXG-FWK-P1-GOU_33",
       "domaine": "OR",
       "core": true,
-      "titre": "Nommage des fichiers de test",
-      "critere": "Tout fichier de test suit le schéma test_phase<N>_<suite>.py ; la phase dans le nom rend le fichier auto-localisable.",
-      "test": "04-Scripts/build_tests_registry.py (giron)",
+      "titre": "Localisabilité et stabilité des fichiers de test",
+      "critere": "Tout fichier test_*.py possède un basename unique dans 03-Application/Test/ et est rangé dans la famille qui porte sa recette : assistance fonctionnelle, moteur/module/fonction, interface d’intégration ou socle transverse. La phase et les EXG recettées sont déclarées dans les docstrings et les registres, jamais déduites du nom du fichier. Tout déplacement suit un mapping arbitré et préserve les ancres.",
+      "test": "04-Scripts/build_tests_registry.py ; contrôles positif et négatifs dans 03-Application/Test/Socle_Transverse/test_dette_gouvernance.py",
       "recette": "auto",
       "phase": "P1",
       "spec_source": "SPC-FWK-P1-GOUV_01"
@@ -1499,7 +1499,7 @@
       "phase": "P8",
       "titre": "Génération Procédurale Frugale",
       "critere": "Le simulateur produit des triplets respectant le seuil de RAM fixé (< 20 Mo de delta).",
-      "test": "pytest tests/test_simulator.py",
+      "test": "pytest 03-Application/Test/Integration_Interfaces/parcours_de_bout_en_bout/test_dkg_pipeline.py::test_dkg_simulator_benchmark",
       "recette": "auto",
       "spec_source": "SPC-TEC-P8-simulator_and_abaques_01"
     },
